@@ -17,7 +17,7 @@ public class LoginContorller {
     /*
     * 用于捕获按下“发送验证码”的请求
     * */
-    @RequestMapping("/")
+    @RequestMapping("/sendConfirmCode")
     public void sendConfirmCode(String email, HttpSession s){
         String confirmCode = login.sendEmail(email);
         if(!confirmCode.equals("0")){
@@ -30,7 +30,7 @@ public class LoginContorller {
     /*
     * 当用户按下登录 | 注册按钮时
     * */
-    @RequestMapping("/")
+    @RequestMapping("/login")
     public void login(String email,String readUserConfirmCode,HttpSession session){
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         if(readUserConfirmCode.equals(realConfirmCode)){
