@@ -16,5 +16,10 @@ public interface Login {
      */
     public User getUserByEmail(String email);
 
+    /**
+     * 向验证的邮箱发送验证码
+     * @param email 邮箱
+     * @return 验证码
+     */
     public String sendEmail(String email);
 }
