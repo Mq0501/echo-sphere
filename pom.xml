@@ -137,6 +137,7 @@
             <version>3.0.12.RELEASE</version>
         </dependency>
 
+        <!--实现邮箱登录的依赖-->
         <dependency>
             <groupId>com.sun.mail</groupId>
             <artifactId>javax.mail</artifactId>

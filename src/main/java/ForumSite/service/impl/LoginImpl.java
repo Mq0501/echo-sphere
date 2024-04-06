@@ -3,6 +3,7 @@ package ForumSite.service.impl;
 import ForumSite.mapper.UserMapper;
 import ForumSite.pojo.User;
 import ForumSite.service.Login;
+import com.sun.org.apache.bcel.internal.generic.RETURN;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,12 +22,12 @@ public class LoginImpl implements Login {
     @Override
     public String getConfirmCode() {
         Random random = new Random();
-        String code = "";
-        int i = 6;
+        StringBuilder code = new StringBuilder();
+        int i = 4;
         while(i-- != 0){
-            code +=random.nextInt(10);  //生成 0 - 9 的数字
+            code.append(random.nextInt(10));  //生成 0 - 9 的数字
         }
-        return code;
+        return code.toString();
     }
 
     @Override
@@ -40,8 +41,6 @@ public class LoginImpl implements Login {
         String from = "wkldzwq@163.com";
         // 发件人邮箱授权密码
         String password = "FOAPSFOUQBZBYMXN";
-        // 收件人邮箱地址
-        String to = email;
         // 邮件主题
         String subject = "验证码";
         String confirmCode = getConfirmCode();
@@ -75,18 +74,32 @@ public class LoginImpl implements Login {
             MimeMessage message = new MimeMessage(session);
             // 设置发件人
             message.setFrom(new InternetAddress(from));
-            // 设置收件人
-            message.setRecipient(Message.RecipientType.TO, new InternetAddress(to));
+            // 设置收件人的邮箱
+            message.setRecipient(Message.RecipientType.TO, new InternetAddress(email));
             // 设置邮件主题
             message.setSubject(subject);
             // 设置邮件内容
             message.setText(body);
             // 发送邮件
             Transport.send(message);
-            System.out.println("邮件发送成功！");
         } catch (MessagingException e) {
             return "0";
         }
         return confirmCode;
+    }
+
+    @Override
+    public int addNewUser(User user) {
+        return userMapper.addUser(user);
+    }
+
+    @Override
+    public int updatePasswordByEmail(String email, String password) {
+        return userMapper.updateUserPasswordByEmail(email,password);
+    }
+
+    @Override
+    public boolean selectUserByEmailAndPassword(String email, String password) {
+        return userMapper.selectUserByEmailAndPassword(email, password) != null;
     }
 }
