@@ -23,7 +23,7 @@ public class LoginImpl implements Login {
     public String getConfirmCode() {
         Random random = new Random();
         StringBuilder code = new StringBuilder();
-        int i = 6;
+        int i = 4;
         while(i-- != 0){
             code.append(random.nextInt(10));  //生成 0 - 9 的数字
         }

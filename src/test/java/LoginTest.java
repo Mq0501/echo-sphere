@@ -10,5 +10,7 @@ public class LoginTest {
 
         //测试：邮箱发送邮件，返回验证码 （成功）
         //System.out.println(login.sendEmail("3416177992@qq.com"));
+
+
     }
 }
