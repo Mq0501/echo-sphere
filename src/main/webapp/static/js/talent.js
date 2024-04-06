@@ -66,3 +66,4 @@ function clickNav(){
         })
     })
 }
+clickNav();
