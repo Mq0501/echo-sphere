@@ -289,3 +289,142 @@
 .pagination .beforePage {
     display: none;
 }
+
+.perInformation {
+    position: relative;
+}
+
+.perInformation .information {
+    width: 100px;
+    height: 20px;
+    background-color: #615f5f;
+    color: white;
+    text-decoration: none;
+}
+
+.reviseInform {
+    position: absolute;
+    width: 260px;
+    height: 520px;
+    padding: 40px 30px;
+    background-color: pink;
+    z-index: 20;
+}
+
+.reviseInform p {
+    text-align: justify;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+.reviseInform .revisehead {
+    display: flex;
+}
+
+.reviseInform .revisehead img {
+    height: 80px;
+    width: 80px;
+    margin-top: 10px;
+    margin-right: 20px;
+    outline: none;
+}
+
+.reviseInform .revisehead .reviseimg {
+    position: absolute;
+    top: 0;
+}
+
+.reviseInform .revisehead .upload p {
+    font-size: 14px;
+    color: #818181;
+}
+
+.reviseInform .revisehead .upload .upBtn {
+    height: 30px;
+    width: 100px;
+    color: white;
+    margin-top: 30px;
+    background-image: linear-gradient(#b5b4b4, #4e4e4e);
+    border: none;
+    cursor: pointer;
+}
+
+.reviseInform .revisehead .upload .upBtn:hover {
+    background-image: linear-gradient(#b5b4b4, #9a9999);
+}
+
+.reviseInform .revisehead .upload .upBtn:active {
+    background-image: linear-gradient(#615f5f, #4e4e4e);
+}
+
+.reviseInform .reviseName input {
+    margin-top: 5px;
+    height: 13px;
+    width: 230px;
+    padding: 5px 10px;
+    border: solid 1px #a4a4a4;
+    outline: none;
+}
+
+.reviseInform .reviseIntroduce #introduce {
+    margin-top: 5px;
+    width: 230px;
+    height: 120px;
+    padding: 5px 10px;
+    border: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+}
+
+.reviseInform .reviseIntroduce .limit {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #999;
+}
+
+.reviseInform .gender {
+    display: flex;
+}
+
+.reviseInform .gender div {
+    margin-top: 15px;
+    margin-left: 20px;
+}
+
+.reviseInform .gender label {
+    margin-right: 10px;
+}
+
+.reviseInform .reviseId input {
+    margin-top: 5px;
+    height: 13px;
+    width: 230px;
+    padding: 5px 10px;
+    border: solid 1px #a4a4a4;
+    outline: none;
+}
+
+.reviseInform button {
+    margin-top: 20px;
+    width: 70px;
+    height: 35px;
+    border: solid 1px #999;
+}
+
+.reviseInform .save {
+    margin-left: 100px;
+    background-color: #acd261;
+}
+
+.reviseInform .save:hover {
+    background-color: #95b653;
+}
+
+.reviseInform .cancel {
+    background-color: #edeaea;
+}
+
+.reviseInform .cancel:hover {
+    background-color: #cecbcb;
+}
