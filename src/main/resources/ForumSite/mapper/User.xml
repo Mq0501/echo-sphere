@@ -3,19 +3,24 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="">
-    <!-- public User getUserByEmail(String email); -->
-    <select id="getUserByEmail" resultMap="User">
+<mapper namespace="ForumSite.mapper.UserMapper">
+    <!-- User getUserByEmail(String email); -->
+    <select id="getUserByEmail" resultType="User">
         select * from user where email=#{email};
     </select>
 
-    <!--public int addUser(User user);-->
+    <!-- int addUser(User user);-->
     <insert id="public int addUser(User user);">
         insert into user(nickname,email,password,isIllegal) values (#{nickname},#{email},#{password},#{isIllegal},'0');
     </insert>
 
-    <!--public int updateUserPasswordByEmail(String email,String password);-->
+    <!-- int updateUserPasswordByEmail(String email,String password);-->
     <update id="updateUserPasswordByEmail">
         update user set password = #{password} where email = #{email};
     </update>
+
+    <!-- User selectUserByEmailAndPassword(@Param("email") String email,@Param("password") String password);-->
+    <select id="selectUserByEmailAndPassword" resultType="User">
+        select * from user where email=#{email} and password=#{password};
+    </select>
 </mapper>

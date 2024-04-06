@@ -30,7 +30,7 @@ public class LoginContorller {
     }
 
     /**
-     * 捕获 登录 的请求
+     * 捕获 登录并验证验证码是否正确 的请求
      * @param readUserConfirmCode 获取验证码
      * @param session 获取session对象
      */
@@ -133,6 +133,21 @@ public class LoginContorller {
             }
         } else {
             //TODO 两次秘密都不能为空
+        }
+    }
+
+    /**
+     * 处理利用邮箱和密码进行登录的请求
+     * @param email 邮箱
+     * @param password 密码
+     */
+    @RequestMapping("/Login/loginByEmailAndPassword")
+    public void loginByEmailAndPassword(String email,String password){
+        boolean isExistence = login.selectUserByEmailAndPassword(email, password);
+        if(isExistence){
+            //TODO 账号或密码都正确
+        } else {
+            //TODO 账号或密码错误
         }
     }
 }
