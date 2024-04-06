@@ -11,6 +11,11 @@
 
     <!--public int addUser(User user);-->
     <insert id="public int addUser(User user);">
-        insert into user(nickname,email,password,isIllegal) values ('123','123','123','0');
+        insert into user(nickname,email,password,isIllegal) values (#{nickname},#{email},#{password},#{isIllegal},'0');
     </insert>
+
+    <!--public int updateUserPasswordByEmail(String email,String password);-->
+    <update id="updateUserPasswordByEmail">
+        update user set password = #{password} where email = #{email};
+    </update>
 </mapper>

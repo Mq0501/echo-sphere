@@ -89,4 +89,14 @@ public class LoginImpl implements Login {
         }
         return confirmCode;
     }
+
+    @Override
+    public int addNewUser(User user) {
+        return userMapper.addUser(user);
+    }
+
+    @Override
+    public int updatePasswordByEmail(String email, String password) {
+        return userMapper.updateUserPasswordByEmail(email,password);
+    }
 }
