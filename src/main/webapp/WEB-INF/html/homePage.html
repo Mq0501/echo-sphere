@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首页</title>
-    <link rel="stylesheet" href="../../../static/css/mqcss/homePage.css">
+    <link rel="stylesheet" href="../../static/css/homePage.css">
 </head>
 <style>
-    @import url("../../../static/iconfont/iconfont.css");
+    @import url("../../static/iconfont/iconfont.css");
 </style>
+
 <body>
+<!-- 首页导航栏 -->
 <div class="headOut">
     <div class="head">
         <div class="headCen">
             <div class="headLogo">
-                <a href="#"><img src="./img/logo.jpg" alt=""></a>
-                <span class="headh1">FUTURE</span>
+                <a href="#">
+                    <img src="../../static/img/logo.jpg" alt="">
+                    <span class="headh1">FUTURE</span>
+                </a>
+
             </div>
             <div class="firPage"><span>首页</span></div>
             <div class="fount"><span>发现</span></div>
@@ -27,6 +34,7 @@
             </div>
             <div class="privateMess"><i class="iconfont">&#xe602;</i></div>
             <div class="headSet"><i class="iconfont">&#xe72d;</i></div>
+            <!-- 更多功能点击显示 -->
             <div class="headMove" id="headMove">
                 <i class="iconfont">&#xe66f;</i>
                 <div class="moveAdd">
@@ -37,17 +45,19 @@
                         <a href="#"><i class="iconfont">&#xe605;</i>退出登录</a>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 </div>
+<!-- 首页中心内容 -->
 <div class="centerOut">
     <div class="center">
+        <!-- 首页中心的中心内容 -->
         <div class="cenCenter">
+            <!-- 个人发布文章功能 -->
             <div class="publishOut">
                 <div class="cenAvatar">
-                    <img src="./img/avatar.jpg" alt="默认头像">
+                    <img src="../../static/img/avatar.jpg" alt="默认头像">
                 </div>
                 <div class="publish">
                     <div class="pubText">
@@ -68,11 +78,14 @@
                     </div>
                 </div>
             </div>
+            <!-- 首页推荐帖子 -->
             <div class="post">
 
             </div>
         </div>
+        <!-- 首页右侧 -->
         <div class="cenPerOut">
+            <!-- 主页右侧个人中心功能导航栏 -->
             <div class="cenPer">
                 <div class="person">
                     <div class="perId">
@@ -129,23 +142,26 @@
                     </div>
                 </div>
             </div>
+            <!-- 主页右侧推荐话题 -->
             <div class="recommend">
                 <h2>决战平安京</h2>
                 <p>123456参与</p>
                 <div class="recommendImg">
-                    <div><img class="recomimg" src="./img/推荐1.jpg" alt="推荐1"></div>
-                    <div><img class="recomimg" src="./img/推荐2.png" alt=""></div>
-                    <div><img class="recomimg" src="./img/推荐3.jpg" alt=""></div>
-                    <div><img class="recomimg" src="./img/推荐4.jpg" alt=""></div>
+                    <div><img class="imgleft" src="../../static/img/推荐1.jpg" alt="推荐1"></div>
+                    <div><img src="../../static/img/推荐2.png" alt=""></div>
+                    <div><img class="imgleft" src="../../static/img/推荐3.jpg" alt=""></div>
+                    <div><img src="../../static/img/推荐4.jpg" alt=""></div>
                 </div>
-                <p class="recommendMore"><i class="iconfont">&#xe608;</i>更多话题</p>
+                <p class="recommendMore"><i class="iconfont">&#xe6c9;</i>更多话题</p>
             </div>
         </div>
     </div>
+    <!-- 返回顶部按钮，下滑一定距离显示 -->
     <div class="return">
         <a href="#"><i class="iconfont">&#xe637;</i></a>
     </div>
 </div>
 </body>
-<script src="../../../static/js/mqjs/homePage.js"></script>
+<script type="text/javascript" src="../../static/js/homePage.js"></script>
+
 </html>

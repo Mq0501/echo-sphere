@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心</title>
+    <link rel="stylesheet" href="../../static/css/PersonalCenter.css">
+</head>
+<style>
+    @import url("../../static/iconfont/iconfont.css");
+</style>
+
+<body>
+<div class="centerOut">
+    <!-- 置顶功能 -->
+    <div class="centerFun">
+        <span class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</span>
+        <!-- 查看自己文章时显示 -->
+        <div class="myself">
+            <span class="edit"><i class="iconfont">&#xe60b;</i></span>
+            <span class="delete"><i class="iconfont">&#xe6a0;</i></span>
+        </div>
+        <!-- 查看别人页面时显示 -->
+        <div class="others">
+            <span class="concern"><i class="iconfont">&#xe60e;</i>添加关注</span>
+            <span class="share"><i class="iconfont">&#xe62e;</i>转发</span>
+            <span class="report"><i class="iconfont">&#xe652;</i>举报</span>
+            <span class="tsan"><i class="iconfont">&#xe651;</i></span>
+            <span class="collection"><i class="iconfont">&#xe60f;</i></span>
+        </div>
+    </div>
+    <div class="center">
+        <!-- 个人中心首页导航 -->
+        <div class="centerHead">
+            <ul class="funNav">
+                <li>
+                    <a href="#">私信</a>
+                </li>
+                <li>
+                    <a href="#">个人信息</a>
+                </li>
+                <li>
+                    <a href="#">搜索</a>
+                    <input type="text" class="personSearch">
+                </li>
+            </ul>
+            <div class="avatar">
+                <img src="../../static/img/avatar.jpg" alt="头像">
+            </div>
+            <p class="personId">默认昵称</p>
+            <p class="motto">人生格言</p>
+        </div>
+        <!-- 文章 -->
+        <div class="personPost">
+            <div class="category">
+                <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
+                <div class="imgPost postCate"><i class="iconfont">&#xe694;</i></div>
+                <!-- <div class="postLike"><i class="iconfont">&#xe60d;</i>520</div> -->
+            </div>
+            <div class="postPart">
+                <h3>FUTURE，从简约中领悟品质的真谛</h3>
+                <div>
+                    <img src="../../static/img/post.png" alt="帖子">
+                    <span>有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
+                </div>
+            </div>
+            <div class="postTime">4.6.2024</div>
+        </div>
+        <div class="personPost">
+            <div class="category">
+                <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
+                <div class="imgPost postCate"><i class="iconfont">&#xe694;</i></div>
+                <!-- <div class="postLike"><i class="iconfont">&#xe60d;</i>520</div> -->
+            </div>
+            <div class="postPart">
+                <h3>FUTURE，从简约中领悟品质的真谛</h3>
+                <div>
+                    <img src="../../static/img/post.png" alt="帖子">
+                    <span>有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
+                </div>
+            </div>
+            <div class="postTime">4.6.2024</div>
+        </div>
+        <!-- 分页导航 -->
+        <div class="pagination">
+            <span class="beforePage">上一页</span>
+            <span class="nowPage">1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span class="afterPage">下一页</span>
+        </div>
+        <!-- 版权 -->
+        <div class="copyright">
+            <span>©</span><span class="copyId">默认昵称</span>
+            <span>Powered&nbsp;&nbsp;by</span><span class="copyApp">FUTURE</span>
+        </div>
+    </div>
+</div>
+</body>
+<script type="text/javascript" src="../../static/js/PersonalCenter.js"></script>
+
+</html>

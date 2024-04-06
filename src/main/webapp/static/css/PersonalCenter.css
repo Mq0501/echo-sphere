@@ -1,0 +1,291 @@
+@charset "UTF-8";
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.centerFun {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    display: flex;
+    flex-direction: row-reverse;
+    z-index: 10;
+}
+
+.centerFun span {
+    display: block;
+    margin-right: 10px;
+    background-color: #464545;
+    padding-top: 2px;
+    padding-left: 7px;
+    font-size: 13px;
+    color: white;
+    height: 22px;
+}
+
+.centerFun span:hover {
+    background-color: #716f6f;
+    cursor: pointer;
+}
+
+.centerFun span i {
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.centerFun .myself {
+    display: none;
+    flex-direction: row-reverse;
+}
+
+.centerFun .others {
+    display: none;
+    flex-direction: row-reverse;
+}
+
+.centerFun .returnHome {
+    width: 80px;
+}
+
+.centerFun .returnHome:hover {
+    background-color: #716f6f;
+    cursor: pointer;
+}
+
+.centerFun .concern {
+    width: 80px;
+}
+
+.centerFun .share {
+    width: 55px;
+}
+
+.centerFun .report {
+    width: 55px;
+}
+
+.centerFun .tsan {
+    width: 20px;
+}
+
+.centerFun .collection {
+    width: 20px;
+}
+
+.centerOut {
+    width: 100%;
+    background-color: #e8e9dc;
+}
+
+.centerOut .center {
+    width: 800px;
+    margin: 0 auto;
+    background-color: white;
+}
+
+.centerOut .center a {
+    text-decoration: none;
+    color: #999;
+    font-size: 14px;
+}
+
+.centerOut .center .centerHead {
+    width: 100%;
+    height: 300px;
+    background-color: white;
+}
+
+.centerHead {
+    padding-top: 20px;
+    border-bottom: solid 1px #dddcdc;
+    position: relative;
+}
+
+.centerHead .funNav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.centerHead .funNav li {
+    /* 删除默认项目符号 */
+    list-style: none;
+    margin-left: 30px;
+}
+
+.centerHead .funNav li .personSearch {
+    display: none;
+}
+
+.centerHead .avatar {
+    margin-top: 20px;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.centerHead .avatar img {
+    width: 150px;
+    height: 150px;
+    border-radius: 100px;
+}
+
+.centerHead p {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.centerHead .personId {
+    font-size: 17px;
+}
+
+.centerHead .motto {
+    font-size: 13px;
+    color: #4b4a4a;
+}
+
+.centerHead::after {
+    content: '';
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 10px;
+    position: absolute;
+    bottom: -6px;
+    left: 390px;
+    z-index: 10;
+    border: solid 1px orange;
+    background-color: white;
+}
+
+.personPost {
+    display: flex;
+    padding: 40px 60px;
+    /* 用户无法选中 */
+    user-select: none;
+    background-color: white;
+}
+
+.personPost .category .postCate {
+    width: 50px;
+    height: 50px;
+    background-color: orange;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.personPost .category .postCate i {
+    font-size: 27px;
+    color: white;
+}
+
+.personPost .category .imgPost {
+    display: none;
+}
+
+.personPost .category .postLike {
+    font-size: 13px;
+}
+
+.personPost .category .postLike i {
+    margin-right: 5px;
+    font-size: 13px;
+}
+
+.personPost .postPart {
+    width: 500px;
+    margin-left: 25px;
+}
+
+.personPost .postPart h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.personPost .postPart img {
+    height: 120px;
+    width: 120px;
+    margin-right: 20px;
+    object-fit: cover;
+}
+
+.personPost .postPart div {
+    display: flex;
+}
+
+.personPost .postPart span {
+    width: 350px;
+    font-size: 14px;
+}
+
+.personPost .postTime {
+    margin-left: 20px;
+    height: 25px;
+    color: #999;
+    padding: 5px 7px;
+    border-top: solid 2px #575757;
+    border-bottom: solid 2px #c2c0c0;
+}
+
+.copyright {
+    background-color: white;
+    padding: 0px 0 100px 130px;
+}
+
+.copyright span {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 12px;
+    color: #a19f9f;
+}
+
+.copyright .copyId {
+    border-right: solid 1px #a19f9f;
+    cursor: pointer;
+}
+
+.copyright .copyId:hover {
+    color: #4c4b4b;
+}
+
+.copyright .copyApp {
+    cursor: pointer;
+}
+
+.copyright .copyApp:hover {
+    color: #4c4b4b;
+}
+
+.pagination {
+    height: 30px;
+    margin: 60px 130px;
+    border-top: solid 2px #818181;
+    border-bottom: solid 1px #cac9c9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pagination span {
+    margin: 0 16px;
+    font-size: 13px;
+    color: #a19f9f;
+    cursor: pointer;
+}
+
+.pagination span:hover {
+    color: black;
+}
+
+.pagination .nowPage {
+    color: black;
+    pointer-events: none;
+}
+
+.pagination .beforePage {
+    display: none;
+}
