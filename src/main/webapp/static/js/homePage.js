@@ -1,47 +1,39 @@
-//提示框
-let timer
-function prompt(part, color, borColor, bacColor) {
+//更多
+let headMove = document.getElementsByClassName("headMove")[0];
+let timer;
+headMove.onclick = function () {
+    let moveAdd = document.getElementsByClassName("moveAdd")[0];
+    moveAdd.style.top = "70px"
     clearInterval(timer);
-    let time = 50;
-    timer = setInterval(function () {
-        time--;
-        let waring = document.getElementsByClassName("waring")[0];
-        let alert = document.getElementsByClassName("alert")[0];
-        alert.innerHTML = part;
-        alert.style.color = color;
-        alert.style.borderColor = borColor;
-        alert.style.backgroundColor = bacColor;
-        waring.style.opacity = "1";
-        waring.style.top = "5%";
-        if (time == 0) {
-            clearInterval(timer);
-            waring.style.opacity = "0";
-            waring.style.top = "-50px";
-        }
-    }, 30)
-}
-
-//修改个人信息弹窗
-let information = document.getElementsByClassName("information")[0];
-information.onclick = function () {
-    let reviseInform = document.getElementsByClassName("reviseInform")[0]
-    reviseInform.style.display = "block"
+    timer = setTimeout(function () {
+        moveAdd.style.opacity = "1"
+    }, 300)
+    //点击除更多之外隐藏
     let all = document.getElementsByTagName('body')[0]
-    let perInformation = document.getElementsByClassName("perInformation")[0]
     all.onclick = function (e) {
-        if (reviseInform.style.display == "block") {
-            let elem = e.target
-            // 点击除个人信息外的地方隐藏修改盒子
-            if (all && !perInformation.contains(elem)) {
-                reviseInform.style.display = "none"
-                prompt("信息尚未保存！", "#a94442", "#ebccd1", "#f2dede")
-            }
-            if (elem.className == "save") {
-                prompt("修改成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                reviseInform.style.display = "none"
-            }
+        let elem = e.target
+        if (all && !headMove.contains(elem)) {
+            moveAdd.style.opacity = "0"
+            clearInterval(timer);
+            timer = setTimeout(function () {
+                moveAdd.style.top = "-172px"
+            }, 500)
         }
     }
 }
+
+//滑动一定距离显示侧边栏
+window.addEventListener('scroll', function () {
+    let cenPer = this.document.getElementsByClassName("cenPer")[0];
+    let returnbtn = this.document.getElementsByClassName("return")[0];
+    let h = window.pageYOffset
+    if (h > 780) {
+        cenPer.style.position = "fixed"
+        returnbtn.style.opacity = "1"
+    }else {
+        cenPer.style.position = ""
+        returnbtn.style.opacity = "0"
+    }
+})
 
 //搜索框
