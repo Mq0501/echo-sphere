@@ -4,6 +4,28 @@
     padding: 0;
 }
 
+.waring {
+    position: absolute;
+    top: -50px;
+    z-index: 99;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.waring .alert {
+    height: 50px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    border: #cfdcc3 2px solid;
+}
+
 .centerFun {
     position: absolute;
     top: 10px;
@@ -108,10 +130,13 @@
     align-items: center;
 }
 
+.centerHead .funNav .mess {
+    margin-right: 50px;
+}
+
 .centerHead .funNav li {
     /* 删除默认项目符号 */
     list-style: none;
-    margin-left: 30px;
 }
 
 .centerHead .funNav li .personSearch {
@@ -295,19 +320,37 @@
 }
 
 .perInformation .information {
-    width: 100px;
-    height: 20px;
-    background-color: #615f5f;
-    color: white;
+    position: absolute;
+    left: 10px;
+    top: 5px;
+    width: 85px;
+    height: 22px;
     text-decoration: none;
+    background-color: #464545;
+    padding-top: 3px;
+    padding-left: 10px;
+    font-size: 13px;
+    color: white;
+}
+
+.perInformation .information:hover {
+    background-color: #716f6f;
+}
+
+.perInformation .information i {
+    margin-right: 6px;
 }
 
 .reviseInform {
+    display: none;
     position: absolute;
+    top: 30px;
+    left: 10px;
     width: 260px;
     height: 520px;
     padding: 40px 30px;
-    background-color: pink;
+    background-color: white;
+    border: solid 1px #999;
     z-index: 20;
 }
 

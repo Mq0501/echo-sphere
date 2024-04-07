@@ -12,9 +12,14 @@
 </style>
 
 <body>
+<!-- alert -->
+<div class="waring">
+    <div class="alert" role="alert"></div>
+</div>
 <div class="centerOut">
-    <div class="perInformation">
-        <a href="#" class="information">个人信息</a>
+    <!-- 修改个人信息 -->
+    <div class="perInformation" id="perInformation">
+        <a href="#" class="information"><i class="iconfont">&#xe60c;</i>个人信息</a>
         <div class="reviseInform">
             <div class="revisehead">
                 <p class="reviseimg">头像</p>
@@ -28,13 +33,14 @@
             </div>
             <div class="reviseName">
                 <p>名称</p>
-                <input type="text" id="nickname">
+                <input type="text" id="nickname" value="duoduomi">
             </div>
             <div class="gender">
                 <p>性别</p>
                 <div>
                     <input type="radio" name="man" id="man" value="man" /><label for="man">男</label>
-                    <input type="radio" name="man" id="women" value="woman" /><label for="woman">女</label>
+                    <input type="radio" name="man" id="women" value="woman" /><label
+                        for="woman">女</label>
                 </div>
             </div>
             <div class="reviseIntroduce">
@@ -76,8 +82,8 @@
                 <li>
                     <a href="#">私信</a>
                 </li>
-                <li>
-                    <a href="#">搜索</a>
+                <li class="search">
+                    <a href="#" class="searchText">搜索</a>
                     <input type="text" class="personSearch">
                 </li>
             </ul>
