@@ -101,6 +101,10 @@ public class LoginContorller {
            //向session域中放入验证码
            //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
            session.setAttribute("forgetPasswordConfirmCqde",forgetPasswordConfirmCqde);
+           //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
+           Calendar time1 = Calendar.getInstance();
+           int time2 = time1.get(Calendar.MINUTE);
+           session.setAttribute("currentTime2",time2);
        } else {
            //TODO 该用户还未登录
        }
@@ -114,7 +118,11 @@ public class LoginContorller {
     @RequestMapping("/Login/isTrueConfirmCode")
     public void isTrueConfirmCode(String conformCode, HttpSession session){
         String  forgetPasswordConfirmCqde = (String) session.getAttribute("forgetPasswordConfirmCqde");
-        if(forgetPasswordConfirmCqde.equals(conformCode)){
+        int  currentTime2 = (int) session.getAttribute("currentTime2");
+        //获取当前时间
+        Calendar time = Calendar.getInstance();
+        int Time = time.get(Calendar.MINUTE);
+        if((Time-currentTime2) <= 1 && forgetPasswordConfirmCqde.equals(conformCode)){
             //TODO 验证码正确，跳到重置密码的页面
         } else {
             //TODO 验证码错误
