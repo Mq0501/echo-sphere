@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import javax.servlet.http.HttpSession;
 import java.lang.ref.ReferenceQueue;
+import java.util.Calendar;
 
 @Controller
 public class LoginContorller {
@@ -27,6 +28,10 @@ public class LoginContorller {
         //向session域中放入验证码
         //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
         session.setAttribute("realConfirmCode",confirmCode);
+        //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
+        Calendar time1 = Calendar.getInstance();
+        int time2 = time1.get(Calendar.MINUTE);
+        session.setAttribute("currentTime",time2);
     }
 
     /**
@@ -38,7 +43,12 @@ public class LoginContorller {
     public void login(String email,String readUserConfirmCode,HttpSession session){
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
-        if(realConfirmCode.equals(readUserConfirmCode)){
+        //从 session 对象中获取验证码的时间
+        int currentTime = (int)session.getAttribute("currentTime");
+        //获取当前的时间
+        Calendar time = Calendar.getInstance();
+        int Time = time.get(Calendar.MINUTE);
+        if((Time-currentTime) <= 1 && realConfirmCode.equals(readUserConfirmCode)){
             //验证码输入的验证码正确
             //试图从数据库中获取邮件信息
             User userByEmail = login.getUserByEmail(email);
