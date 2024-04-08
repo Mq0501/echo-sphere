@@ -29,6 +29,7 @@ information.onclick = function () {
     let all = document.getElementsByTagName('body')[0]
     let perInformation = document.getElementsByClassName("perInformation")[0]
     all.onclick = function (e) {
+        // console.log(e.target)
         if (reviseInform.style.display == "block") {
             let elem = e.target
             // 点击除个人信息外的地方隐藏修改盒子
@@ -40,8 +41,37 @@ information.onclick = function () {
                 prompt("修改成功！！", "#507a49", "#cfdcc3", "#e2efda");
                 reviseInform.style.display = "none"
             }
+            if (elem.className == "cancel") {
+                prompt("修改失败！！", "#a94442", "#ebccd1", "#f2dede");
+                reviseInform.style.display = "none"
+            }
         }
     }
 }
 
+//评论输入框
+let comments = document.getElementById("comments");
+comments.onclick = function () {
+    comments.style.height = "150px"
+}
+
 //搜索框
+let searchText = document.getElementsByClassName("searchText")[0]
+let personSearch = document.getElementsByClassName("personSearch")[0]
+
+searchText.onclick = function () {
+
+    searchText.style.display = "none"
+    personSearch.style.display = "block"
+    document.getElementsByClassName("personSearch")[0].focus();
+    //点击除更多之外隐藏
+    let all = document.getElementsByTagName('body')[0]
+    all.onclick = function (e) {
+        let search = document.getElementsByClassName("search")[0]
+        let elem = e.target
+        if (all && !search.contains(elem)) {
+            searchText.style.display = ""
+            personSearch.style.display = "none"
+        }
+    }
+}
