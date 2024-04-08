@@ -1,0 +1,456 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ededef;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.head {
+    background-color: #334154;
+    width: 100vw;
+    position: fixed;
+    z-index: 99;
+}
+
+.head .headCen {
+    height: 64px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.head .headCen .headLogo {
+    margin: 0;
+}
+
+.head .headCen .headLogo a {
+    text-decoration: none;
+}
+
+.head .headCen .headLogo img {
+    height: 45px;
+    width: 45px;
+    border-radius: 25px;
+}
+
+.head .headCen .headLogo .headh1 {
+    color: white;
+    position: relative;
+    top: -7px;
+    font-size: 30px;
+}
+
+.head .headCen .firPage {
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: white;
+}
+
+.head .headCen .fount {
+    font-size: 20px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: white;
+}
+
+.head .headCen .headSearch {
+    background-color: white;
+    height: 30px;
+    width: 190px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    color: black;
+}
+
+.head .headCen .headSearch input {
+    margin-left: 10px;
+    height: 20px;
+    border: none;
+    outline: none;
+}
+
+.head .headCen .headMove {
+    position: relative;
+}
+
+.head .headCen .headMove .moveAdd {
+    position: absolute;
+    top: -172px;
+    opacity: 0;
+    right: -36px;
+    transition: ease all 0.5s;
+}
+
+.head .headCen .headMove .moveAdd span {
+    display: block;
+    position: absolute;
+    top: -7px;
+    left: 150px;
+    transform: rotate(45deg);
+    height: 20px;
+    width: 20px;
+    background-color: #334154;
+    z-index: 1;
+}
+
+.head .headCen .headMove .moveAdd .moveNav {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 145px;
+    width: 165px;
+    background-color: #334154;
+    z-index: 5;
+    padding-top: 10px;
+    border-radius: 5px;
+}
+
+.head .headCen .headMove .moveAdd .moveNav a {
+    color: white;
+    text-decoration: none;
+    height: 40px;
+    width: 100%;
+    font-size: 17px;
+    padding-top: 10px;
+}
+
+.head .headCen .headMove .moveAdd .moveNav a i {
+    padding-left: 20px;
+    margin-right: 15px;
+    font-size: 17px;
+}
+
+.head .headCen .headMove .moveAdd .moveNav a:hover {
+    background-color: #293443;
+}
+
+.head .headCen div {
+    margin-left: 40px;
+    cursor: pointer;
+}
+
+.head .headCen div:hover {
+    color: #c7c6c6;
+}
+
+.head .headCen i {
+    font-size: 20px;
+}
+
+.centerOut {
+    position: relative;
+    top: 64px;
+    padding-top: 30px;
+}
+
+.centerOut .center {
+    width: 900px;
+    height: 500px;
+    height: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+    background-color: aqua;
+    position: relative;
+}
+
+.centerOut .center a {
+    text-decoration: none;
+    color: black;
+}
+
+.centerOut .center .cenCenter {
+    width: 662px;
+    height: 100%;
+    background-color: antiquewhite;
+    float: left;
+    overflow: hidden;
+}
+
+.centerOut .center .cenCenter .publishOut {
+    width: 100%;
+    height: 126px;
+    display: flex;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.centerOut .center .cenCenter .publishOut .cenAvatar {
+    width: 130px;
+    height: 100%;
+    background-color: red;
+}
+
+.centerOut .center .cenCenter .publishOut .cenAvatar img {
+    width: 130px;
+    height: 100%;
+}
+
+.centerOut .center .cenCenter .publishOut .publish {
+    display: flex;
+}
+
+.centerOut .center .cenCenter .publishOut .publish div {
+    cursor: pointer;
+    width: 133px;
+    background-color: #fff;
+    padding-top: 25px;
+}
+
+.centerOut .center .cenCenter .publishOut .publish div p {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: #515050;
+}
+
+.centerOut .center .cenCenter .publishOut .publish div i {
+    font-size: 50px;
+}
+
+.centerOut .center .cenCenter .publishOut .publish .pubText:hover p {
+    color: #323232;
+}
+
+.centerOut .center .cenCenter .publishOut .publish .pubPhoto:hover p {
+    color: #85b329;
+}
+
+.centerOut .center .cenCenter .publishOut .publish .pubVideo:hover p {
+    color: #526a8d;
+}
+
+.centerOut .center .cenCenter .publishOut .publish .pubEssay:hover p {
+    color: #bf6281;
+}
+
+.centerOut .center .cenCenter .post {
+    margin-top: 50px;
+    width: 100%;
+    height: 2000px;
+    background-color: yellow;
+}
+
+.centerOut .center .cenPerOut {
+    width: 220px;
+    height: 468px;
+    position: absolute;
+    right: 0;
+}
+
+.centerOut .center .cenPer {
+    width: 220px;
+    height: 468px;
+}
+
+.centerOut .center .cenPer .person {
+    width: 218px;
+    height: 151px;
+    background-color: #f3f3f3;
+    border: solid 1px #d4d4d5;
+}
+
+.centerOut .center .cenPer .person .perId {
+    padding: 10px 20px;
+    border-bottom: solid 1px #d4d4d5;
+}
+
+.centerOut .center .cenPer .person .perId:hover {
+    background-color: #fff;
+}
+
+.centerOut .center .cenPer .person .perId p {
+    font-size: 13px;
+}
+
+.centerOut .center .cenPer .person .perFocus {
+    display: flex;
+    border: solid 1px #ffffff;
+}
+
+.centerOut .center .cenPer .person .perFocus p {
+    margin-top: 10px;
+    margin-left: 40px;
+}
+
+.centerOut .center .cenPer .person .perFocus .focousNum {
+    margin-left: 50px;
+    color: yellowgreen;
+}
+
+.centerOut .center .cenPer .person .perFocus .concern {
+    border: none;
+    border-right: solid 1px #d4d4d5;
+}
+
+.centerOut .center .cenPer .person .perFocus .collect {
+    border: none;
+    border-left: solid 1px #fff;
+}
+
+.centerOut .center .cenPer .person .perFocus div {
+    width: 106px;
+    height: 86px;
+    background-color: #f3f3f3;
+}
+
+.centerOut .center .cenPer .perCreate {
+    margin-top: 20px;
+    width: 99%;
+    height: 290px;
+    background-color: #f3f3f3;
+    border: 1px solid #d4d4d5;
+}
+
+.centerOut .center .cenPer .perCreate .creatorCen {
+    border-top: 0;
+}
+
+.centerOut .center .cenPer .perCreate .perUnder {
+    background-color: #e7e7e7;
+    border-top: none;
+}
+
+.centerOut .center .cenPer .perCreate .perUnder a {
+    color: #575757;
+    font-size: 13px;
+}
+
+.centerOut .center .cenPer .perCreate div {
+    height: 30px;
+    padding-left: 20px;
+    padding-top: 10px;
+    border-bottom: solid 1px #d4d4d5;
+    border-top: solid 1px #fff;
+    background-color: #f3f3f3;
+}
+
+.centerOut .center .cenPer .perCreate div i {
+    margin-right: 10px;
+}
+
+.centerOut .center .cenPer .perCreate div .hot {
+    margin-left: 45px;
+    color: #f84646;
+}
+
+.centerOut .center .cenPer .perCreate .inside:hover {
+    background-color: #fff;
+}
+
+.centerOut .center .recommend {
+    width: 219px;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 2px 2px 4px #bbb,
+    inset 2px 2px 4px #eaeaea;
+}
+
+.centerOut .center .recommend h2 {
+    font-size: 15px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.centerOut .center .recommend p {
+    padding: 0 10px;
+    font-size: 10px;
+    color: #999999;
+}
+
+.centerOut .center .recommend .recommendImg {
+    padding: 10px 10px 0 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.centerOut .center .recommend .recommendImg div {
+    position: relative;
+    cursor: pointer;
+}
+
+.centerOut .center .recommend .recommendImg div img {
+    margin-bottom: 6px;
+    height: 90px;
+    width: 90px;
+    object-fit: cover;
+}
+
+.centerOut .center .recommend .recommendImg div .imgleft {
+    margin-right: 10px;
+}
+
+.centerOut .center .recommend .recommendImg div::after {
+    content: '';
+    display: none;
+    width: 90px;
+    height: 90px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background-color: rgba(230, 181, 240, 0.32);
+}
+
+.centerOut .center .recommend .recommendImg div:hover::after {
+    display: block;
+}
+
+.centerOut .center .recommend .recommendMore {
+    height: 25px;
+    background-color: #e7e7e7;
+    padding-top: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.centerOut .center .recommend .recommendMore i {
+    position: relative;
+    top: 2px;
+    margin-right: 10px;
+}
+
+.centerOut .return {
+    height: 62px;
+    width: 70px;
+    padding-top: 8px;
+    background-color: #dedddd;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0;
+    transition: ease all 0.5s;
+}
+
+.centerOut .return:hover {
+    background-color: #b3b2b2;
+}
+
+.centerOut .return a {
+    text-decoration: none;
+    color: #555454;
+}
+
+.centerOut .return a i {
+    margin-left: 10px;
+    font-size: 50px;
+}
+
+@media screen and (max-width: 992px) {
+    .headh1 {
+        display: none;
+    }
+}
