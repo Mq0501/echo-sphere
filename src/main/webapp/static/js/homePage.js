@@ -27,7 +27,7 @@ window.addEventListener('scroll', function () {
     let cenPer = this.document.getElementsByClassName("cenPer")[0];
     let returnbtn = this.document.getElementsByClassName("return")[0];
     let h = window.pageYOffset
-    if (h > 780) {
+    if (h > 800) {
         cenPer.style.position = "fixed"
         returnbtn.style.opacity = "1"
     }else {

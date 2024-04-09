@@ -171,182 +171,11 @@ html {
     color: black;
 }
 
-.centerOut .center .cenCenter {
-    width: 662px;
-    height: 100%;
-    background-color: antiquewhite;
-    float: left;
-    overflow: hidden;
-}
-
-.centerOut .center .cenCenter .publishOut {
-    width: 100%;
-    height: 126px;
-    display: flex;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
-}
-
-.centerOut .center .cenCenter .publishOut .cenAvatar {
-    width: 130px;
-    height: 100%;
-    background-color: red;
-}
-
-.centerOut .center .cenCenter .publishOut .cenAvatar img {
-    width: 130px;
-    height: 100%;
-}
-
-.centerOut .center .cenCenter .publishOut .publish {
-    display: flex;
-}
-
-.centerOut .center .cenCenter .publishOut .publish div {
-    cursor: pointer;
-    width: 133px;
-    background-color: #fff;
-    padding-top: 25px;
-}
-
-.centerOut .center .cenCenter .publishOut .publish div p {
-    text-align: center;
-    margin-bottom: 10px;
-    font-weight: 800;
-    color: #515050;
-}
-
-.centerOut .center .cenCenter .publishOut .publish div i {
-    font-size: 50px;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubText:hover p {
-    color: #323232;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubPhoto:hover p {
-    color: #85b329;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubVideo:hover p {
-    color: #526a8d;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubEssay:hover p {
-    color: #bf6281;
-}
-
-.centerOut .center .cenCenter .post {
-    margin-top: 50px;
-    width: 100%;
-    height: 2000px;
-    background-color: yellow;
-}
-
 .centerOut .center .cenPerOut {
     width: 220px;
     height: 468px;
     position: absolute;
     right: 0;
-}
-
-.centerOut .center .cenPer {
-    width: 220px;
-    height: 468px;
-}
-
-.centerOut .center .cenPer .person {
-    width: 218px;
-    height: 151px;
-    background-color: #f3f3f3;
-    border: solid 1px #d4d4d5;
-}
-
-.centerOut .center .cenPer .person .perId {
-    padding: 10px 20px;
-    border-bottom: solid 1px #d4d4d5;
-}
-
-.centerOut .center .cenPer .person .perId:hover {
-    background-color: #fff;
-}
-
-.centerOut .center .cenPer .person .perId p {
-    font-size: 13px;
-}
-
-.centerOut .center .cenPer .person .perFocus {
-    display: flex;
-    border: solid 1px #ffffff;
-}
-
-.centerOut .center .cenPer .person .perFocus p {
-    margin-top: 10px;
-    margin-left: 40px;
-}
-
-.centerOut .center .cenPer .person .perFocus .focousNum {
-    margin-left: 50px;
-    color: yellowgreen;
-}
-
-.centerOut .center .cenPer .person .perFocus .concern {
-    border: none;
-    border-right: solid 1px #d4d4d5;
-}
-
-.centerOut .center .cenPer .person .perFocus .collect {
-    border: none;
-    border-left: solid 1px #fff;
-}
-
-.centerOut .center .cenPer .person .perFocus div {
-    width: 106px;
-    height: 86px;
-    background-color: #f3f3f3;
-}
-
-.centerOut .center .cenPer .perCreate {
-    margin-top: 20px;
-    width: 99%;
-    height: 290px;
-    background-color: #f3f3f3;
-    border: 1px solid #d4d4d5;
-}
-
-.centerOut .center .cenPer .perCreate .creatorCen {
-    border-top: 0;
-}
-
-.centerOut .center .cenPer .perCreate .perUnder {
-    background-color: #e7e7e7;
-    border-top: none;
-}
-
-.centerOut .center .cenPer .perCreate .perUnder a {
-    color: #575757;
-    font-size: 13px;
-}
-
-.centerOut .center .cenPer .perCreate div {
-    height: 30px;
-    padding-left: 20px;
-    padding-top: 10px;
-    border-bottom: solid 1px #d4d4d5;
-    border-top: solid 1px #fff;
-    background-color: #f3f3f3;
-}
-
-.centerOut .center .cenPer .perCreate div i {
-    margin-right: 10px;
-}
-
-.centerOut .center .cenPer .perCreate div .hot {
-    margin-left: 45px;
-    color: #f84646;
-}
-
-.centerOut .center .cenPer .perCreate .inside:hover {
-    background-color: #fff;
 }
 
 .centerOut .center .recommend {
@@ -447,6 +276,388 @@ html {
 .centerOut .return a i {
     margin-left: 10px;
     font-size: 50px;
+}
+
+.cenPer {
+    width: 220px;
+    height: 508px;
+}
+
+.cenPer .person {
+    width: 218px;
+    height: 151px;
+    background-color: #f3f3f3;
+    border: solid 1px #d4d4d5;
+}
+
+.cenPer .person .perId {
+    padding: 10px 20px;
+    border-bottom: solid 1px #d4d4d5;
+}
+
+.cenPer .person .perId:hover {
+    background-color: #fff;
+}
+
+.cenPer .person .perId p {
+    font-size: 13px;
+}
+
+.cenPer .person .perFocus {
+    display: flex;
+    border: solid 1px #ffffff;
+}
+
+.cenPer .person .perFocus p {
+    margin-top: 10px;
+    margin-left: 40px;
+}
+
+.cenPer .person .perFocus .focousNum {
+    margin-left: 50px;
+    color: yellowgreen;
+}
+
+.cenPer .person .perFocus .concern {
+    border: none;
+    border-right: solid 1px #d4d4d5;
+}
+
+.cenPer .person .perFocus .collect {
+    border: none;
+    border-left: solid 1px #fff;
+}
+
+.cenPer .person .perFocus div {
+    width: 106px;
+    height: 86px;
+    background-color: #f3f3f3;
+}
+
+.cenPer .perCreate {
+    margin-top: 20px;
+    width: 99%;
+    height: 290px;
+    background-color: #f3f3f3;
+    border: 1px solid #d4d4d5;
+}
+
+.cenPer .perCreate .creatorCen {
+    border-top: 0;
+}
+
+.cenPer .perCreate .perUnder {
+    background-color: #e7e7e7;
+    border-top: none;
+}
+
+.cenPer .perCreate .perUnder a {
+    color: #575757;
+    font-size: 13px;
+}
+
+.cenPer .perCreate div {
+    height: 30px;
+    padding-left: 20px;
+    padding-top: 10px;
+    border-bottom: solid 1px #d4d4d5;
+    border-top: solid 1px #fff;
+    background-color: #f3f3f3;
+}
+
+.cenPer .perCreate div i {
+    margin-right: 10px;
+}
+
+.cenPer .perCreate div .hot {
+    margin-left: 45px;
+    color: #f84646;
+}
+
+.cenPer .perCreate .inside:hover {
+    background-color: #fff;
+}
+
+.cenCenter {
+    display: none;
+    width: 662px;
+    height: 100%;
+    background-color: antiquewhite;
+    float: left;
+    overflow: hidden;
+}
+
+.cenCenter .publishOut {
+    width: 100%;
+    height: 126px;
+    display: flex;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.cenCenter .publishOut .cenAvatar {
+    width: 130px;
+    height: 100%;
+    background-color: red;
+}
+
+.cenCenter .publishOut .cenAvatar img {
+    width: 130px;
+    height: 100%;
+}
+
+.cenCenter .publishOut .publish {
+    display: flex;
+}
+
+.cenCenter .publishOut .publish div {
+    cursor: pointer;
+    width: 133px;
+    background-color: #fff;
+    padding-top: 25px;
+}
+
+.cenCenter .publishOut .publish div p {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: #515050;
+}
+
+.cenCenter .publishOut .publish div i {
+    font-size: 50px;
+}
+
+.cenCenter .publishOut .publish .pubText:hover p {
+    color: #323232;
+}
+
+.cenCenter .publishOut .publish .pubPhoto:hover p {
+    color: #85b329;
+}
+
+.cenCenter .publishOut .publish .pubVideo:hover p {
+    color: #526a8d;
+}
+
+.cenCenter .publishOut .publish .pubEssay:hover p {
+    color: #bf6281;
+}
+
+.cenCenter .post {
+    margin-top: 50px;
+    width: 100%;
+    height: 2000px;
+    background-color: yellow;
+}
+
+.message {
+    width: 662px;
+    height: 550px;
+    background-color: antiquewhite;
+    float: left;
+    overflow: hidden;
+    background-color: white;
+    border: solid 1px #d5d4d4;
+}
+
+.noticeOut {
+    display: none;
+}
+
+.noticeOut .noticeHead {
+    height: 40px;
+    padding: 20px;
+    border-bottom: solid 1px #eeeeee;
+    position: relative;
+}
+
+.noticeOut .noticeHead .noticeTitle {
+    font-size: 30px;
+}
+
+.noticeOut .noticeHead .home_Notice {
+    float: right;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #444;
+    cursor: pointer;
+}
+
+.noticeOut .noticeHead .home_Notice:hover {
+    color: #699f69;
+}
+
+.noticeOut .noticeHead .comments_Notice {
+    float: right;
+    margin-left: 10px;
+    font-size: 14px;
+    margin-top: 20px;
+    color: #444;
+    cursor: pointer;
+}
+
+.noticeOut .noticeHead .comments_Notice:hover {
+    color: #699f69;
+}
+
+.noticeOut .noticeNav {
+    margin: 20px;
+    border-bottom: solid 1px #e9e8e8;
+}
+
+.noticeOut .noticeNav .date {
+    padding: 5px 0 5px 20px;
+    background-color: #d1d0d0;
+}
+
+.noticeOut .noticeNav .oneNotice {
+    padding: 10px 20px;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess {
+    display: flex;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess span {
+    margin-top: 2px;
+    font-size: 14px;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess img {
+    height: 25px;
+    width: 25px;
+    cursor: pointer;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess i {
+    position: relative;
+    left: -10px;
+    top: 15px;
+    color: yellowgreen;
+    background-color: white;
+    height: 16px;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess .user_name {
+    color: #699f69;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess .noticeDetail {
+    margin-left: 10px;
+    color: #699f69;
+    cursor: pointer;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .own {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .own .ownImg {
+    height: 25px;
+    width: 25px;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .own .reply {
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.noticeOut .noticeNav .oneNotice .noticeFun .own .reply:hover {
+    color: #699f69;
+}
+
+.noticeOut .noticeNav .oneNotice .comments_Content {
+    font-size: 14px;
+    margin-left: 40px;
+}
+
+.priMessage .messageHead {
+    height: 40px;
+    padding: 20px;
+    border-bottom: solid 1px #eeeeee;
+    position: relative;
+    font-size: 30px;
+}
+
+.priMessage .userNav {
+    position: relative;
+    padding: 15px 25px;
+    border-bottom: solid 1px #eeeeee;
+    display: flex;
+}
+
+.priMessage .userNav:hover {
+    background-color: #f3f3f3;
+}
+
+.priMessage .userNav .messDelete {
+    position: absolute;
+    right: 20px;
+    color: #999;
+}
+
+.priMessage .userNav .headShot {
+    height: 52px;
+    width: 60px;
+    margin-right: 20px;
+    background-color: yellowgreen;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.priMessage .userNav .headShot i {
+    color: white;
+    font-size: 35px;
+}
+
+.priMessage .userNav .headShot img {
+    display: none;
+}
+
+.priMessage .userNav .messCen {
+    width: 100%;
+}
+
+.priMessage .userNav .messCen .messFrom {
+    margin-bottom: 10px;
+}
+
+.priMessage .userNav .messCen .messFrom span {
+    font-size: 13px;
+    color: #999;
+}
+
+.priMessage .userNav .messCen .messFrom .user_Id {
+    cursor: pointer;
+}
+
+.priMessage .userNav .messCen .messFrom .user_Id:hover {
+    color: #699f69;
+}
+
+.priMessage .userNav .messCen .messText {
+    font-size: 14px;
+    line-height: 25px;
+    margin-bottom: 10px;
+}
+
+.priMessage .userNav .messCen .messEnd {
+    width: 100%;
+    font-size: 13px;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
 }
 
 @media screen and (max-width: 992px) {
