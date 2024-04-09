@@ -46,7 +46,10 @@
         <property name="dataSource" ref="dataSource"></property>
     </bean>
 
-    <!--将 basePackage 的 value 值所对应的包下的所有的接口都交给 sqlSessionFactory 来创建代理实现类对象,并将对象交给IOC容器管理-->
+    <!--
+        将 basePackage 的 value 值所对应的包下的所有的接口都交给 sqlSessionFactory 来创建代理实现类对象
+        并将对象交给IOC容器管理
+    -->
     <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
         <property name="basePackage" value="ForumSite.mapper"></property>
     </bean>
