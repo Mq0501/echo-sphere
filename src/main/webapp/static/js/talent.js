@@ -67,3 +67,29 @@ function clickNav(){
     })
 }
 clickNav();
+
+//点击鲜花图标颜色改变
+function clickColor() {
+    // 初始化一个变量来跟踪当前被点击的图标
+    let activeIcon = null;
+
+    // 为每个图标添加事件监听器
+    document.querySelectorAll('#icon').forEach(item => {
+        item.addEventListener('click', function() {
+            // 如果当前活跃的是这个图标，则移除活跃状态
+            if (activeIcon === this) {
+                activeIcon = null;
+                this.style.color = 'rgb(246, 176, 201)'; // 恢复原始颜色
+            } else {
+                // 如果当前活跃的不是这个图标，则设置为活跃状态
+                if (activeIcon) {
+                    // 移除之前的活跃图标的活跃状态
+                    activeIcon.style.color = 'rgb(246, 176, 201)';
+                }
+                activeIcon = this;
+                this.style.color = 'rgb(217, 102, 140)'; // 设置颜色
+            }
+        });
+    });
+}
+clickColor();
