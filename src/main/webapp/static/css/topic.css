@@ -125,6 +125,7 @@ body {
 .topicContent .postContainer .hotPost .postLeft .imgBox img, .topicContent .postContainer .hotPost .postLeft .imgContainer img {
   width: 126px;
   height: 126px;
+  object-fit: cover;
 }
 
 .topicContent .postContainer .hotPost .postLeft .imgContainer .boo {
@@ -208,6 +209,7 @@ body {
 .topicContent .postContainer .hotPost .postRight .imgBlock img, .topicContent .postContainer .hotPost .postRight .imgCon img {
   width: 126px;
   height: 126px;
+  object-fit: cover;
 }
 
 .topicContent .postContainer .hotPost .postRight .con {
