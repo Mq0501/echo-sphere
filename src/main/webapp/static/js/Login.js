@@ -1,3 +1,98 @@
+// 提示框
+function prompt(part, color, borColor, bacColor) {
+    let timer;
+    let time = 50;
+    timer = setInterval(function () {
+        time--;
+        let waring = document.getElementsByClassName("waring")[0];
+        let alert = document.getElementsByClassName("alert")[0];
+        alert.innerHTML = part;
+        alert.style.color = color;
+        alert.style.borderColor = borColor;
+        alert.style.backgroundColor = bacColor;
+        waring.style.opacity = "1";
+        waring.style.top = "5%";
+        if (time == 0) {
+            clearInterval(timer);
+            waring.style.opacity = "0";
+            waring.style.top = "0";
+        }
+    }, 10)
+}
+//提示框
+let waring = document.querySelector('.waring')
+//注册页面返回登录
+let newregsiter= document.querySelector('.newregsiter')
+let biglogin= document.querySelector('.biglogin')
+let NewuserBox= document.querySelector('.NewuserBox')
+const newpassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^]{6,10}$/
+
+
+function ReturnLogin(){
+    console.log(11);
+    newregsiter.classList.add('hiddenbox')
+    NewuserBox.classList.remove('absolute')
+    biglogin.classList.remove('hiddenbox')
+    coreloginbox.classList.add('absolute')
+
+
+}
+//验证码登录
+let coretime =10;
+let sendcore = document.querySelector('.sendcore')
+console.log(sendcore);
+let registercore;
+function sendcode(){
+    console.log(sendcore);
+    clearInterval(registercore)
+    sendcore.innerHTML= coretime+'s后重新发送'
+
+
+    registercore=setInterval(function(){
+
+        if(coretime >0){
+            coretime --;
+            sendcore.innerHTML= coretime+'s后重新发送'
+
+
+        }else if(coretime ==0){
+            clearInterval(registercore);
+            sendcore.innerHTML = '发送验证码'
+        }
+
+    },1000)
+
+
+
+}
+
+//老用户密码登录
+let passwordloginbotton =document.querySelector('.passwordloginbotton')
+let passwordargee= document.querySelector('.passwordargee')
+function PasswordLogin(){
+    if(passwordargee.checked == false){
+        waring.style.display= 'block'
+        prompt('请先勾选服务协议',"white",'black','black')
+
+    }
+
+
+}
+//新用户验证码登录
+let coreargee = document.querySelector('.coreargee')
+let coreloginbotton =document.querySelector('.coreloginbotton')
+function Coreloign(){
+    if(coreargee.checked == false){
+        waring.style.display= 'block'
+        prompt('请先勾选服务协议',"white",'black','black')
+
+    }
+
+
+}
+
+
+
 let passwordloginbox = document.querySelector('.passwordloginbox')
 let coreloginbox = document.querySelector('.coreloginbox')
 let passwordradiusbox = document.querySelector('.passwordradiusbox')
@@ -7,7 +102,6 @@ let findpassword = document.querySelector('.findpassword')
 let coreloginRegister = document.querySelector('.coreloginRegister')
 let passwordloginRegister = document.querySelector('.passwordloginRegister')
 function passwordlogin() {
-    console.log(666);
     centerbox.style.height = "68%";
     findpassword.style.display = 'block'
     coreradiusbox.style.display = 'none'
@@ -57,6 +151,54 @@ function emailcoreonfocus() {
 function emailcoreonblur() {
     emailcore.classList.remove('gonfocus')
 }
+let NewUsernumber= document.querySelector('.NewUsernumber')
+let NewUsercore= document.querySelector('.NewUsercore')
+let NewUserrightemail= document.querySelector('.NewUserrightemail')
+
+function NewUsernumberonblur(){
+    let NewUsernumberValue = document.querySelector('.NewUsernumber').value
+    if (NewUsernumberValue == null || NewUsernumberValue == '') {
+        NewUsernumber.classList.add('ronblur')
+        NewUserrightemail.innerHTML = '请输入邮箱'
+    } else if (!regEmail.test(NewUsernumberValue)) {
+        NewUserrightemail.innerHTML = '请输入正确的邮箱'
+        NewUsernumber.classList.add('ronblur')
+    }
+
+}
+function NewUsernumberonfocus(){
+    NewUserrightemail.innerHTML = ''
+    NewUsernumber.classList.remove('ronblur')
+
+    NewUsernumber.classList.add('gonfocus')
+
+}
+let NewUserrightpassword = document.querySelector('.NewUserrightpassword')
+function NewUsercoreonblur(){
+    let NewUsercoreValue= document.querySelector('.NewUsercore').value
+
+    if(NewUsercoreValue == null || NewUsercoreValue==''){
+        NewUsercore.classList.remove('gonfocus')
+        NewUsercore.classList.add('ronblur')
+        NewUserrightpassword.innerHTML="请输入密码"
+
+
+    }else if(!newpassword.test(NewUsercoreValue)){
+        NewUserrightpassword.innerHTML="输入密码要求错误"
+
+
+    }
+
+}
+function NewUsercoreonfocus(){
+    NewUsercore.classList.add('gonfocus')
+    NewUsercore.classList.remove('ronblur')
+    NewUserrightpassword.innerHTML=""
+
+
+
+
+}
 
 //密码登录框样式
 let passwordcore = document.querySelector('.passwordcore')
@@ -79,11 +221,23 @@ function passwordnumberonfocus() {
     passwordnumber.classList.add('gonfocus')
     passwordrightemail.innerHTML = '';
 }
+let passwordcorerightemail = document.querySelector('.passwordcorerightemail')
 function passwordcoreonfocus() {
     passwordcore.classList.add('gonfocus')
+    passwordcore.classList.remove('ronblur')
+    passwordcorerightemail.innerHTML =''
+
 }
 function passwordcoreonblur() {
-    passwordcore.classList.remove('gonfocus')
+    let passwordcoreValue = document.querySelector('.passwordcore').value
+
+    if (passwordcoreValue == null || passwordcoreValue == '') {
+        passwordcore.classList.add('ronblur')
+        passwordcorerightemail.innerHTML ='请输入密码'
+    } else if (!newpassword.test(passwordcoreValue)) {
+        passwordcorerightemail.innerHTML = '请输入正确的密码'
+        passwordcore.classList.add('ronblur')
+    }
 }
 
 //找回密码页
@@ -126,7 +280,6 @@ let topset = document.querySelector('.topset')
 let restpasswordbox = document.querySelector('.restpasswordbox')
 let setpasswordbox = document.querySelector('.setpasswordbox')
 let restbotton = document.querySelector('.restbotton')
-const newpassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^]{6,10}$/
 function restnextbotton() {
     toprest.style.display = 'none'
     topset.style.display = 'block'
@@ -156,10 +309,11 @@ setemail.oninput = function () {
             setpasswordbox.style.display = 'none'
             ResetSuccessful.style.display = 'block'
             let time = 3;
+            let setcore;
             shuzi.innerHTML = time;
 
-
-            let set = setInterval(() => {
+            clearInterval(setcore);
+            setcore = setInterval(() => {
                 if(time>0){
                     time --;
                     shuzi.innerHTML = time;
@@ -183,6 +337,5 @@ setemail.oninput = function () {
 
 
 }
-
 
 
