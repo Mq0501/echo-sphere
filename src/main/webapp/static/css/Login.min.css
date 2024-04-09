@@ -55,7 +55,7 @@
     background-color: #00e47e;
 }
 .BackGroundPicture {
-    background-image: url(/static/img/login.png);
+    background-image: url(../../static/img/login.png);
     position: absolute;
     width: 100%;
     height: 100%;
@@ -64,7 +64,7 @@
 }
 
 .FindBackGroundPicture {
-    background-image: url(/static/img/findpassword.jpg);
+    background-image: url(../../static/img/findpassword.jpg);
     position: absolute;
     width: 100%;
     height: 100%;
