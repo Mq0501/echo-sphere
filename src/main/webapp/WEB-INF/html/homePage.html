@@ -18,7 +18,7 @@
         <div class="headCen">
             <div class="headLogo">
                 <a href="#">
-                    <img src="../../static/img/logo.jpg" alt="">
+                    <img src="./img/logo.jpg" alt="">
                     <span class="headh1">FUTURE</span>
                 </a>
 
@@ -57,26 +57,64 @@
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
                 <div class="cenAvatar">
-                    <img src="../../static/img/avatar.jpg" alt="默认头像">
+                    <img src="./img/avatar.jpg" alt="默认头像">
                 </div>
+                <!-- 头部功能导航栏 -->
                 <div class="publish">
-                    <div class="pubText">
+                    <div class="pubText pubNav">
                         <p><i class="iconfont">&#xe62d;</i></p>
                         <p>文字</p>
                     </div>
-                    <div class="pubPhoto">
+                    <div class="pubPhoto pubNav">
                         <p><i class="iconfont">&#xe67f;</i></p>
                         <p>图片</p>
                     </div>
-                    <div class="pubVideo">
+                    <div class="pubVideo pubNav">
                         <p><i class="iconfont">&#xe656;</i></p>
                         <p>视频</p>
                     </div>
-                    <div class="pubEssay">
+                    <div class="pubEssay pubNav">
                         <p><i class="iconfont">&#xe67d;</i></p>
                         <p>长文章</p>
                     </div>
+                    <!-- 编辑页面 -->
+                    <!-- 文字 -->
+                    <div class="postText">
+                        <p>用户名</p>
+                        <form class="edit">
+                            <div class="editTitle">
+                                <input type="text" class="editFill" placeholder="标题（可不填）">
+                            </div>
+                            <div class="editBody">
+                                <textarea name="" id="bodyInput" cols="" rows=""></textarea>
+                            </div>
+                            <div class="editTab">
+                                <input type="text" class="editFill">
+                            </div>
+                            <div class="editbtn">
+                                <button class="liftedbtn">取消</button>
+                                <div class="selectFun">
+                                    <button class="truebtn">发布</button>
+                                    <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
+                                    <div class="editFun">
+
+                                        <div class="editFunNav"><span></span><i
+                                                class="iconfont selected">&#xe630;</i>现在发布</div>
+                                        <div class="editFunNav editTime">
+                                            <p><i class="iconfont">&#xe630;</i>定时发布</p>
+                                            <!-- <input type="date" class="editDate" />
+                                        <input type="time" /> -->
+                                            <input type="datetime-local" class="dateTime" />
+                                        </div>
+                                        <div class="editFunNav"><i class="iconfont">&#xe630;</i>保存为草稿</div>
+                                        <div class="editFunNav"><i class="iconfont">&#xe630;</i>仅自己可见</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
                 </div>
+
             </div>
             <!-- 首页推荐帖子 -->
             <div class="post">
@@ -84,8 +122,8 @@
             </div>
         </div>
         <!-- 通知 -->
-        <div class="noticeOut message">
-            <div class="notice">
+        <div class="noticeOut">
+            <div class="notice message">
                 <div class="noticeHead">
                     <span class="noticeTitle">通知</span>
                     <span class="comments_Notice">评论(1)</span>
@@ -96,14 +134,14 @@
                     <div class="oneNotice">
                         <div class="noticeFun">
                             <div class="user_Mess">
-                                <img src="../../static/img/avatar.jpg" alt="评论者头像">
+                                <img src="./img/avatar.jpg" alt="评论者头像">
                                 <i class="iconfont">&#xe623;</i>
                                 <span class="user_name">hann</span>
                                 <span>评论了您的</span>
                                 <span class="noticeDetail">类型</span>
                             </div>
                             <div class="own">
-                                <img src="../../static/img/推荐1.jpg" alt="文章照片" class="ownImg">
+                                <img src="./img/推荐1.jpg" alt="文章照片" class="ownImg">
                                 <span class="reply">回复</span>
                             </div>
                         </div>
@@ -115,14 +153,14 @@
             </div>
         </div>
         <!-- 所有私信 -->
-        <div class="priMessageOut message">
-            <div class="priMessage">
+        <div class="priMessageOut">
+            <div class="priMessage message">
                 <p class="messageHead">用户名的私信</p>
                 <div class="userNav">
                     <div class="messDelete"><i class="iconfont">&#xe613;</i></div>
                     <div class="headShot">
                         <i class="iconfont">&#xe638;</i>
-                        <img src="../../static/img/avatar.jpg" alt="用户头像">
+                        <img src="./img/avatar.jpg" alt="用户头像">
                     </div>
                     <div class="messCen">
                         <div class="messFrom">
@@ -143,28 +181,36 @@
             </div>
         </div>
         <!-- 单个私信 -->
-        <div class="onePriMessageOut message">
-            <div class="onePriMessage">
+        <div class="onePriMessageOut">
+            <div class="onePriMessage message">
                 <p class="onemessageHead">与某用户的私信对话</p>
                 <span class="returnPriMess">返回私信列表</span>
                 <div class="talks">
-                    <form class="sendTalks">
-                        <p class="limit">你还可以输入500字</p>
-                        <textarea name="" id="dialogBox" cols="" rows=""></textarea>
-                        <button class="talksPush">发送</button>
-                    </form>
-                    <div class="myTalks aTalks">
-                        <div class="myAvatar">
-                            <img src="../../static/img/avatar.jpg" alt="" style="height: 50px; width: 50px;">
+                    <div class="sendTalksOut aTalks">
+                        <form class="sendTalks">
+                            <p class="limit">你还可以输入500字</p>
+                            <textarea name="" id="dialogBox" cols="" rows=""></textarea>
+                            <button class="talksPush">发送</button>
+                        </form>
+                        <!-- <span class="space"></span> -->
+                        <div>
+                            <img src="./img/avatar.jpg" alt="">
                         </div>
+                    </div>
+                    <!-- 右边，自己发送的对话 -->
+                    <div class="myTalks aTalks">
                         <div class="mytalksPart talksPart">
                             <div class="TalksText">嗨</div>
                             <div class="TalksTime">2024-04-09&nbsp;22:11</div>
                         </div>
+                        <div class="myAvatar">
+                            <img src="./img/avatar.jpg" alt="">
+                        </div>
                     </div>
+                    <!-- 左边，别人发来的对话 -->
                     <div class="hisTalks aTalks">
                         <div class="hisAvatar">
-                            <img src="../../static/img/avatar.jpg" alt="" style="height: 50px; width: 50px;">
+                            <img src="./img/avatar.jpg" alt="">
                         </div>
                         <div class="histalksPart talksPart">
                             <div class="TalksText">嗨</div>
@@ -188,8 +234,8 @@
                             <p>关注</p>
                             <p class="focousNum">2</p>
                         </div>
-                        <div class="collect">
-                            <p>收藏</p>
+                        <div class="fans">
+                            <p>粉丝</p>
                             <p class="focousNum">3</p>
                         </div>
                     </div>
@@ -201,9 +247,14 @@
                             <span>文章</span>
                         </a>
                     </div>
-                    <div class="urgent inside">
+                    <div class="collect inside">
                         <a href="#"><i class="iconfont">&#xe658;</i>
                             <span>合集</span>
+                        </a>
+                    </div>
+                    <div class="urgent inside">
+                        <a href="#"><i class="iconfont">&#xe699;</i>
+                            <span>收藏</span>
                         </a>
                     </div>
                     <div class="money inside">
@@ -238,10 +289,10 @@
                 <h2>决战平安京</h2>
                 <p>123456参与</p>
                 <div class="recommendImg">
-                    <div><img class="imgleft" src="../../static/img/推荐1.jpg" alt="推荐1"></div>
-                    <div><img src="../../static/img/推荐2.png" alt=""></div>
-                    <div><img class="imgleft" src="../../static/img/推荐3.jpg" alt=""></div>
-                    <div><img src="../../static/img/推荐4.jpg" alt=""></div>
+                    <div><img class="imgleft" src="./img/推荐1.jpg" alt="推荐1"></div>
+                    <div><img src="./img/推荐2.png" alt=""></div>
+                    <div><img class="imgleft" src="./img/推荐3.jpg" alt=""></div>
+                    <div><img src="./img/推荐4.jpg" alt=""></div>
                 </div>
                 <p class="recommendMore"><i class="iconfont">&#xe6c9;</i>更多话题</p>
             </div>
@@ -252,6 +303,8 @@
         <a href="#"><i class="iconfont">&#xe637;</i></a>
     </div>
 </div>
+<!-- 遮罩层 -->
+<div class="mask">&nbsp;</div>
 </body>
 <script type="text/javascript" src="../../static/js/homePage.js"></script>
 
