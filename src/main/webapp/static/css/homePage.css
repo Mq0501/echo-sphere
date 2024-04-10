@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * {
     margin: 0;
     padding: 0;
@@ -5,6 +6,7 @@
 
 body {
     background-color: #ededef;
+    position: relative;
 }
 
 html {
@@ -151,8 +153,6 @@ html {
 }
 
 .centerOut {
-    position: relative;
-    top: 64px;
     padding-top: 30px;
 }
 
@@ -162,6 +162,7 @@ html {
     height: 100%;
     overflow: hidden;
     margin: 0 auto;
+    margin-top: 64px;
     background-color: aqua;
     position: relative;
 }
@@ -379,7 +380,6 @@ html {
 }
 
 .cenCenter {
-    display: none;
     width: 662px;
     height: 100%;
     background-color: antiquewhite;
@@ -388,6 +388,7 @@ html {
 }
 
 .cenCenter .publishOut {
+    position: relative;
     width: 100%;
     height: 126px;
     display: flex;
@@ -407,23 +408,25 @@ html {
 
 .cenCenter .publishOut .publish {
     display: flex;
+    opacity: 1;
+    transition: all 0.5s ease;
 }
 
-.cenCenter .publishOut .publish div {
+.cenCenter .publishOut .publish .pubNav {
     cursor: pointer;
     width: 133px;
     background-color: #fff;
     padding-top: 25px;
 }
 
-.cenCenter .publishOut .publish div p {
+.cenCenter .publishOut .publish .pubNav p {
     text-align: center;
     margin-bottom: 10px;
     font-weight: 800;
     color: #515050;
 }
 
-.cenCenter .publishOut .publish div i {
+.cenCenter .publishOut .publish .pubNav i {
     font-size: 50px;
 }
 
@@ -443,6 +446,162 @@ html {
     color: #bf6281;
 }
 
+.cenCenter .publishOut .postText {
+    display: none;
+    position: absolute;
+    left: 130px;
+    height: 500px;
+    background-color: white;
+    padding: 20px 30px;
+}
+
+.cenCenter .publishOut .postText p {
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.cenCenter .publishOut .postText .edit .editFill {
+    width: 450px;
+    height: 20px;
+    /* 输入框点击样式清除 */
+    outline: none;
+    border: solid 1px #a4a4a4;
+    padding: 10px;
+}
+
+.cenCenter .publishOut .postText .edit #bodyInput {
+    width: 450px;
+    height: 200px;
+    padding: 5px 10px;
+    border: none;
+    border-left: solid 1px #a4a4a4;
+    border-right: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .liftedbtn {
+    width: 80px;
+    height: 30px;
+    border: none;
+    background-image: linear-gradient(#d8d6d6, #c0c0c0);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .liftedbtn:hover {
+    background-image: linear-gradient(#eae7e7, #d1d1d1);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .liftedbtn:active {
+    background-image: linear-gradient(#c5c3c3, #aaaaaa);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun {
+    display: flex;
+    position: relative;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .truebtn {
+    width: 80px;
+    height: 30px;
+    border: none;
+    background-image: linear-gradient(#9cd3f7, #7dbee9);
+    border-right: #b8d5e8 solid 1px;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .truebtn:hover {
+    background-image: linear-gradient(#a9d6f4, #abd3ee);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .truebtn:active {
+    background-image: linear-gradient(#93d0f9, #7fc1ec);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    color: white;
+    background-image: linear-gradient(#9cd3f7, #74b9e7);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn i {
+    font-size: 14px;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn:hover {
+    background-image: linear-gradient(#a9d6f4, #abd3ee);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn:active {
+    background-image: linear-gradient(#93d0f9, #7bb3d8);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun {
+    position: absolute;
+    top: 40px;
+    left: -40px;
+    border: solid 1px #a4a4a4;
+    background-color: white;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun span {
+    display: block;
+    position: absolute;
+    top: -8px;
+    left: 128px;
+    transform: rotate(45deg);
+    border-left: solid 1px #a4a4a4;
+    border-top: solid 1px #a4a4a4;
+    height: 14px;
+    width: 14px;
+    background-color: white;
+    z-index: 1;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav {
+    width: 150px;
+    height: 20px;
+    padding: 10px;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav i {
+    opacity: 0;
+    margin-right: 10px;
+    color: #999;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav .selected {
+    opacity: 1;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav:hover {
+    background-color: #dedddd;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav:hover span {
+    background-color: #dedddd;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime p {
+    color: black;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime .dateTime {
+    display: none;
+    outline: none;
+    height: 24px;
+}
+
 .cenCenter .post {
     margin-top: 50px;
     width: 100%;
@@ -452,7 +611,7 @@ html {
 
 .message {
     width: 662px;
-    height: 550px;
+    height: 570px;
     background-color: antiquewhite;
     float: left;
     overflow: hidden;
@@ -460,22 +619,22 @@ html {
     border: solid 1px #d5d4d4;
 }
 
-.noticeOut {
+.notice {
     display: none;
 }
 
-.noticeOut .noticeHead {
+.notice .noticeHead {
     height: 40px;
     padding: 20px;
     border-bottom: solid 1px #eeeeee;
     position: relative;
 }
 
-.noticeOut .noticeHead .noticeTitle {
+.notice .noticeHead .noticeTitle {
     font-size: 30px;
 }
 
-.noticeOut .noticeHead .home_Notice {
+.notice .noticeHead .home_Notice {
     float: right;
     margin-top: 20px;
     font-size: 14px;
@@ -483,11 +642,11 @@ html {
     cursor: pointer;
 }
 
-.noticeOut .noticeHead .home_Notice:hover {
+.notice .noticeHead .home_Notice:hover {
     color: #699f69;
 }
 
-.noticeOut .noticeHead .comments_Notice {
+.notice .noticeHead .comments_Notice {
     float: right;
     margin-left: 10px;
     font-size: 14px;
@@ -496,46 +655,46 @@ html {
     cursor: pointer;
 }
 
-.noticeOut .noticeHead .comments_Notice:hover {
+.notice .noticeHead .comments_Notice:hover {
     color: #699f69;
 }
 
-.noticeOut .noticeNav {
+.notice .noticeNav {
     margin: 20px;
     border-bottom: solid 1px #e9e8e8;
 }
 
-.noticeOut .noticeNav .date {
+.notice .noticeNav .date {
     padding: 5px 0 5px 20px;
     background-color: #d1d0d0;
 }
 
-.noticeOut .noticeNav .oneNotice {
+.notice .noticeNav .oneNotice {
     padding: 10px 20px;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun {
+.notice .noticeNav .oneNotice .noticeFun {
     display: flex;
     justify-content: space-between;
     margin-bottom: 15px;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess {
+.notice .noticeNav .oneNotice .noticeFun .user_Mess {
     display: flex;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess span {
+.notice .noticeNav .oneNotice .noticeFun .user_Mess span {
     margin-top: 2px;
     font-size: 14px;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess img {
+.notice .noticeNav .oneNotice .noticeFun .user_Mess img {
     height: 25px;
     width: 25px;
     cursor: pointer;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess i {
+.notice .noticeNav .oneNotice .noticeFun .user_Mess i {
     position: relative;
     left: -10px;
     top: 15px;
@@ -544,41 +703,45 @@ html {
     height: 16px;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess .user_name {
+.notice .noticeNav .oneNotice .noticeFun .user_Mess .user_name {
     color: #699f69;
     cursor: pointer;
     margin-right: 10px;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .user_Mess .noticeDetail {
+.notice .noticeNav .oneNotice .noticeFun .user_Mess .noticeDetail {
     margin-left: 10px;
     color: #699f69;
     cursor: pointer;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .own {
+.notice .noticeNav .oneNotice .noticeFun .own {
     display: flex;
     flex-direction: column;
     cursor: pointer;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .own .ownImg {
+.notice .noticeNav .oneNotice .noticeFun .own .ownImg {
     height: 25px;
     width: 25px;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .own .reply {
+.notice .noticeNav .oneNotice .noticeFun .own .reply {
     cursor: pointer;
     font-size: 14px;
 }
 
-.noticeOut .noticeNav .oneNotice .noticeFun .own .reply:hover {
+.notice .noticeNav .oneNotice .noticeFun .own .reply:hover {
     color: #699f69;
 }
 
-.noticeOut .noticeNav .oneNotice .comments_Content {
+.notice .noticeNav .oneNotice .comments_Content {
     font-size: 14px;
     margin-left: 40px;
+}
+
+.priMessage {
+    display: none;
 }
 
 .priMessage .messageHead {
@@ -658,6 +821,138 @@ html {
     color: #999;
     display: flex;
     justify-content: space-between;
+}
+
+.onePriMessage {
+    display: none;
+    position: relative;
+}
+
+.onePriMessage .onemessageHead {
+    height: 40px;
+    padding: 20px;
+    border-bottom: solid 1px #eeeeee;
+    position: relative;
+    font-size: 30px;
+}
+
+.onePriMessage .returnPriMess {
+    position: absolute;
+    right: 20px;
+    top: 40px;
+    font-size: 13px;
+    color: #7799cc;
+}
+
+.onePriMessage .returnPriMess:hover {
+    color: #7285a1;
+}
+
+.onePriMessage .talks {
+    padding: 30px 30px;
+}
+
+.onePriMessage .talks .aTalks {
+    display: flex;
+    margin-bottom: 50px;
+}
+
+.onePriMessage .talks .aTalks img {
+    height: 70px;
+    width: 70px;
+    border-radius: 35px;
+}
+
+.onePriMessage .talks .aTalks .talksPart {
+    position: relative;
+    top: 30px;
+    border: solid 1px #a4a4a4;
+    width: 400px;
+    padding: 13px 10px;
+    font-size: 14px;
+}
+
+.onePriMessage .talks .aTalks .talksPart .TalksTime {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #a4a4a4;
+}
+
+.onePriMessage .sendTalksOut {
+    position: relative;
+    left: 115px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks {
+    position: relative;
+    top: 10px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    margin-right: 20px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .limit {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks #dialogBox {
+    width: 400px;
+    height: 60px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border: solid 1px #a4a4a4;
+    font-size: 14px;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+    border-radius: 10px 0 10px 10px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush {
+    border: none;
+    width: 90px;
+    height: 30px;
+    cursor: pointer;
+    background-color: #a0bceb;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush:hover {
+    background-color: #83aae6;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush:active {
+    background-color: #7fa3da;
+}
+
+.onePriMessage .myTalks {
+    justify-content: end;
+}
+
+.onePriMessage .myTalks .mytalksPart {
+    margin-right: 20px;
+    border-radius: 10px 0 10px 10px;
+}
+
+.onePriMessage .hisTalks .histalksPart {
+    margin-left: 20px;
+    border-radius: 0 10px 10px 10px;
+}
+
+.mask {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: black;
+    opacity: 0.5;
+    z-index: 100;
 }
 
 @media screen and (max-width: 992px) {
