@@ -57,25 +57,28 @@
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
                 <div class="cenAvatar">
-                    <img src="./img/avatar.jpg" alt="默认头像">
+                    <img src="./img/avatar.jpg" alt="默认头像"  class="cenAvatarimg">
                 </div>
                 <!-- 头部功能导航栏 -->
                 <div class="publish">
-                    <div class="pubText pubNav">
-                        <p><i class="iconfont">&#xe62d;</i></p>
-                        <p>文字</p>
-                    </div>
-                    <div class="pubPhoto pubNav">
-                        <p><i class="iconfont">&#xe67f;</i></p>
-                        <p>图片</p>
-                    </div>
-                    <div class="pubVideo pubNav">
-                        <p><i class="iconfont">&#xe656;</i></p>
-                        <p>视频</p>
-                    </div>
-                    <div class="pubEssay pubNav">
-                        <p><i class="iconfont">&#xe67d;</i></p>
-                        <p>长文章</p>
+                    <span class="triangle"><i class="iconfont">&#x100d5;</i></span>
+                    <div class="pubAll">
+                        <div class="pubText pubNav">
+                            <p><i class="iconfont">&#xe62d;</i></p>
+                            <p>文字</p>
+                        </div>
+                        <div class="pubPhoto pubNav">
+                            <p><i class="iconfont">&#xe67f;</i></p>
+                            <p>图片</p>
+                        </div>
+                        <div class="pubVideo pubNav">
+                            <p><i class="iconfont">&#xe656;</i></p>
+                            <p>视频</p>
+                        </div>
+                        <div class="pubEssay pubNav">
+                            <p><i class="iconfont">&#xe67d;</i></p>
+                            <p>长文章</p>
+                        </div>
                     </div>
                     <!-- 编辑页面 -->
                     <!-- 文字 -->
@@ -89,7 +92,11 @@
                                 <textarea name="" id="bodyInput" cols="" rows=""></textarea>
                             </div>
                             <div class="editTab">
-                                <input type="text" class="editFill">
+                                <div class="tabSearch">
+                                    <span><i class="iconfont">&#xeb47;</i></span>
+                                    <input type="text" class="editFill" placeholder="输入搜索标签">
+                                </div>
+                                <div class="outcome">暂无相关标签</div>
                             </div>
                             <div class="editbtn">
                                 <button class="liftedbtn">取消</button>

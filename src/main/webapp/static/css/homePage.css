@@ -396,27 +396,48 @@ html {
 }
 
 .cenCenter .publishOut .cenAvatar {
+    position: absolute;
     width: 130px;
     height: 100%;
-    background-color: red;
+    z-index: 2;
 }
 
-.cenCenter .publishOut .cenAvatar img {
+.cenCenter .publishOut .cenAvatar .cenAvatarimg {
     width: 130px;
-    height: 100%;
+    height: 126px;
+    transition: all ease 0.5s;
 }
 
 .cenCenter .publishOut .publish {
     display: flex;
-    opacity: 1;
     transition: all 0.5s ease;
+    height: 126px;
+    background-color: #fff;
+    position: absolute;
+    left: 130px;
+}
+
+.cenCenter .publishOut .publish .triangle {
+    position: absolute;
+    left: -30px;
+    top: -3px;
+}
+
+.cenCenter .publishOut .publish .triangle i {
+    font-size: 40px;
+    color: white;
+}
+
+.cenCenter .publishOut .publish .pubAll {
+    display: flex;
+    opacity: 1;
 }
 
 .cenCenter .publishOut .publish .pubNav {
     cursor: pointer;
     width: 133px;
-    background-color: #fff;
     padding-top: 25px;
+    opacity: 1;
 }
 
 .cenCenter .publishOut .publish .pubNav p {
@@ -449,24 +470,56 @@ html {
 .cenCenter .publishOut .postText {
     display: none;
     position: absolute;
-    left: 130px;
-    height: 500px;
+    height: 440px;
     background-color: white;
     padding: 20px 30px;
 }
 
 .cenCenter .publishOut .postText p {
-    color: #999;
-    margin-bottom: 10px;
+    color: #5c5b5b;
+    margin-bottom: 20px;
 }
 
 .cenCenter .publishOut .postText .edit .editFill {
-    width: 450px;
+    width: 420px;
     height: 20px;
     /* 输入框点击样式清除 */
     outline: none;
-    border: solid 1px #a4a4a4;
+    border: none;
     padding: 10px;
+}
+
+.cenCenter .publishOut .postText .edit .editTitle {
+    border: solid 1px #a4a4a4;
+    border-bottom: dashed 1px #a4a4a4;
+}
+
+.cenCenter .publishOut .postText .edit .editTab {
+    border: solid 1px #a4a4a4;
+    height: 40px;
+    overflow: hidden;
+    transition: all ease 0.25s;
+}
+
+.cenCenter .publishOut .postText .edit .editTab span {
+    position: absolute;
+    left: 35px;
+    bottom: 130px;
+}
+
+.cenCenter .publishOut .postText .edit .editTab span i {
+    font-size: 30px;
+}
+
+.cenCenter .publishOut .postText .edit .editTab .tabSearch {
+    padding-left: 30px;
+}
+
+.cenCenter .publishOut .postText .edit .editTab .outcome {
+    margin: 0 5px;
+    padding: 10px;
+    font-size: 14px;
+    border-top: dashed 1px #a4a4a4;
 }
 
 .cenCenter .publishOut .postText .edit #bodyInput {
@@ -474,6 +527,7 @@ html {
     height: 200px;
     padding: 5px 10px;
     border: none;
+    font-size: 18px;
     border-left: solid 1px #a4a4a4;
     border-right: solid 1px #a4a4a4;
     resize: none;
@@ -482,16 +536,18 @@ html {
 }
 
 .cenCenter .publishOut .postText .edit .editbtn {
-    margin-top: 40px;
+    margin-top: 20px;
     width: 100%;
     display: flex;
     justify-content: space-between;
 }
 
 .cenCenter .publishOut .postText .edit .editbtn .liftedbtn {
-    width: 80px;
-    height: 30px;
+    width: 100px;
+    height: 35px;
     border: none;
+    letter-spacing: 20px;
+    padding-left: 20px;
     background-image: linear-gradient(#d8d6d6, #c0c0c0);
 }
 
@@ -509,10 +565,12 @@ html {
 }
 
 .cenCenter .publishOut .postText .edit .editbtn .selectFun .truebtn {
-    width: 80px;
-    height: 30px;
+    width: 100px;
+    height: 35px;
     border: none;
-    background-image: linear-gradient(#9cd3f7, #7dbee9);
+    letter-spacing: 20px;
+    padding-left: 10px;
+    background-image: linear-gradient(#9cd3f7, #6ecaf5);
     border-right: #b8d5e8 solid 1px;
 }
 
@@ -528,10 +586,10 @@ html {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 30px;
-    height: 30px;
+    width: 40px;
+    height: 35px;
     color: white;
-    background-image: linear-gradient(#9cd3f7, #74b9e7);
+    background-image: linear-gradient(#9cd3f7, #7bc8fb);
 }
 
 .cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn i {
@@ -549,9 +607,10 @@ html {
 .cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun {
     position: absolute;
     top: 40px;
-    left: -40px;
+    left: -17px;
     border: solid 1px #a4a4a4;
     background-color: white;
+    display: none;
 }
 
 .cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun span {
@@ -592,12 +651,16 @@ html {
     background-color: #dedddd;
 }
 
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime {
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+
 .cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime p {
     color: black;
 }
 
 .cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime .dateTime {
-    display: none;
     outline: none;
     height: 24px;
 }
@@ -951,8 +1014,9 @@ html {
     top: 0;
     bottom: 0;
     background-color: black;
-    opacity: 0.5;
+    opacity: 0;
     z-index: 100;
+    transition: all ease 0.25s;
 }
 
 @media screen and (max-width: 992px) {
