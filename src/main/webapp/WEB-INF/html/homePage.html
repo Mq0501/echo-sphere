@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首页</title>
-    <link rel="stylesheet" href="../../static/css/homePage.css">
+    <link rel="stylesheet" href="../../static/css/homePage.css" th:href="@{/static/css/homePage.css}">
+    <link rel="stylesheet" href="../../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
 </head>
 <style>
     @import url("../../static/iconfont/iconfont.css");
@@ -18,7 +19,7 @@
         <div class="headCen">
             <div class="headLogo">
                 <a href="#">
-                    <img src="./img/logo.jpg" alt="">
+                    <img src="../../static/img/logo.jpg" th:src="@{/static/img/logo.jpg}" alt="">
                     <span class="headh1">FUTURE</span>
                 </a>
 
@@ -57,7 +58,7 @@
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
                 <div class="cenAvatar">
-                    <img src="./img/avatar.jpg" alt="默认头像"  class="cenAvatarimg">
+                    <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="默认头像"  class="cenAvatarimg">
                 </div>
                 <!-- 头部功能导航栏 -->
                 <div class="publish">
@@ -141,14 +142,14 @@
                     <div class="oneNotice">
                         <div class="noticeFun">
                             <div class="user_Mess">
-                                <img src="./img/avatar.jpg" alt="评论者头像">
+                                <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="评论者头像">
                                 <i class="iconfont">&#xe623;</i>
                                 <span class="user_name">hann</span>
                                 <span>评论了您的</span>
                                 <span class="noticeDetail">类型</span>
                             </div>
                             <div class="own">
-                                <img src="./img/推荐1.jpg" alt="文章照片" class="ownImg">
+                                <img src="../../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="文章照片" class="ownImg">
                                 <span class="reply">回复</span>
                             </div>
                         </div>
@@ -167,7 +168,7 @@
                     <div class="messDelete"><i class="iconfont">&#xe613;</i></div>
                     <div class="headShot">
                         <i class="iconfont">&#xe638;</i>
-                        <img src="./img/avatar.jpg" alt="用户头像">
+                        <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="用户头像">
                     </div>
                     <div class="messCen">
                         <div class="messFrom">
@@ -201,7 +202,7 @@
                         </form>
                         <!-- <span class="space"></span> -->
                         <div>
-                            <img src="./img/avatar.jpg" alt="">
+                            <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                         </div>
                     </div>
                     <!-- 右边，自己发送的对话 -->
@@ -211,13 +212,13 @@
                             <div class="TalksTime">2024-04-09&nbsp;22:11</div>
                         </div>
                         <div class="myAvatar">
-                            <img src="./img/avatar.jpg" alt="">
+                            <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                         </div>
                     </div>
                     <!-- 左边，别人发来的对话 -->
                     <div class="hisTalks aTalks">
                         <div class="hisAvatar">
-                            <img src="./img/avatar.jpg" alt="">
+                            <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                         </div>
                         <div class="histalksPart talksPart">
                             <div class="TalksText">嗨</div>
@@ -296,10 +297,10 @@
                 <h2>决战平安京</h2>
                 <p>123456参与</p>
                 <div class="recommendImg">
-                    <div><img class="imgleft" src="./img/推荐1.jpg" alt="推荐1"></div>
-                    <div><img src="./img/推荐2.png" alt=""></div>
-                    <div><img class="imgleft" src="./img/推荐3.jpg" alt=""></div>
-                    <div><img src="./img/推荐4.jpg" alt=""></div>
+                    <div><img class="imgleft" src="../../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="推荐1"></div>
+                    <div><img src="../../static/img/推荐2.png" th:src="@{/static/img/推荐2.jpg}" alt="" ></div>
+                    <div><img class="imgleft" src="../../static/img/推荐3.jpg" th:src="@{/static/img/推荐3.jpg}" alt=""></div>
+                    <div><img src="../../static/img/推荐4.jpg" th:src="@{/static/img/推荐4.jpg}" alt=""></div>
                 </div>
                 <p class="recommendMore"><i class="iconfont">&#xe6c9;</i>更多话题</p>
             </div>
@@ -313,6 +314,6 @@
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
 </body>
-<script type="text/javascript" src="../../static/js/homePage.js"></script>
+<script type="text/javascript" src="../../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 
 </html>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <!--将下划线映射为驼峰式-->
+    <settings>
+        <setting name="mapUnderscoreToCamelCase" value="true"/>
+    </settings>
+
+    <!--配置类型别名，就是在使用实体类时，直接类名，不用SsmTogether.pojo.类名-->
+    <typeAliases>
+        <package name="ForumSite.pojo"/>
+    </typeAliases>
+
+    <plugins>
+        <!--配置分页插件-->
+        <plugin interceptor="com.github.pagehelper.PageInterceptor"></plugin>
+    </plugins>
+
+    <!--配置接口的xml所在的包-->
+    <mappers>
+        <package name="ForumSite.mapper"/>
+    </mappers>
+</configuration>
