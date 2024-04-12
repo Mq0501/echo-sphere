@@ -6,14 +6,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Future</title>
-    <link rel="stylesheet" th:href="@{../../../static/css/wzdcss/future.min.css}"
-          href="../../../static/css/wzdcss/future.min.css">
+    <link rel="stylesheet" th:href="@{../../../static/css/wzdcss/Login.min.css}"
+          href="../../../static/css/wzdcss/Login.min.css">
+    <link rel="stylesheet" th:href="@{../../../static/css/wzdcss/Login.min.css}"
+          href="../../../static/iconfont/iconfont.css">
 </head>
 <style>
-    @import url("../../../static/iconfont/iconfont.css");
 </style>
 
-<body>
+<!-- <body> -->
+<!-- 提示框alert -->
+<div class="waring">
+    <div class="alert" role="alert"></div>
+</div>
+<!-- 提示框 -->
 <div class="BackGroundPicture">
     <div class="tilite">
         <div class="future">Future</div>
@@ -24,7 +30,13 @@
     <div class="userbox">
         <!--  top-->
         <div class="toplogin">
-            <div class="biglogin">
+            <div class="newregsiter hiddenbox" >
+                <i class="iconfont min" onclick="ReturnLogin()">&#xe705;</i>
+                <div class="NewRegisterText">新用户注册</div>
+
+
+            </div>
+            <div class="biglogin  ">
                 <div class="coreloginRegister" onclick="corelogin();">验证码登录
                     <div class="coreradiusbox"></div>
                 </div>
@@ -39,14 +51,14 @@
             <table></table>
             <div class="coreloginbox absolute">
                 <form action="" class="core">
-                    <input type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
+                    <input name='email' th:text=${eamil} type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
                            onfocus="emailnumberonfocus()">
                     <div class='corerightemail'></div>
 
                     <input type='text' class="emailcore" placeholder="请输入验证码" onfocus="emailcoreonfocus()"
-                           onblur="emailcoreonblur()">
-                    <botton class="sendcore">获取验证码</botton>
-                    <botton class="coreloginbotton">注册/登录</botton>
+                    >
+                    <botton class="sendcore" onclick="sendcode()">获取验证码</botton>
+                    <botton class="coreloginbotton" onclick="Corelogin()" >注册/登录</botton>
                     <div class="labelbox">
 
                         <input type="checkbox" id="myCheckbox" class="coreargee">
@@ -60,13 +72,15 @@
             </div>
             <div class="passwordloginbox ">
                 <form action="" class="password">
-                    <input type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
+                    <input th:text= '${}' type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
                            onfocus="passwordnumberonfocus()">
                     <div class='passwordrightemail'></div>
 
-                    <input type="text" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"
+                    <input type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"
                            onfocus="passwordcoreonfocus()">
-                    <botton class="passwordloginbotton">登录</botton>
+                    <div class='passwordcorerightemail'></div>
+
+                    <botton class="passwordloginbotton" onclick="PasswordLogin()">登录</botton>
 
                     <div class="labelbox">
 
@@ -89,6 +103,24 @@
             </div>
             <div class="idlogin">
                 <form action="">
+
+                </form>
+
+            </div>
+            <!-- 注册 -->
+            <div class="NewuserBox ">
+                <form action="" class="Newuser">
+                    <input type="text" class="NewUsernumber" placeholder="请输入邮箱" onblur="NewUsernumberonblur()"
+                           onfocus="NewUsernumberonfocus()">
+                    <div class='NewUserrightemail'></div>
+
+                    <input type="password" class="NewUsercore" placeholder="请输入密码" onblur="NewUsercoreonblur()"
+                           onfocus="NewUsercoreonfocus()">
+                    <div class='NewUserrightpassword'></div>
+
+                    <botton class="NewUserRegister">注册</botton>
+
+
 
                 </form>
 
@@ -133,7 +165,7 @@
 </div>
 
 
-<script th:src="@{../../../static/js/wzd.js/future.js}" src="../../../static/js/wzd.js/future.js"></script>
+<script th:src="@{../../../static/js/wzd.js/Login.js}" src="../../../static/js/wzd.js/Login.js"></script>
 </body>
 
 </html>
