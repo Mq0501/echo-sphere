@@ -6,6 +6,7 @@ import com.mysql.cj.result.Row;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import javax.servlet.http.HttpSession;
@@ -23,15 +24,38 @@ public class LoginContorller {
      * @param session session对象
      */
     @RequestMapping("/Login/sendConfirmCode")
-    public void sendConfirmCode(String email, HttpSession session){
-        String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
-        //向session域中放入验证码
-        //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
-        session.setAttribute("realConfirmCode",confirmCode);
-        //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
-        Calendar time1 = Calendar.getInstance();
-        int time2 = time1.get(Calendar.MINUTE);
-        session.setAttribute("currentTime",time2);
+    public void sendConfirmCode(String email, HttpSession session, Model model){
+        if(session.getAttribute("currentTime") == null){ //还没有发送验证码
+            String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
+            //向session域中放入验证码
+            //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+            session.setAttribute("realConfirmCode",confirmCode);
+            //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
+            Calendar time1 = Calendar.getInstance();
+            int time2 = time1.get(Calendar.MINUTE);
+            session.setAttribute("currentTime",time2);
+            model.addAttribute("email",email);
+            model.addAttribute("submitPath","/Login/loginAndRegister");
+        } else {
+            int t = (int)session.getAttribute("currentTime");
+            Calendar time3 = Calendar.getInstance();
+            int time4 = time3.get(Calendar.MINUTE);
+            if(time4 - t > 1){  //第一次发送的验证码超时了
+                String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
+                //向session域中放入验证码
+                //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+                session.setAttribute("realConfirmCode",confirmCode);
+                //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
+                Calendar time1 = Calendar.getInstance();
+                int time2 = time1.get(Calendar.MINUTE);
+                session.setAttribute("currentTime",time2);
+                model.addAttribute("email",email);
+                model.addAttribute("submitPath","/Login/loginAndRegister");
+            } else {  //第一次发送的验证码没有超时了
+                //TODO 不发送验证码
+                model.addAttribute("email",email);
+            }
+        }
     }
 
     /**

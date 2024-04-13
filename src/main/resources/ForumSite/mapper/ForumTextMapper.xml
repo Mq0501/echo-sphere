@@ -4,9 +4,6 @@
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
-<mapper namespace="ForumSite.mapper.Test">
-    <!--注意：id要与方法名保持一致 -->
-    <insert id="">
-        <!--这里填写sql语句-->
-    </insert>
+<mapper namespace="ForumSite.mapper.ForumTextMapper">
+
 </mapper>

@@ -43,11 +43,21 @@ let sendcore = document.querySelector('.sendcore')
 console.log(sendcore);
 let registercore;
 function sendcode(){
+    var requset = new XMLHttpRequest();
+    requset.onreadystatechange = function(){
+        if(requset.readyState == 4 && requset.status == 200){
+            //请求成功后的操作
+
+        }
+    }
+    var email = window.document.getElementById("email");
+    var emailstr = email.value;
+    /*这里的跳转时：url：192.168.85.37要跟Tomcat的自动登陆的网址一致，Tomcat默认时localhost*/
+    requset.open("GET","http://localhost:8080/ForumSite_war_exploded/Login/sendConfirmCode?email=" + emailstr);
+    requset.send();
     console.log(sendcore);
     clearInterval(registercore)
     sendcore.innerHTML= coretime+'s后重新发送'
-
-
     registercore=setInterval(function(){
 
         if(coretime >0){
@@ -56,14 +66,12 @@ function sendcode(){
 
 
         }else if(coretime ==0){
+            coretime =10;
             clearInterval(registercore);
             sendcore.innerHTML = '发送验证码'
         }
 
     },1000)
-
-
-
 }
 
 //老用户密码登录
@@ -86,6 +94,9 @@ function Coreloign(){
         waring.style.display= 'block'
         prompt('请先勾选服务协议',"white",'black','black')
 
+    } else {
+        var logon = window.document.getElementById("coreloginbotton");
+        logon.type="submit";
     }
 
 
