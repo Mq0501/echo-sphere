@@ -46,7 +46,7 @@ pubNav.onclick = function () {
     const postText = document.getElementsByClassName("postText")[0]
     const cenAvatarimg = document.getElementsByClassName("cenAvatarimg")[0]
     const tabSearch = document.getElementsByClassName("tabSearch")[0]
-    const choosebtn = document.getElementsByClassName("choosebtn")[0]
+
     mask.style.display = "block"
 
     setTimeout(function () {
@@ -68,6 +68,10 @@ pubNav.onclick = function () {
         const outcome = document.getElementsByClassName("outcome")[0]
         editTab.style.height = "84px"
     }
+}
+
+function choose() {
+    const choosebtn = document.getElementsByClassName("choosebtn")[0]
     // 发布选择
     choosebtn.onclick = function () {
         const editFun = document.getElementsByClassName("editFun")[0]
@@ -101,10 +105,9 @@ pubNav.onclick = function () {
         }
 
     }
-
-
-
 }
+choose();
+
 
 // 选中
 const editFunNav = document.getElementsByClassName("editFunNav")
@@ -124,3 +127,16 @@ for (let i = 0; i < editFunNav.length; i++) {
     }
 }
 
+
+
+//  添加照片
+function addImg() {
+    const imgputstyle = document.getElementsByClassName("imgputstyle")[0];
+    imgputstyle.onclick = function () {
+        document.getElementById("chooseImage").click();
+        let imgPath =document.getElementById("chooseImage").value;
+        console.log(imgPath)
+
+    }
+}
+addImg();

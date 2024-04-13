@@ -86,18 +86,27 @@
                     <div class="postText">
                         <p>用户名</p>
                         <form class="edit">
-                            <div class="editTitle">
-                                <input type="text" class="editFill" placeholder="标题（可不填）">
-                            </div>
-                            <div class="editBody">
-                                <textarea name="" id="bodyInput" cols="" rows=""></textarea>
-                            </div>
-                            <div class="editTab">
-                                <div class="tabSearch">
-                                    <span><i class="iconfont">&#xeb47;</i></span>
-                                    <input type="text" class="editFill" placeholder="输入搜索标签">
+                            <div class="editText">
+                                <div class="editTitle">
+                                    <input type="text" class="editFill" placeholder="标题（可不填）">
                                 </div>
-                                <div class="outcome">暂无相关标签</div>
+                                <div class="editBody">
+                                    <textarea name="" id="bodyInput" cols="" rows=""></textarea>
+                                </div>
+                                <div class="editTab">
+                                    <div class="tabSearch">
+                                        <span><i class="iconfont">&#xeb47;</i></span>
+                                        <input type="text" class="editFill" placeholder="输入搜索标签">
+                                    </div>
+                                    <div class="outcome">暂无相关标签</div>
+                                </div>
+                            </div>
+                            <div class="postImg">
+                                <div class="imgputstyle">
+                                    <p><i class="iconfont">&#xe627;</i></p>
+                                    <p>添加一张照片</p>
+                                </div>
+                                <input id="chooseImage" type="file" name="file" accept="image/jpeg">
                             </div>
                             <div class="editbtn">
                                 <button class="liftedbtn">取消</button>
@@ -105,9 +114,8 @@
                                     <button class="truebtn">发布</button>
                                     <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
                                     <div class="editFun">
-
-                                        <div class="editFunNav"><span></span><i
-                                                class="iconfont selected">&#xe630;</i>现在发布</div>
+                                        <div class="editFunNav"><span></span><i class="iconfont">&#xe630;</i>现在发布
+                                        </div>
                                         <div class="editFunNav editTime">
                                             <p><i class="iconfont">&#xe630;</i>定时发布</p>
                                             <!-- <input type="date" class="editDate" />
