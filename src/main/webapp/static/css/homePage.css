@@ -13,145 +13,6 @@ html {
     scroll-behavior: smooth;
 }
 
-.head {
-    background-color: #334154;
-    width: 100vw;
-    position: fixed;
-    z-index: 99;
-}
-
-.head .headCen {
-    height: 64px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-}
-
-.head .headCen .headLogo {
-    margin: 0;
-}
-
-.head .headCen .headLogo a {
-    text-decoration: none;
-}
-
-.head .headCen .headLogo img {
-    height: 45px;
-    width: 45px;
-    border-radius: 25px;
-}
-
-.head .headCen .headLogo .headh1 {
-    color: white;
-    position: relative;
-    top: -7px;
-    font-size: 30px;
-}
-
-.head .headCen .firPage {
-    font-size: 20px;
-    font-weight: 600;
-    white-space: nowrap;
-    color: white;
-}
-
-.head .headCen .fount {
-    font-size: 20px;
-    font-weight: 600;
-    white-space: nowrap;
-    color: white;
-}
-
-.head .headCen .headSearch {
-    background-color: white;
-    height: 30px;
-    width: 190px;
-    padding: 0 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 20px;
-    color: black;
-}
-
-.head .headCen .headSearch input {
-    margin-left: 10px;
-    height: 20px;
-    border: none;
-    outline: none;
-}
-
-.head .headCen .headMove {
-    position: relative;
-}
-
-.head .headCen .headMove .moveAdd {
-    position: absolute;
-    top: -172px;
-    opacity: 0;
-    right: -36px;
-    transition: ease all 0.5s;
-}
-
-.head .headCen .headMove .moveAdd span {
-    display: block;
-    position: absolute;
-    top: -7px;
-    left: 150px;
-    transform: rotate(45deg);
-    height: 20px;
-    width: 20px;
-    background-color: #334154;
-    z-index: 1;
-}
-
-.head .headCen .headMove .moveAdd .moveNav {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 145px;
-    width: 165px;
-    background-color: #334154;
-    z-index: 5;
-    padding-top: 10px;
-    border-radius: 5px;
-}
-
-.head .headCen .headMove .moveAdd .moveNav a {
-    color: white;
-    text-decoration: none;
-    height: 40px;
-    width: 100%;
-    font-size: 17px;
-    padding-top: 10px;
-}
-
-.head .headCen .headMove .moveAdd .moveNav a i {
-    padding-left: 20px;
-    margin-right: 15px;
-    font-size: 17px;
-}
-
-.head .headCen .headMove .moveAdd .moveNav a:hover {
-    background-color: #293443;
-}
-
-.head .headCen div {
-    margin-left: 40px;
-    cursor: pointer;
-}
-
-.head .headCen div:hover {
-    color: #c7c6c6;
-}
-
-.head .headCen i {
-    font-size: 20px;
-}
-
 .centerOut {
     padding-top: 30px;
 }
@@ -170,87 +31,6 @@ html {
 .centerOut .center a {
     text-decoration: none;
     color: black;
-}
-
-.centerOut .center .cenPerOut {
-    width: 220px;
-    height: 468px;
-    position: absolute;
-    right: 0;
-}
-
-.centerOut .center .recommend {
-    width: 219px;
-    margin-top: 20px;
-    background-color: white;
-    box-shadow: 2px 2px 4px #bbb,
-    inset 2px 2px 4px #eaeaea;
-}
-
-.centerOut .center .recommend h2 {
-    font-size: 15px;
-    padding: 10px;
-    cursor: pointer;
-}
-
-.centerOut .center .recommend p {
-    padding: 0 10px;
-    font-size: 10px;
-    color: #999999;
-}
-
-.centerOut .center .recommend .recommendImg {
-    padding: 10px 10px 0 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-}
-
-.centerOut .center .recommend .recommendImg div {
-    position: relative;
-    cursor: pointer;
-}
-
-.centerOut .center .recommend .recommendImg div img {
-    margin-bottom: 6px;
-    height: 90px;
-    width: 90px;
-    object-fit: cover;
-}
-
-.centerOut .center .recommend .recommendImg div .imgleft {
-    margin-right: 10px;
-}
-
-.centerOut .center .recommend .recommendImg div::after {
-    content: '';
-    display: none;
-    width: 90px;
-    height: 90px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 10;
-    background-color: rgba(230, 181, 240, 0.32);
-}
-
-.centerOut .center .recommend .recommendImg div:hover::after {
-    display: block;
-}
-
-.centerOut .center .recommend .recommendMore {
-    height: 25px;
-    background-color: #e7e7e7;
-    padding-top: 5px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.centerOut .center .recommend .recommendMore i {
-    position: relative;
-    top: 2px;
-    margin-right: 10px;
 }
 
 .centerOut .return {
@@ -277,106 +57,6 @@ html {
 .centerOut .return a i {
     margin-left: 10px;
     font-size: 50px;
-}
-
-.cenPer {
-    width: 220px;
-    height: 508px;
-}
-
-.cenPer .person {
-    width: 218px;
-    height: 151px;
-    background-color: #f3f3f3;
-    border: solid 1px #d4d4d5;
-}
-
-.cenPer .person .perId {
-    padding: 10px 20px;
-    border-bottom: solid 1px #d4d4d5;
-}
-
-.cenPer .person .perId:hover {
-    background-color: #fff;
-}
-
-.cenPer .person .perId p {
-    font-size: 13px;
-}
-
-.cenPer .person .perFocus {
-    display: flex;
-    border: solid 1px #ffffff;
-}
-
-.cenPer .person .perFocus p {
-    margin-top: 10px;
-    margin-left: 40px;
-}
-
-.cenPer .person .perFocus .focousNum {
-    margin-left: 50px;
-    color: yellowgreen;
-}
-
-.cenPer .person .perFocus .concern {
-    border: none;
-    border-right: solid 1px #d4d4d5;
-}
-
-.cenPer .person .perFocus .collect {
-    border: none;
-    border-left: solid 1px #fff;
-}
-
-.cenPer .person .perFocus div {
-    width: 106px;
-    height: 86px;
-    background-color: #f3f3f3;
-}
-
-.cenPer .perCreate {
-    margin-top: 20px;
-    width: 99%;
-    height: 290px;
-    background-color: #f3f3f3;
-    border: 1px solid #d4d4d5;
-}
-
-.cenPer .perCreate .creatorCen {
-    border-top: 0;
-}
-
-.cenPer .perCreate .perUnder {
-    background-color: #e7e7e7;
-    border-top: none;
-}
-
-.cenPer .perCreate .perUnder a {
-    color: #575757;
-    font-size: 13px;
-}
-
-.cenPer .perCreate div {
-    height: 30px;
-    padding-left: 20px;
-    padding-top: 10px;
-    border-bottom: solid 1px #d4d4d5;
-    border-top: solid 1px #fff;
-    background-color: #f3f3f3;
-}
-
-.cenPer .perCreate div i {
-    margin-right: 10px;
-}
-
-.cenPer .perCreate div .hot {
-    margin-left: 45px;
-    color: #f84646;
-}
-
-.cenPer .perCreate .inside:hover {
-    background-color: #fff;
 }
 
 .cenCenter {
@@ -467,6 +147,14 @@ html {
     color: #bf6281;
 }
 
+.cenCenter .publishOut .show {
+    display: block;
+}
+
+.cenCenter .publishOut .hide {
+    display: none;
+}
+
 .cenCenter .publishOut .postText {
     display: none;
     position: absolute;
@@ -480,7 +168,57 @@ html {
     margin-bottom: 20px;
 }
 
-.cenCenter .publishOut .postText .edit .editFill {
+.cenCenter .publishOut .postText .edit .postImg {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .postVideo {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle {
+    width: 472px;
+    height: 300px;
+    border: dashed 1px black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle p {
+    margin-bottom: 10px;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle i {
+    font-size: 60px;
+    color: #999;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle img {
+    width: 472px;
+    height: 300px;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle .limit {
+    font-size: 13px;
+    text-align: center;
+}
+
+.cenCenter .publishOut .postText .edit #chooseImage {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit #chooseVideo {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .editText {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editFill {
     width: 420px;
     height: 20px;
     /* 输入框点击样式清除 */
@@ -489,40 +227,40 @@ html {
     padding: 10px;
 }
 
-.cenCenter .publishOut .postText .edit .editTitle {
+.cenCenter .publishOut .postText .edit .editText .editTitle {
     border: solid 1px #a4a4a4;
     border-bottom: dashed 1px #a4a4a4;
 }
 
-.cenCenter .publishOut .postText .edit .editTab {
+.cenCenter .publishOut .postText .edit .editText .editTab {
     border: solid 1px #a4a4a4;
     height: 40px;
     overflow: hidden;
     transition: all ease 0.25s;
 }
 
-.cenCenter .publishOut .postText .edit .editTab span {
+.cenCenter .publishOut .postText .edit .editText .editTab span {
     position: absolute;
     left: 35px;
     bottom: 130px;
 }
 
-.cenCenter .publishOut .postText .edit .editTab span i {
+.cenCenter .publishOut .postText .edit .editText .editTab span i {
     font-size: 30px;
 }
 
-.cenCenter .publishOut .postText .edit .editTab .tabSearch {
+.cenCenter .publishOut .postText .edit .editText .editTab .tabSearch {
     padding-left: 30px;
 }
 
-.cenCenter .publishOut .postText .edit .editTab .outcome {
+.cenCenter .publishOut .postText .edit .editText .editTab .outcome {
     margin: 0 5px;
     padding: 10px;
     font-size: 14px;
     border-top: dashed 1px #a4a4a4;
 }
 
-.cenCenter .publishOut .postText .edit #bodyInput {
+.cenCenter .publishOut .postText .edit .editText #bodyInput {
     width: 450px;
     height: 200px;
     padding: 5px 10px;
@@ -680,127 +418,6 @@ html {
     overflow: hidden;
     background-color: white;
     border: solid 1px #d5d4d4;
-}
-
-.notice {
-    display: none;
-}
-
-.notice .noticeHead {
-    height: 40px;
-    padding: 20px;
-    border-bottom: solid 1px #eeeeee;
-    position: relative;
-}
-
-.notice .noticeHead .noticeTitle {
-    font-size: 30px;
-}
-
-.notice .noticeHead .home_Notice {
-    float: right;
-    margin-top: 20px;
-    font-size: 14px;
-    color: #444;
-    cursor: pointer;
-}
-
-.notice .noticeHead .home_Notice:hover {
-    color: #699f69;
-}
-
-.notice .noticeHead .comments_Notice {
-    float: right;
-    margin-left: 10px;
-    font-size: 14px;
-    margin-top: 20px;
-    color: #444;
-    cursor: pointer;
-}
-
-.notice .noticeHead .comments_Notice:hover {
-    color: #699f69;
-}
-
-.notice .noticeNav {
-    margin: 20px;
-    border-bottom: solid 1px #e9e8e8;
-}
-
-.notice .noticeNav .date {
-    padding: 5px 0 5px 20px;
-    background-color: #d1d0d0;
-}
-
-.notice .noticeNav .oneNotice {
-    padding: 10px 20px;
-}
-
-.notice .noticeNav .oneNotice .noticeFun {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 15px;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .user_Mess {
-    display: flex;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .user_Mess span {
-    margin-top: 2px;
-    font-size: 14px;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .user_Mess img {
-    height: 25px;
-    width: 25px;
-    cursor: pointer;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .user_Mess i {
-    position: relative;
-    left: -10px;
-    top: 15px;
-    color: yellowgreen;
-    background-color: white;
-    height: 16px;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .user_Mess .user_name {
-    color: #699f69;
-    cursor: pointer;
-    margin-right: 10px;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .user_Mess .noticeDetail {
-    margin-left: 10px;
-    color: #699f69;
-    cursor: pointer;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .own {
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .own .ownImg {
-    height: 25px;
-    width: 25px;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .own .reply {
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.notice .noticeNav .oneNotice .noticeFun .own .reply:hover {
-    color: #699f69;
-}
-
-.notice .noticeNav .oneNotice .comments_Content {
-    font-size: 14px;
-    margin-left: 40px;
 }
 
 .priMessage {

@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>首页</title>
-    <link rel="stylesheet" href="../../static/css/homePage.css">
+    <link rel="stylesheet" href="../../static/css/homePage.css" th:href="@{/static/css/homePage.css}">
+    <link rel="stylesheet" href="../../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <link rel="stylesheet" href="../../static/css/head.css" th:href="/static/css/head.css">
 </head>
 <style>
     @import url("../../static/iconfont/iconfont.css");
@@ -13,12 +16,12 @@
 
 <body>
 <!-- 首页导航栏 -->
-<div class="headOut">
+<div class="headOut" th:fragment="header">
     <div class="head">
         <div class="headCen">
             <div class="headLogo">
                 <a href="#">
-                    <img src="./img/logo.jpg" alt="">
+                    <img src="../../static/img/logo.jpg" th:src="@{/static/img/logo.jpg}" alt="">
                     <span class="headh1">FUTURE</span>
                 </a>
 
@@ -57,7 +60,7 @@
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
                 <div class="cenAvatar">
-                    <img src="./img/avatar.jpg" alt="默认头像"  class="cenAvatarimg">
+                    <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="默认头像"  class="cenAvatarimg">
                 </div>
                 <!-- 头部功能导航栏 -->
                 <div class="publish">
@@ -85,18 +88,37 @@
                     <div class="postText">
                         <p>用户名</p>
                         <form class="edit">
-                            <div class="editTitle">
-                                <input type="text" class="editFill" placeholder="标题（可不填）">
-                            </div>
-                            <div class="editBody">
-                                <textarea name="" id="bodyInput" cols="" rows=""></textarea>
-                            </div>
-                            <div class="editTab">
-                                <div class="tabSearch">
-                                    <span><i class="iconfont">&#xeb47;</i></span>
-                                    <input type="text" class="editFill" placeholder="输入搜索标签">
+                            <div class="editText">
+                                <div class="editTitle">
+                                    <input type="text" class="editFill" placeholder="标题（可不填）">
                                 </div>
-                                <div class="outcome">暂无相关标签</div>
+                                <div class="editBody">
+                                    <textarea name="" id="bodyInput" cols="" rows=""></textarea>
+                                </div>
+                                <div class="editTab">
+                                    <div class="tabSearch">
+                                        <span><i class="iconfont">&#xeb47;</i></span>
+                                        <input type="text" class="editFill" placeholder="输入搜索标签">
+                                    </div>
+                                    <div class="outcome">暂无相关标签</div>
+                                </div>
+                            </div>
+                            <div class="postImg">
+                                <div class="imgputstyle">
+                                    <p><i class="iconfont">&#xe627;</i></p>
+                                    <p>添加一张照片</p>
+                                </div>
+                                <input id="chooseImage" type="file" name="file" accept="image/jpeg">
+                            </div>
+                            <div class="postVideo">
+                                <div class="imgputstyle">
+                                    <p><i class="iconfont">&#xe632;</i></p>
+                                    <p>选择要上传的文件</p>
+                                    <p class="limit">当前仅支持上传MP4格式的视频，文件大小不超过1G。<br>
+                                        不得上传未经授权的他人作品，以及色情、反动等违法视频。
+                                    </p>
+                                </div>
+                                <input type="file" accept="video/*" name="file" id="chooseVideo" />
                             </div>
                             <div class="editbtn">
                                 <button class="liftedbtn">取消</button>
@@ -104,9 +126,8 @@
                                     <button class="truebtn">发布</button>
                                     <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
                                     <div class="editFun">
-
-                                        <div class="editFunNav"><span></span><i
-                                                class="iconfont selected">&#xe630;</i>现在发布</div>
+                                        <div class="editFunNav"><span></span><i class="iconfont">&#xe630;</i>现在发布
+                                        </div>
                                         <div class="editFunNav editTime">
                                             <p><i class="iconfont">&#xe630;</i>定时发布</p>
                                             <!-- <input type="date" class="editDate" />
@@ -128,37 +149,6 @@
 
             </div>
         </div>
-        <!-- 通知 -->
-        <div class="noticeOut">
-            <div class="notice message">
-                <div class="noticeHead">
-                    <span class="noticeTitle">通知</span>
-                    <span class="comments_Notice">评论(1)</span>
-                    <span class="home_Notice">主页(1)</span>
-                </div>
-                <div class="noticeNav">
-                    <p class="date">今天</p>
-                    <div class="oneNotice">
-                        <div class="noticeFun">
-                            <div class="user_Mess">
-                                <img src="./img/avatar.jpg" alt="评论者头像">
-                                <i class="iconfont">&#xe623;</i>
-                                <span class="user_name">hann</span>
-                                <span>评论了您的</span>
-                                <span class="noticeDetail">类型</span>
-                            </div>
-                            <div class="own">
-                                <img src="./img/推荐1.jpg" alt="文章照片" class="ownImg">
-                                <span class="reply">回复</span>
-                            </div>
-                        </div>
-                        <p class="comments_Content">评论内容</p>
-                    </div>
-                </div>
-                <!-- 分页 -->
-                <div class=""></div>
-            </div>
-        </div>
         <!-- 所有私信 -->
         <div class="priMessageOut">
             <div class="priMessage message">
@@ -167,7 +157,7 @@
                     <div class="messDelete"><i class="iconfont">&#xe613;</i></div>
                     <div class="headShot">
                         <i class="iconfont">&#xe638;</i>
-                        <img src="./img/avatar.jpg" alt="用户头像">
+                        <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="用户头像">
                     </div>
                     <div class="messCen">
                         <div class="messFrom">
@@ -201,7 +191,7 @@
                         </form>
                         <!-- <span class="space"></span> -->
                         <div>
-                            <img src="./img/avatar.jpg" alt="">
+                            <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                         </div>
                     </div>
                     <!-- 右边，自己发送的对话 -->
@@ -211,13 +201,13 @@
                             <div class="TalksTime">2024-04-09&nbsp;22:11</div>
                         </div>
                         <div class="myAvatar">
-                            <img src="./img/avatar.jpg" alt="">
+                            <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                         </div>
                     </div>
                     <!-- 左边，别人发来的对话 -->
                     <div class="hisTalks aTalks">
                         <div class="hisAvatar">
-                            <img src="./img/avatar.jpg" alt="">
+                            <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                         </div>
                         <div class="histalksPart talksPart">
                             <div class="TalksText">嗨</div>
@@ -228,7 +218,7 @@
             </div>
         </div>
         <!-- 首页右侧 -->
-        <div class="cenPerOut">
+        <div class="cenPerOut" th:fragment="sidebar">
             <!-- 主页右侧个人中心功能导航栏 -->
             <div class="cenPer">
                 <div class="person">
@@ -296,10 +286,10 @@
                 <h2>决战平安京</h2>
                 <p>123456参与</p>
                 <div class="recommendImg">
-                    <div><img class="imgleft" src="./img/推荐1.jpg" alt="推荐1"></div>
-                    <div><img src="./img/推荐2.png" alt=""></div>
-                    <div><img class="imgleft" src="./img/推荐3.jpg" alt=""></div>
-                    <div><img src="./img/推荐4.jpg" alt=""></div>
+                    <div><img class="imgleft" src="../../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="推荐1"></div>
+                    <div><img src="../../static/img/推荐2.png" th:src="@{/static/img/推荐2.jpg}" alt="" ></div>
+                    <div><img class="imgleft" src="../../static/img/推荐3.jpg" th:src="@{/static/img/推荐3.jpg}" alt=""></div>
+                    <div><img src="../../static/img/推荐4.jpg" th:src="@{/static/img/推荐4.jpg}" alt=""></div>
                 </div>
                 <p class="recommendMore"><i class="iconfont">&#xe6c9;</i>更多话题</p>
             </div>
@@ -313,6 +303,7 @@
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
 </body>
-<script type="text/javascript" src="../../static/js/homePage.js"></script>
+<script type="text/javascript" src="../../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
+<script type="text/javascript" src="../../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 
 </html>
