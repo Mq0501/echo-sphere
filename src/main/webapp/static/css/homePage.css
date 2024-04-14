@@ -467,7 +467,16 @@ html {
     color: #bf6281;
 }
 
+.cenCenter .publishOut .show {
+    display: block;
+}
+
+.cenCenter .publishOut .hide {
+    display: none;
+}
+
 .cenCenter .publishOut .postText {
+    display: none;
     position: absolute;
     height: 440px;
     background-color: white;
@@ -479,7 +488,15 @@ html {
     margin-bottom: 20px;
 }
 
-.cenCenter .publishOut .postText .edit .postImg .imgputstyle {
+.cenCenter .publishOut .postText .edit .postImg {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .postVideo {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle {
     width: 472px;
     height: 300px;
     border: dashed 1px black;
@@ -490,21 +507,30 @@ html {
     color: #999;
 }
 
-.cenCenter .publishOut .postText .edit .postImg .imgputstyle p {
+.cenCenter .publishOut .postText .edit .imgputstyle p {
     margin-bottom: 10px;
 }
 
-.cenCenter .publishOut .postText .edit .postImg .imgputstyle i {
+.cenCenter .publishOut .postText .edit .imgputstyle i {
     font-size: 60px;
     color: #999;
 }
 
-.cenCenter .publishOut .postText .edit .postImg .imgputstyle img {
+.cenCenter .publishOut .postText .edit .imgputstyle img {
     width: 472px;
     height: 300px;
 }
 
-.cenCenter .publishOut .postText .edit .postImg #chooseImage {
+.cenCenter .publishOut .postText .edit .imgputstyle .limit {
+    font-size: 13px;
+    text-align: center;
+}
+
+.cenCenter .publishOut .postText .edit #chooseImage {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit #chooseVideo {
     display: none;
 }
 
