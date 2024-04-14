@@ -16,7 +16,7 @@ public interface UserMapper {
      * @param user 用户的信息
      * @return 影响数据的行数
      */
-    int addUser(@Param("user")User user);
+    int addUser(User user);
 
     /**
      * 根据邮件更改用户密码
