@@ -53,7 +53,7 @@ function sendcode(){
     var email = window.document.getElementById("email");
     var emailstr = email.value;
     /*这里的跳转时：url：192.168.85.37要跟Tomcat的自动登陆的网址一致，Tomcat默认时localhost*/
-    requset.open("GET","http://localhost:8080/ForumSite_war_exploded/Login/sendConfirmCode?email=" + emailstr);
+    requset.open("GET","http://10.102.203.251:8080/ForumSite_war_exploded/Login/sendConfirmCode?email=" + emailstr);
     requset.send();
     console.log(sendcore);
     clearInterval(registercore)

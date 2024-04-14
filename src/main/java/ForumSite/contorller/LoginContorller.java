@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import javax.servlet.http.HttpSession;
 import java.lang.ref.ReferenceQueue;
 import java.util.Calendar;
+import java.util.Objects;
 
 @Controller
 public class LoginContorller {
@@ -64,26 +65,29 @@ public class LoginContorller {
      * @param session 获取session对象
      */
     @RequestMapping("/Login/loginAndRegister")
-    public void login(String email,String readUserConfirmCode,HttpSession session){
+    public String login(String email,String readUserConfirmCode,HttpSession session){
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         //从 session 对象中获取验证码的时间
-        int currentTime = (int)session.getAttribute("currentTime");
-        //获取当前的时间
-        Calendar time = Calendar.getInstance();
-        int Time = time.get(Calendar.MINUTE);
-        if((Time-currentTime) <= 1 && realConfirmCode.equals(readUserConfirmCode)){
-            //验证码输入的验证码正确
-            //试图从数据库中获取邮件信息
-            User userByEmail = login.getUserByEmail(email);
-            if(userByEmail != null){
-                //TODO 该用户已经登陆过 ----》 直接进入首页
+        if(session.getAttribute("currentTime")!=null){
+            int currentTime = (int)session.getAttribute("currentTime");
+            //获取当前的时间
+            Calendar time = Calendar.getInstance();
+            int Time = time.get(Calendar.MINUTE);
+            if((Time-currentTime) <= 1 && realConfirmCode.equals(readUserConfirmCode)){
+                //验证码输入的验证码正确
+                //试图从数据库中获取邮件信息
+                User userByEmail = login.getUserByEmail(email);
+                if(userByEmail != null){
+                    //TODO 该用户已经登陆过 ----》 直接进入首页
+                } else {
+                    //TODO 该用户是 新用户
+                }
             } else {
-                //TODO 该用户是 新用户
+                //TODO 输入的验证码错误
             }
-        } else {
-            //TODO 输入的验证码错误
         }
+        return "Login";  //没有点击发送验证码，直接提交
     }
 
     /**
