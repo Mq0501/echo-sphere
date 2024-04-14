@@ -210,12 +210,27 @@ public class LoginContorller {
      * @param password 密码
      */
     @RequestMapping("/Login/loginByEmailAndPassword")
-    public void loginByEmailAndPassword(String email,String password){
+    @ResponseBody
+    public Map<String,Integer> loginByEmailAndPassword(String email,String password,HttpServletResponse response){
+        Map<String,Integer> map = new HashMap();
         boolean isExistence = login.selectUserByEmailAndPassword(email, password);
+        User userByEmail = login.getUserByEmail(email);
         if(isExistence){
             //TODO 账号或密码都正确
+            response.setStatus(HttpServletResponse.SC_OK);
+            map.put("check",1);
+            return map;
         } else {
             //TODO 账号或密码错误
+            if(userByEmail == null){ //账号错误
+                response.setStatus(HttpServletResponse.SC_OK);
+                map.put("check",0);
+                return map;
+            } else {  //密码错误  userByEmail != null
+                response.setStatus(HttpServletResponse.SC_OK);
+                map.put("check",-1);
+                return map;
+            }
         }
     }
 }
