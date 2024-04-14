@@ -14,7 +14,7 @@
 
 <body>
 <!-- 首页导航栏 -->
-<div class="headOut" th:fragment="copyName">
+<div class="headOut" th:fragment="header">
     <div class="head">
         <div class="headCen">
             <div class="headLogo">
@@ -147,37 +147,6 @@
 
             </div>
         </div>
-        <!-- 通知 -->
-        <div class="noticeOut">
-            <div class="notice message">
-                <div class="noticeHead">
-                    <span class="noticeTitle">通知</span>
-                    <span class="comments_Notice">评论(1)</span>
-                    <span class="home_Notice">主页(1)</span>
-                </div>
-                <div class="noticeNav">
-                    <p class="date">今天</p>
-                    <div class="oneNotice">
-                        <div class="noticeFun">
-                            <div class="user_Mess">
-                                <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="评论者头像">
-                                <i class="iconfont">&#xe623;</i>
-                                <span class="user_name">hann</span>
-                                <span>评论了您的</span>
-                                <span class="noticeDetail">类型</span>
-                            </div>
-                            <div class="own">
-                                <img src="../../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="文章照片" class="ownImg">
-                                <span class="reply">回复</span>
-                            </div>
-                        </div>
-                        <p class="comments_Content">评论内容</p>
-                    </div>
-                </div>
-                <!-- 分页 -->
-                <div class=""></div>
-            </div>
-        </div>
         <!-- 所有私信 -->
         <div class="priMessageOut">
             <div class="priMessage message">
@@ -247,7 +216,7 @@
             </div>
         </div>
         <!-- 首页右侧 -->
-        <div class="cenPerOut">
+        <div class="cenPerOut" th:fragment="sidebar">
             <!-- 主页右侧个人中心功能导航栏 -->
             <div class="cenPer">
                 <div class="person">

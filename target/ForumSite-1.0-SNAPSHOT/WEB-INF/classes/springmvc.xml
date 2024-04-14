@@ -35,7 +35,7 @@
     <mvc:annotation-driven/>
 
     <!--配置试图控制器-->
-    <mvc:view-controller path="/" view-name="homePage"></mvc:view-controller>
+    <mvc:view-controller path="/" view-name="notice"></mvc:view-controller>
 
     <!--文件上传解析器-->
     <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver"></bean>
