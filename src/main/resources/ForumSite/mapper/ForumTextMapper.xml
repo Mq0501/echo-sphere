@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
+<mapper namespace="ForumSite.mapper.ForumTextMapper">
+    <!--int putForumText(ForumText forumText);-->
+    <insert id="putForumText">
+        insert into forumText(userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{text},#{textImgPath},#{textVideoPath},
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+    </insert>
+</mapper>

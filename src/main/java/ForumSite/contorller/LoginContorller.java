@@ -6,11 +6,19 @@ import com.mysql.cj.result.Row;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import java.io.IOException;
 import java.lang.ref.ReferenceQueue;
+import java.rmi.MarshalledObject;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 
 @Controller
 public class LoginContorller {
@@ -23,15 +31,41 @@ public class LoginContorller {
      * @param session session对象
      */
     @RequestMapping("/Login/sendConfirmCode")
-    public void sendConfirmCode(String email, HttpSession session){
-        String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
-        //向session域中放入验证码
-        //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
-        session.setAttribute("realConfirmCode",confirmCode);
-        //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
-        Calendar time1 = Calendar.getInstance();
-        int time2 = time1.get(Calendar.MINUTE);
-        session.setAttribute("currentTime",time2);
+    public void sendConfirmCode(String email, HttpSession session, HttpServletResponse response){
+        if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
+            String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
+            //向session域中放入验证码
+            //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+            session.setAttribute("realConfirmCode",confirmCode);
+            //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
+            Calendar time1 = Calendar.getInstance();
+            int minute = time1.get(Calendar.MINUTE);
+            int second = time1.get(Calendar.SECOND);
+            session.setAttribute("minute",minute);
+            session.setAttribute("second",second);
+            response.setStatus(HttpServletResponse.SC_OK);
+        } else if(session.getAttribute("minute") != null && !Objects.equals(email, "")){
+            int t1 = (int)session.getAttribute("minute");
+            int t2 = (int)session.getAttribute("second");
+            Calendar time3 = Calendar.getInstance();
+            int time4 = time3.get(Calendar.MINUTE);
+            int time5 = time3.get(Calendar.SECOND);
+            if(time4 > t1 && time5 > t2){  //第一次发送的验证码超时了 要在册发送验证码
+                String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
+                //向session域中放入验证码
+                //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+                session.setAttribute("realConfirmCode",confirmCode);
+                //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
+                Calendar time1 = Calendar.getInstance();
+                int minute = time1.get(Calendar.MINUTE);
+                int second = time1.get(Calendar.SECOND);
+                session.setAttribute("minute",minute);
+                session.setAttribute("second",second);
+                response.setStatus(HttpServletResponse.SC_OK);
+            } else {  //第一次发送的验证码没有超时了
+                response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            }
+        }
     }
 
     /**
@@ -40,26 +74,42 @@ public class LoginContorller {
      * @param session 获取session对象
      */
     @RequestMapping("/Login/loginAndRegister")
-    public void login(String email,String readUserConfirmCode,HttpSession session){
+    @ResponseBody
+    public Map<String,Integer> login(String email,String readUserConfirmCode,HttpSession session,HttpServletResponse response) throws IOException {
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         //从 session 对象中获取验证码的时间
-        int currentTime = (int)session.getAttribute("currentTime");
-        //获取当前的时间
-        Calendar time = Calendar.getInstance();
-        int Time = time.get(Calendar.MINUTE);
-        if((Time-currentTime) <= 1 && realConfirmCode.equals(readUserConfirmCode)){
-            //验证码输入的验证码正确
-            //试图从数据库中获取邮件信息
-            User userByEmail = login.getUserByEmail(email);
-            if(userByEmail != null){
-                //TODO 该用户已经登陆过 ----》 直接进入首页
+        if(session.getAttribute("minute")!=null){
+            int t1 = (int)session.getAttribute("minute");
+            int t2 = (int)session.getAttribute("second");
+            Calendar time3 = Calendar.getInstance();
+            int time4 = time3.get(Calendar.MINUTE);
+            int time5 = time3.get(Calendar.SECOND);
+            if(!(time4 > t1 && time5 > t2) && realConfirmCode.equals(readUserConfirmCode)){
+                //验证码输入的验证码正确
+                //试图从数据库中获取邮件信息
+                User userByEmail = login.getUserByEmail(email);
+                if(userByEmail != null){
+                    //TODO 该用户已经登陆过 ----》 直接进入首页
+                    Map<String,Integer> map = new HashMap();
+                    map.put("isNewUser",-1);
+                    return map;
+                } else {
+                    // 该用户是 新用户
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    Map<String,Integer> map = new HashMap();
+                    map.put("isNewUser",1);
+                    return map;
+                }
             } else {
-                //TODO 该用户是 新用户
+                // 输入的验证码错误
+                response.setStatus(HttpServletResponse.SC_OK);
+                Map<String,Integer> map = new HashMap();
+                map.put("isNewUser",0);
+                return map;
             }
-        } else {
-            //TODO 输入的验证码错误
         }
+        return new HashMap();
     }
 
     /**

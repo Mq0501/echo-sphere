@@ -99,55 +99,31 @@ function sendcode() {
         corerightemail.innerHTML = '请输入正确的邮箱'
         emailnumber.classList.add('ronblur')
     } else {
-       
-            // coreform.submit();
-           
         $.ajax({
             url:"http://10.102.203.251:8080/ForumSite_war_exploded/Login/sendConfirmCode",
             type:'get',
             data:{
                 email:emailnumberValue,
-                    
             },
             success:function(data){
-
                 clearInterval(registercore);
                 sendcore.innerHTML = coretime + 's后重新发送'
-    
-    
                 registercore = setInterval(function () {
                     if (coretime > 0) {
                         coretime--;
                         sendcore.innerHTML = coretime + 's后重新发送'
-    
-    
                     } else if (coretime == 0) {
                         clearInterval(registercore);
                         sendcore.innerHTML = '发送验证码'
                         coretime = 60;
-    
-    
                     }
-    
                 }, 1000)
-    
-       
-
-                
             },
             error:function(data){
-                console.log(data,111);
-
-
+                console.log(data)
+                //console.log(data)
             }
-            
-            
         })
-       
-
-        
-
-
     }
 
 
@@ -264,26 +240,28 @@ let coreargee = document.querySelector('.coreargee');
 
     }else{
         $.ajax({
-            type:"get",
-            url:"http://10.102.203.251:8080/ForumSite_war_exploded/Login/loginAndRegister",
-            data:{
-                email:emailnumberValue,
-                readUserConfirmCode:coreValue,
+            type: "get",
+            url: "http://10.102.203.251:8080/ForumSite_war_exploded/Login/loginAndRegister",
+            data: {
+                email: emailnumberValue,
+                readUserConfirmCode: coreValue,
             },
-            success:function(data){
-                
-
+            success: function (data) {
+                if (data.isNewUser == 1) {
+                    location.href = 'html/SetNewUserMassage.html';
+                } else if (data.isNewUser == 0) {
+                    emailcore.classList.add('ronblur')
+                    emailcore.style.color = '#ff6cae'
+                    emailcore.value = '验证码错误'
+                }else if(data.isNewUser == -1){
+                    location.href = 'html/FindPassword.html';
+                }
             },
-            error:function(data){
+            error: function (data) {
                 console.log(data);
             }
         })
-      
-
-
-}
-
-
+    }
 }
 
 function passwordlogin() {
