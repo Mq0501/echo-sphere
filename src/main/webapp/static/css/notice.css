@@ -1,19 +1,44 @@
-.notice {
-    padding-top: 30px;
+* {
+    margin: 0;
+    padding: 0;
 }
 
-.notice .noticeHead {
+body {
+    background-color: #ededef;
+}
+
+.center {
+    width: 910px;
+    height: 100%;
+    margin: 0 auto;
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+}
+
+.noticeOut {
+    margin-right: 30px;
+}
+
+.noticeOut .notice {
+    width: 662px;
+    height: 550px;
+    background-color: white;
+    border: #d3d3d5 solid 1px;
+}
+
+.noticeOut .notice .noticeHead {
     height: 40px;
     padding: 20px;
     border-bottom: solid 1px #eeeeee;
     position: relative;
 }
 
-.notice .noticeHead .noticeTitle {
+.noticeOut .notice .noticeHead .noticeTitle {
     font-size: 30px;
 }
 
-.notice .noticeHead .home_Notice {
+.noticeOut .notice .noticeHead .home_Notice {
     float: right;
     margin-top: 20px;
     font-size: 14px;
@@ -21,11 +46,11 @@
     cursor: pointer;
 }
 
-.notice .noticeHead .home_Notice:hover {
+.noticeOut .notice .noticeHead .home_Notice:hover {
     color: #699f69;
 }
 
-.notice .noticeHead .comments_Notice {
+.noticeOut .notice .noticeHead .comments_Notice {
     float: right;
     margin-left: 10px;
     font-size: 14px;
@@ -34,87 +59,88 @@
     cursor: pointer;
 }
 
-.notice .noticeHead .comments_Notice:hover {
+.noticeOut .notice .noticeHead .comments_Notice:hover {
     color: #699f69;
 }
 
-.notice .noticeNav {
+.noticeOut .notice .noticeNav {
     margin: 20px;
     border-bottom: solid 1px #e9e8e8;
 }
 
-.notice .noticeNav .date {
+.noticeOut .notice .noticeNav .date {
     padding: 5px 0 5px 20px;
     background-color: #d1d0d0;
 }
 
-.notice .noticeNav .oneNotice {
+.noticeOut .notice .noticeNav .oneNotice {
     padding: 10px 20px;
 }
 
-.notice .noticeNav .oneNotice .noticeFun {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun {
     display: flex;
     justify-content: space-between;
     margin-bottom: 15px;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .user_Mess {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess {
     display: flex;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .user_Mess span {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess span {
     margin-top: 2px;
     font-size: 14px;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .user_Mess img {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess img {
     height: 25px;
     width: 25px;
     cursor: pointer;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .user_Mess i {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess i {
     position: relative;
     left: -10px;
     top: 15px;
     color: yellowgreen;
     background-color: white;
+    border-radius: 10px;
     height: 16px;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .user_Mess .user_name {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess .user_name {
     color: #699f69;
     cursor: pointer;
     margin-right: 10px;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .user_Mess .noticeDetail {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess .noticeDetail {
     margin-left: 10px;
     color: #699f69;
     cursor: pointer;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .own {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .own {
     display: flex;
     flex-direction: column;
     cursor: pointer;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .own .ownImg {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .own .ownImg {
     height: 25px;
     width: 25px;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .own .reply {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .own .reply {
     cursor: pointer;
     font-size: 14px;
 }
 
-.notice .noticeNav .oneNotice .noticeFun .own .reply:hover {
+.noticeOut .notice .noticeNav .oneNotice .noticeFun .own .reply:hover {
     color: #699f69;
 }
 
-.notice .noticeNav .oneNotice .comments_Content {
+.noticeOut .notice .noticeNav .oneNotice .comments_Content {
     font-size: 14px;
     margin-left: 40px;
 }

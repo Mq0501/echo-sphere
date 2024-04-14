@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetNewUserMassage</title>
+    <link rel="stylesheet" th:href='/static/css/SetNewUserMassage.css'
+          href="../static/css/SetNewUserMassage.css">
+    <link rel="stylesheet" th:href='/static/css/SetNewUserMassage.css'
+          href="../static/iconfont/iconfont.css">
+
+</head>
+
+<body>
+<div class="TopText">FUTURE</div>
+<div class="Center">
+    <table></table>
+    <div class="C-toptext">
+        <i class="iconfont SmailFace">&#xe688;</i>
+        <div class="SmailText">欢迎开通FUTURE</div>
+    </div>
+    <div class="C-centerbox">
+        <div class="UserName">
+            <div class="UserNameText">昵称</div>
+            <input type='text' class="UserNameSet" placeholder="请输入昵称" onfocus="UserNameSetfocus()" onblur="UserNameSetblur()"></input>
+        </div>
+        <div class="EmptyNameWaring"></div>
+
+        <div class="UserGender">
+            <div class="UserGenderText">性别</div>
+            <div class="GengerBox" onclick="ClearText()">
+                <input type='radio' name="gender" class="UserGenderSet" id='Grils' />
+                <label for="Grils" class="GrilsSet"> 女</label>
+                <input type='radio' name="gender" class="UserGenderSet" id="Boy" />
+
+                <label for="Boy" class="BoySet"> 男</label>
+
+            </div>
+
+        </div>
+        <div class="EmptyGangerWaring"></div>
+        <botton class="Next" onclick="SetUser()">下一步</botton>
+
+
+    </div>
+</div>
+<script src="../static/js/SetNewUserMassage.js" th:src="/static/js/SetNewUserMassage.js"></script>
+</body>
+
+</html>

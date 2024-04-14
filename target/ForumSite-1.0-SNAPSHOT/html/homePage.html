@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页</title>
+    <link rel="stylesheet" href="../static/css/homePage.css" th:href="@{/static/css/homePage.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="/static/css/head.css">
+</head>
+<style>
+    @import url("../static/iconfont/iconfont.css");
+</style>
+
+<body>
+<!-- 首页导航栏 -->
+<div class="headOut" th:fragment="header">
+    <div class="head">
+        <div class="headCen">
+            <div class="headLogo">
+                <a href="#">
+                    <img src="../static/img/logo.jpg" th:src="@{/static/img/logo.jpg}" alt="">
+                    <span class="headh1">FUTURE</span>
+                </a>
+
+            </div>
+            <div class="firPage"><span>首页</span></div>
+            <div class="fount"><span>发现</span></div>
+            <div class="headSearch">
+                <i class="iconfont">&#xe8b9;</i>
+                <input type="text" placeholder="搜索用户、标签">
+            </div>
+            <div class="notice">
+                <span><i class="iconfont">&#xe759;</i></span>
+            </div>
+            <div class="privateMess"><i class="iconfont">&#xe602;</i></div>
+            <div class="headSet"><i class="iconfont">&#xe72d;</i></div>
+            <!-- 更多功能点击显示 -->
+            <div class="headMove" id="headMove">
+                <i class="iconfont">&#xe66f;</i>
+                <div class="moveAdd">
+                    <span></span>
+                    <div class="moveNav" id="moveNav">
+                        <a href="#"><i class="iconfont">&#xe669;</i>浏览记录</a>
+                        <a href="#"><i class="iconfont">&#xe61b;</i>意见反馈</a>
+                        <a href="#"><i class="iconfont">&#xe605;</i>退出登录</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 首页中心内容 -->
+<div class="centerOut">
+    <div class="center">
+        <!-- 首页中心的中心内容 -->
+        <div class="cenCenter">
+            <!-- 个人发布文章功能 -->
+            <div class="publishOut">
+                <div class="cenAvatar">
+                    <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="默认头像"  class="cenAvatarimg">
+                </div>
+                <!-- 头部功能导航栏 -->
+                <div class="publish">
+                    <span class="triangle"><i class="iconfont">&#x100d5;</i></span>
+                    <div class="pubAll">
+                        <div class="pubText pubNav">
+                            <p><i class="iconfont">&#xe62d;</i></p>
+                            <p>文字</p>
+                        </div>
+                        <div class="pubPhoto pubNav">
+                            <p><i class="iconfont">&#xe67f;</i></p>
+                            <p>图片</p>
+                        </div>
+                        <div class="pubVideo pubNav">
+                            <p><i class="iconfont">&#xe656;</i></p>
+                            <p>视频</p>
+                        </div>
+                        <div class="pubEssay pubNav">
+                            <p><i class="iconfont">&#xe67d;</i></p>
+                            <p>长文章</p>
+                        </div>
+                    </div>
+                    <!-- 编辑页面 -->
+                    <!-- 文字 -->
+                    <div class="postText">
+                        <p>用户名</p>
+                        <form class="edit">
+                            <div class="editText">
+                                <div class="editTitle">
+                                    <input type="text" class="editFill" placeholder="标题（可不填）">
+                                </div>
+                                <div class="editBody">
+                                    <textarea name="" id="bodyInput" cols="" rows=""></textarea>
+                                </div>
+                                <div class="editTab">
+                                    <div class="tabSearch">
+                                        <span><i class="iconfont">&#xeb47;</i></span>
+                                        <input type="text" class="editFill" placeholder="输入搜索标签">
+                                    </div>
+                                    <div class="outcome">暂无相关标签</div>
+                                </div>
+                            </div>
+                            <div class="postImg">
+                                <div class="imgputstyle">
+                                    <p><i class="iconfont">&#xe627;</i></p>
+                                    <p>添加一张照片</p>
+                                </div>
+                                <input id="chooseImage" type="file" name="file" accept="image/jpeg">
+                            </div>
+                            <div class="postVideo">
+                                <div class="imgputstyle">
+                                    <p><i class="iconfont">&#xe632;</i></p>
+                                    <p>选择要上传的文件</p>
+                                    <p class="limit">当前仅支持上传MP4格式的视频，文件大小不超过1G。<br>
+                                        不得上传未经授权的他人作品，以及色情、反动等违法视频。
+                                    </p>
+                                </div>
+                                <input type="file" accept="video/*" name="file" id="chooseVideo" />
+                            </div>
+                            <div class="editbtn">
+                                <button class="liftedbtn">取消</button>
+                                <div class="selectFun">
+                                    <button class="truebtn">发布</button>
+                                    <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
+                                    <div class="editFun">
+                                        <div class="editFunNav"><span></span><i class="iconfont">&#xe630;</i>现在发布
+                                        </div>
+                                        <div class="editFunNav editTime">
+                                            <p><i class="iconfont">&#xe630;</i>定时发布</p>
+                                            <!-- <input type="date" class="editDate" />
+                                        <input type="time" /> -->
+                                            <input type="datetime-local" class="dateTime" />
+                                        </div>
+                                        <div class="editFunNav"><i class="iconfont">&#xe630;</i>保存为草稿</div>
+                                        <div class="editFunNav"><i class="iconfont">&#xe630;</i>仅自己可见</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+            <!-- 首页推荐帖子 -->
+            <div class="post">
+
+            </div>
+        </div>
+        <!-- 首页右侧 -->
+        <div class="cenPerOut" th:fragment="sidebar">
+            <!-- 主页右侧个人中心功能导航栏 -->
+            <div class="cenPer">
+                <div class="person">
+                    <div class="perId">
+                        <h3>多多米</h3>
+                        <p>duoduomi0501</p>
+                    </div>
+                    <div class="perFocus">
+                        <div class="concern">
+                            <p>关注</p>
+                            <p class="focousNum">2</p>
+                        </div>
+                        <div class="fans">
+                            <p>粉丝</p>
+                            <p class="focousNum">3</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="perCreate">
+                    <div class="creatorCen">创作者中心</div>
+                    <div class="essay inside">
+                        <a href="#"><i class="iconfont">&#xe61e;</i>
+                            <span>文章</span>
+                        </a>
+                    </div>
+                    <div class="collect inside">
+                        <a href="#"><i class="iconfont">&#xe658;</i>
+                            <span>合集</span>
+                        </a>
+                    </div>
+                    <div class="urgent inside">
+                        <a href="#"><i class="iconfont">&#xe699;</i>
+                            <span>收藏</span>
+                        </a>
+                    </div>
+                    <div class="money inside">
+                        <a href="#">
+                            <i class="iconfont">&#xe655;</i>
+                            <span>钱包：充值</span>
+                            <i class="iconfont hot">&#xe8f4;</i>
+                        </a>
+                    </div>
+                    <div class="timing inside">
+                        <a href="#">
+                            <i class="iconfont">&#xe614;</i>
+                            <span>自动发布</span>
+                        </a>
+                    </div>
+                    <div class="draft inside">
+                        <a href="#">
+                            <i class="iconfont">&#xe726;</i>
+                            <span>草稿</span>
+                        </a>
+                    </div>
+                    <div class="perUnder inside">
+                        <a href="#">
+                            <i class="iconfont">&#xe72d;</i>
+                            <span>个人主页设置</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- 主页右侧推荐话题 -->
+            <div class="recommend" id="recommend">
+                <h2>决战平安京</h2>
+                <p>123456参与</p>
+                <div class="recommendImg">
+                    <div><img class="imgleft" src="../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="推荐1"></div>
+                    <div><img src="../static/img/推荐2.png" th:src="@{/static/img/推荐2.jpg}" alt="" ></div>
+                    <div><img class="imgleft" src="../static/img/推荐3.jpg" th:src="@{/static/img/推荐3.jpg}" alt=""></div>
+                    <div><img src="../static/img/推荐4.jpg" th:src="@{/static/img/推荐4.jpg}" alt=""></div>
+                </div>
+                <p class="recommendMore"><i class="iconfont">&#xe6c9;</i>更多话题</p>
+            </div>
+        </div>
+    </div>
+    <!-- 返回顶部按钮，下滑一定距离显示 -->
+    <div class="return" th:fragment="return">
+        <a href="#"><i class="iconfont">&#xe637;</i></a>
+    </div>
+</div>
+<!-- 遮罩层 -->
+<div class="mask">&nbsp;</div>
+</body>
+<script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
+<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
+
+</html>

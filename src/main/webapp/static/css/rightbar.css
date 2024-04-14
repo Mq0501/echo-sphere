@@ -10,6 +10,11 @@
     height: 508px;
 }
 
+.cenPer a {
+    text-decoration: none;
+    color: black;
+}
+
 .cenPer .person {
     width: 218px;
     height: 151px;
@@ -106,75 +111,37 @@
 }
 
 .recommend {
-    width: 219px;
-    margin-top: 20px;
-    background-color: white;
-    box-shadow: 2px 2px 4px #bbb,
-    inset 2px 2px 4px #eaeaea;
-}
-
-.recommend h2 {
-    font-size: 15px;
-    padding: 10px;
-    cursor: pointer;
-}
-
-.recommend p {
-    padding: 0 10px;
-    font-size: 10px;
-    color: #999999;
-}
-
-.recommend .recommendImg {
-    padding: 10px 10px 0 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-}
-
-.recommend .recommendImg div {
-    position: relative;
-    cursor: pointer;
-}
-
-.recommend .recommendImg div img {
-    margin-bottom: 6px;
-    height: 90px;
-    width: 90px;
-    object-fit: cover;
-}
-
-.recommend .recommendImg div .imgleft {
-    margin-right: 10px;
-}
-
-.recommend .recommendImg div::after {
-    content: '';
     display: none;
-    width: 90px;
-    height: 90px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 10;
-    background-color: rgba(230, 181, 240, 0.32);
 }
 
-.recommend .recommendImg div:hover::after {
-    display: block;
+.return {
+    height: 62px;
+    width: 70px;
+    padding-top: 8px;
+    background-color: #dedddd;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    opacity: 0;
+    transition: ease all 0.5s;
 }
 
-.recommend .recommendMore {
-    height: 25px;
-    background-color: #e7e7e7;
-    padding-top: 5px;
-    font-size: 12px;
-    cursor: pointer;
+.return:hover {
+    background-color: #b3b2b2;
 }
 
-.recommend .recommendMore i {
-    position: relative;
-    top: 2px;
-    margin-right: 10px;
+.return a {
+    text-decoration: none;
+    color: #555454;
+}
+
+.return a i {
+    margin-left: 10px;
+    font-size: 50px;
+}
+
+@media screen and (max-width: 992px) {
+    .headh1 {
+        display: none;
+    }
 }
