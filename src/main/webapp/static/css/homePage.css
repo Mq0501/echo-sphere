@@ -1,3 +1,4 @@
+@charset "UTF-8";
 * {
     margin: 0;
     padding: 0;
@@ -5,154 +6,14 @@
 
 body {
     background-color: #ededef;
+    position: relative;
 }
 
 html {
     scroll-behavior: smooth;
 }
 
-.head {
-    background-color: #334154;
-    width: 100vw;
-    position: fixed;
-    z-index: 99;
-}
-
-.head .headCen {
-    height: 64px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-}
-
-.head .headCen .headLogo {
-    margin: 0;
-}
-
-.head .headCen .headLogo a {
-    text-decoration: none;
-}
-
-.head .headCen .headLogo img {
-    height: 45px;
-    width: 45px;
-    border-radius: 25px;
-}
-
-.head .headCen .headLogo .headh1 {
-    color: white;
-    position: relative;
-    top: -7px;
-    font-size: 30px;
-}
-
-.head .headCen .firPage {
-    font-size: 20px;
-    font-weight: 600;
-    white-space: nowrap;
-    color: white;
-}
-
-.head .headCen .fount {
-    font-size: 20px;
-    font-weight: 600;
-    white-space: nowrap;
-    color: white;
-}
-
-.head .headCen .headSearch {
-    background-color: white;
-    height: 30px;
-    width: 190px;
-    padding: 0 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 20px;
-    color: black;
-}
-
-.head .headCen .headSearch input {
-    margin-left: 10px;
-    height: 20px;
-    border: none;
-    outline: none;
-}
-
-.head .headCen .headMove {
-    position: relative;
-}
-
-.head .headCen .headMove .moveAdd {
-    position: absolute;
-    top: -172px;
-    opacity: 0;
-    right: -36px;
-    transition: ease all 0.5s;
-}
-
-.head .headCen .headMove .moveAdd span {
-    display: block;
-    position: absolute;
-    top: -7px;
-    left: 150px;
-    transform: rotate(45deg);
-    height: 20px;
-    width: 20px;
-    background-color: #334154;
-    z-index: 1;
-}
-
-.head .headCen .headMove .moveAdd .moveNav {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: 145px;
-    width: 165px;
-    background-color: #334154;
-    z-index: 5;
-    padding-top: 10px;
-    border-radius: 5px;
-}
-
-.head .headCen .headMove .moveAdd .moveNav a {
-    color: white;
-    text-decoration: none;
-    height: 40px;
-    width: 100%;
-    font-size: 17px;
-    padding-top: 10px;
-}
-
-.head .headCen .headMove .moveAdd .moveNav a i {
-    padding-left: 20px;
-    margin-right: 15px;
-    font-size: 17px;
-}
-
-.head .headCen .headMove .moveAdd .moveNav a:hover {
-    background-color: #293443;
-}
-
-.head .headCen div {
-    margin-left: 40px;
-    cursor: pointer;
-}
-
-.head .headCen div:hover {
-    color: #c7c6c6;
-}
-
-.head .headCen i {
-    font-size: 20px;
-}
-
 .centerOut {
-    position: relative;
-    top: 64px;
     padding-top: 30px;
 }
 
@@ -162,6 +23,7 @@ html {
     height: 100%;
     overflow: hidden;
     margin: 0 auto;
+    margin-top: 64px;
     background-color: aqua;
     position: relative;
 }
@@ -169,258 +31,6 @@ html {
 .centerOut .center a {
     text-decoration: none;
     color: black;
-}
-
-.centerOut .center .cenCenter {
-    width: 662px;
-    height: 100%;
-    background-color: antiquewhite;
-    float: left;
-    overflow: hidden;
-}
-
-.centerOut .center .cenCenter .publishOut {
-    width: 100%;
-    height: 126px;
-    display: flex;
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
-}
-
-.centerOut .center .cenCenter .publishOut .cenAvatar {
-    width: 130px;
-    height: 100%;
-    background-color: red;
-}
-
-.centerOut .center .cenCenter .publishOut .cenAvatar img {
-    width: 130px;
-    height: 100%;
-}
-
-.centerOut .center .cenCenter .publishOut .publish {
-    display: flex;
-}
-
-.centerOut .center .cenCenter .publishOut .publish div {
-    cursor: pointer;
-    width: 133px;
-    background-color: #fff;
-    padding-top: 25px;
-}
-
-.centerOut .center .cenCenter .publishOut .publish div p {
-    text-align: center;
-    margin-bottom: 10px;
-    font-weight: 800;
-    color: #515050;
-}
-
-.centerOut .center .cenCenter .publishOut .publish div i {
-    font-size: 50px;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubText:hover p {
-    color: #323232;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubPhoto:hover p {
-    color: #85b329;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubVideo:hover p {
-    color: #526a8d;
-}
-
-.centerOut .center .cenCenter .publishOut .publish .pubEssay:hover p {
-    color: #bf6281;
-}
-
-.centerOut .center .cenCenter .post {
-    margin-top: 50px;
-    width: 100%;
-    height: 2000px;
-    background-color: yellow;
-}
-
-.centerOut .center .cenPerOut {
-    width: 220px;
-    height: 468px;
-    position: absolute;
-    right: 0;
-}
-
-.centerOut .center .cenPer {
-    width: 220px;
-    height: 468px;
-}
-
-.centerOut .center .cenPer .person {
-    width: 218px;
-    height: 151px;
-    background-color: #f3f3f3;
-    border: solid 1px #d4d4d5;
-}
-
-.centerOut .center .cenPer .person .perId {
-    padding: 10px 20px;
-    border-bottom: solid 1px #d4d4d5;
-}
-
-.centerOut .center .cenPer .person .perId:hover {
-    background-color: #fff;
-}
-
-.centerOut .center .cenPer .person .perId p {
-    font-size: 13px;
-}
-
-.centerOut .center .cenPer .person .perFocus {
-    display: flex;
-    border: solid 1px #ffffff;
-}
-
-.centerOut .center .cenPer .person .perFocus p {
-    margin-top: 10px;
-    margin-left: 40px;
-}
-
-.centerOut .center .cenPer .person .perFocus .focousNum {
-    margin-left: 50px;
-    color: yellowgreen;
-}
-
-.centerOut .center .cenPer .person .perFocus .concern {
-    border: none;
-    border-right: solid 1px #d4d4d5;
-}
-
-.centerOut .center .cenPer .person .perFocus .collect {
-    border: none;
-    border-left: solid 1px #fff;
-}
-
-.centerOut .center .cenPer .person .perFocus div {
-    width: 106px;
-    height: 86px;
-    background-color: #f3f3f3;
-}
-
-.centerOut .center .cenPer .perCreate {
-    margin-top: 20px;
-    width: 99%;
-    height: 290px;
-    background-color: #f3f3f3;
-    border: 1px solid #d4d4d5;
-}
-
-.centerOut .center .cenPer .perCreate .creatorCen {
-    border-top: 0;
-}
-
-.centerOut .center .cenPer .perCreate .perUnder {
-    background-color: #e7e7e7;
-    border-top: none;
-}
-
-.centerOut .center .cenPer .perCreate .perUnder a {
-    color: #575757;
-    font-size: 13px;
-}
-
-.centerOut .center .cenPer .perCreate div {
-    height: 30px;
-    padding-left: 20px;
-    padding-top: 10px;
-    border-bottom: solid 1px #d4d4d5;
-    border-top: solid 1px #fff;
-    background-color: #f3f3f3;
-}
-
-.centerOut .center .cenPer .perCreate div i {
-    margin-right: 10px;
-}
-
-.centerOut .center .cenPer .perCreate div .hot {
-    margin-left: 45px;
-    color: #f84646;
-}
-
-.centerOut .center .cenPer .perCreate .inside:hover {
-    background-color: #fff;
-}
-
-.centerOut .center .recommend {
-    width: 219px;
-    margin-top: 20px;
-    background-color: white;
-    box-shadow: 2px 2px 4px #bbb,
-    inset 2px 2px 4px #eaeaea;
-}
-
-.centerOut .center .recommend h2 {
-    font-size: 15px;
-    padding: 10px;
-    cursor: pointer;
-}
-
-.centerOut .center .recommend p {
-    padding: 0 10px;
-    font-size: 10px;
-    color: #999999;
-}
-
-.centerOut .center .recommend .recommendImg {
-    padding: 10px 10px 0 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-}
-
-.centerOut .center .recommend .recommendImg div {
-    position: relative;
-    cursor: pointer;
-}
-
-.centerOut .center .recommend .recommendImg div img {
-    margin-bottom: 6px;
-    height: 90px;
-    width: 90px;
-    object-fit: cover;
-}
-
-.centerOut .center .recommend .recommendImg div .imgleft {
-    margin-right: 10px;
-}
-
-.centerOut .center .recommend .recommendImg div::after {
-    content: '';
-    display: none;
-    width: 90px;
-    height: 90px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 10;
-    background-color: rgba(230, 181, 240, 0.32);
-}
-
-.centerOut .center .recommend .recommendImg div:hover::after {
-    display: block;
-}
-
-.centerOut .center .recommend .recommendMore {
-    height: 25px;
-    background-color: #e7e7e7;
-    padding-top: 5px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.centerOut .center .recommend .recommendMore i {
-    position: relative;
-    top: 2px;
-    margin-right: 10px;
 }
 
 .centerOut .return {
@@ -447,6 +57,583 @@ html {
 .centerOut .return a i {
     margin-left: 10px;
     font-size: 50px;
+}
+
+.cenCenter {
+    width: 662px;
+    height: 100%;
+    background-color: antiquewhite;
+    float: left;
+    overflow: hidden;
+}
+
+.cenCenter .publishOut {
+    position: relative;
+    width: 100%;
+    height: 126px;
+    display: flex;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.cenCenter .publishOut .cenAvatar {
+    position: absolute;
+    width: 130px;
+    height: 100%;
+    z-index: 2;
+}
+
+.cenCenter .publishOut .cenAvatar .cenAvatarimg {
+    width: 130px;
+    height: 126px;
+    transition: all ease 0.5s;
+}
+
+.cenCenter .publishOut .publish {
+    display: flex;
+    transition: all 0.5s ease;
+    height: 126px;
+    background-color: #fff;
+    position: absolute;
+    left: 130px;
+}
+
+.cenCenter .publishOut .publish .triangle {
+    position: absolute;
+    left: -30px;
+    top: -3px;
+}
+
+.cenCenter .publishOut .publish .triangle i {
+    font-size: 40px;
+    color: white;
+}
+
+.cenCenter .publishOut .publish .pubAll {
+    display: flex;
+    opacity: 1;
+}
+
+.cenCenter .publishOut .publish .pubNav {
+    cursor: pointer;
+    width: 133px;
+    padding-top: 25px;
+    opacity: 1;
+}
+
+.cenCenter .publishOut .publish .pubNav p {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: #515050;
+}
+
+.cenCenter .publishOut .publish .pubNav i {
+    font-size: 50px;
+}
+
+.cenCenter .publishOut .publish .pubText:hover p {
+    color: #323232;
+}
+
+.cenCenter .publishOut .publish .pubPhoto:hover p {
+    color: #85b329;
+}
+
+.cenCenter .publishOut .publish .pubVideo:hover p {
+    color: #526a8d;
+}
+
+.cenCenter .publishOut .publish .pubEssay:hover p {
+    color: #bf6281;
+}
+
+.cenCenter .publishOut .show {
+    display: block;
+}
+
+.cenCenter .publishOut .hide {
+    display: none;
+}
+
+.cenCenter .publishOut .postText {
+    display: none;
+    position: absolute;
+    height: 440px;
+    background-color: white;
+    padding: 20px 30px;
+}
+
+.cenCenter .publishOut .postText p {
+    color: #5c5b5b;
+    margin-bottom: 20px;
+}
+
+.cenCenter .publishOut .postText .edit .postImg {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .postVideo {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle {
+    width: 472px;
+    height: 300px;
+    border: dashed 1px black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle p {
+    margin-bottom: 10px;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle i {
+    font-size: 60px;
+    color: #999;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle img {
+    width: 472px;
+    height: 300px;
+}
+
+.cenCenter .publishOut .postText .edit .imgputstyle .limit {
+    font-size: 13px;
+    text-align: center;
+}
+
+.cenCenter .publishOut .postText .edit #chooseImage {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit #chooseVideo {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .editText {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editFill {
+    width: 420px;
+    height: 20px;
+    /* 输入框点击样式清除 */
+    outline: none;
+    border: none;
+    padding: 10px;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editTitle {
+    border: solid 1px #a4a4a4;
+    border-bottom: dashed 1px #a4a4a4;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editTab {
+    border: solid 1px #a4a4a4;
+    height: 40px;
+    overflow: hidden;
+    transition: all ease 0.25s;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editTab span {
+    position: absolute;
+    left: 35px;
+    bottom: 130px;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editTab span i {
+    font-size: 30px;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editTab .tabSearch {
+    padding-left: 30px;
+}
+
+.cenCenter .publishOut .postText .edit .editText .editTab .outcome {
+    margin: 0 5px;
+    padding: 10px;
+    font-size: 14px;
+    border-top: dashed 1px #a4a4a4;
+}
+
+.cenCenter .publishOut .postText .edit .editText #bodyInput {
+    width: 450px;
+    height: 200px;
+    padding: 5px 10px;
+    border: none;
+    font-size: 18px;
+    border-left: solid 1px #a4a4a4;
+    border-right: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .liftedbtn {
+    width: 100px;
+    height: 35px;
+    border: none;
+    letter-spacing: 20px;
+    padding-left: 20px;
+    background-image: linear-gradient(#d8d6d6, #c0c0c0);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .liftedbtn:hover {
+    background-image: linear-gradient(#eae7e7, #d1d1d1);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .liftedbtn:active {
+    background-image: linear-gradient(#c5c3c3, #aaaaaa);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun {
+    display: flex;
+    position: relative;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .truebtn {
+    width: 100px;
+    height: 35px;
+    border: none;
+    letter-spacing: 20px;
+    padding-left: 10px;
+    background-image: linear-gradient(#9cd3f7, #6ecaf5);
+    border-right: #b8d5e8 solid 1px;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .truebtn:hover {
+    background-image: linear-gradient(#a9d6f4, #abd3ee);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .truebtn:active {
+    background-image: linear-gradient(#93d0f9, #7fc1ec);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 35px;
+    color: white;
+    background-image: linear-gradient(#9cd3f7, #7bc8fb);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn i {
+    font-size: 14px;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn:hover {
+    background-image: linear-gradient(#a9d6f4, #abd3ee);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .choosebtn:active {
+    background-image: linear-gradient(#93d0f9, #7bb3d8);
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun {
+    position: absolute;
+    top: 40px;
+    left: -17px;
+    border: solid 1px #a4a4a4;
+    background-color: white;
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun span {
+    display: block;
+    position: absolute;
+    top: -8px;
+    left: 128px;
+    transform: rotate(45deg);
+    border-left: solid 1px #a4a4a4;
+    border-top: solid 1px #a4a4a4;
+    height: 14px;
+    width: 14px;
+    background-color: white;
+    z-index: 1;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav {
+    width: 150px;
+    height: 20px;
+    padding: 10px;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav i {
+    opacity: 0;
+    margin-right: 10px;
+    color: #999;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav .selected {
+    opacity: 1;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav:hover {
+    background-color: #dedddd;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav:hover span {
+    background-color: #dedddd;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime {
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime p {
+    color: black;
+}
+
+.cenCenter .publishOut .postText .edit .editbtn .selectFun .editFun .editTime .dateTime {
+    outline: none;
+    height: 24px;
+}
+
+.cenCenter .post {
+    margin-top: 50px;
+    width: 100%;
+    height: 2000px;
+    background-color: yellow;
+}
+
+.message {
+    width: 662px;
+    height: 570px;
+    background-color: antiquewhite;
+    float: left;
+    overflow: hidden;
+    background-color: white;
+    border: solid 1px #d5d4d4;
+}
+
+.priMessage {
+    display: none;
+}
+
+.priMessage .messageHead {
+    height: 40px;
+    padding: 20px;
+    border-bottom: solid 1px #eeeeee;
+    position: relative;
+    font-size: 30px;
+}
+
+.priMessage .userNav {
+    position: relative;
+    padding: 15px 25px;
+    border-bottom: solid 1px #eeeeee;
+    display: flex;
+}
+
+.priMessage .userNav:hover {
+    background-color: #f3f3f3;
+}
+
+.priMessage .userNav .messDelete {
+    position: absolute;
+    right: 20px;
+    color: #999;
+}
+
+.priMessage .userNav .headShot {
+    height: 52px;
+    width: 60px;
+    margin-right: 20px;
+    background-color: yellowgreen;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.priMessage .userNav .headShot i {
+    color: white;
+    font-size: 35px;
+}
+
+.priMessage .userNav .headShot img {
+    display: none;
+}
+
+.priMessage .userNav .messCen {
+    width: 100%;
+}
+
+.priMessage .userNav .messCen .messFrom {
+    margin-bottom: 10px;
+}
+
+.priMessage .userNav .messCen .messFrom span {
+    font-size: 13px;
+    color: #999;
+}
+
+.priMessage .userNav .messCen .messFrom .user_Id {
+    cursor: pointer;
+}
+
+.priMessage .userNav .messCen .messFrom .user_Id:hover {
+    color: #699f69;
+}
+
+.priMessage .userNav .messCen .messText {
+    font-size: 14px;
+    line-height: 25px;
+    margin-bottom: 10px;
+}
+
+.priMessage .userNav .messCen .messEnd {
+    width: 100%;
+    font-size: 13px;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+}
+
+.onePriMessage {
+    display: none;
+    position: relative;
+}
+
+.onePriMessage .onemessageHead {
+    height: 40px;
+    padding: 20px;
+    border-bottom: solid 1px #eeeeee;
+    position: relative;
+    font-size: 30px;
+}
+
+.onePriMessage .returnPriMess {
+    position: absolute;
+    right: 20px;
+    top: 40px;
+    font-size: 13px;
+    color: #7799cc;
+}
+
+.onePriMessage .returnPriMess:hover {
+    color: #7285a1;
+}
+
+.onePriMessage .talks {
+    padding: 30px 30px;
+}
+
+.onePriMessage .talks .aTalks {
+    display: flex;
+    margin-bottom: 50px;
+}
+
+.onePriMessage .talks .aTalks img {
+    height: 70px;
+    width: 70px;
+    border-radius: 35px;
+}
+
+.onePriMessage .talks .aTalks .talksPart {
+    position: relative;
+    top: 30px;
+    border: solid 1px #a4a4a4;
+    width: 400px;
+    padding: 13px 10px;
+    font-size: 14px;
+}
+
+.onePriMessage .talks .aTalks .talksPart .TalksTime {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #a4a4a4;
+}
+
+.onePriMessage .sendTalksOut {
+    position: relative;
+    left: 115px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks {
+    position: relative;
+    top: 10px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    margin-right: 20px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .limit {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks #dialogBox {
+    width: 400px;
+    height: 60px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border: solid 1px #a4a4a4;
+    font-size: 14px;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+    border-radius: 10px 0 10px 10px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush {
+    border: none;
+    width: 90px;
+    height: 30px;
+    cursor: pointer;
+    background-color: #a0bceb;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush:hover {
+    background-color: #83aae6;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush:active {
+    background-color: #7fa3da;
+}
+
+.onePriMessage .myTalks {
+    justify-content: end;
+}
+
+.onePriMessage .myTalks .mytalksPart {
+    margin-right: 20px;
+    border-radius: 10px 0 10px 10px;
+}
+
+.onePriMessage .hisTalks .histalksPart {
+    margin-left: 20px;
+    border-radius: 0 10px 10px 10px;
+}
+
+.mask {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: black;
+    opacity: 0;
+    z-index: 100;
+    transition: all ease 0.25s;
 }
 
 @media screen and (max-width: 992px) {
