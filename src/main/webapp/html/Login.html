@@ -8,6 +8,7 @@
     <title>Future</title>
     <link rel="stylesheet" th:href="@{/static/css/Login.min.css}">
     <link rel="stylesheet" th:href="@{/static/iconfont/iconfont.css}">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
 
 <body>
@@ -51,10 +52,10 @@
                            onfocus="emailnumberonfocus()">
                     <div class='corerightemail'></div>
 
-                    <input name="readUserConfirmCode" type='text' class="emailcore" placeholder="请输入验证码" onfocus="emailcoreonfocus()"
+                    <input id="emailcore" name="readUserConfirmCode" type='text' class="emailcore" placeholder="请输入验证码" onfocus="emailcoreonfocus()"
                            onblur="emailcoreonblur()">
                     <botton class="sendcore" onclick="sendcode()">获取验证码</botton>
-                    <button type="button" id="coreloginbotton" class="coreloginbotton" onclick="Coreloign()">登录/注册</button>
+                    <button type="button" id="coreloginbotton" class="coreloginbotton" onclick="Corelogin()">登录/注册</button>
                     <div class="labelbox">
 
                         <input type="checkbox" id="myCheckbox" class="coreargee">

@@ -17,7 +17,7 @@
                 <property name="templateResolver">
                     <bean class="org.thymeleaf.spring5.templateresolver.SpringResourceTemplateResolver">
                         <!--视图前缀-->
-                        <property name="prefix" value="/WEB-INF/html/"/>
+                        <property name="prefix" value="/html/"/>
                         <!--视图后缀-->
                         <property name="suffix" value=".html"/>
                         <property name="templateMode" value="HTML5"/>

@@ -1,4 +1,56 @@
+
+
+//变量声明
+let emailnumber = document.querySelector('.emailnumber')
+const newpassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^]{6,10}$/
+const regEmail = /^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+(\.[a-zA-Z0-9_-])+/
+let waring = document.querySelector('.waring')
+let newregsiter = document.querySelector('.newregsiter')
+let biglogin = document.querySelector('.biglogin')
+let NewuserBox = document.querySelector('.NewuserBox')
+let coretime = 60;
+let sendcore = document.querySelector('.sendcore')
+let registercore;
+let coreform = document.querySelector('.core')
+let passwordloginbotton = document.querySelector('.passwordloginbotton')
+let passwordargee = document.querySelector('.passwordargee')
+let restcode;
+let getrestcore = document.querySelector('.getrestcore');
+let corerightemail = document.querySelector('.corerightemail');
+let emailcore = document.querySelector('.emailcore')
+let coreloginbotton = document.querySelector('.coreloginbotton')
+let passwordloginbox = document.querySelector('.passwordloginbox')
+let coreloginbox = document.querySelector('.coreloginbox')
+let passwordradiusbox = document.querySelector('.passwordradiusbox')
+let coreradiusbox = document.querySelector('.coreradiusbox')
+let centerbox = document.querySelector('.centerbox')
+let findpassword = document.querySelector('.findpassword')
+let coreloginRegister = document.querySelector('.coreloginRegister')
+let passwordloginRegister = document.querySelector('.passwordloginRegister')
+let NewUsernumber = document.querySelector('.NewUsernumber')
+let NewUsercore = document.querySelector('.NewUsercore')
+let NewUserrightemail = document.querySelector('.NewUserrightemail')
+let NewUserrightpassword = document.querySelector('.NewUserrightpassword')
+let passwordcore = document.querySelector('.passwordcore')
+let passwordnumber = document.querySelector('.passwordnumber')
+let passwordrightemail = document.querySelector('.passwordrightemail')
+let passwordcorerightemail = document.querySelector('.passwordcorerightemail')
+let toprest = document.querySelector('.toprest')
+let topset = document.querySelector('.topset')
+let restpasswordbox = document.querySelector('.restpasswordbox')
+let setpasswordbox = document.querySelector('.setpasswordbox')
+let restbotton = document.querySelector('.restbotton')
+let setemail = document.querySelector('.setemail')
+let restemail = document.querySelector('.restemail')
+let restrightemail = document.querySelector('.restrightemail')
+let restcore = document.querySelector('.restcore')
+
+
+
+
+
 // 提示框
+
 function prompt(part, color, borColor, bacColor) {
     let timer;
     let time = 50;
@@ -20,15 +72,13 @@ function prompt(part, color, borColor, bacColor) {
     }, 20)
 }
 //提示框
-let waring = document.querySelector('.waring')
+
+
 //注册页面返回登录
-let newregsiter= document.querySelector('.newregsiter')
-let biglogin= document.querySelector('.biglogin')
-let NewuserBox= document.querySelector('.NewuserBox')
-const newpassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^]{6,10}$/
 
 
-function ReturnLogin(){
+
+function ReturnLogin() {
     console.log(11);
     newregsiter.classList.add('hiddenbox')
     NewuserBox.classList.remove('absolute')
@@ -37,81 +87,183 @@ function ReturnLogin(){
 
 
 }
-//验证码登录
-let coretime =10;
-let sendcore = document.querySelector('.sendcore')
-console.log(sendcore);
-let registercore;
-function sendcode(){
-    var requset = new XMLHttpRequest();
-    requset.onreadystatechange = function(){
-        if(requset.readyState == 4 && requset.status == 200){
-            //请求成功后的操作
+//验证码发送
 
-        }
+
+function sendcode() {
+    let emailnumberValue = document.querySelector('.emailnumber').value
+    if (emailnumberValue == null || emailnumberValue == '') {
+        emailnumber.classList.add('ronblur')
+        corerightemail.innerHTML = '请输入邮箱'
+    } else if (!regEmail.test(emailnumberValue)) {
+        corerightemail.innerHTML = '请输入正确的邮箱'
+        emailnumber.classList.add('ronblur')
+    } else {
+        $.ajax({
+            url:"http://10.102.203.251:8080/ForumSite_war_exploded/Login/sendConfirmCode",
+            type:'get',
+            data:{
+                email:emailnumberValue,
+            },
+            success:function(data){
+                clearInterval(registercore);
+                sendcore.innerHTML = coretime + 's后重新发送'
+                registercore = setInterval(function () {
+                    if (coretime > 0) {
+                        coretime--;
+                        sendcore.innerHTML = coretime + 's后重新发送'
+                    } else if (coretime == 0) {
+                        clearInterval(registercore);
+                        sendcore.innerHTML = '发送验证码'
+                        coretime = 60;
+                    }
+                }, 1000)
+            },
+            error:function(data){
+                console.log(data)
+                //console.log(data)
+            }
+        })
     }
-    var email = window.document.getElementById("email");
-    var emailstr = email.value;
-    /*这里的跳转时：url：192.168.85.37要跟Tomcat的自动登陆的网址一致，Tomcat默认时localhost*/
-    requset.open("GET","http://10.102.203.251:8080/ForumSite_war_exploded/Login/sendConfirmCode?email=" + emailstr);
-    requset.send();
-    console.log(sendcore);
-    clearInterval(registercore)
-    sendcore.innerHTML= coretime+'s后重新发送'
-    registercore=setInterval(function(){
-
-        if(coretime >0){
-            coretime --;
-            sendcore.innerHTML= coretime+'s后重新发送'
 
 
-        }else if(coretime ==0){
-            coretime =10;
-            clearInterval(registercore);
-            sendcore.innerHTML = '发送验证码'
-        }
 
-    },1000)
 }
 
 //老用户密码登录
-let passwordloginbotton =document.querySelector('.passwordloginbotton')
-let passwordargee= document.querySelector('.passwordargee')
-function PasswordLogin(){
-    if(passwordargee.checked == false){
-        waring.style.display= 'block'
-        prompt('请先勾选服务协议',"white",'black','black')
 
+function PasswordLoginUser() {
+    console.log(passwordnumber);
+    let passwordnumberValue = document.querySelector('.passwordnumber').value
+    let passwordcoreValue = document.querySelector('.passwordcore').value
+    if (passwordargee.checked == false) {
+        waring.style.display = 'block'
+        prompt('请先勾选服务协议', "white", 'black', 'black')
+
+    }else if (!passwordnumberValue&& !passwordcoreValue){
+        passwordnumber.classList.remove('gonfocus')
+        passwordnumber .classList.add('ronblur')
+        passwordrightemail.innerHTML = "请输入邮箱"
+        passwordcore.classList.remove('gonfocus')
+        passwordcore.classList.add('ronblur')
+        passwordcorerightemail.innerHTML = "请输入密码"
+
+    } else if(!passwordnumberValue&&passwordcoreValue ){
+        passwordnumber.classList.remove('gonfocus')
+        passwordnumber .classList.add('ronblur')
+        passwordrightemail.innerHTML = "请输入邮箱"
+       
+
+    } else if(!regEmail.test(passwordnumberValue) && !passwordcoreValue){
+        passwordnumber.classList.remove('gonfocus')
+        passwordnumber .classList.add('ronblur')
+        passwordrightemail.innerHTML = "请输入正确的邮箱"
+        passwordcore.classList.remove('gonfocus')
+        passwordcore.classList.add('ronblur')
+        passwordcorerightemail.innerHTML = "请输入密码"
+    } else if(!regEmail.test(passwordnumberValue) && passwordcoreValue ){
+        passwordnumber.classList.remove('gonfocus')
+        passwordnumber .classList.add('ronblur')
+        passwordrightemail.innerHTML = "请输入正确的邮箱"
+     
+    }else{
+        
     }
 
 
 }
-//新用户验证码登录
-let coreargee = document.querySelector('.coreargee')
-let coreloginbotton =document.querySelector('.coreloginbotton')
-function Coreloign(){
-    if(coreargee.checked == false){
-        waring.style.display= 'block'
-        prompt('请先勾选服务协议',"white",'black','black')
 
-    } else {
-        var logon = window.document.getElementById("coreloginbotton");
-        logon.type="submit";
-    }
+
+//重置密码
+
+getrestcore.onclick=function sendrestcode() {
+    clearInterval(restcode);
+    getrestcore.innerHTML = coretime + 's后重新发送'
+
+
+    restcode = setInterval(function () {
+        if (coretime > 0) {
+            coretime--;
+            getrestcore.innerHTML = coretime + 's后重新发送'
+
+
+        } else if (coretime == 0) {
+            clearInterval(registercore);
+            getrestcore.innerHTML = '发送验证码'
+            coretime = 60;
+
+
+        }
+
+    }, 1000)
+
 
 
 }
 
+//验证码登录
 
 
-let passwordloginbox = document.querySelector('.passwordloginbox')
-let coreloginbox = document.querySelector('.coreloginbox')
-let passwordradiusbox = document.querySelector('.passwordradiusbox')
-let coreradiusbox = document.querySelector('.coreradiusbox')
-let centerbox = document.querySelector('.centerbox')
-let findpassword = document.querySelector('.findpassword')
-let coreloginRegister = document.querySelector('.coreloginRegister')
-let passwordloginRegister = document.querySelector('.passwordloginRegister')
+function Corelogin() {
+let coreargee = document.querySelector('.coreargee');
+
+    let emailnumberValue = document.querySelector('.emailnumber').value;
+    let coreValue = document.querySelector('.emailcore').value;
+    if (coreargee.checked == false) {
+        console.log(document.querySelector('.emailnumber').value);
+        waring.style.display = 'block'
+        prompt('请先勾选服务协议', "white", 'black', 'black')
+    } else if (!emailnumberValue && !coreValue) {
+        emailnumber.classList.add('ronblur')
+        corerightemail.innerHTML = '请输入邮箱'
+        emailcore.classList.add('ronblur')
+        emailcore.style.color = '#ff6cae'
+        emailcore.value = '请输入验证码'
+
+    } else if (!emailnumberValue && coreValue) {
+
+        corerightemail.innerHTML = '请输入邮箱'
+        emailnumber.classList.add('ronblur')
+
+
+    } else if (!regEmail.test(emailnumberValue) && !coreValue) {
+        emailcore.classList.add('ronblur')
+        emailcore.style.color = '#ff6cae'
+        emailcore.value = '请输入验证码'
+        corerightemail.innerHTML = '请输入正确的邮箱'
+        emailnumber.classList.add('ronblur')
+    }
+    else if (!regEmail.test(emailnumberValue) && coreValue) {
+        corerightemail.innerHTML = '请输入正确的邮箱'
+        emailnumber.classList.add('ronblur')
+
+
+    }else{
+        $.ajax({
+            type: "get",
+            url: "http://10.102.203.251:8080/ForumSite_war_exploded/Login/loginAndRegister",
+            data: {
+                email: emailnumberValue,
+                readUserConfirmCode: coreValue,
+            },
+            success: function (data) {
+                if (data.isNewUser == 1) {
+                    location.href = 'html/SetNewUserMassage.html';
+                } else if (data.isNewUser == 0) {
+                    emailcore.classList.add('ronblur')
+                    emailcore.style.color = '#ff6cae'
+                    emailcore.value = '验证码错误'
+                }else if(data.isNewUser == -1){
+                    location.href = 'html/FindPassword.html';
+                }
+            },
+            error: function (data) {
+                console.log(data);
+            }
+        })
+    }
+}
+
 function passwordlogin() {
     centerbox.style.height = "68%";
     findpassword.style.display = 'block'
@@ -122,7 +274,7 @@ function passwordlogin() {
     passwordloginbox.classList.add('absolute')
     coreloginbox.classList.remove('absolute')
     coreradiusbox.classList.add('disabled')
-}passwordnumberonblur
+}
 function corelogin() {
     centerbox.style.height = "60%";
     findpassword.style.display = 'none'
@@ -135,10 +287,6 @@ function corelogin() {
     coreradiusbox.classList.remove('disabled');
 }
 
-let emailnumber = document.querySelector('.emailnumber')
-let corerightemail = document.querySelector('.corerightemail');
-let emailcore = document.querySelector('.emailcore')
-const regEmail = /^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+(\.[a-zA-Z0-9_-])+/
 
 function emailnumberonblur() {
     let emailnumberValue = document.querySelector('.emailnumber').value
@@ -157,16 +305,23 @@ function emailnumberonfocus() {
     corerightemail.innerHTML = '';
 }
 function emailcoreonfocus() {
+    console.log(111);
+    emailcore.classList.remove('ronblur')
     emailcore.classList.add('gonfocus')
+    emailcore.style.color = 'black'
+    emailcore.value = ''
 }
-function emailcoreonblur() {
-    emailcore.classList.remove('gonfocus')
-}
-let NewUsernumber= document.querySelector('.NewUsernumber')
-let NewUsercore= document.querySelector('.NewUsercore')
-let NewUserrightemail= document.querySelector('.NewUserrightemail')
+// function emailcoreonblur() {
+//     // emailcore.classList.remove('gonfocus')
+//     if(document.querySelector('.emailcore') == null){
+//         emailcore.classList.remove('ronblur')
+//         emailcore.classList.add('gonfocus')
+//         emailcore.style.color ='black'
+//         emailcore.value ='
+//     }
+// }
 
-function NewUsernumberonblur(){
+function NewUsernumberonblur() {
     let NewUsernumberValue = document.querySelector('.NewUsernumber').value
     if (NewUsernumberValue == null || NewUsernumberValue == '') {
         NewUsernumber.classList.add('ronblur')
@@ -177,34 +332,33 @@ function NewUsernumberonblur(){
     }
 
 }
-function NewUsernumberonfocus(){
+function NewUsernumberonfocus() {
     NewUserrightemail.innerHTML = ''
     NewUsernumber.classList.remove('ronblur')
 
     NewUsernumber.classList.add('gonfocus')
 
 }
-let NewUserrightpassword = document.querySelector('.NewUserrightpassword')
-function NewUsercoreonblur(){
-    let NewUsercoreValue= document.querySelector('.NewUsercore').value
+function NewUsercoreonblur() {
+    let NewUsercoreValue = document.querySelector('.NewUsercore').value
 
-    if(NewUsercoreValue == null || NewUsercoreValue==''){
+    if (NewUsercoreValue == null || NewUsercoreValue == '') {
         NewUsercore.classList.remove('gonfocus')
         NewUsercore.classList.add('ronblur')
-        NewUserrightpassword.innerHTML="请输入密码"
+        NewUserrightpassword.innerHTML = "请输入密码"
 
 
-    }else if(!newpassword.test(NewUsercoreValue)){
-        NewUserrightpassword.innerHTML="输入密码要求错误"
+    } else if (!newpassword.test(NewUsercoreValue)) {
+        NewUserrightpassword.innerHTML = "输入密码要求错误"
 
 
     }
 
 }
-function NewUsercoreonfocus(){
+function NewUsercoreonfocus() {
     NewUsercore.classList.add('gonfocus')
     NewUsercore.classList.remove('ronblur')
-    NewUserrightpassword.innerHTML=""
+    NewUserrightpassword.innerHTML = ""
 
 
 
@@ -212,9 +366,7 @@ function NewUsercoreonfocus(){
 }
 
 //密码登录框样式
-let passwordcore = document.querySelector('.passwordcore')
-let passwordnumber = document.querySelector('.passwordnumber')
-let passwordrightemail = document.querySelector('.passwordrightemail')
+
 function passwordnumberonblur() {
     let passwordnumberValue = document.querySelector('.passwordnumber').value
     console.log(passwordnumberValue == null || passwordnumberValue == '');
@@ -232,11 +384,10 @@ function passwordnumberonfocus() {
     passwordnumber.classList.add('gonfocus')
     passwordrightemail.innerHTML = '';
 }
-let passwordcorerightemail = document.querySelector('.passwordcorerightemail')
 function passwordcoreonfocus() {
     passwordcore.classList.add('gonfocus')
     passwordcore.classList.remove('ronblur')
-    passwordcorerightemail.innerHTML =''
+    passwordcorerightemail.innerHTML = ''
 
 }
 function passwordcoreonblur() {
@@ -244,11 +395,8 @@ function passwordcoreonblur() {
 
     if (passwordcoreValue == null || passwordcoreValue == '') {
         passwordcore.classList.add('ronblur')
-        passwordcorerightemail.innerHTML ='请输入密码'
-    } else if (!newpassword.test(passwordcoreValue)) {
-        passwordcorerightemail.innerHTML = '请输入正确的密码'
-        passwordcore.classList.add('ronblur')
-    }
+        passwordcorerightemail.innerHTML = '请输入密码'
+    } 
 }
 
 //找回密码页
@@ -260,9 +408,7 @@ function corebotton() {
 
 
 //重置密码页
-let restemail = document.querySelector('.restemail')
-let restrightemail = document.querySelector('.restrightemail')
-let restcore = document.querySelector('.restcore')
+
 function restemailonblur() {
     let restemailvalue = document.querySelector('.restemail').value
 
@@ -286,24 +432,21 @@ function restcoreonfocus() {
 function restcoreonblur() {
     restcore.classList.remove('gonfocus')
 }
-let toprest = document.querySelector('.toprest')
-let topset = document.querySelector('.topset')
-let restpasswordbox = document.querySelector('.restpasswordbox')
-let setpasswordbox = document.querySelector('.setpasswordbox')
-let restbotton = document.querySelector('.restbotton')
+
 function restnextbotton() {
     toprest.style.display = 'none'
     topset.style.display = 'block'
     restpasswordbox.style.display = 'none'
     setpasswordbox.style.display = 'block'
 }
-let setemail = document.querySelector('.setemail')
 
-function setnewpassword(){
+function setnewpassword() {
     setemail.classList.add('gonfocus')
 
 
 }
+
+
 //监听input框
 
 let shuzi = document.querySelector('.shuzi')
@@ -325,13 +468,13 @@ setemail.oninput = function () {
 
             clearInterval(setcore);
             setcore = setInterval(() => {
-                if(time>0){
-                    time --;
+                if (time > 0) {
+                    time--;
                     shuzi.innerHTML = time;
 
 
 
-                }else{
+                } else {
                     location.href = 'Login.html';
                 }
 
