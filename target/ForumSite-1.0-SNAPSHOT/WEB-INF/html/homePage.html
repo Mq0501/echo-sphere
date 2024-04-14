@@ -14,7 +14,7 @@
 
 <body>
 <!-- 首页导航栏 -->
-<div class="headOut">
+<div class="headOut" th:fragment="copyName">
     <div class="head">
         <div class="headCen">
             <div class="headLogo">
@@ -107,6 +107,16 @@
                                     <p>添加一张照片</p>
                                 </div>
                                 <input id="chooseImage" type="file" name="file" accept="image/jpeg">
+                            </div>
+                            <div class="postVideo">
+                                <div class="imgputstyle">
+                                    <p><i class="iconfont">&#xe632;</i></p>
+                                    <p>选择要上传的文件</p>
+                                    <p class="limit">当前仅支持上传MP4格式的视频，文件大小不超过1G。<br>
+                                        不得上传未经授权的他人作品，以及色情、反动等违法视频。
+                                    </p>
+                                </div>
+                                <input type="file" accept="video/*" name="file" id="chooseVideo" />
                             </div>
                             <div class="editbtn">
                                 <button class="liftedbtn">取消</button>
