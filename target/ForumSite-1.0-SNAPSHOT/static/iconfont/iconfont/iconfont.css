@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4491272 */
-  src: url('iconfont.woff2?t=1712924469503') format('woff2'),
-       url('iconfont.woff?t=1712924469503') format('woff'),
-       url('iconfont.ttf?t=1712924469503') format('truetype');
+  src: url('iconfont.woff2?t=1713086485008') format('woff2'),
+       url('iconfont.woff?t=1713086485008') format('woff'),
+       url('iconfont.ttf?t=1713086485008') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,46 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-1:before {
+  content: "\e636";
+}
+
+.icon-jinbi:before {
+  content: "\e63a";
+}
+
+.icon-xiaojinjinbi:before {
+  content: "\e63b";
+}
+
+.icon-jinbi1:before {
+  content: "\e6af";
+}
+
+.icon-guanzhudianpu:before {
+  content: "\e635";
+}
+
+.icon-shipin3:before {
+  content: "\e628";
+}
+
+.icon-shipinwenjian:before {
+  content: "\e62a";
+}
+
+.icon-shipin4:before {
+  content: "\e632";
+}
+
+.icon-shipin5:before {
+  content: "\e634";
+}
+
+.icon-dingyuehao:before {
+  content: "\e736";
 }
 
 .icon-tianjiazhaopian:before {

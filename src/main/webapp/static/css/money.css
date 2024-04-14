@@ -17,8 +17,34 @@ body {
 }
 
 .center .pay {
-    width: 662px;
-    height: 550px;
+    width: 592px;
+    height: 480px;
     background-color: white;
     border: #d3d3d5 solid 1px;
+    padding: 35px;
+}
+
+.center .pay img {
+    height: 20px;
+    width: 20px;
+    position: relative;
+    top: 3px;
+}
+
+.center .pay h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.center .pay .balance {
+    margin-bottom: 20px;
+}
+
+.center .pay .payment {
+    margin-bottom: 20px;
+}
+
+.center .pay .payment input {
+    height: 30px;
+    width: 100px;
 }

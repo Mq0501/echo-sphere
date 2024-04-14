@@ -6,6 +6,76 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "198702",
+      "name": "goldBag",
+      "font_class": "1",
+      "unicode": "e636",
+      "unicode_decimal": 58934
+    },
+    {
+      "icon_id": "1712172",
+      "name": "金币",
+      "font_class": "jinbi",
+      "unicode": "e63a",
+      "unicode_decimal": 58938
+    },
+    {
+      "icon_id": "11100174",
+      "name": "小金金币 (1)",
+      "font_class": "xiaojinjinbi",
+      "unicode": "e63b",
+      "unicode_decimal": 58939
+    },
+    {
+      "icon_id": "20052151",
+      "name": "金币",
+      "font_class": "jinbi1",
+      "unicode": "e6af",
+      "unicode_decimal": 59055
+    },
+    {
+      "icon_id": "77019",
+      "name": "关注店铺",
+      "font_class": "guanzhudianpu",
+      "unicode": "e635",
+      "unicode_decimal": 58933
+    },
+    {
+      "icon_id": "1283",
+      "name": "视频",
+      "font_class": "shipin3",
+      "unicode": "e628",
+      "unicode_decimal": 58920
+    },
+    {
+      "icon_id": "2551875",
+      "name": "视频文件",
+      "font_class": "shipinwenjian",
+      "unicode": "e62a",
+      "unicode_decimal": 58922
+    },
+    {
+      "icon_id": "6582307",
+      "name": "视频",
+      "font_class": "shipin4",
+      "unicode": "e632",
+      "unicode_decimal": 58930
+    },
+    {
+      "icon_id": "14943149",
+      "name": "视频",
+      "font_class": "shipin5",
+      "unicode": "e634",
+      "unicode_decimal": 58932
+    },
+    {
+      "icon_id": "1330557",
+      "name": "订阅号",
+      "font_class": "dingyuehao",
+      "unicode": "e736",
+      "unicode_decimal": 59190
+    },
+    {
       "icon_id": "1539201",
       "name": "添加照片",
       "font_class": "tianjiazhaopian",
