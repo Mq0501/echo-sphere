@@ -17,7 +17,7 @@
                 <property name="templateResolver">
                     <bean class="org.thymeleaf.spring5.templateresolver.SpringResourceTemplateResolver">
                         <!--视图前缀-->
-                        <property name="prefix" value="/WEB-INF/html/"/>
+                        <property name="prefix" value="/html/"/>
                         <!--视图后缀-->
                         <property name="suffix" value=".html"/>
                         <property name="templateMode" value="HTML5"/>
@@ -35,7 +35,7 @@
     <mvc:annotation-driven/>
 
     <!--配置试图控制器-->
-    <mvc:view-controller path="/" view-name="notice"></mvc:view-controller>
+    <mvc:view-controller path="/" view-name="Login"></mvc:view-controller>
 
     <!--文件上传解析器-->
     <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver"></bean>
