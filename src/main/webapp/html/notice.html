@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>通知</title>
-    <link rel="stylesheet" href="../../static/css/notice.css" th:href="@{/static/css/notice.css}">
-    <link rel="stylesheet" href="../../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
-    <link rel="stylesheet" href="../../static/css/head.css" th:href="@{/static/css/head.css}">
+    <link rel="stylesheet" href="../static/css/notice.css" th:href="@{/css/notice.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
 </head>
 <body>
 <div class="head" th:include="homePage :: header">
@@ -24,14 +24,14 @@
                 <div class="oneNotice">
                     <div class="noticeFun">
                         <div class="user_Mess">
-                            <img src="../../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="评论者头像">
+                            <img src="../static/img/avatar.jpg" th:src="@{/img/avatar.jpg}" alt="评论者头像">
                             <i class="iconfont">&#xe623;</i>
                             <span class="user_name">hann</span>
                             <span>评论了您的</span>
                             <span class="noticeDetail">类型</span>
                         </div>
                         <div class="own">
-                            <img src="../../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="文章照片" class="ownImg">
+                            <img src="../static/img/推荐1.jpg" th:src="@{/img/推荐1.jpg}" alt="文章照片" class="ownImg">
                             <span class="reply">回复</span>
                         </div>
                     </div>
