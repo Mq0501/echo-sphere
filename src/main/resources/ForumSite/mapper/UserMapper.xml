@@ -11,7 +11,7 @@
 
     <!-- int addUser(User user);-->
     <insert id="addUser">
-        insert into user(nickname,email,password,isIllegal) values (#{nickname},#{email},#{password},'0');
+        insert into user(email,password,isIllegal) values (#{email},#{password},'0');
     </insert>
 
     <!-- int updateUserPasswordByEmail(String email,String password);-->

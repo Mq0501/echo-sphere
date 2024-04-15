@@ -45,4 +45,11 @@ public interface Login {
      * @return 存在 true 不存在 false
      */
     boolean selectUserByEmailAndPassword(String email,String password);
+
+    /**
+     * 测试邮箱是否可用
+     * @param email 邮箱
+     * @return true 可用 false 不可用
+     */
+    boolean emailTest(String email);
 }

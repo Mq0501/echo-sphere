@@ -2,13 +2,32 @@
 <!DOCTYPE mapper
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
-
-<!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
 <mapper namespace="ForumSite.mapper.ForumTextMapper">
-    <!--int putForumText(ForumText forumText);-->
-    <insert id="putForumText">
-        insert into forumText(userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{text},#{textImgPath},#{textVideoPath},
+    <!--int sendForumPhoto(ForumText forumText);-->
+    <insert id="sendForumPhoto">
+        insert into forumText(userId,textTitle,textImgPath,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{textImgPath},
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+    </insert>
+
+    <!--int sendForumVideo(ForumText forumText);-->
+    <insert id="sendForumVideo">
+        insert into forumText(userId,textTitle,textVideoPath,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{textVideoPath},
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+    </insert>
+
+    <!--int sendForumText(ForumText forumText);-->
+    <insert id="sendForumText">
+        insert into forumText(userId,textTitle,text,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{text},
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+    </insert>
+
+    <!--int sendForumTextAndPhoto(ForumText forumText);-->
+    <insert id="sendForumTextAndPhoto">
+        insert into forumText(userId,textTitle,text,textImgPath,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{text},#{textImgPath},
         #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
     </insert>
 </mapper>
