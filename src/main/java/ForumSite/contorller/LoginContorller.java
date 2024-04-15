@@ -75,7 +75,8 @@ public class LoginContorller {
      */
     @RequestMapping("/Login/loginAndRegister")
     @ResponseBody
-    public Map<String,Integer> login(String email,String readUserConfirmCode,HttpSession session,HttpServletResponse response) throws IOException {
+    public Map<String,Integer> login(String email,String readUserConfirmCode,HttpSession session,HttpServletResponse response) {
+        Map<String,Integer> map = new HashMap();
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         //从 session 对象中获取验证码的时间
@@ -85,26 +86,23 @@ public class LoginContorller {
             Calendar time3 = Calendar.getInstance();
             int time4 = time3.get(Calendar.MINUTE);
             int time5 = time3.get(Calendar.SECOND);
-            if(!(time4 > t1 && time5 > t2) && realConfirmCode.equals(readUserConfirmCode)){
-                //验证码输入的验证码正确
+            if(!(time4 > t1 && time5 > t2) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
+                //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户
                 //试图从数据库中获取邮件信息
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
-                    //TODO 该用户已经登陆过 ----》 直接进入首页
-                    Map<String,Integer> map = new HashMap();
+                    // 该用户已经登陆过 ----》 直接进入首页 或  验证码和邮箱都没问题  --- 重置密码;
                     map.put("isNewUser",-1);
                     return map;
                 } else {
-                    // 该用户是 新用户
+                    // 该用户是 新用户 或  在忘记密码中说明该用户的邮箱虽然正确但是并没有注册，因此无法改密码
                     response.setStatus(HttpServletResponse.SC_OK);
-                    Map<String,Integer> map = new HashMap();
                     map.put("isNewUser",1);
                     return map;
                 }
             } else {
                 // 输入的验证码错误
                 response.setStatus(HttpServletResponse.SC_OK);
-                Map<String,Integer> map = new HashMap();
                 map.put("isNewUser",0);
                 return map;
             }
@@ -113,18 +111,19 @@ public class LoginContorller {
     }
 
     /**
-     * 处理 新建用户的请求
+     * 处理 新建用户的请求 注册邮箱和密码
      * @param email 用户的邮箱
-     * @param nickname 用户的昵称
      * @param password 用户的密码
      */
-    @RequestMapping("/Login/setPasswordEmailAndNickname")
-    public void setPasswordEmailAndNickname(String email,String nickname,String password){
-        if(nickname != null && password != null && nickname.length() >= 3 && nickname.length() <= 10
-                && password.length() >= 6 && password.length() <= 10){
+    @RequestMapping("/Login/setPasswordAndEmail")
+    public void setPasswordAndEmail(String email,String password){
+        if(!Objects.equals(password, "") &&
+                password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
+                !Objects.equals(email, "") &&
+                email.matches("^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+\\.([a-zA-Z0-9_-])+$") &&
+                login.emailTest(email)){
             User user = new User();
             user.setEmail(email);
-            user.setNickname(nickname);
             user.setPassword(password);
             int rows = login.addNewUser(user);
             if(rows !=0 ){
@@ -133,74 +132,39 @@ public class LoginContorller {
                 //TODO 添加用户失败
             }
         } else {
-            //TODO 密码或昵称的长度不对
+            //TODO 密码或邮箱不对
         }
-
     }
 
     /**
-     * 处理 忘记密码 获取验证码的请求
+     * 接收用户的 更改 或 设置 昵称和性别的请求
      * @param email 邮箱
-     * @param session 用于储存验证码
+     * @param nickname 昵称
+     * @param sex 性别
      */
-    @RequestMapping("/Login/getForgetPasswordConfirmCqde")
-    public void getForgetPasswordConfirmCqde(String email,HttpSession session){
-       if(login.getUserByEmail(email) != null){  //该用户已经登陆过
-           //返送验证码,获取到真正的验证码
-           String forgetPasswordConfirmCqde = login.sendEmail(email);
-           //向session域中放入验证码
-           //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
-           session.setAttribute("forgetPasswordConfirmCqde",forgetPasswordConfirmCqde);
-           //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
-           Calendar time1 = Calendar.getInstance();
-           int time2 = time1.get(Calendar.MINUTE);
-           session.setAttribute("currentTime2",time2);
-       } else {
-           //TODO 该用户还未登录
-       }
-    }
-
-    /**
-     * 用于 检验忘记密码的验证码 是否正确
-     * @param conformCode 输入的验证码
-     * @param session 获取真正的验证码
-     */
-    @RequestMapping("/Login/isTrueConfirmCode")
-    public void isTrueConfirmCode(String conformCode, HttpSession session){
-        String  forgetPasswordConfirmCqde = (String) session.getAttribute("forgetPasswordConfirmCqde");
-        int  currentTime2 = (int) session.getAttribute("currentTime2");
-        //获取当前时间
-        Calendar time = Calendar.getInstance();
-        int Time = time.get(Calendar.MINUTE);
-        if((Time-currentTime2) <= 1 && forgetPasswordConfirmCqde.equals(conformCode)){
-            //TODO 验证码正确，跳到重置密码的页面
+    @RequestMapping("/Login/setUserNicknameAndSex")
+    public void setUserNicknameAndSex(String email,String nickname,String sex){
+        if(login.setUserMassage(nickname,sex,email) != 0){
+            //TODO 设置用户的昵称和性别成功
         } else {
-            //TODO 验证码错误
+            //TODO 设置失败
         }
     }
 
     /**
      * 处理 修改密码 的请求
      * @param email 邮箱
-     * @param password1 密码
-     * @param password2 确认密码
+     * @param password 密码
      */
     @RequestMapping("/Login/overwritePassword")
-    public void overwritePassword(String email,String password1,String password2){
-        if(null != password1 && null != password2 && password1.length() >= 6 && password1.length() <= 10) {
-            if (password1.equals(password2)) {
-                //两次密码相同,更改密码
-                int rows = login.updatePasswordByEmail(email, password1);
-                if(rows != 0){
-                    //TODO 密码更改成功
-                } else {
-                    //TODO 密码更改失败
-                }
-            } else {
-                //TODO 两次密码不相同
+    public void overwritePassword(String email,String password){
+        if(email != null && password != null){
+            int i = login.updatePasswordByEmail(email, password);
+            if(i > 0){
+                // TODO 修改成功
+            } else {  //i <= 0
+                // TODO 修改失败
             }
-        } else {
-            //TODO 两次秘密都不能为空
         }
     }
 
@@ -210,12 +174,27 @@ public class LoginContorller {
      * @param password 密码
      */
     @RequestMapping("/Login/loginByEmailAndPassword")
-    public void loginByEmailAndPassword(String email,String password){
+    @ResponseBody
+    public Map<String,Integer> loginByEmailAndPassword(String email,String password,HttpServletResponse response){
+        Map<String,Integer> map = new HashMap();
         boolean isExistence = login.selectUserByEmailAndPassword(email, password);
+        User userByEmail = login.getUserByEmail(email);
         if(isExistence){
-            //TODO 账号或密码都正确
+            //账号或密码都正确
+            response.setStatus(HttpServletResponse.SC_OK);
+            map.put("check",1);
+            return map;
         } else {
-            //TODO 账号或密码错误
+            //账号或密码错误
+            if(userByEmail == null){ //账号错误
+                response.setStatus(HttpServletResponse.SC_OK);
+                map.put("check",0);
+                return map;
+            } else {  //密码错误  userByEmail != null
+                response.setStatus(HttpServletResponse.SC_OK);
+                map.put("check",-1);
+                return map;
+            }
         }
     }
 }

@@ -6,10 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Future</title>
-    <link rel="stylesheet" th:href="@{static/css/Login.min.css}"
-          href="../static/css/Login.min.css">
-    <link rel="stylesheet" th:href="@{static/css/Login.min.css}"
-          href="../static/iconfont/iconfont.css">
+    <link rel="stylesheet" th:href="@{/static/css/Login.min.css}">
+    <link rel="stylesheet" th:href="@{/static/iconfont/iconfont.css}">
     <script src="http://code.jquery.com/jquery-latest.js"></script>
 
 </head>
@@ -53,7 +51,7 @@
             <table></table>
             <div class="coreloginbox absolute">
                 <form action="" class="core">
-                    <input name='email' th:text=${eamil} type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
+                    <input name='email' type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
                            onfocus="emailnumberonfocus()">
                     <div class='corerightemail'></div>
 
@@ -74,7 +72,7 @@
             </div>
             <div class="passwordloginbox ">
                 <form action="" class="password">
-                    <input th:text= '${}' type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
+                    <input type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
                            onfocus="passwordnumberonfocus()">
                     <div class='passwordrightemail'></div>
 
@@ -167,7 +165,7 @@
 </div>
 
 
-<script th:src="@{/js/Login.js}" src="../static/js/Login.js"></script>
+<script th:src="@{/static/js/Login.js}"></script>
 </body>
 
 </html>

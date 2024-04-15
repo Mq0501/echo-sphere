@@ -121,7 +121,6 @@ function sendcode() {
             },
             error:function(data){
                 console.log(data)
-                //console.log(data)
             }
         })
     }
@@ -167,16 +166,34 @@ function PasswordLoginUser() {
         passwordrightemail.innerHTML = "请输入正确的邮箱"
      
     }else{
-        
+
+        $.ajax({
+            url:"http://10.102.203.251:8080/ForumSite_war_exploded/Login/loginByEmailAndPassword",
+            type:'get',
+            data:{
+                email:passwordnumberValue,
+                password:passwordcoreValue,
+            },
+            success:function(data){
+                if(data.check == 1){  //账号密码都正确
+                    location.href = 'html/homePage.html';
+                } else if (data.check == 0){  //账号错误
+                    console.log("账号错误")
+                } else if (data.check == -1) {  //密码错误
+                    console.log("密码错误")
+                }
+            },
+            error:function(data){
+                console.log(data)
+            }
+        })
     }
-
-
 }
 
 
 //重置密码
 
-getrestcore.onclick=function sendrestcode() {
+function sendrestcode() {
     clearInterval(restcode);
     getrestcore.innerHTML = coretime + 's后重新发送'
 
@@ -247,14 +264,14 @@ let coreargee = document.querySelector('.coreargee');
                 readUserConfirmCode: coreValue,
             },
             success: function (data) {
-                if (data.isNewUser == 1) {
+                if (data.isNewUser == 1) { //是新用户
                     location.href = 'html/SetNewUserMassage.html';
-                } else if (data.isNewUser == 0) {
+                } else if (data.isNewUser == 0) {  //验证码输入错误
                     emailcore.classList.add('ronblur')
                     emailcore.style.color = '#ff6cae'
                     emailcore.value = '验证码错误'
-                }else if(data.isNewUser == -1){
-                    location.href = 'html/FindPassword.html';
+                }else if(data.isNewUser == -1){  //不是新用户，直接进入首页
+                    location.href = 'html/homePage.html';
                 }
             },
             error: function (data) {
@@ -402,7 +419,7 @@ function passwordcoreonblur() {
 //找回密码页
 
 function corebotton() {
-    location.href = 'findpassword.html';
+    location.href = 'html/FindPassword.html';
 
 }
 

@@ -1,6 +1,7 @@
 package ForumSite.service;
 
 import ForumSite.pojo.User;
+import org.apache.ibatis.annotations.Param;
 
 public interface Login {
     /**
@@ -31,6 +32,15 @@ public interface Login {
     int addNewUser(User user);
 
     /**
+     * 设置指定邮箱的用户信息
+     * @param nickname 昵称
+     * @param sex 性别
+     * @param email 邮箱
+     * @return 影响数据库的行数
+     */
+    int setUserMassage(String nickname,String sex,String email);
+
+    /**
      * 根据用户邮件更改密码
      * @param email 用户邮件
      * @param password 新密码
@@ -45,4 +55,11 @@ public interface Login {
      * @return 存在 true 不存在 false
      */
     boolean selectUserByEmailAndPassword(String email,String password);
+
+    /**
+     * 测试邮箱是否可用
+     * @param email 邮箱
+     * @return true 可用 false 不可用
+     */
+    boolean emailTest(String email);
 }
