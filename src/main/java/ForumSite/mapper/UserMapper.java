@@ -12,11 +12,20 @@ public interface UserMapper {
     User getUserByEmail(@Param("email") String email);
 
     /**
-     * 增加用户
+     * 增加用户 的邮箱和密码
      * @param user 用户的信息
      * @return 影响数据的行数
      */
     int addUser(User user);
+
+    /**
+     * 将新建的用户调添加用户信息
+     * @param nickname 昵称
+     * @param sex 性别
+     * @return 影响数据库的行数
+     */
+    int addUserMassage(@Param("nickname") String nickname,@Param("sex") String sex,@Param("email")String email);
+
 
     /**
      * 根据邮件更改用户密码

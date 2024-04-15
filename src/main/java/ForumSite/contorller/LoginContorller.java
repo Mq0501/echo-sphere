@@ -91,7 +91,7 @@ public class LoginContorller {
                 //试图从数据库中获取邮件信息
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
-                    //TODO 该用户已经登陆过 ----》 直接进入首页 或  验证码和邮箱都没问题  --- 重置密码;
+                    // 该用户已经登陆过 ----》 直接进入首页 或  验证码和邮箱都没问题  --- 重置密码;
                     map.put("isNewUser",-1);
                     return map;
                 } else {
@@ -111,7 +111,7 @@ public class LoginContorller {
     }
 
     /**
-     * 处理 新建用户的请求
+     * 处理 新建用户的请求 注册邮箱和密码
      * @param email 用户的邮箱
      * @param password 用户的密码
      */
@@ -133,6 +133,21 @@ public class LoginContorller {
             }
         } else {
             //TODO 密码或邮箱不对
+        }
+    }
+
+    /**
+     * 接收用户的 更改 或 设置 昵称和性别的请求
+     * @param email 邮箱
+     * @param nickname 昵称
+     * @param sex 性别
+     */
+    @RequestMapping("/Login/setUserNicknameAndSex")
+    public void setUserNicknameAndSex(String email,String nickname,String sex){
+        if(login.setUserMassage(nickname,sex,email) != 0){
+            //TODO 设置用户的昵称和性别成功
+        } else {
+            //TODO 设置失败
         }
     }
 
@@ -165,12 +180,12 @@ public class LoginContorller {
         boolean isExistence = login.selectUserByEmailAndPassword(email, password);
         User userByEmail = login.getUserByEmail(email);
         if(isExistence){
-            //TODO 账号或密码都正确
+            //账号或密码都正确
             response.setStatus(HttpServletResponse.SC_OK);
             map.put("check",1);
             return map;
         } else {
-            //TODO 账号或密码错误
+            //账号或密码错误
             if(userByEmail == null){ //账号错误
                 response.setStatus(HttpServletResponse.SC_OK);
                 map.put("check",0);

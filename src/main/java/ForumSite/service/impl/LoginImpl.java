@@ -92,6 +92,11 @@ public class LoginImpl implements Login {
     }
 
     @Override
+    public int setUserMassage(String nickname, String sex, String email) {
+        return userMapper.addUserMassage(nickname,sex,email);
+    }
+
+    @Override
     public int updatePasswordByEmail(String email, String password) {
         return userMapper.updateUserPasswordByEmail(email,password);
     }

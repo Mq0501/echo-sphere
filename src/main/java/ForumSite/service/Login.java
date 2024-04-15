@@ -1,6 +1,7 @@
 package ForumSite.service;
 
 import ForumSite.pojo.User;
+import org.apache.ibatis.annotations.Param;
 
 public interface Login {
     /**
@@ -29,6 +30,15 @@ public interface Login {
      * @return 影响数据哭的行数
      */
     int addNewUser(User user);
+
+    /**
+     * 设置指定邮箱的用户信息
+     * @param nickname 昵称
+     * @param sex 性别
+     * @param email 邮箱
+     * @return 影响数据库的行数
+     */
+    int setUserMassage(String nickname,String sex,String email);
 
     /**
      * 根据用户邮件更改密码
