@@ -1,0 +1,101 @@
+.navLeft {
+    width: 100px;
+    height: 100vh;
+    transition: all 0.5s;
+    background-color: #2a3f54;
+}
+
+.navLeft ul {
+    width: 100%;
+    height: 100vh;
+    background-color: #2a3f54;
+    overflow: hidden;
+}
+
+.navLeft ul li {
+    list-style: none;
+    height: 70px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.navLeft ul li i {
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: #b1cbd9;
+}
+
+.navLeft ul li span {
+    font-size: 12px;
+    white-space: nowrap;
+    color: #b1cbd9;
+}
+
+.navLeft ul li:hover {
+    color: #fff;
+    background-color: #35495d;
+}
+
+.navLeft ul li:first-child {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.navLeft ul li:first-child img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.navLeft ul li:first-child span {
+    color: #fff;
+    white-space: nowrap;
+    padding-left: 10px;
+    display: none;
+}
+
+.navTop {
+    width: 100%;
+    height: 40px;
+    padding-top: 5px;
+    display: flex;
+    flex-wrap: nowrap;
+    background-color: white;
+}
+
+.navTop .flex {
+    width: 45px;
+    height: 40px;
+    cursor: pointer;
+}
+
+.navTop .flex i {
+    font-size: 32px;
+    padding-top: 10px;
+    margin-left: 10px;
+}
+
+.navTop .logo {
+    width: 100%;
+    height: 100%;
+    margin-right: 95px;
+    display: flex;
+    justify-content: center;
+}
+
+.navTop .logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.navTop .logo .Title {
+    width: 250px;
+    height: 40px;
+    font-size: 24px;
+}

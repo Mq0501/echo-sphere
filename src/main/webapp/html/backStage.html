@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <title>论坛后台管理</title>
+</head>
+<link rel="stylesheet" type="text/css" href="../static/css/backStage.css" th:href="@{/static/css/backStage.css}"/>
+<link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
+<link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:src="@{/static/iconfont/iconfont/iconfont.css}">
+<style>
+    @import url("../static/iconfont/iconfont.css");
+</style>
+<body>
+<div class="navLeft" th:fragment="stageHead">
+    <ul>
+        <li><img src="../static/img/img4.jpg" th:src="@{/static/img/img4.jpg}"><span>欢迎回来！</span></li>
+        <li><i class="iconfont">&#xe6a7;</i><span>后台首页</span></li>
+        <li><i class="iconfont">&#xe63d;</i><span>用户管理</span></li>
+        <li><i class="iconfont">&#xe6a4;</i><span>帖子管理</span></li>
+        <li><i class="iconfont">&#xe69e;</i><span>审核分类</span></li>
+        <li><i class="iconfont">&#xe640;</i><span>举报反馈</span></li>
+        <li><i class="iconfont">&#xe660;</i><span>个人中心</span></li>
+    </ul>
+</div>
+<div class="navRight">
+    <div class="navTop" th:fragment="stageTop">
+        <div class="flex"><i class="iconfont">&#xe664;</i></div>
+        <div class="logo"><img src="../static/img/logo.jpg"/><div class="Title">FUTURE论坛后台管理</div></div>
+
+    </div>
+    <div class="content">
+        <div class="content-page"></div>
+        <div class="content-user"></div>
+        <div class="content-post"></div>
+        <div class="content-audit"></div>
+        <div class="content-inform"></div>
+        <div class="content-center"></div>
+    </div>
+</div>
+<script src="../static/js/backStage.js" th:src="/static/js/backStage.js"></script>
+<script src="../static/js/backStageHead.js" th:src="/static/js/backStageHead.js"></script>
+</body>
+</html>
