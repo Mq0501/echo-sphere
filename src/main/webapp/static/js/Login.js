@@ -1,6 +1,6 @@
 
 
-//变量声明
+//变量声明 UTF-8 测试
 let emailnumber = document.querySelector('.emailnumber')
 const newpassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^]{6,10}$/
 const regEmail = /^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+(\.[a-zA-Z0-9_-])+/
@@ -100,7 +100,7 @@ function sendcode() {
         emailnumber.classList.add('ronblur')
     } else {
         $.ajax({
-            url:"http://10.102.203.251:8080/ForumSite_war_exploded/Login/sendConfirmCode",
+            url:"http://localhost:8080/ForumSite_war_exploded/Login/sendConfirmCode",
             type:'get',
             data:{
                 email:emailnumberValue,
@@ -168,7 +168,7 @@ function PasswordLoginUser() {
     }else{
 
         $.ajax({
-            url:"http://10.102.203.251:8080/ForumSite_war_exploded/Login/loginByEmailAndPassword",
+            url:"http://localhost:8080/ForumSite_war_exploded/Login/loginByEmailAndPassword",
             type:'get',
             data:{
                 email:passwordnumberValue,
@@ -258,7 +258,7 @@ let coreargee = document.querySelector('.coreargee');
     }else{
         $.ajax({
             type: "get",
-            url: "http://10.102.203.251:8080/ForumSite_war_exploded/Login/loginAndRegister",
+            url: "http://localhost:8080/ForumSite_war_exploded/Login/loginAndRegister",
             data: {
                 email: emailnumberValue,
                 readUserConfirmCode: coreValue,
