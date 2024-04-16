@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>私信</title>
-    <link rel="stylesheet" href="../static/css/message.css" th:href="/static/css/message.css">
-    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="/static/iconfont/iconfont/iconfont.css">
-    <link rel="stylesheet" href="../static/css/head.css" th:href="/static/css/head.css">
-    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="/static/css/rightbar.css">
+    <link rel="stylesheet" href="../static/css/message.css" th:href="@{/static/css/message.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
+    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
 </head>
 <body>
 <div class="head" th:replace="~{homePage :: header}">
@@ -20,7 +20,7 @@
                 <div class="messDelete"><i class="iconfont">&#xe613;</i></div>
                 <div class="headShot">
                     <i class="iconfont">&#xe638;</i>
-                    <img src="../static/img/avatar.jpg" th:src="/static/img/avatar.jpg" alt="用户头像">
+                    <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="用户头像">
                 </div>
                 <div class="messCen">
                     <div class="messFrom">
@@ -54,7 +54,7 @@
                     </form>
                     <!-- <span class="space"></span> -->
                     <div>
-                        <img src="../static/img/avatar.jpg" th:src="/static/img/avatar.jpg" alt="">
+                        <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                     </div>
                 </div>
                 <!-- 右边，自己发送的对话 -->
@@ -64,13 +64,13 @@
                         <div class="TalksTime">2024-04-09&nbsp;22:11</div>
                     </div>
                     <div class="myAvatar">
-                        <img src="../static/img/avatar.jpg" th:src="/static/img/avatar.jpg" alt="">
+                        <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                     </div>
                 </div>
                 <!-- 左边，别人发来的对话 -->
                 <div class="hisTalks aTalks">
                     <div class="hisAvatar">
-                        <img src="../static/img/avatar.jpg" th:src="/static/img/avatar.jpg" alt="">
+                        <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                     </div>
                     <div class="histalksPart talksPart">
                         <div class="TalksText">嗨</div>
@@ -85,6 +85,6 @@
     <div class="return" th:replace="~{homePage :: return}"></div>
 </div>
 </body>
-<script type="text/javascript" src="../static/js/head.js" th:src="/static/js/head.js"></script>
-<script type="text/javascript" src="../static/js/rightbar.js" th:src="/static/js/rightbar.js"></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
+<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>
 </html>

@@ -44,7 +44,32 @@ body {
     margin-bottom: 20px;
 }
 
-.center .pay .payment input {
-    height: 30px;
-    width: 100px;
+.center .pay .payment .paymentChoose {
+    display: flex;
+}
+
+.center .pay .payment .paymentChoose div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 40px;
+    width: 160px;
+    margin-right: 30px;
+    font-weight: 800;
+    border: solid 1px black;
+}
+
+.center .pay .payment .paymentChoose div input {
+    margin-right: 30px;
+}
+
+.center .pay .payment .paymentChoose .ali i {
+    font-size: 25px;
+    color: #4594d5;
+    margin-right: 20px;
+}
+
+.center .pay .payment .paymentChoose .wec i {
+    font-size: 28px;
+    color: #62d53f;
 }
