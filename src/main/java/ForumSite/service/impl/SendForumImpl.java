@@ -13,16 +13,13 @@ import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.util.Calendar;
-import java.util.Timer;
-import java.util.TimerTask;
+import java.util.*;
 
 @Service
 public class SendForumImpl implements SendForum {
 
     @Autowired
     private ForumTextMapper forumTextMapper;
-
     private final Timer time = new Timer();
 
     @Override
@@ -44,6 +41,12 @@ public class SendForumImpl implements SendForum {
 
         //将图片的路径添加到图片信息中
         forumText.setTextImgPath(finalPath);
+
+        //判断是否设置定时时间
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+            //设置了定时时间
+            forumText.setIsDraft("1"); //设置文章为草稿
+        }
 
         //实现文件上传
         try {
@@ -79,6 +82,12 @@ public class SendForumImpl implements SendForum {
         //将图片的路径添加到视频信息中
         forumText.setTextVideoPath(finalPath);
 
+        //判断是否设置定时时间
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+            //设置了定时时间
+            forumText.setIsDraft("1"); //设置文章为草稿
+        }
+
         //实现文件上传
         try {
 
@@ -96,11 +105,12 @@ public class SendForumImpl implements SendForum {
 
     @Override
     public boolean putForumText(ForumText forumText) {
-       if(forumTextMapper.sendForumText(forumText) != 0){
-           return true;
-       } else {
-           return false;
-       }
+        //判断是否设置定时时间
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+            //设置了定时时间
+            forumText.setIsDraft("1"); //设置文章为草稿
+        }
+        return forumTextMapper.sendForumText(forumText) != 0;
     }
 
     @Override
@@ -122,6 +132,12 @@ public class SendForumImpl implements SendForum {
 
         //将图片的路径添加到图片信息中
         forumText.setTextImgPath(finalPath);
+
+        //判断是否设置定时时间
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+            //设置了定时时间
+            forumText.setIsDraft("1"); //设置文章为草稿
+        }
 
         //实现文件上传
         try {
@@ -160,15 +176,25 @@ public class SendForumImpl implements SendForum {
     }
 
     @Override
-    public void setTimeTask(ForumText forumText) {
-        long betweenNowTime = getValueOfMinutesBetweenNowTime(forumText.getTime()) * 60 * 1000;
+    public TimerTask setTimeTask(String userTime,Integer forumId) {
+        long betweenNowTime = getValueOfMinutesBetweenNowTime(userTime) * 60 * 1000;
         TimerTask task = new TimerTask() {
             @Override
             public void run() {
-                String newTime = "0";
-                forumTextMapper.updataTime(forumText.getUserId(),newTime);
+                forumTextMapper.updataTimeAndisDraft(forumId,"0","0");
             }
         };
         time.schedule(task,betweenNowTime);
+        return task;
+    }
+
+    @Override
+    public boolean marketForumTimeToZero(Integer forumId) {
+        return forumTextMapper.setForumTimeToZero(forumId) != 0;
+    }
+
+    @Override
+    public boolean setNewTime(Integer forumId, String time) {
+        return forumTextMapper.updataTimeAndisDraft(forumId,time,"1") != 0;
     }
 }

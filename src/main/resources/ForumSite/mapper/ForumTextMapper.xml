@@ -3,36 +3,42 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="ForumSite.mapper.ForumTextMapper">
+
     <!--int sendForumPhoto(ForumText forumText);-->
-    <insert id="sendForumPhoto">
-        insert into forumText(userId,textTitle,textImgPath,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{textImgPath},
+    <insert id="sendForumPhoto" useGeneratedKeys="true" keyProperty="id">
+        insert into forumText(id,userId,textTitle,textImgPath,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textImgPath},
         #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
     </insert>
 
     <!--int sendForumVideo(ForumText forumText);-->
-    <insert id="sendForumVideo">
-        insert into forumText(userId,textTitle,textVideoPath,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{textVideoPath},
+    <insert id="sendForumVideo" useGeneratedKeys="true" keyProperty="id">
+        insert into forumText(id,userId,textTitle,textVideoPath,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textVideoPath},
         #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
     </insert>
 
     <!--int sendForumText(ForumText forumText);-->
-    <insert id="sendForumText">
-        insert into forumText(userId,textTitle,text,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{text},
+    <insert id="sendForumText" useGeneratedKeys="true" keyProperty="id">
+        insert into forumText(id,userId,textTitle,text,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},
         #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
     </insert>
 
     <!--int sendForumTextAndPhoto(ForumText forumText);-->
-    <insert id="sendForumTextAndPhoto">
-        insert into forumText(userId,textTitle,text,textImgPath,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{text},#{textImgPath},
+    <insert id="sendForumTextAndPhoto" useGeneratedKeys="true" keyProperty="id">
+        insert into forumText(id,userId,textTitle,text,textImgPath,kindOfForumText,
+        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},#{textImgPath},
         #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
     </insert>
 
-    <!--int updataTime(@Param("userId") Integer userId,@Param("time") String time);-->
+    <!--int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);-->
     <update id="updataTime">
-        update user set time = #{time} where userId = #{userId};
+        update forumText set time = #{time},isDraft = #{isDraft} where id = #{id};
+    </update>
+
+    <!--int setForumTimeToZero(@Param("id") Integer id);-->
+    <update id="setForumTimeToZero">
+        update forumText set time = '0' where id = #{id};
     </update>
 </mapper>

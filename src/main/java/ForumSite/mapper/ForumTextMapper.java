@@ -34,9 +34,16 @@ public interface ForumTextMapper {
 
     /**
      * 更新时间
-     * @param userId 用户名
+     * @param id 作品编号
      * @param time 时间
      * @return 影响数据库的行数
      */
-    int updataTime(@Param("userId") Integer userId,@Param("time") String time);
+    int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);
+
+    /**
+     * 将将指定id的贴子标记为草稿
+     * @param id 贴子的id
+     * @return 影响数据库的行数
+     */
+    int setForumTimeToZero(@Param("id") Integer id);
 }

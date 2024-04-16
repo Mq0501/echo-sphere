@@ -5,6 +5,7 @@ import ForumSite.pojo.ForumText;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.http.HttpSession;
+import java.util.TimerTask;
 
 public interface SendForum {
 
@@ -49,8 +50,24 @@ public interface SendForum {
     long getValueOfMinutesBetweenNowTime(String time);
 
     /**
-     * 设置定时任务
-     * @param forumText 要定时发送的内容
+     * 设置定时时间
+     * @param userTime 定时的时间
+     * @param forumId 被设置的贴子
+     * @return 定时器的引用对象
      */
-    void setTimeTask(ForumText forumText);
+    TimerTask setTimeTask(String userTime,Integer forumId);
+
+    /**
+     * 将指定的贴子的定时时间设置为 0
+     * @param forumId 指定贴子的 id
+     */
+    boolean marketForumTimeToZero(Integer forumId);
+
+    /**
+     * 设置新的时间
+     * @param forumId 贴子的id
+     * @param time 新的时间
+     * @return 是否设置成功
+     */
+    boolean setNewTime(Integer forumId,String time);
 }
