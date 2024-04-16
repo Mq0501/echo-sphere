@@ -11,12 +11,19 @@ import javax.servlet.ServletContext;
 import javax.servlet.http.HttpSession;
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Calendar;
+import java.util.Timer;
+import java.util.TimerTask;
 
 @Service
 public class SendForumImpl implements SendForum {
 
     @Autowired
     private ForumTextMapper forumTextMapper;
+
+    private final Timer time = new Timer();
 
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
@@ -40,9 +47,11 @@ public class SendForumImpl implements SendForum {
 
         //实现文件上传
         try {
-            photo.transferTo(new File(finalPath));
-            if(forumTextMapper.sendForumPhoto(forumText) == 0)
+            if(forumTextMapper.sendForumPhoto(forumText) == 0){
                 flag = false;  //上传失败
+            } else {
+                photo.transferTo(new File(finalPath));
+            }
         } catch (IOException e) {
             flag = false;  //上传失败
             throw new RuntimeException(e);
@@ -72,9 +81,12 @@ public class SendForumImpl implements SendForum {
 
         //实现文件上传
         try {
-            video.transferTo(new File(finalPath));
-            if(forumTextMapper.sendForumVideo(forumText) == 0)
+
+            if(forumTextMapper.sendForumVideo(forumText) == 0){
                 flag = false;  //上传失败
+            } else {
+                video.transferTo(new File(finalPath));
+            }
         } catch (IOException e) {
             flag = false;  //上传失败
             throw new RuntimeException(e);
@@ -113,13 +125,50 @@ public class SendForumImpl implements SendForum {
 
         //实现文件上传
         try {
-            photo.transferTo(new File(finalPath));
-            if(forumTextMapper.sendForumTextAndPhoto(forumText) == 0)
+
+            if(forumTextMapper.sendForumTextAndPhoto(forumText) == 0){
                 flag = false;  //上传失败
+            } else {
+                photo.transferTo(new File(finalPath));
+            }
         } catch (IOException e) {
             flag = false;  //上传失败
             throw new RuntimeException(e);
         }
         return flag;
+    }
+
+    @Override
+    public long getValueOfMinutesBetweenNowTime(String time) {
+        String[] split = time.split("T"); // 2024-04-16T09:11
+        String[] split1 = split[0].split("-"); //2024-04-16
+        String[] split2 = split[1].split(":");  //09:11
+        Calendar t = Calendar.getInstance();
+        LocalDateTime startTime = LocalDateTime.of(
+                t.get(Calendar.YEAR),
+                t.get(Calendar.MONTH) + 1,
+                t.get(Calendar.DATE),
+                t.get(Calendar.HOUR),
+                t.get(Calendar.MINUTE));
+        LocalDateTime endTime = LocalDateTime.of(
+                Integer.parseInt(split1[0]),
+                Integer.parseInt(split1[1]),
+                Integer.parseInt(split1[2]),
+                Integer.parseInt(split2[0]),
+                Integer.parseInt(split2[1]));
+        return ChronoUnit.MINUTES.between(startTime, endTime);
+    }
+
+    @Override
+    public void setTimeTask(ForumText forumText) {
+        long betweenNowTime = getValueOfMinutesBetweenNowTime(forumText.getTime()) * 60 * 1000;
+        TimerTask task = new TimerTask() {
+            @Override
+            public void run() {
+                String newTime = "0";
+                forumTextMapper.updataTime(forumText.getUserId(),newTime);
+            }
+        };
+        time.schedule(task,betweenNowTime);
     }
 }

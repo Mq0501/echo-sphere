@@ -40,4 +40,17 @@ public interface SendForum {
      * @return false 上传失败  true 上传成功
      */
     boolean putForumTextAndVideo(ForumText forumText,MultipartFile photo, HttpSession session);
+
+    /**
+     * 定时任务器，用于计算输入的时间与当前的时间相差多少分钟并返回
+     * @param time 当前时间的字符 形式：2024-04-16T09:11
+     * @return 返回相差的分钟数
+     */
+    long getValueOfMinutesBetweenNowTime(String time);
+
+    /**
+     * 设置定时任务
+     * @param forumText 要定时发送的内容
+     */
+    void setTimeTask(ForumText forumText);
 }

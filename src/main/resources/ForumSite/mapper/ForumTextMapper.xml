@@ -30,4 +30,9 @@
         isDraft,time,isOnlyMe,isIllegal) values (#{userId},#{textTitle},#{text},#{textImgPath},
         #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
     </insert>
+
+    <!--int updataTime(@Param("userId") Integer userId,@Param("time") String time);-->
+    <update id="updataTime">
+        update user set time = #{time} where userId = #{userId};
+    </update>
 </mapper>
