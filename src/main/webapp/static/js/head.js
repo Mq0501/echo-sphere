@@ -33,6 +33,7 @@ searchVal.onclick= function(){
     let all = document.getElementsByTagName('body')[0]
     all.onclick = function (e) {
         const searchBox = document.getElementsByClassName("searchBox")[0]
+        let elem = e.target
         if (all && !searchBox.contains(elem)) {
             searchResult.style.display = "none"
             searchResult.style.width = "0"
