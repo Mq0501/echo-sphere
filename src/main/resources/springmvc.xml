@@ -28,6 +28,10 @@
         </property>
     </bean>
 
+    <bean class="ForumSite.contorller.swagger.SwaggerConfig" />
+    <mvc:resources mapping="swagger-ui.html" location="classpath:/META-INF/resources/" />
+    <mvc:resources mapping="/webjars/**" location="classpath:/META-INF/resources/webjars/" />
+
     <!--配置默认的servlet处理静态资源-->
     <mvc:default-servlet-handler/>
 

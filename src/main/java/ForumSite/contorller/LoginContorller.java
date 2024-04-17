@@ -35,7 +35,7 @@ public class LoginContorller {
      * @param session session对象
      */
     @ApiOperation(value = "获取验证码")
-    @GetMapping("/Login/sendConfirmCode")
+    @GetMapping ("/Login/sendConfirmCode")
     public void sendConfirmCode(@PathVariable("email") String email, HttpSession session, HttpServletResponse response){
         if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
             String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
@@ -62,7 +62,7 @@ public class LoginContorller {
      * @param session 获取session对象
      */
     @ApiOperation(value = "登录并验证验证码是否正确的请求")
-    @PostMapping("/Login/loginAndRegister")
+    @GetMapping ("/Login/loginAndRegister")
     @ResponseBody
     public Map<String,Integer> login(@PathVariable("email") String email,@PathVariable("readUserConfirmCode") String readUserConfirmCode,HttpSession session,HttpServletResponse response) {
         Map<String,Integer> map = new HashMap();
