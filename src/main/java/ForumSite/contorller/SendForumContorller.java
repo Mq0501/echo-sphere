@@ -1,7 +1,7 @@
 package ForumSite.contorller;
 
 import ForumSite.pojo.ForumText;
-import ForumSite.service.SendForum;
+import ForumSite.service.SendForumService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -10,74 +10,75 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpSession;
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Timer;
 import java.util.TimerTask;
 
 @Controller
 @Api(tags = "发帖AIP")
 public class SendForumContorller {
     @Autowired
-    SendForum sendForum;
+    SendForumService sendForum;
     private final Map<Integer, TimerTask> managerMap = new HashMap();
     @ApiOperation(value = "仅发送照片")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
             @ApiImplicitParam(value = "照片文件",name = "photo"),
     })
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
     // 前端：<form th:action="@{/option/sendForumText}" method="post" enctype="multipart/form-data">
-    public void sendForumPhoto(ForumText forumText, MultipartFile photo,@ApiIgnore("session") HttpSession session) {
+    public String sendForumPhoto(ForumText forumText, MultipartFile photo,@ApiIgnore("session") HttpSession session) {
         sendForum.putForumPhoto(forumText,photo,session);  //上传图片
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){  //不是空字符串
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
+        return "homePage";
     }
 
     @ApiOperation(value = "仅发送视频")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
             @ApiImplicitParam(value = "视频文件",name = "video"),
     })
     @PostMapping("/option/sendForumVideo")
-    public void sendForumVideo(ForumText forumText, MultipartFile video,@ApiIgnore("session") HttpSession session){
+    public String sendForumVideo(ForumText forumText, MultipartFile video,@ApiIgnore("session") HttpSession session){
         sendForum.putForumVideo(forumText,video,session);  //上传视频
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
+        return "homePage";
     }
 
     @ApiOperation(value = "仅发送文本")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
     })
     @PostMapping("/option/sendForumText")
-    public void sendForumText(ForumText forumText){
+    public String sendForumText(ForumText forumText){
         sendForum.putForumText(forumText);  //上传文本
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
+        return "homePage";
     }
 
     @ApiOperation(value = "仅发送照片和文本")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
             @ApiImplicitParam(value = "照片文件",name = "photo"),
     })
     @PostMapping("/option/sendForumTextAndPhoto")
-    public void sendForumTextAndPhoto(ForumText forumText,MultipartFile photo,@ApiIgnore("session") HttpSession session){
+    public String sendForumTextAndPhoto(ForumText forumText,MultipartFile photo,@ApiIgnore("session") HttpSession session){
         sendForum.putForumTextAndVideo(forumText,photo,session);  //上传图片和文本
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
+        return "homePage";
     }
 
     @ApiOperation(value = "取消定时发送")

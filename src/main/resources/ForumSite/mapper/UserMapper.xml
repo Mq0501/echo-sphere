@@ -28,4 +28,9 @@
     <select id="selectUserByEmailAndPassword" resultType="User">
         select * from user where email=#{email} and password=#{password};
     </select>
+
+    <!--List<User> selectAlluser();-->
+    <select id="selectAlluser" resultType="User">
+        select * from user;
+    </select>
 </mapper>

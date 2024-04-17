@@ -7,7 +7,7 @@ import org.springframework.web.multipart.MultipartFile;
 import javax.servlet.http.HttpSession;
 import java.util.TimerTask;
 
-public interface SendForum {
+public interface SendForumService {
 
     /**
      * 上传照片

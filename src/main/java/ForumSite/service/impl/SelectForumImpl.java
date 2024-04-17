@@ -1,0 +1,20 @@
+package ForumSite.service.impl;
+
+import ForumSite.mapper.ForumTextMapper;
+import ForumSite.pojo.ForumText;
+import ForumSite.service.SelectForumService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class SelectForumImpl implements SelectForumService {
+    @Autowired
+    ForumTextMapper forumTextMapper;
+
+    @Override
+    public List<ForumText> selectAllAllowForum() {
+        return forumTextMapper.selectAllAllowForum();
+    }
+}

@@ -1,23 +1,15 @@
 package ForumSite.contorller;
 
 import ForumSite.pojo.User;
-import ForumSite.service.Login;
-import com.google.protobuf.Value;
-import com.mysql.cj.result.Row;
+import ForumSite.service.LoginService;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import java.io.IOException;
-import java.lang.ref.ReferenceQueue;
-import java.rmi.MarshalledObject;
-import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -26,7 +18,7 @@ import java.util.Objects;
 @Api(tags = "用户登录和注册API")
 public class LoginContorller {
     @Autowired
-    private Login login;
+    private LoginService login;
 
     /**
      * 捕获 获取验证码 的请求
@@ -81,6 +73,8 @@ public class LoginContorller {
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
                     // 该用户已经登陆过 ----》 直接进入首页 或  验证码和邮箱都没问题  --- 重置密码;
+                    session.setAttribute("userId",userByEmail.getId());
+                    session.setAttribute("email",userByEmail.getEmail());
                     map.put("isNewUser",-1);
                     return map;
                 } else {
@@ -111,7 +105,7 @@ public class LoginContorller {
             @ApiImplicitParam(value = "密码",name = "password")
     })
     @GetMapping("/Login/setPasswordAndEmail")
-    public void setPasswordAndEmail(String email,String password){
+    public void setPasswordAndEmail(String email,String password,@ApiIgnore("session") HttpSession session){
         if(!Objects.equals(password, "") &&
                 password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
                 !Objects.equals(email, "") &&
@@ -123,6 +117,9 @@ public class LoginContorller {
             int rows = login.addNewUser(user);
             if(rows !=0 ){
                 //TODO 添加用户成功
+                User userMassage = login.getUserByEmail(email);
+                session.setAttribute("userId",userMassage.getId());
+                session.setAttribute("email",email);
             } else {
                 //TODO 添加用户失败
             }

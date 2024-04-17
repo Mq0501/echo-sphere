@@ -8,28 +8,28 @@
     <insert id="sendForumPhoto" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,textImgPath,kindOfForumText,
         isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textImgPath},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0');
     </insert>
 
     <!--int sendForumVideo(ForumText forumText);-->
     <insert id="sendForumVideo" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,textVideoPath,kindOfForumText,
         isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textVideoPath},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0');
     </insert>
 
     <!--int sendForumText(ForumText forumText);-->
     <insert id="sendForumText" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,text,kindOfForumText,
         isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0');
     </insert>
 
     <!--int sendForumTextAndPhoto(ForumText forumText);-->
     <insert id="sendForumTextAndPhoto" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,text,textImgPath,kindOfForumText,
         isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},#{textImgPath},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},#{isIllegal});
+        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0');
     </insert>
 
     <!--int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);-->
@@ -41,4 +41,9 @@
     <update id="setForumTimeToZero">
         update forumText set time = '0' where id = #{id};
     </update>
+
+    <!--List<ForumText> selectAllAllowForum();-->
+    <select id="selectAllAllowForum" resultType="ForumText">
+        select * from forumText;
+    </select>
 </mapper>
