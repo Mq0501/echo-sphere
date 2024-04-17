@@ -3,6 +3,8 @@ package ForumSite.service;
 import ForumSite.pojo.User;
 import org.apache.ibatis.annotations.Param;
 
+import javax.servlet.http.HttpSession;
+
 public interface Login {
     /**
      * 获取随机的6位数字
@@ -62,4 +64,8 @@ public interface Login {
      * @return true 可用 false 不可用
      */
     boolean emailTest(String email);
+
+    void setOneMinuteLimit(HttpSession session);
+
+    boolean checkOneMinuteTime(HttpSession session);
 }

@@ -8,6 +8,8 @@ import org.springframework.stereotype.Service;
 import javax.mail.*;
 import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeMessage;
+import javax.servlet.http.HttpSession;
+import java.util.Calendar;
 import java.util.Properties;
 import java.util.Random;
 
@@ -156,5 +158,25 @@ public class LoginImpl implements Login {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public void setOneMinuteLimit(HttpSession session) {
+        //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
+        Calendar time1 = Calendar.getInstance();
+        int minute = time1.get(Calendar.MINUTE);
+        int second = time1.get(Calendar.SECOND);
+        session.setAttribute("minute",minute);
+        session.setAttribute("second",second);
+    }
+
+    @Override
+    public boolean checkOneMinuteTime(HttpSession session) {
+        int t1 = (int)session.getAttribute("minute");
+        int t2 = (int)session.getAttribute("second");
+        Calendar time3 = Calendar.getInstance();
+        int time4 = time3.get(Calendar.MINUTE);
+        int time5 = time3.get(Calendar.SECOND);
+        return time4 > t1 && time5 > t2;
     }
 }

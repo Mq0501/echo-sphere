@@ -11,8 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
@@ -25,7 +24,7 @@ import java.util.Map;
 import java.util.Objects;
 
 @Controller
-@Api(value = "LoginContorller",description = "用户实现登录注册",tags = "实现用户登录注册的请求")
+@Api(value = "LoginContorller",description = "用户实现登录注册")
 public class LoginContorller {
     @Autowired
     private Login login;
@@ -35,38 +34,21 @@ public class LoginContorller {
      * @param email 邮箱
      * @param session session对象
      */
-    @ApiOperation(value = "获取验证码",tags = "sendConfirmCode")
-    @RequestMapping("/Login/sendConfirmCode")
-    public void sendConfirmCode(String email, HttpSession session, HttpServletResponse response){
+    @ApiOperation(value = "获取验证码")
+    @GetMapping("/Login/sendConfirmCode")
+    public void sendConfirmCode(@PathVariable("email") String email, HttpSession session, HttpServletResponse response){
         if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
             String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
-            //向session域中放入验证码
-            //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+            //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
             session.setAttribute("realConfirmCode",confirmCode);
-            //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
-            Calendar time1 = Calendar.getInstance();
-            int minute = time1.get(Calendar.MINUTE);
-            int second = time1.get(Calendar.SECOND);
-            session.setAttribute("minute",minute);
-            session.setAttribute("second",second);
+            login.setOneMinuteLimit(session);
             response.setStatus(HttpServletResponse.SC_OK);
         } else if(session.getAttribute("minute") != null && !Objects.equals(email, "")){
-            int t1 = (int)session.getAttribute("minute");
-            int t2 = (int)session.getAttribute("second");
-            Calendar time3 = Calendar.getInstance();
-            int time4 = time3.get(Calendar.MINUTE);
-            int time5 = time3.get(Calendar.SECOND);
-            if(time4 > t1 && time5 > t2){  //第一次发送的验证码超时了 要在册发送验证码
+            if(login.checkOneMinuteTime(session)){  //第一次发送的验证码超时了 要在册发送验证码
                 String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
-                //向session域中放入验证码
-                //0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+                //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
                 session.setAttribute("realConfirmCode",confirmCode);
-                //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
-                Calendar time1 = Calendar.getInstance();
-                int minute = time1.get(Calendar.MINUTE);
-                int second = time1.get(Calendar.SECOND);
-                session.setAttribute("minute",minute);
-                session.setAttribute("second",second);
+                login.setOneMinuteLimit(session);
                 response.setStatus(HttpServletResponse.SC_OK);
             } else {  //第一次发送的验证码没有超时了
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
@@ -79,22 +61,17 @@ public class LoginContorller {
      * @param readUserConfirmCode 获取验证码
      * @param session 获取session对象
      */
-    @RequestMapping("/Login/loginAndRegister")
+    @ApiOperation(value = "登录并验证验证码是否正确的请求")
+    @PostMapping("/Login/loginAndRegister")
     @ResponseBody
-    public Map<String,Integer> login(String email,String readUserConfirmCode,HttpSession session,HttpServletResponse response) {
+    public Map<String,Integer> login(@PathVariable("email") String email,@PathVariable("readUserConfirmCode") String readUserConfirmCode,HttpSession session,HttpServletResponse response) {
         Map<String,Integer> map = new HashMap();
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         //从 session 对象中获取验证码的时间
         if(session.getAttribute("minute")!=null){
-            int t1 = (int)session.getAttribute("minute");
-            int t2 = (int)session.getAttribute("second");
-            Calendar time3 = Calendar.getInstance();
-            int time4 = time3.get(Calendar.MINUTE);
-            int time5 = time3.get(Calendar.SECOND);
-            if(!(time4 > t1 && time5 > t2) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
-                //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户
-                //试图从数据库中获取邮件信息
+            if(!(login.checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
+                //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
                     // 该用户已经登陆过 ----》 直接进入首页 或  验证码和邮箱都没问题  --- 重置密码;
@@ -113,6 +90,7 @@ public class LoginContorller {
                 return map;
             }
         }
+        map.put("isNewUser",0);
         return new HashMap();
     }
 
@@ -121,8 +99,9 @@ public class LoginContorller {
      * @param email 用户的邮箱
      * @param password 用户的密码
      */
-    @RequestMapping("/Login/setPasswordAndEmail")
-    public void setPasswordAndEmail(String email,String password){
+    @ApiOperation(value = "设置用户的邮箱和密码")
+    @GetMapping("/Login/setPasswordAndEmail")
+    public void setPasswordAndEmail(@PathVariable("email") String email,@PathVariable("password") String password){
         if(!Objects.equals(password, "") &&
                 password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
                 !Objects.equals(email, "") &&
@@ -148,8 +127,9 @@ public class LoginContorller {
      * @param nickname 昵称
      * @param sex 性别
      */
-    @RequestMapping("/Login/setUserNicknameAndSex")
-    public void setUserNicknameAndSex(String email,String nickname,String sex){
+    @ApiOperation(value = "接收用户的修改和设置昵称和性别")
+    @GetMapping("/Login/setUserNicknameAndSex")
+    public void setUserNicknameAndSex(@PathVariable("email") String email,@PathVariable("nickname") String nickname,@PathVariable("sex")String sex){
         if(login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
         } else {
@@ -162,8 +142,9 @@ public class LoginContorller {
      * @param email 邮箱
      * @param password 密码
      */
-    @RequestMapping("/Login/overwritePassword")
-    public void overwritePassword(String email,String password){
+    @ApiOperation(value = "修改密码")
+    @GetMapping("/Login/overwritePassword")
+    public void overwritePassword(@PathVariable("email") String email,@PathVariable("password") String password){
         if(email != null && password != null){
             int i = login.updatePasswordByEmail(email, password);
             if(i > 0){
@@ -179,9 +160,10 @@ public class LoginContorller {
      * @param email 邮箱
      * @param password 密码
      */
-    @RequestMapping("/Login/loginByEmailAndPassword")
+    @ApiOperation(value = "用户使用邮箱和密码登录")
+    @GetMapping ("/Login/loginByEmailAndPassword")
     @ResponseBody
-    public Map<String,Integer> loginByEmailAndPassword(String email,String password,HttpServletResponse response){
+    public Map<String,Integer> loginByEmailAndPassword(@PathVariable("email") String email,@PathVariable("password") String password,HttpServletResponse response){
         Map<String,Integer> map = new HashMap();
         boolean isExistence = login.selectUserByEmailAndPassword(email, password);
         User userByEmail = login.getUserByEmail(email);
