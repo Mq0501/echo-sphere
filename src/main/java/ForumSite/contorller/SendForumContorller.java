@@ -2,10 +2,18 @@ package ForumSite.contorller;
 
 import ForumSite.pojo.ForumText;
 import ForumSite.service.SendForum;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiImplicitParam;
+import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.annotations.ApiOperation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.multipart.MultipartFile;
+import springfox.documentation.annotations.ApiIgnore;
+
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.HashMap;
@@ -14,29 +22,44 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 @Controller
+@Api(tags = "发帖AIP")
 public class SendForumContorller {
     @Autowired
     SendForum sendForum;
     private final Map<Integer, TimerTask> managerMap = new HashMap();
-    @RequestMapping("/option/sendForumPhoto")
+    @ApiOperation(value = "仅发送照片")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+            @ApiImplicitParam(value = "照片文件",name = "photo"),
+    })
+    @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
     // 前端：<form th:action="@{/option/sendForumText}" method="post" enctype="multipart/form-data">
-    public void sendForumPhoto(ForumText forumText, MultipartFile photo, HttpSession session) throws IOException {
+    public void sendForumPhoto(ForumText forumText, MultipartFile photo,@ApiIgnore("session") HttpSession session) {
         sendForum.putForumPhoto(forumText,photo,session);  //上传图片
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){  //不是空字符串
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
     }
 
-    @RequestMapping("/option/sendForumVideo")
-    public void sendForumVideo(ForumText forumText, MultipartFile video, HttpSession session){
+    @ApiOperation(value = "仅发送视频")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+            @ApiImplicitParam(value = "视频文件",name = "video"),
+    })
+    @PostMapping("/option/sendForumVideo")
+    public void sendForumVideo(ForumText forumText, MultipartFile video,@ApiIgnore("session") HttpSession session){
         sendForum.putForumVideo(forumText,video,session);  //上传视频
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
     }
 
-    @RequestMapping("/option/sendForumText")
+    @ApiOperation(value = "仅发送文本")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+    })
+    @PostMapping("/option/sendForumText")
     public void sendForumText(ForumText forumText){
         sendForum.putForumText(forumText);  //上传文本
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
@@ -44,15 +67,24 @@ public class SendForumContorller {
         }
     }
 
-    @RequestMapping("/option/sendForumTextAndPhoto")
-    public void sendForumTextAndPhoto(ForumText forumText,MultipartFile photo, HttpSession session){
+    @ApiOperation(value = "仅发送照片和文本")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "发帖的所有信息",name = "forumText"),
+            @ApiImplicitParam(value = "照片文件",name = "photo"),
+    })
+    @PostMapping("/option/sendForumTextAndPhoto")
+    public void sendForumTextAndPhoto(ForumText forumText,MultipartFile photo,@ApiIgnore("session") HttpSession session){
         sendForum.putForumTextAndVideo(forumText,photo,session);  //上传图片和文本
         if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
     }
 
-    @RequestMapping("/option/cancelTiming")
+    @ApiOperation(value = "取消定时发送")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "被取消的贴子id",name = "forumId"),
+    })
+    @GetMapping("/option/cancelTiming")
     public void cancelTiming(Integer forumId){
         //由于定时任务在设置了定时时间后，即被标记为草稿，定时执行时，有标记为非草稿
         //因此，在这里只需要将时间更改为
@@ -65,7 +97,12 @@ public class SendForumContorller {
         }
     }
 
-    @RequestMapping("/option/overSetTimingTask")
+    @ApiOperation(value = "重新设置定时发送")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "操作的贴子id",name = "forumId"),
+            @ApiImplicitParam(value = "重新设置的发送时间",name = "time"),
+    })
+    @GetMapping("/option/overSetTimingTask")
     public void overSetTimingTask(Integer forumId,String time){
         managerMap.get(forumId).cancel();  //取消原来的定时任务
         managerMap.remove(forumId);  //从管理中删除

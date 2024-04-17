@@ -1,12 +1,25 @@
 package ForumSite.pojo;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+
+@ApiModel("用户的实体类")
 public class User {
+    @ApiModelProperty(value = "用户id",name = "id")
     private Integer id;
+    @ApiModelProperty(value = "昵称",name = "id")
     private String nickname;
+    @ApiModelProperty(value = "邮箱",name = "id")
     private String email;
+    @ApiModelProperty(value = "密码",name = "id")
     private String password;
+    @ApiModelProperty(value = "性别",name = "id")
     private String gender;
+    @ApiModelProperty(value = "头像地址路径",name = "id")
     private String vatar;
+    @ApiModelProperty(value = "自我介绍",name = "id")
     private String introduce;
+    @ApiModelProperty(value = "是否被举报('0' 没有 '1' 有)",name = "id")
     private String isIllegal;
 
     public User() {

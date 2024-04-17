@@ -1,4 +1,4 @@
-package ForumSite.contorller.swagger;
+package ForumSite.Config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -29,7 +29,7 @@ public class SwaggerConfig {
     public ApiInfo aipInfo(){
         return new ApiInfo(
                 "Funture论坛",
-                "即使再小帆，也能远航！",
+                "即使再的小帆，也能远航！",
                 "1.0",
                 "urn:tos",
                 new Contact("论坛F4", "", ""),
