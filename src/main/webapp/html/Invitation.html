@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation</title>
+    <link rel="stylesheet" th:href="@{static/css/Invitation.css}" href="../static/css/Invitation.css">
+    <link rel="stylesheet" th:href="@{static/css/iconfont.css}" href="../static/iconfont/iconfont.css">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
+
+</head>
+
+<body>
+<div class="BigInvitationBox">
+    <div class="InvitationBox">
+        <div class="HeadPortrait"></div>
+        <div class="InvitationText">
+            <div class="SmallTriangle" onclick="Spread()"></div>
+            <!-- 正文 -->
+            <div class="MainText">
+
+
+                <!-- 用户名字 -->
+                <div class="UserName">时代少年团马嘉祺</div>
+                <!-- 正文 -->
+                <div class="WriteText">
+                    <div class="Textpicture"></div>
+                    <div class="Article"></div>
+                </div>
+                <!-- 展开 -->
+                <div class="Unfold" onclick="Spread()">
+                    <div class="UnfoldText">展开</div>
+                    <div id="UnfoldIconfont" class="iconfont">&#xe8db;</div>
+                </div>
+                <!-- 收起 -->
+                <div class="Fewer none" onclick="PutAway()">
+                    <div class="FewerText">收起</div>
+                    <div id="FewerIconfont" class="iconfont">&#xe8db;</div>
+
+                </div>
+                <!-- 标签,评论.... -->
+                <div class="InvitationFunctionBox">
+                    <div class="InvitationLable">
+                        <div id="LableIconfont" class="iconfont">&#xeb47;</div>
+                        <div class="LableText">时代少年</div>
+                    </div>
+                    <div class="Function">
+                        <div class="ReportInvitation">举报</div>
+                        <div class="RemarkInvitation" onclick="OpenRemark()">评论</div>
+                        <div class="CheckInvitation">查看全文</div>
+                        <div class="CollectInvitation iconfont" onclick="Hoarding()">&#xe644;</div>
+                        <div class="RewardInvitation">打赏</div>
+                        <div id="UpvoteInvitation" class="iconfont" onclick="Like()">&#xec7f;</div>
+
+                    </div>
+
+                </div>
+                <!-- 评论页 -->
+
+
+
+            </div>
+            <div class="RemarkBox none">
+                <table></table>
+                <!-- 我发布评论 -->
+                <div class="Remark">
+                    <div class="EnterCommentsBox">
+                        <input type="text" placeholder="请输入评论" class="inputRemark">
+                        <button class="PostComments">发布</button>
+                    </div>
+                    <!-- 别人的评论 -->
+                    <!-- 第一条 -->
+                    <div class="OtherBig">
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>&nbsp;&nbsp;&nbsp;
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>&nbsp;&nbsp;&nbsp;
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+
+                        <div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader"></div>
+                                <div class="OtherName">我是崔凡桂的小迷妹</div>
+                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>
+                    </div>
+
+                    <!-- 查看更多 -->
+                    <div class="CheckMore" onclick="MoreRemark()">查看更多&nbsp;&nbsp;
+                        <div class="iconfont checkmore">&#xe65a;</div>
+
+                    </div>
+
+                    <!-- 收起 -->
+                    <div class="RemarkPack">
+                        <div class="Pack">收起</div>
+                        <div class="iconfont pack">&#xe8db;</div>
+
+                    </div>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script th:src="@{/js/Invitation.js}" src="../static/js/Invitation.js"></script>
+</body>
+
+</html>

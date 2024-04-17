@@ -151,7 +151,7 @@ function PasswordLoginUser() {
         passwordnumber.classList.remove('gonfocus')
         passwordnumber .classList.add('ronblur')
         passwordrightemail.innerHTML = "请输入邮箱"
-       
+
 
     } else if(!regEmail.test(passwordnumberValue) && !passwordcoreValue){
         passwordnumber.classList.remove('gonfocus')
@@ -164,7 +164,7 @@ function PasswordLoginUser() {
         passwordnumber.classList.remove('gonfocus')
         passwordnumber .classList.add('ronblur')
         passwordrightemail.innerHTML = "请输入正确的邮箱"
-     
+
     }else{
 
         $.ajax({
@@ -222,7 +222,7 @@ function sendrestcode() {
 
 
 function Corelogin() {
-let coreargee = document.querySelector('.coreargee');
+    let coreargee = document.querySelector('.coreargee');
 
     let emailnumberValue = document.querySelector('.emailnumber').value;
     let coreValue = document.querySelector('.emailcore').value;
@@ -413,7 +413,7 @@ function passwordcoreonblur() {
     if (passwordcoreValue == null || passwordcoreValue == '') {
         passwordcore.classList.add('ronblur')
         passwordcorerightemail.innerHTML = '请输入密码'
-    } 
+    }
 }
 
 //找回密码页
