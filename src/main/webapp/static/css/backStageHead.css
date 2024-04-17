@@ -99,3 +99,35 @@
     height: 40px;
     font-size: 24px;
 }
+
+.navTop .jump {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.navTop .jump i {
+    font-size: 30px;
+    color: gray;
+}
+
+.navTop .jump i:hover {
+    color: black;
+}
+
+.navTop .logOut {
+    width: 40px;
+    height: 40px;
+    margin-right: 30px;
+    cursor: pointer;
+}
+
+.navTop .logOut i {
+    font-size: 30px;
+    color: gray;
+}
+
+.navTop .logOut i:hover {
+    color: black;
+}
