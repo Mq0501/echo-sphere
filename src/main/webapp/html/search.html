@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>搜索结果</title>
+    <link rel="stylesheet" href="../static/css/search.css" th:href="@{/static/css/search.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
+    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+</head>
+<body>
+<div class="head" th:replace="~{homePage :: header}">
+</div>
+<!-- 通知 -->
+<div class="center">
+    <div class="searchOutcome"></div>
+    <div class="sidebar" th:replace="~{homePage :: sidebar}">
+    </div>
+    <div class="return" th:include="~{homePage :: return}"></div>
+</div>
+</body>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
+<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>
+<script type="text/javascript" src="../static/js/search.js" th:src="@{/static/js/search.js}"></script>
+</html>

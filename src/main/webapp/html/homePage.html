@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="../static/css/homePage.css" th:href="@{/static/css/homePage.css}">
     <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
-    <link rel="stylesheet" href="../static/css/head.css" th:href="/static/css/head.css">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
 </head>
 <style>
     @import url("../static/iconfont/iconfont.css");
@@ -26,19 +26,53 @@
                 </a>
 
             </div>
-            <div class="firPage"><span>首页</span></div>
-            <div class="fount"><span>发现</span></div>
-            <div class="headSearch">
-                <i class="iconfont">&#xe8b9;</i>
-                <input type="text" placeholder="搜索用户、标签">
+            <div class="firPage headNav"><span>首页</span></div>
+            <div class="fount headNav"><span>发现</span></div>
+            <div class="searchBox">
+                <form action="" class="headSearch headNav">
+                    <i class="iconfont">&#xe8b9;</i>
+                    <input type="text" id="searchVal" placeholder="搜索用户、标签">
+                    <input type="text" style="display: none;">
+                    <!-- <button type="submit" style="display: none;"></button> -->
+                </form>
+                <div class="searchResult">
+                    <span class="aaa"></span>
+                    <div class="relatedTags resultNav">
+                        <p class="resultH1"><i class="iconfont">&#xe64d;</i><span class="searchName">123</span>相关的标签</p>
+                        <div class="tagsNav">
+                            <span class="aTags">#123</span>
+                        </div>
+                        <p class="lookMore">查看更多&nbsp;&nbsp;></p>
+                    </div>
+                    <div class="relatedPeople resultNav">
+                        <p class="resultH1"><i class="iconfont">&#xe64c;</i><span class="searchName">123</span>相关的人</p>
+                        <div class="peopleNav">
+                            <div class="aPeople">
+                                <img src="../static/img/avatar.jpg" alt="">
+                                <div class="peopleInform">
+                                    <p class="peopleName">用户名</p>
+                                    <p class="peopleId">ID：123456</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="lookMore">查看更多&nbsp;&nbsp;></p>
+                    </div>
+                    <div class="relatedArt resultNav">
+                        <p class="resultH1"><i class="iconfont">&#xe61e;</i><span class="searchName">123</span>相关的文章</p>
+                        <div class="artNav">
+                            暂无相关文章
+                        </div>
+                        <p class="lookMore">查看更多&nbsp;&nbsp;></p>
+                    </div>
+                </div>
             </div>
-            <div class="notice">
+            <div class="notice headNav">
                 <span><i class="iconfont">&#xe759;</i></span>
             </div>
-            <div class="privateMess"><i class="iconfont">&#xe602;</i></div>
-            <div class="headSet"><i class="iconfont">&#xe72d;</i></div>
+            <div class="privateMess headNav"><i class="iconfont">&#xe602;</i></div>
+            <div class="headSet headNav"><i class="iconfont">&#xe72d;</i></div>
             <!-- 更多功能点击显示 -->
-            <div class="headMove" id="headMove">
+            <div class="headMove headNav" id="headMove">
                 <i class="iconfont">&#xe66f;</i>
                 <div class="moveAdd">
                     <span></span>
@@ -176,11 +210,6 @@
                             <span>文章</span>
                         </a>
                     </div>
-                    <div class="collect inside">
-                        <a href="#"><i class="iconfont">&#xe658;</i>
-                            <span>合集</span>
-                        </a>
-                    </div>
                     <div class="urgent inside">
                         <a href="#"><i class="iconfont">&#xe699;</i>
                             <span>收藏</span>
@@ -191,12 +220,6 @@
                             <i class="iconfont">&#xe655;</i>
                             <span>钱包：充值</span>
                             <i class="iconfont hot">&#xe8f4;</i>
-                        </a>
-                    </div>
-                    <div class="timing inside">
-                        <a href="#">
-                            <i class="iconfont">&#xe614;</i>
-                            <span>自动发布</span>
                         </a>
                     </div>
                     <div class="draft inside">

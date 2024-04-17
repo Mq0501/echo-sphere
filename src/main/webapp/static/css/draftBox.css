@@ -1,0 +1,67 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ededef;
+}
+
+.center {
+    width: 900px;
+    height: 100%;
+    margin: 0 auto;
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+}
+
+.draft .draftHead {
+    display: flex;
+    height: 32px;
+    width: 651px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: white;
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.draft .draftHead .headleft {
+    text-align: center;
+    width: 325px;
+    margin-top: 5px;
+    border-right: solid 1px #999;
+    color: yellowgreen;
+}
+
+.draft .draftHead .headright {
+    text-align: center;
+    width: 325px;
+    margin-top: 5px;
+}
+
+.draft .draftPost {
+    width: 571px;
+    height: 100px;
+    background-color: white;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #999;
+}
+
+.draft .auditCenter {
+    width: 591px;
+    height: 100px;
+    background-color: white;
+    padding: 30px 40px;
+    display: flex;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #999;
+}

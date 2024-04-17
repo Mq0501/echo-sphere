@@ -125,15 +125,130 @@
     background-color: #293443;
 }
 
-.head .headCen div {
+.head .headCen .headNav {
     margin-left: 40px;
     cursor: pointer;
 }
 
-.head .headCen div:hover {
+.head .headCen .headNav:hover {
     color: #c7c6c6;
 }
 
 .head .headCen i {
     font-size: 20px;
+}
+
+.searchBox {
+    position: relative;
+}
+
+.searchResult {
+    position: absolute;
+    top: 60px;
+    left: -220px;
+    display: flex;
+    width: 900px;
+    height: 400px;
+    padding: 30px 0;
+    background-color: white;
+    color: black;
+    transition: all ease 0.5s;
+    overflow: hidden;
+    width: 0;
+    display: none;
+}
+
+.searchResult .resultH1 {
+    color: #999;
+    font-size: 14px;
+}
+
+.searchResult .resultH1 i {
+    margin-right: 5px;
+    color: black;
+}
+
+.searchResult .resultH1 span {
+    margin-right: 5px;
+    color: black;
+}
+
+.searchResult .lookMore {
+    position: absolute;
+    bottom: 50px;
+    color: #999;
+    font-size: 14px;
+}
+
+.searchResult .relatedTags {
+    width: 270px;
+    background-color: white;
+    border-right: solid 1px #e4e2e2;
+}
+
+.searchResult .relatedTags .tagsNav {
+    margin-top: 20px;
+}
+
+.searchResult .relatedTags .tagsNav .aTags {
+    display: block;
+    width: 50px;
+    height: 25px;
+    padding-top: 3px;
+    padding-left: 10px;
+    border-radius: 15px;
+    background-color: #f2f2f2;
+}
+
+.searchResult .resultNav {
+    display: flex;
+    flex-direction: column;
+    margin-left: 25px;
+}
+
+.searchResult .relatedPeople {
+    width: 270px;
+    background-color: white;
+    border-right: solid 1px #e4e2e2;
+}
+
+.searchResult .relatedPeople .peopleNav {
+    margin-top: 20px;
+}
+
+.searchResult .relatedPeople .peopleNav .aPeople {
+    display: flex;
+}
+
+.searchResult .relatedPeople .peopleNav .aPeople img {
+    height: 40px;
+    width: 40px;
+    border-radius: 20px;
+    margin-right: 15px;
+}
+
+.searchResult .relatedPeople .peopleNav .aPeople .peopleId {
+    color: #adacac;
+    font-size: 13px;
+}
+
+.searchResult .relatedArt {
+    width: 350px;
+    background-color: white;
+}
+
+.searchResult .relatedArt .artNav {
+    margin-top: 20px;
+}
+
+.searchResult .aaa {
+    display: block;
+    position: absolute;
+    top: -5px;
+    left: 360px;
+    transform: rotate(45deg);
+    height: 20px;
+    width: 20px;
+    background-color: white;
+    z-index: 1;
 }
