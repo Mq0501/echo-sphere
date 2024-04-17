@@ -1,8 +1,8 @@
 package ForumSite.mapper;
 
 import ForumSite.pojo.User;
+import io.swagger.annotations.ApiModel;
 import org.apache.ibatis.annotations.Param;
-
 public interface UserMapper {
     /**
      * 通过邮箱搜索用户的信息

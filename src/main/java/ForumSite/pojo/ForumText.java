@@ -1,22 +1,40 @@
 package ForumSite.pojo;
 
-import java.util.Objects;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
+import java.util.Objects;
+@ApiModel(value = "贴子类实体")
 public class ForumText {
+    @ApiModelProperty(value = "贴子id",name = "id")
     private Integer id;
+    @ApiModelProperty(value = "发贴用户id",name = "userId")
     private Integer userId;
+    @ApiModelProperty(value = "标题",name = "textTitle")
     private String textTitle;
+    @ApiModelProperty(value = "文本内容",name = "test")
     private String test;
+    @ApiModelProperty(value = "照片路径",name = "textImgPath")
     private String textImgPath;
+    @ApiModelProperty(value = "视频路径",name = "textVideoPath")
     private String textVideoPath;
+    @ApiModelProperty(value = "帖子的标签",name = "kindOfForumText")
     private String kindOfForumText;
+    @ApiModelProperty(value = "是否为草稿('0' 没有 '1' 有)",name = "isDraft")
     private String isDraft;
+    @ApiModelProperty(value = "定时时间",name = "time")
     private String time;
+    @ApiModelProperty(value = "是否仅自己可见('0' 没有 '1' 有)",name = "isOnlyMe")
     private String isOnlyMe;
+    @ApiModelProperty(value = "点赞数",name = "likeCount")
     private int likeCount;
+    @ApiModelProperty(value = "浏览量",name = "viewCount")
     private int viewCount;
+    @ApiModelProperty(value = "收藏量",name = "collectionCount")
     private int collectionCount;
+    @ApiModelProperty(value = "评论量",name = "commentCount")
     private int commentCount;
+    @ApiModelProperty(value = "是否没举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;
 
     public ForumText() {

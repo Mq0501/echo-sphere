@@ -10,6 +10,7 @@ import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
@@ -37,7 +38,7 @@ public class LoginContorller {
             @ApiImplicitParam(value = "邮箱",name = "email")
     })
     @GetMapping ("/Login/sendConfirmCode")
-    public void sendConfirmCode(String email, HttpSession session, HttpServletResponse response){
+    public void sendConfirmCode(String email,@ApiIgnore("session") HttpSession session, @ApiIgnore("response")HttpServletResponse response){
         if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
             String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
             //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
@@ -69,7 +70,7 @@ public class LoginContorller {
     })
     @GetMapping ("/Login/loginAndRegister")
     @ResponseBody
-    public Map<String,Integer> login(String email,String readUserConfirmCode,HttpSession session,HttpServletResponse response) {
+    public Map<String,Integer> login(String email,String readUserConfirmCode,@ApiIgnore("session")HttpSession session,@ApiIgnore("response")HttpServletResponse response) {
         Map<String,Integer> map = new HashMap();
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
@@ -185,7 +186,7 @@ public class LoginContorller {
             @ApiImplicitParam(value = "密码",name = "password")
     })
     @ResponseBody
-    public Map<String,Integer> loginByEmailAndPassword(String email,String password,HttpServletResponse response){
+    public Map<String,Integer> loginByEmailAndPassword(String email,String password,@ApiIgnore("response")HttpServletResponse response){
         Map<String,Integer> map = new HashMap();
         boolean isExistence = login.selectUserByEmailAndPassword(email, password);
         User userByEmail = login.getUserByEmail(email);
