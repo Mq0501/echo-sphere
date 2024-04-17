@@ -1,23 +1,16 @@
 package ForumSite.contorller;
 
 import ForumSite.pojo.User;
-import ForumSite.service.Login;
-import com.google.protobuf.Value;
-import com.mysql.cj.result.Row;
+import ForumSite.service.LoginService;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import java.io.IOException;
-import java.lang.ref.ReferenceQueue;
-import java.rmi.MarshalledObject;
-import java.util.Calendar;
+import java.nio.channels.ReadPendingException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -26,7 +19,7 @@ import java.util.Objects;
 @Api(tags = "用户登录和注册API")
 public class LoginContorller {
     @Autowired
-    private Login login;
+    private LoginService login;
 
     /**
      * 捕获 获取验证码 的请求
@@ -44,18 +37,17 @@ public class LoginContorller {
             //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
             session.setAttribute("realConfirmCode",confirmCode);
             login.setOneMinuteLimit(session);
-            response.setStatus(HttpServletResponse.SC_OK);
         } else if(session.getAttribute("minute") != null && !Objects.equals(email, "")){
             if(login.checkOneMinuteTime(session)){  //第一次发送的验证码超时了 要在册发送验证码
                 String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
                 //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
                 session.setAttribute("realConfirmCode",confirmCode);
                 login.setOneMinuteLimit(session);
-                response.setStatus(HttpServletResponse.SC_OK);
             } else {  //第一次发送的验证码没有超时了
-                response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+
             }
         }
+        response.setStatus(200);
     }
 
     /**
@@ -81,22 +73,23 @@ public class LoginContorller {
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
                     // 该用户已经登陆过 ----》 直接进入首页 或  验证码和邮箱都没问题  --- 重置密码;
+                    session.setAttribute("userId",userByEmail.getId());
+                    session.setAttribute("email",userByEmail.getEmail());
                     map.put("isNewUser",-1);
                     return map;
                 } else {
                     // 该用户是 新用户 或  在忘记密码中说明该用户的邮箱虽然正确但是并没有注册，因此无法改密码
-                    response.setStatus(HttpServletResponse.SC_OK);
                     map.put("isNewUser",1);
                     return map;
                 }
             } else {
                 // 输入的验证码错误
-                response.setStatus(HttpServletResponse.SC_OK);
                 map.put("isNewUser",0);
                 return map;
             }
         }
         map.put("isNewUser",0);
+        response.setStatus(200);
         return new HashMap();
     }
 
@@ -108,10 +101,10 @@ public class LoginContorller {
     @ApiOperation(value = "设置用户的邮箱和密码")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "邮箱",name = "email"),
-            @ApiImplicitParam(value = "密码",name = "password")
+            @ApiImplicitParam(value = "密码(必须包含数字，字母6-10位)",name = "password")
     })
     @GetMapping("/Login/setPasswordAndEmail")
-    public void setPasswordAndEmail(String email,String password){
+    public void setPasswordAndEmail(String email,String password,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
         if(!Objects.equals(password, "") &&
                 password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
                 !Objects.equals(email, "") &&
@@ -123,12 +116,16 @@ public class LoginContorller {
             int rows = login.addNewUser(user);
             if(rows !=0 ){
                 //TODO 添加用户成功
+                User userMassage = login.getUserByEmail(email);
+                session.setAttribute("userId",userMassage.getId());
+                session.setAttribute("email",email);
             } else {
                 //TODO 添加用户失败
             }
         } else {
             //TODO 密码或邮箱不对
         }
+        response.setStatus(200);
     }
 
     /**
@@ -144,12 +141,15 @@ public class LoginContorller {
             @ApiImplicitParam(value = "性别",name = "sex")
     })
     @GetMapping("/Login/setUserNicknameAndSex")
-    public void setUserNicknameAndSex(String email,String nickname,String sex){
+    public void setUserNicknameAndSex(String email,String nickname,String sex,@ApiIgnore("response")HttpServletResponse response){
         if(login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
+
         } else {
             //TODO 设置失败
+
         }
+        response.setStatus(200);
     }
 
     /**
@@ -163,15 +163,18 @@ public class LoginContorller {
             @ApiImplicitParam(value = "密码",name = "password")
     })
     @GetMapping("/Login/overwritePassword")
-    public void overwritePassword(String email,String password){
+    public void overwritePassword(String email,String password,@ApiIgnore("response")HttpServletResponse response){
         if(email != null && password != null){
             int i = login.updatePasswordByEmail(email, password);
             if(i > 0){
                 // TODO 修改成功
+
             } else {  //i <= 0
                 // TODO 修改失败
+
             }
         }
+        response.setStatus(200);
     }
 
     /**
@@ -186,26 +189,33 @@ public class LoginContorller {
             @ApiImplicitParam(value = "密码",name = "password")
     })
     @ResponseBody
-    public Map<String,Integer> loginByEmailAndPassword(String email,String password,@ApiIgnore("response")HttpServletResponse response){
+    public Map<String,Integer> loginByEmailAndPassword(String email,String password,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
         Map<String,Integer> map = new HashMap();
-        boolean isExistence = login.selectUserByEmailAndPassword(email, password);
-        User userByEmail = login.getUserByEmail(email);
-        if(isExistence){
-            //账号或密码都正确
-            response.setStatus(HttpServletResponse.SC_OK);
-            map.put("check",1);
-            return map;
-        } else {
-            //账号或密码错误
-            if(userByEmail == null){ //账号错误
+        if(email != null && password != null && !email.isEmpty() && !password.isEmpty()) {
+            boolean isExistence = login.selectUserByEmailAndPassword(email, password);
+            User userMassage = login.getUserByEmail(email);
+            if (isExistence) {
+                //账号或密码都正确
                 response.setStatus(HttpServletResponse.SC_OK);
-                map.put("check",0);
+                session.setAttribute("userId", userMassage.getId());
+                session.setAttribute("email", email);
+                map.put("check", 1);
                 return map;
-            } else {  //密码错误  userByEmail != null
-                response.setStatus(HttpServletResponse.SC_OK);
-                map.put("check",-1);
-                return map;
+            } else {
+                //账号或密码错误
+                if (userMassage == null) { //账号错误
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    map.put("check", 0);
+                    return map;
+                } else {  //密码错误  userByEmail != null
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    map.put("check", -1);
+                    return map;
+                }
             }
         }
+        response.setStatus(HttpServletResponse.SC_OK);
+        map.put("check", 0);
+        return map;
     }
 }

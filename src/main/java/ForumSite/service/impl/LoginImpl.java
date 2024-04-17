@@ -2,7 +2,7 @@ package ForumSite.service.impl;
 
 import ForumSite.mapper.UserMapper;
 import ForumSite.pojo.User;
-import ForumSite.service.Login;
+import ForumSite.service.LoginService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import javax.mail.*;
@@ -14,7 +14,7 @@ import java.util.Properties;
 import java.util.Random;
 
 @Service
-public class LoginImpl implements Login {
+public class LoginImpl implements LoginService {
 
     @Autowired
     private UserMapper userMapper;

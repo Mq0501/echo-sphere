@@ -1,11 +1,10 @@
 package ForumSite.service;
 
 import ForumSite.pojo.User;
-import org.apache.ibatis.annotations.Param;
 
 import javax.servlet.http.HttpSession;
 
-public interface Login {
+public interface LoginService {
     /**
      * 获取随机的6位数字
      * @return 返回获取的随机数

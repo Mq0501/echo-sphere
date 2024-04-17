@@ -3,6 +3,9 @@ package ForumSite.mapper;
 import ForumSite.pojo.User;
 import io.swagger.annotations.ApiModel;
 import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
 public interface UserMapper {
     /**
      * 通过邮箱搜索用户的信息
@@ -42,4 +45,10 @@ public interface UserMapper {
      * @return 返回用户的信息
      */
     User selectUserByEmailAndPassword(@Param("email") String email,@Param("password") String password);
+
+    /**
+     * 查询所有的用户信息
+     * @return 用户所有信息的集合
+     */
+    List<User> selectAlluser();
 }
