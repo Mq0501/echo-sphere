@@ -22,4 +22,14 @@ public class SelectForumImpl implements SelectForumService {
     public List<ForumText> selectOwnForum(Integer userId) {
         return forumTextMapper.selectOwnForum(userId);
     }
+
+    @Override
+    public List<ForumText> selectDraftForum(Integer userId) {
+        return forumTextMapper.selectOwnDraftForum(userId);
+    }
+
+    @Override
+    public List<ForumText> selectDraftWilhTimeLimitForum(Integer userId) {
+        return forumTextMapper.selectOwnDraftWithTimeLimitForum(userId);
+    }
 }

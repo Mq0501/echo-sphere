@@ -51,4 +51,14 @@
     <select id="selectOwnForum" resultType="ForumText">
         select * from forumText where isDraft = '0' and time = '0' and isIllegal = '0' and userId = #{userId}
     </select>
+
+    <!--List<ForumText> selectOwnDraftForum(@Param("userId") Integer userId);-->
+    <select id="selectOwnDraftForum" resultType="ForumText">
+        select * from forumText where isDraft = '1' and time = '0' and isIllegal = '0' and userId = #{userId}
+    </select>
+
+    <!--List<ForumText> selectOwnDraftWithTimeLimitForum(@Param("userId") Integer userId);-->
+    <select id="selectOwnDraftWithTimeLimitForum" resultType="ForumText">
+        select * from forumText where isDraft = '1' and time != '0' and isIllegal = '0' and userId = #{userId}
+    </select>
 </mapper>

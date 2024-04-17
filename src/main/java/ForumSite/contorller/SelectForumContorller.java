@@ -2,7 +2,6 @@ package ForumSite.contorller;
 
 import ForumSite.pojo.ForumText;
 import ForumSite.service.SelectForumService;
-import com.sun.deploy.net.HttpResponse;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -12,13 +11,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import springfox.documentation.annotations.ApiIgnore;
-
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
 @Api(tags = "获取贴子数据的API")
 @Controller
-public class SelectForumContorller {
+public class  SelectForumContorller {
     @Autowired
     SelectForumService selectForumService;
     @ApiOperation("获取所有的合法的贴子并返回 list<ForumText>集合")
@@ -31,10 +29,25 @@ public class SelectForumContorller {
 
     @ApiOperation("获取自己已经发布的贴子")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId")})
-    @GetMapping("/select/http://localhost:8080/")
+    @GetMapping("/select/selectOwnForum")
     public void selectOwnForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
-        List<ForumText> list = selectForumService.selectOwnForum(userId);
-        model.addAttribute("OwnForumList",list);
+        if(userId != null){
+            List<ForumText> list = selectForumService.selectOwnForum(userId);
+            model.addAttribute("OwnForumList",list);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("获取自己的草稿和定时贴子")
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId")})
+    @GetMapping("/select/selectOwnDraftForum")
+    public void selectOwnDraftForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        if(userId != null) {
+            List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
+            List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
+            model.addAttribute("draftForum",draftForum);
+            model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
+        }
         response.setStatus(200);
     }
 }

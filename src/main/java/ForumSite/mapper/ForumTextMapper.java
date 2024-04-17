@@ -61,4 +61,18 @@ public interface ForumTextMapper {
      * @return 包含指定用户所有已经发布贴子的信息
      */
     List<ForumText> selectOwnForum(@Param("userId") Integer userId);
+
+    /**
+     * 通过用户的id获得该用户的所有草稿
+     * @param userId 用户的id
+     * @return 包含指定用户的所有已经被标记为草稿的贴子
+     */
+    List<ForumText> selectOwnDraftForum(@Param("userId") Integer userId);
+
+    /**
+     * 通过用户的id获得该用户的所有草稿
+     * @param userId
+     * @return
+     */
+    List<ForumText> selectOwnDraftWithTimeLimitForum(@Param("userId") Integer userId);
 }
