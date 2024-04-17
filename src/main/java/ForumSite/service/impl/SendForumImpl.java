@@ -25,7 +25,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(photo != null){//获取照片的名字
+        if(photo != null && photo.getSize() <= 1048576 * 5){//获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
@@ -71,7 +71,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumVideo(ForumText forumText, MultipartFile video, HttpSession session) {
         boolean flag = true;
-        if(video != null){
+        if(video != null && video.getSize() <= 1048576 * 1024){
             //获取视频的名字
             String videoName = video.getOriginalFilename();
             //获取后缀

@@ -54,4 +54,11 @@ public interface ForumTextMapper {
      * @return 贴子信息的集合
      */
     List<ForumText> selectAllAllowForum();
+
+    /**
+     * 查询指定用户id的贴子
+     * @param userId 用户的id
+     * @return 包含指定用户所有已经发布贴子的信息
+     */
+    List<ForumText> selectOwnForum(@Param("userId") Integer userId);
 }

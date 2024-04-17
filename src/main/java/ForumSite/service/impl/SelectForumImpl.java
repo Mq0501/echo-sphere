@@ -17,4 +17,9 @@ public class SelectForumImpl implements SelectForumService {
     public List<ForumText> selectAllAllowForum() {
         return forumTextMapper.selectAllAllowForum();
     }
+
+    @Override
+    public List<ForumText> selectOwnForum(Integer userId) {
+        return forumTextMapper.selectOwnForum(userId);
+    }
 }
