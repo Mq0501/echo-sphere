@@ -4,9 +4,7 @@ import ForumSite.pojo.User;
 import ForumSite.service.Login;
 import com.google.protobuf.Value;
 import com.mysql.cj.result.Row;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiResponse;
+import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
@@ -24,7 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 
 @Controller
-@Api(value = "LoginContorller",description = "用户实现登录注册")
+@Api(tags = "用户登录和注册API")
 public class LoginContorller {
     @Autowired
     private Login login;
@@ -34,9 +32,12 @@ public class LoginContorller {
      * @param email 邮箱
      * @param session session对象
      */
-    @ApiOperation(value = "获取验证码")
+    @ApiOperation("获取验证码")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email")
+    })
     @GetMapping ("/Login/sendConfirmCode")
-    public void sendConfirmCode(@PathVariable("email") String email, HttpSession session, HttpServletResponse response){
+    public void sendConfirmCode(String email, HttpSession session, HttpServletResponse response){
         if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
             String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
             //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
@@ -62,9 +63,13 @@ public class LoginContorller {
      * @param session 获取session对象
      */
     @ApiOperation(value = "登录并验证验证码是否正确的请求")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email"),
+            @ApiImplicitParam(value = "用户输入的验证码",name = "readUserConfirmCode")
+    })
     @GetMapping ("/Login/loginAndRegister")
     @ResponseBody
-    public Map<String,Integer> login(@PathVariable("email") String email,@PathVariable("readUserConfirmCode") String readUserConfirmCode,HttpSession session,HttpServletResponse response) {
+    public Map<String,Integer> login(String email,String readUserConfirmCode,HttpSession session,HttpServletResponse response) {
         Map<String,Integer> map = new HashMap();
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
@@ -100,8 +105,12 @@ public class LoginContorller {
      * @param password 用户的密码
      */
     @ApiOperation(value = "设置用户的邮箱和密码")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email"),
+            @ApiImplicitParam(value = "密码",name = "password")
+    })
     @GetMapping("/Login/setPasswordAndEmail")
-    public void setPasswordAndEmail(@PathVariable("email") String email,@PathVariable("password") String password){
+    public void setPasswordAndEmail(String email,String password){
         if(!Objects.equals(password, "") &&
                 password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
                 !Objects.equals(email, "") &&
@@ -128,8 +137,13 @@ public class LoginContorller {
      * @param sex 性别
      */
     @ApiOperation(value = "接收用户的修改和设置昵称和性别")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email"),
+            @ApiImplicitParam(value = "昵称",name = "nickname"),
+            @ApiImplicitParam(value = "性别",name = "sex")
+    })
     @GetMapping("/Login/setUserNicknameAndSex")
-    public void setUserNicknameAndSex(@PathVariable("email") String email,@PathVariable("nickname") String nickname,@PathVariable("sex")String sex){
+    public void setUserNicknameAndSex(String email,String nickname,String sex){
         if(login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
         } else {
@@ -143,8 +157,12 @@ public class LoginContorller {
      * @param password 密码
      */
     @ApiOperation(value = "修改密码")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email"),
+            @ApiImplicitParam(value = "密码",name = "password")
+    })
     @GetMapping("/Login/overwritePassword")
-    public void overwritePassword(@PathVariable("email") String email,@PathVariable("password") String password){
+    public void overwritePassword(String email,String password){
         if(email != null && password != null){
             int i = login.updatePasswordByEmail(email, password);
             if(i > 0){
@@ -162,8 +180,12 @@ public class LoginContorller {
      */
     @ApiOperation(value = "用户使用邮箱和密码登录")
     @GetMapping ("/Login/loginByEmailAndPassword")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email"),
+            @ApiImplicitParam(value = "密码",name = "password")
+    })
     @ResponseBody
-    public Map<String,Integer> loginByEmailAndPassword(@PathVariable("email") String email,@PathVariable("password") String password,HttpServletResponse response){
+    public Map<String,Integer> loginByEmailAndPassword(String email,String password,HttpServletResponse response){
         Map<String,Integer> map = new HashMap();
         boolean isExistence = login.selectUserByEmailAndPassword(email, password);
         User userByEmail = login.getUserByEmail(email);
