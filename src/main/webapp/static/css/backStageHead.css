@@ -92,12 +92,53 @@
 .navTop .logo img {
     width: 40px;
     height: 40px;
+    margin-right: 5px;
 }
 
 .navTop .logo .Title {
     width: 250px;
     height: 40px;
     font-size: 24px;
+    font-weight: bold;
+    margin-top: 3px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.navTop .autor {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100px;
+    height: 40px;
+    margin-right: 20px;
+}
+
+.navTop .autor img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.navTop .autor span {
+    margin: 7px 0 0 10px;
+    width: 60px;
+    height: 40px;
+    color: gray;
+}
+
+.navTop .notice {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.navTop .notice i {
+    font-size: 28px;
+    color: gray;
+}
+
+.navTop .notice i:hover {
+    color: black;
 }
 
 .navTop .jump {
@@ -108,7 +149,7 @@
 }
 
 .navTop .jump i {
-    font-size: 30px;
+    font-size: 28px;
     color: gray;
 }
 
@@ -124,7 +165,7 @@
 }
 
 .navTop .logOut i {
-    font-size: 30px;
+    font-size: 28px;
     color: gray;
 }
 
