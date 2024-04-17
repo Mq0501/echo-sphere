@@ -1,35 +1,53 @@
 package ForumSite.pojo;
 
-import java.util.Objects;
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
 
+import java.util.Objects;
+@ApiModel(value = "贴子类实体")
 public class ForumText {
+    @ApiModelProperty(value = "贴子id",name = "id")
     private Integer id;
+    @ApiModelProperty(value = "发贴用户id",name = "userId")
     private Integer userId;
+    @ApiModelProperty(value = "标题",name = "textTitle")
     private String textTitle;
-    private String test;
+    @ApiModelProperty(value = "文本内容",name = "text")
+    private String text;
+    @ApiModelProperty(value = "照片路径",name = "textImgPath")
     private String textImgPath;
+    @ApiModelProperty(value = "视频路径",name = "textVideoPath")
     private String textVideoPath;
+    @ApiModelProperty(value = "帖子的标签",name = "kindOfForumText")
     private String kindOfForumText;
+    @ApiModelProperty(value = "是否为草稿('0' 没有 '1' 有)",name = "isDraft")
     private String isDraft;
+    @ApiModelProperty(value = "定时时间",name = "time")
     private String time;
+    @ApiModelProperty(value = "是否仅自己可见('0' 没有 '1' 有)",name = "isOnlyMe")
     private String isOnlyMe;
+    @ApiModelProperty(value = "点赞数",name = "likeCount")
     private int likeCount;
+    @ApiModelProperty(value = "浏览量",name = "viewCount")
     private int viewCount;
+    @ApiModelProperty(value = "收藏量",name = "collectionCount")
     private int collectionCount;
+    @ApiModelProperty(value = "评论量",name = "commentCount")
     private int commentCount;
+    @ApiModelProperty(value = "是否没举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;
 
     public ForumText() {
     }
 
-    public ForumText(Integer id, Integer userId, String textTitle, String test,
+    public ForumText(Integer id, Integer userId, String textTitle, String text,
                      String textImgPath, String textVideoPath, String kindOfForumText,
                      String isDraft, String time, String isOnlyMe, int likeCount,
                      int viewCount, int collectionCount, int commentCount, String isIllegal) {
         this.id = id;
         this.userId = userId;
         this.textTitle = textTitle;
-        this.test = test;
+        this.text = text;
         this.textImgPath = textImgPath;
         this.textVideoPath = textVideoPath;
         this.kindOfForumText = kindOfForumText;
@@ -67,12 +85,12 @@ public class ForumText {
         this.textTitle = textTitle;
     }
 
-    public String getTest() {
-        return test;
+    public String getText() {
+        return text;
     }
 
-    public void setTest(String test) {
-        this.test = test;
+    public void setText(String text) {
+        this.text = text;
     }
 
     public String getTextImgPath() {
@@ -169,7 +187,7 @@ public class ForumText {
                 "id=" + id +
                 ", userId=" + userId +
                 ", textTitle='" + textTitle + '\'' +
-                ", test='" + test + '\'' +
+                ", text='" + text + '\'' +
                 ", textImgPath='" + textImgPath + '\'' +
                 ", textVideoPath='" + textVideoPath + '\'' +
                 ", kindOfForumText='" + kindOfForumText + '\'' +
@@ -189,11 +207,11 @@ public class ForumText {
         if (this == object) return true;
         if (object == null || getClass() != object.getClass()) return false;
         ForumText forumText = (ForumText) object;
-        return likeCount == forumText.likeCount && viewCount == forumText.viewCount && collectionCount == forumText.collectionCount && commentCount == forumText.commentCount && Objects.equals(id, forumText.id) && Objects.equals(userId, forumText.userId) && Objects.equals(textTitle, forumText.textTitle) && Objects.equals(test, forumText.test) && Objects.equals(textImgPath, forumText.textImgPath) && Objects.equals(textVideoPath, forumText.textVideoPath) && Objects.equals(kindOfForumText, forumText.kindOfForumText) && Objects.equals(isDraft, forumText.isDraft) && Objects.equals(time, forumText.time) && Objects.equals(isOnlyMe, forumText.isOnlyMe) && Objects.equals(isIllegal, forumText.isIllegal);
+        return likeCount == forumText.likeCount && viewCount == forumText.viewCount && collectionCount == forumText.collectionCount && commentCount == forumText.commentCount && Objects.equals(id, forumText.id) && Objects.equals(userId, forumText.userId) && Objects.equals(textTitle, forumText.textTitle) && Objects.equals(text, forumText.text) && Objects.equals(textImgPath, forumText.textImgPath) && Objects.equals(textVideoPath, forumText.textVideoPath) && Objects.equals(kindOfForumText, forumText.kindOfForumText) && Objects.equals(isDraft, forumText.isDraft) && Objects.equals(time, forumText.time) && Objects.equals(isOnlyMe, forumText.isOnlyMe) && Objects.equals(isIllegal, forumText.isIllegal);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, userId, textTitle, test, textImgPath, textVideoPath, kindOfForumText, isDraft, time, isOnlyMe, likeCount, viewCount, collectionCount, commentCount, isIllegal);
+        return Objects.hash(id, userId, textTitle, text, textImgPath, textVideoPath, kindOfForumText, isDraft, time, isOnlyMe, likeCount, viewCount, collectionCount, commentCount, isIllegal);
     }
 }

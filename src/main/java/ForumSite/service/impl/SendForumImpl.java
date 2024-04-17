@@ -2,7 +2,7 @@ package ForumSite.service.impl;
 
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
-import ForumSite.service.SendForum;
+import ForumSite.service.SendForumService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -16,7 +16,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 @Service
-public class SendForumImpl implements SendForum {
+public class SendForumImpl implements SendForumService {
 
     @Autowired
     private ForumTextMapper forumTextMapper;
@@ -25,81 +25,95 @@ public class SendForumImpl implements SendForum {
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        //获取照片的名字
-        String photoName = photo.getOriginalFilename();
-        //获取ServletContext对象
-        ServletContext servletContext = session.getServletContext();
-        //获取当前工程下photo目录的真实路径
-        String photoPath = servletContext.getRealPath("photo");
-        //如果文件夹不存在，则创建对应的文件夹
-        File file = new File(photoPath);
-        if(!file.exists()){
-            file.mkdir();
-        }
-        //拼接文件的最终路径
-        String finalPath = photoPath + File.separator + photoName;
-
-        //将图片的路径添加到图片信息中
-        forumText.setTextImgPath(finalPath);
-
-        //判断是否设置定时时间
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
-            //设置了定时时间
-            forumText.setIsDraft("1"); //设置文章为草稿
-        }
-
-        //实现文件上传
-        try {
-            if(forumTextMapper.sendForumPhoto(forumText) == 0){
-                flag = false;  //上传失败
-            } else {
-                photo.transferTo(new File(finalPath));
+        if(photo != null && photo.getSize() <= 1048576 * 5){//获取照片的名字
+            String photoName = photo.getOriginalFilename();
+            //获取后缀
+            String houzuiName = photoName.substring(photoName.lastIndexOf("."));
+            String uuid = UUID.randomUUID().toString();
+            photoName = uuid + houzuiName;
+            //获取ServletContext对象
+            ServletContext servletContext = session.getServletContext();
+            //获取当前工程下photo目录的真实路径
+            String photoPath = servletContext.getRealPath("photo");
+            //如果文件夹不存在，则创建对应的文件夹
+            File file = new File(photoPath);
+            if (!file.exists()) {
+                file.mkdir();
             }
-        } catch (IOException e) {
-            flag = false;  //上传失败
-            throw new RuntimeException(e);
-        }
+            //拼接文件的最终路径
+            String finalPath = photoPath + File.separator + photoName;
+
+            //将图片的路径添加到图片信息中
+            forumText.setTextImgPath(finalPath);
+
+            //判断是否设置定时时间
+            if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
+                //设置了定时时间
+                forumText.setIsDraft("1"); //设置文章为草稿
+            }
+
+            //实现文件上传
+            try {
+                if (forumTextMapper.sendForumPhoto(forumText) == 0) {
+                    flag = false;  //上传失败
+                } else {
+                    photo.transferTo(new File(finalPath));
+                }
+            } catch (IOException e) {
+                flag = false;  //上传失败
+                throw new RuntimeException(e);
+            }
+        } else
+            flag = false;
         return flag;
     }
 
     @Override
     public boolean putForumVideo(ForumText forumText, MultipartFile video, HttpSession session) {
         boolean flag = true;
-        //获取视频的名字
-        String videoName = video.getOriginalFilename();
-        //获取ServletContext对象
-        ServletContext servletContext = session.getServletContext();
-        //获取当前工程下video目录的真实路径
-        String videoPath = servletContext.getRealPath("video");
-        //如果文件夹不存在，则创建对应的文件夹
-        File file = new File(videoPath);
-        if(!file.exists()){
-            file.mkdir();
-        }
-        //拼接文件的最终路径
-        String finalPath = videoPath + File.separator + videoName;
-
-        //将图片的路径添加到视频信息中
-        forumText.setTextVideoPath(finalPath);
-
-        //判断是否设置定时时间
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
-            //设置了定时时间
-            forumText.setIsDraft("1"); //设置文章为草稿
-        }
-
-        //实现文件上传
-        try {
-
-            if(forumTextMapper.sendForumVideo(forumText) == 0){
-                flag = false;  //上传失败
-            } else {
-                video.transferTo(new File(finalPath));
+        if(video != null && video.getSize() <= 1048576 * 1024){
+            //获取视频的名字
+            String videoName = video.getOriginalFilename();
+            //获取后缀
+            String houzuiName = videoName.substring(videoName.lastIndexOf("."));
+            String uuid = UUID.randomUUID().toString();
+            videoName = uuid + houzuiName;
+            //获取ServletContext对象
+            ServletContext servletContext = session.getServletContext();
+            //获取当前工程下video目录的真实路径
+            String videoPath = servletContext.getRealPath("video");
+            //如果文件夹不存在，则创建对应的文件夹
+            File file = new File(videoPath);
+            if(!file.exists()){
+                file.mkdir();
             }
-        } catch (IOException e) {
-            flag = false;  //上传失败
-            throw new RuntimeException(e);
-        }
+            //拼接文件的最终路径
+            String finalPath = videoPath + File.separator + videoName;
+
+            //将图片的路径添加到视频信息中
+            forumText.setTextVideoPath(finalPath);
+
+            //判断是否设置定时时间
+            if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+                //设置了定时时间
+                forumText.setIsDraft("1"); //设置文章为草稿
+            }
+
+            //实现文件上传
+            try {
+
+                if(forumTextMapper.sendForumVideo(forumText) == 0){
+                    flag = false;  //上传失败
+                } else {
+                    video.transferTo(new File(finalPath));
+                }
+            } catch (IOException e) {
+                flag = false;  //上传失败
+                throw new RuntimeException(e);
+            }
+        } else
+            flag = false;
+
         return flag;
     }
 
@@ -110,47 +124,60 @@ public class SendForumImpl implements SendForum {
             //设置了定时时间
             forumText.setIsDraft("1"); //设置文章为草稿
         }
-        return forumTextMapper.sendForumText(forumText) != 0;
+        int i = 0;
+        if(forumText.getText() != null && !Objects.equals(forumText.getText(), "")){
+            i = forumTextMapper.sendForumText(forumText);
+        }
+        return i != 0;
     }
 
     @Override
     public boolean putForumTextAndVideo(ForumText forumText, MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        //获取照片的名字
-        String photoName = photo.getOriginalFilename();
-        //获取ServletContext对象
-        ServletContext servletContext = session.getServletContext();
-        //获取当前工程下photo目录的真实路径
-        String photoPath = servletContext.getRealPath("photo");
-        //如果文件夹不存在，则创建对应的文件夹
-        File file = new File(photoPath);
-        if(!file.exists()){
-            file.mkdir();
-        }
-        //拼接文件的最终路径
-        String finalPath = photoPath + File.separator + photoName;
-
-        //将图片的路径添加到图片信息中
-        forumText.setTextImgPath(finalPath);
-
-        //判断是否设置定时时间
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
-            //设置了定时时间
-            forumText.setIsDraft("1"); //设置文章为草稿
-        }
-
-        //实现文件上传
-        try {
-
-            if(forumTextMapper.sendForumTextAndPhoto(forumText) == 0){
-                flag = false;  //上传失败
-            } else {
-                photo.transferTo(new File(finalPath));
+        if(photo != null){
+            //获取照片的名字
+            String photoName = photo.getOriginalFilename();
+            //获取后缀
+            String houzuiName = photoName.substring(photoName.lastIndexOf("."));
+            String uuid = UUID.randomUUID().toString();
+            photoName = uuid + houzuiName;
+            //获取ServletContext对象
+            ServletContext servletContext = session.getServletContext();
+            //获取当前工程下photo目录的真实路径
+            String photoPath = servletContext.getRealPath("photo");
+            //如果文件夹不存在，则创建对应的文件夹
+            File file = new File(photoPath);
+            if(!file.exists()){
+                file.mkdir();
             }
-        } catch (IOException e) {
-            flag = false;  //上传失败
-            throw new RuntimeException(e);
+            //拼接文件的最终路径
+            String finalPath = photoPath + File.separator + photoName;
+
+            //将图片的路径添加到图片信息中
+            forumText.setTextImgPath(finalPath);
+
+            //判断是否设置定时时间
+            if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+                //设置了定时时间
+                forumText.setIsDraft("1"); //设置文章为草稿
+            }
+
+            //实现文件上传
+            try {
+
+                if(forumTextMapper.sendForumTextAndPhoto(forumText) == 0){
+                    flag = false;  //上传失败
+                } else {
+                    photo.transferTo(new File(finalPath));
+                }
+            } catch (IOException e) {
+                flag = false;  //上传失败
+                throw new RuntimeException(e);
+            }
+        } else {
+            flag = false;
         }
+
         return flag;
     }
 

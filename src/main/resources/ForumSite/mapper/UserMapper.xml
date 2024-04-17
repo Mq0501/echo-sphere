@@ -6,26 +6,31 @@
 <mapper namespace="ForumSite.mapper.UserMapper">
     <!-- User getUserByEmail(String email); -->
     <select id="getUserByEmail" resultType="User">
-        select * from user where email=#{email};
+        select * from user where email=#{email}
     </select>
 
     <!-- int addUser(User user);-->
     <insert id="addUser">
-        insert into user(email,password,isIllegal) values (#{email},#{password},'0');
+        insert into user(email,password,isIllegal) values (#{email},#{password},'0')
     </insert>
 
     <!--int addUserMassage(@Param("nickname") String nickname,@Param("sex") String sex,@Param("email")String email);-->
     <update id="addUserMassage">
-        update user set nickname = #{nickname},gender = #{sex} where email=#{email};
+        update user set nickname = #{nickname},gender = #{sex} where email=#{email}
     </update>
 
     <!-- int updateUserPasswordByEmail(String email,String password);-->
     <update id="updateUserPasswordByEmail">
-        update user set password = #{password} where email = #{email};
+        update user set password = #{password} where email = #{email}
     </update>
 
     <!-- User selectUserByEmailAndPassword(@Param("email") String email,@Param("password") String password);-->
     <select id="selectUserByEmailAndPassword" resultType="User">
-        select * from user where email=#{email} and password=#{password};
+        select * from user where email=#{email} and password=#{password}
+    </select>
+
+    <!--List<User> selectAlluser();-->
+    <select id="selectAlluser" resultType="User">
+        select * from user
     </select>
 </mapper>
