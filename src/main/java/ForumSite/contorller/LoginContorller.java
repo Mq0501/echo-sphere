@@ -2,7 +2,11 @@ package ForumSite.contorller;
 
 import ForumSite.pojo.User;
 import ForumSite.service.Login;
+import com.google.protobuf.Value;
 import com.mysql.cj.result.Row;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import io.swagger.annotations.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpOutputMessage;
 import org.springframework.stereotype.Controller;
@@ -21,6 +25,7 @@ import java.util.Map;
 import java.util.Objects;
 
 @Controller
+@Api(value = "LoginContorller",description = "用户实现登录注册",tags = "实现用户登录注册的请求")
 public class LoginContorller {
     @Autowired
     private Login login;
@@ -30,6 +35,7 @@ public class LoginContorller {
      * @param email 邮箱
      * @param session session对象
      */
+    @ApiOperation(value = "获取验证码",tags = "sendConfirmCode")
     @RequestMapping("/Login/sendConfirmCode")
     public void sendConfirmCode(String email, HttpSession session, HttpServletResponse response){
         if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
