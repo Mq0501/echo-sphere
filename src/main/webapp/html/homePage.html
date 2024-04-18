@@ -132,7 +132,7 @@
                                 <div class="editTab">
                                     <div class="tabSearch">
                                         <span><i class="iconfont">&#xeb47;</i></span>
-                                        <input type="text" name="kindOfForumText" class="editFill" placeholder="输入搜索标签" th:field="${query.kindOfForumText}">
+                                        <input type="text" name="kindOfForumText" class="editFill" placeholder="输入搜索标签">
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
                                 </div>
@@ -207,15 +207,15 @@
                             </form>
                             <form class="longText">
                                 <div class="editTitle">
-                                    <input type="text" class="editFill" placeholder="标题（可不填）" th:value="${query.textTitle}">
+                                    <input type="text" class="editFill" placeholder="标题（可不填）">
                                 </div>
                                 <div class="editBody">
-                                    <textarea name="" id="textInput" cols="" rows="" th:value="${query!=null}?${query.test}"></textarea>
+                                    <textarea name="" id="textInput" cols="" rows=""></textarea>
                                 </div>
                                 <div class="editTab longTab">
                                     <div class="tabSearch">
                                         <span><i class="iconfont">&#xeb47;</i></span>
-                                        <input type="text" class="editFill" placeholder="输入搜索标签" th:value="${query.kindOfForumText}">
+                                        <input type="text" class="editFill" placeholder="输入搜索标签">
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
                                 </div>
