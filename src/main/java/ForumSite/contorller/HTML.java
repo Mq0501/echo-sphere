@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 @Controller
 @Api(tags = "辅助前端跳转")
 public class HTML {
-    @GetMapping("/HTML/{HTMLPagerName}")
+    @GetMapping("/open/{HTMLPagerName}")
     public String returnParamOfHTML(@PathVariable("HTMLPagerName") String HTMLPagerName){
         if(HTMLPagerName != null && !HTMLPagerName.isEmpty())
             return HTMLPagerName;
