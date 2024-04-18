@@ -49,18 +49,11 @@ information.onclick = function () {
     }
 }
 
-//评论输入框
-let comments = document.getElementById("comments");
-comments.onclick = function () {
-    comments.style.height = "150px"
-}
 
 //搜索框
 let searchText = document.getElementsByClassName("searchText")[0]
 let personSearch = document.getElementsByClassName("personSearch")[0]
-
 searchText.onclick = function () {
-
     searchText.style.display = "none"
     personSearch.style.display = "block"
     document.getElementsByClassName("personSearch")[0].focus();

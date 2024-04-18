@@ -17,4 +17,20 @@ public interface SelectForumService {
      * @return 返回包含该用户发布的贴子的所有信息
      */
     List<ForumText> selectOwnForum(Integer userId);
+
+    /**
+     * 查询用户的草稿贴子
+     * @param userId 用户的id
+     * @return 返回包含该用户草稿和定时发送的所贴子的所有信息
+     */
+    List<ForumText> selectDraftForum(Integer userId);
+
+    /**
+     * 查询用户的定时的贴子
+     * @param userId 用户的id
+     * @return 回包含该用户定时发送的贴子的所有信息
+     */
+    List<ForumText> selectDraftWilhTimeLimitForum(Integer userId);
+
+
 }

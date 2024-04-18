@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>个人中心</title>
-    <link rel="stylesheet" href="../static/css/PersonalCenter.css">
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/PersonalCenter.css" th:href="@{/static/css/PersonalCenter.css}">
+    <link rel="stylesheet" href="../static/css/article.css" th:href="@{/static/css/article.css}">
 </head>
 <style>
     @import url("../static/iconfont/iconfont.css");
@@ -13,7 +15,7 @@
 
 <body>
 <!-- alert -->
-<div class="waring">
+<div class="waring" th:fragment="waring">
     <div class="alert" role="alert"></div>
 </div>
 <div class="centerOut">
@@ -24,7 +26,7 @@
             <div class="revisehead">
                 <p class="reviseimg">头像</p>
                 <div>
-                    <img src="../../static/img/avatar.jpg" alt="">
+                    <img src="../static/img/avatar.jpg" alt="">
                 </div>
                 <div class="upload">
                     <p>支持jpg、png格式</p>
@@ -39,8 +41,8 @@
                 <p>性别</p>
                 <div>
                     <input type="radio" name="man" id="man" value="man" /><label for="man">男</label>
-                    <input type="radio" name="man" id="women" value="woman" /><label
-                        for="woman">女</label>
+                    <input type="radio" name="man" id="women" value="woman" />
+                    <label for="woman">女</label>
                 </div>
             </div>
             <div class="reviseIntroduce">
@@ -59,7 +61,7 @@
         </form>
     </div>
     <!-- 置顶功能 -->
-    <div class="centerFun">
+    <div class="centerFun" th:fragment="centerFun">
         <span class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</span>
         <!-- 查看自己文章时显示 -->
         <div class="myself">
@@ -88,7 +90,7 @@
                 </li>
             </ul>
             <div class="avatar">
-                <img src="../../static/img/avatar.jpg" alt="头像">
+                <img src="../static/img/avatar.jpg" alt="头像">
             </div>
             <p class="personId">默认昵称</p>
             <p class="motto">人生格言</p>
@@ -104,7 +106,7 @@
                 <div class="postPart">
                     <h3>FUTURE，从简约中领悟品质的真谛</h3>
                     <div>
-                        <img src="../../static/img/post.png" alt="帖子">
+                        <img src="../static/img/post.png" alt="帖子">
                         <span>有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
                     </div>
                 </div>
@@ -119,52 +121,12 @@
                 <div class="postPart">
                     <h3>FUTURE，从简约中领悟品质的真谛</h3>
                     <div>
-                        <img src="../../static/img/post.png" alt="帖子">
+                        <img src="../static/img/post.png" alt="帖子">
                         <span>有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
                     </div>
                 </div>
                 <div class="postTime">4.6.2024</div>
             </div>
-        </div>
-        <!-- 文章详情 -->
-        <div class="anArticle">
-            <div class="category">
-                <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
-                <div class="imgPost postCate"><i class="iconfont">&#xe694;</i></div>
-                <!-- <div class="postLike"><i class="iconfont">&#xe60d;</i>520</div> -->
-            </div>
-            <div class="articleCen">
-                <div class="articleBody">
-                    <h3>标题</h3>
-                    <p>文章内容</p>
-                    <div>
-                        <img src="../../static/img/推荐1.jpg" alt="文章图片">
-                    </div>
-                </div>
-                <div class="articleTag">
-                    <span><i class="iconfont">&#xeb47;</i>标签1</span>
-                    <span><i class="iconfont">&#xeb47;</i>标签2</span>
-                </div>
-                <div class="pageChange">
-                    <span>上一篇</span>
-                    <span>下一篇</span>
-                </div>
-                <form class="articleComments">
-                    <p>评论</p>
-                    <textarea name="" id="comments" cols="" rows=""></textarea>
-                    <button class="commentsPush">发布</button>
-                </form>
-            </div>
-            <div class="postTime">4.6.2024</div>
-        </div>
-        <!-- 分页导航 -->
-        <div class="pagination">
-            <span class="beforePage">上一页</span>
-            <span class="nowPage">1</span>
-            <span>2</span>
-            <span>3</span>
-            <span>4</span>
-            <span class="afterPage">下一页</span>
         </div>
         <!-- 版权 -->
         <div class="copyright">
@@ -174,6 +136,6 @@
     </div>
 </div>
 </body>
-<script type="text/javascript" src="../../static/js/PersonalCenter.js"></script>
-
+<script type="text/javascript" src="../static/js/PersonalCenter.js" th:src="@{/static/js/PersonalCenter.js}"></script>
+<script type="text/javascript" src="../static/js/article.js" th:src="@{/static/js/article.js}"></script>
 </html>
