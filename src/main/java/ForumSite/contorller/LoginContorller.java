@@ -80,10 +80,11 @@ public class LoginContorller {
                 }
             } else {
                 model.addAttribute("checkCode","验证码错误");
-                model.addAttribute("color","#ff6cae");
-                model.addAttribute("classList","#ronblur");
-                model.addAttribute("boxShadow","0px 0px 3px 1px pink");
-                model.addAttribute("border","solid 1px #ff6cae");
+                model.addAttribute("color2","#ff6c93");
+                model.addAttribute("boxShadow2","0px 0px 3px 1px pink");
+                model.addAttribute("border2","solid 1px #ff6cae");
+
+                model.addAttribute("email",email);
                 return "Login";
             }
         } else {
@@ -199,18 +200,30 @@ public class LoginContorller {
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
-                    model.addAttribute("password",password);
-                    model.addAttribute("color","#ff6cae");
-                    model.addAttribute("classList","#ronblur");
-                    model.addAttribute("boxShadow","0px 0px 3px 1px pink");
-                    model.addAttribute("border","solid 1px #ff6cae");
-                    return "Login";
-                } else {  //密码错误  userByEmail != null
+                    model.addAttribute("#dadada","#dadada");
+                    model.addAttribute("none","none");
+                    model.addAttribute("block","block");
+                    model.addAttribute("height","68%");
+                    model.addAttribute("black","black");
+                    model.addAttribute("boxShadow3","0px 0px 3px 1px pink");
+                    model.addAttribute("border3","solid 1px #ff6cae");
+                    model.addAttribute("passwordrightemail","邮箱未注册");
                     model.addAttribute("email",email);
-                    model.addAttribute("color","#ff6cae");
-                    model.addAttribute("classList","#ronblur");
-                    model.addAttribute("boxShadow","0px 0px 3px 1px pink");
-                    model.addAttribute("border","solid 1px #ff6cae");
+
+
+                    return "Login";
+                } else {
+                    //密码错误  userByEmail != null
+                    model.addAttribute("#dadada","#dadada");
+                    model.addAttribute("none","none");
+                    model.addAttribute("block","block");
+                    model.addAttribute("height","68%");
+                    model.addAttribute("black","black");
+                    model.addAttribute("boxShadow4","0px 0px 3px 1px pink");
+                    model.addAttribute("border4","solid 1px #ff6cae");
+                    model.addAttribute("passwordcorerightemail","用户密码错误");
+
+
                     return "Login";
                 }
             }
