@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>审核分类</title>
+    <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
+    <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" type="text/css" href="../static/css/audit.css" th:href="@{/static/css/audit.css}">
+</head>
+<body>
+<div class="leftBar" th:replace="backStage :: stageHead">
+</div>
+<div class="rightBox">
+  <div class="rightHead" th:replace="backStage :: stageTop"></div>
+  <div class="center">
+    <div class="auditChartOut">
+      <table class="auditTab" id="auditChart">
+        <thead>
+        <tr id="audit_Head">
+          <td class="pick">
+            <input type="checkbox" name="" id="pickBtn">
+          </td>
+          <td class="name">用户名</td>
+          <td class="time">发布时间</td>
+          <td class="content">发布内容</td>
+          <td class="operate">操作</td>
+        </tr>
+        </thead>
+        <tbody class="chartList">
+           <tr class="audit_Head">
+             <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
+             <td class="courseName">用户名</td>
+             <td class="postTime">2024/4/18</td>
+             <td class="postContent">文字</td>
+             <td class="operate">
+              <button type="button" class="revise" value="通过">通过</button>
+              <button type="button" class="delete" value="反馈">反馈</button>
+             </td>
+            </tr>
+           <tr class="audit_Head">
+               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
+               <td class="courseName">用户名</td>
+               <td class="postTime">2024/4/18</td>
+               <td class="postContent">文字</td>
+               <td class="operate">
+                   <button type="button" class="revise" value="通过">通过</button>
+                   <button type="button" class="delete" value="反馈">反馈</button>
+               </td>
+           </tr>
+           <tr class="audit_Head">
+               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
+               <td class="courseName">用户名</td>
+               <td class="postTime">2024/4/18</td>
+               <td class="postContent">文字</td>
+               <td class="operate">
+                   <button type="button" class="revise" value="通过">通过</button>
+                   <button type="button" class="delete" value="反馈">反馈</button>
+               </td>
+           </tr>
+           <tr class="audit_Head">
+               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
+               <td class="courseName">用户名</td>
+               <td class="postTime">2024/4/18</td>
+               <td class="postContent">文字</td>
+               <td class="operate">
+                   <button type="button" class="revise" value="通过">通过</button>
+                   <button type="button" class="delete" value="反馈">反馈</button>
+               </td>
+           </tr>
+           <tr class="audit_Head">
+               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
+               <td class="courseName">用户名</td>
+               <td class="postTime">2024/4/18</td>
+               <td class="postContent">文字</td>
+               <td class="operate">
+                   <button type="button" class="revise" value="通过">通过</button>
+                   <button type="button" class="delete" value="反馈">反馈</button>
+               </td>
+           </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+<script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
+<script src="../static/js/audit.js" th:src="@{/static/js/audit.js}"></script>
+</html>

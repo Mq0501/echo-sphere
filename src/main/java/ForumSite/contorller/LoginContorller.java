@@ -45,8 +45,6 @@ public class LoginContorller {
                 //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
                 session.setAttribute("realConfirmCode",confirmCode);
                 login.setOneMinuteLimit(session);
-            } else {  //第一次发送的验证码没有超时了
-
             }
         }
         response.setStatus(200);
