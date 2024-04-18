@@ -261,26 +261,26 @@ function Corelogin() {
 }
 
 function passwordlogin() {
-    centerbox.style.height = "68%";
-    findpassword.style.display = 'block'
-    coreradiusbox.style.display = 'none'
-    coreloginRegister.classList.add('fontcolorgray')
-    passwordloginRegister.classList.add('fontcolorblack')
-    passwordradiusbox.style.display = 'block'
-    passwordloginbox.classList.add('absolute')
-    coreloginbox.classList.remove('absolute')
-    coreradiusbox.classList.add('disabled')
+    centerbox.style.height = "68%";//
+    findpassword.style.display = 'block'//
+    coreradiusbox.style.display = 'none'//
+    coreloginRegister.style.color='#dadada'//
+    passwordloginRegister.style.color='black'//
+    passwordradiusbox.style.display = 'block'//
+    passwordloginbox.style.display='block'//
+    coreloginbox.style.display='none'
+    // coreradiusbox.style.display='none'
 }
 function corelogin() {
     centerbox.style.height = "60%";
     findpassword.style.display = 'none'
-    coreloginRegister.classList.remove('fontcolorgray')
-    passwordloginRegister.classList.remove('fontcolorblack')
-    passwordradiusbox.style.display = 'none'
     coreradiusbox.style.display = 'block'
-    passwordloginbox.classList.remove('absolute')
-    coreloginbox.classList.add('absolute')
-    coreradiusbox.classList.remove('disabled');
+    coreloginRegister.style.color='black'
+    passwordloginRegister.style.color='#dadada'
+    passwordradiusbox.style.display = 'none'
+    passwordloginbox.style.display='none'
+    coreloginbox.style.display='block'
+    // coreradiusbox.style.display='block'
 }
 
 
@@ -369,17 +369,25 @@ function passwordnumberonblur() {
     let passwordnumberValue = document.querySelector('.passwordnumber').value
     console.log(passwordnumberValue == null || passwordnumberValue == '');
     if (passwordnumberValue == null || passwordnumberValue == '') {
-        passwordnumber.classList.add('ronblur')
+        // 变成红色
+        passwordnumber.style.boxShadow=' 0px 0px 3px 1px pink';
+        passwordnumber.style.border=' solid 1px #ff6cae';
+
+
         passwordrightemail.innerHTML = '请输入邮箱'
     } else if (!regEmail.test(passwordnumberValue)) {
         passwordrightemail.innerHTML = '请输入正确的邮箱'
-        passwordnumber.classList.add('ronblur')
+        // 变成红色
+        passwordnumber.style.boxShadow=' 0px 0px 3px 1px pink';
+        passwordnumber.style.border=' solid 1px #ff6cae';
+
     }
 
 }
 function passwordnumberonfocus() {
     passwordnumber.classList.remove('ronblur')
     passwordnumber.classList.add('gonfocus')
+    //变成绿色
     passwordnumber.style.boxShadow = '0px 0px 3px 1px #16dad1';
     passwordnumber.style.border = 'solid 1px #14c4bc';
     passwordnumber.style.color = 'black'
@@ -388,6 +396,7 @@ function passwordnumberonfocus() {
 function passwordcoreonfocus() {
     passwordcore.classList.add('gonfocus')
     passwordcore.classList.remove('ronblur')
+    //变成绿色
     passwordcore.style.boxShadow = '0px 0px 3px 1px #16dad1';
     passwordcore.style.border = 'solid 1px #14c4bc';
     passwordcore.style.color = 'black'
@@ -398,7 +407,8 @@ function passwordcoreonblur() {
     let passwordcoreValue = document.querySelector('.passwordcore').value
 
     if (passwordcoreValue == null || passwordcoreValue == '') {
-        passwordcore.classList.add('ronblur')
+        passwordcore.style.boxShadow=' 0px 0px 3px 1px pink';
+        passwordcore.style.border=' solid 1px #ff6cae';
         passwordcorerightemail.innerHTML = '请输入密码'
     }
 }

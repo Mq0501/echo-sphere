@@ -163,8 +163,7 @@
     height: 100%;
 }
 
-.coreloginRegister,
-.passwordloginRegister {
+.coreloginRegister{
     cursor: pointer;
     position: relative;
     top: 20px;
@@ -173,12 +172,29 @@
     width: 100px;
     height: 55px;
     line-height: 50px;
+    color: black;
+
+
+}
+.passwordloginRegister{
+    cursor: pointer;
+    position: relative;
+    top: 20px;
+    font-weight: bold;
+    text-align: center;
+    width: 100px;
+    height: 55px;
+    line-height: 50px;
+    /*样式*/
+    color: #dadada;
+
 
 }
 
 .fontcolorgray {
 
     color: #dadada;
+
 
 }
 
@@ -188,7 +204,16 @@
 
 }
 
-.passwordradiusbox,
+.passwordradiusbox{
+    width: 55%;
+    height: 5px;
+    background-color: #14c4bc;
+    margin: 0 auto;
+    border-radius: 5px;
+    display: none;
+
+}
+
 .coreradiusbox {
     width: 55%;
     height: 5px;
@@ -211,7 +236,7 @@
 /*// background-color: blue;*/
 }
 
-.coreloginbox,
+
 .restpasswordbox,
 .setpasswordbox,
 .ResetSuccessful,
@@ -229,6 +254,20 @@
 /*// background-color: purple;*/
 
 }
+.coreloginbox{
+    transition: all ease 0.3s;
+
+    /*// z-index: -1;*/
+    display: block;
+    position: absolute;
+    /*// background-color: palegoldenrod;*/
+    /*// border-bottom: solid 1px gainsboro;*/
+    width: 100%;
+    height: 100%;
+    /*// background-color: purple;*/
+
+}
+
 
 .passwordloginbox{
     top: 0px;

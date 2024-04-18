@@ -188,7 +188,6 @@ public class LoginContorller {
             @ApiImplicitParam(value = "邮箱",name = "email"),
             @ApiImplicitParam(value = "密码",name = "password")
     })
-    @ResponseBody
     public String loginByEmailAndPassword(String email,String password,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
         if(email != null && password != null && !email.isEmpty() && !password.isEmpty()) {
             boolean isExistence = login.selectUserByEmailAndPassword(email, password);
