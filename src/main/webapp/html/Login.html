@@ -67,13 +67,13 @@
             </div>
             <div class="passwordloginbox " th:style="'display:' + ${block} +';'">
                 <form th:action="@{/Login/loginByEmailAndPassword}" class="password">
-                    <input name='email' th:value="${email}" th:style="'color:' + ${color} + ';' + 'box-shadow:' + ${boxShadow} + ';' +'border:' + ${border}" type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
+                    <input name='email' th:value="${email}" th:style="'color:' + ${color3} + ';' + 'box-shadow:' + ${boxShadow3} + ';' +'border:' + ${border3}" type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
                            onfocus="passwordnumberonfocus()">
-                    <div class='passwordrightemail'></div>
+                    <div class='passwordrightemail' th:text="${passwordrightemail}"></div>
 
-                    <input name="password" th:value="${password}" th:style="'color:' + ${color} + ';' + 'box-shadow:' + ${boxShadow} + ';' +'border:' + ${border}" type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"
+                    <input name="password" th:value="${password}" th:style="'color:' + ${color4} + ';' + 'box-shadow:' + ${boxShadow4} + ';' +'border:' + ${border4}" type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"
                            onfocus="passwordcoreonfocus()">
-                    <div class='passwordcorerightemail'></div>
+                    <div class='passwordcorerightemail' th:text="${passwordcorerightemail}"></div>
 
                     <botton class="passwordloginbotton" onclick="PasswordLoginUser()">登录</botton>
 
