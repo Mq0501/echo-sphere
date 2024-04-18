@@ -23,4 +23,14 @@ public class ManagerServiceImpl implements ManagerService {
         PageInfo<User> page = new PageInfo(usersList,3);
         return page;
     }
+
+    @Override
+    public int deleteUser(Integer userId) {
+        return userMapper.deleteUser(userId);
+    }
+
+    @Override
+    public int updateUserIsIllegal(Integer userId, String isIllegal) {
+        return userMapper.updateUserisIllegal(userId,isIllegal);
+    }
 }

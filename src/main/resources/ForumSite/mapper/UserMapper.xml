@@ -33,4 +33,14 @@
     <select id="selectAlluser" resultType="User">
         select * from user
     </select>
+
+    <!--int deleteUser(@Param("userId") Integer userId);-->
+    <update id="deleteUser">
+        delete from user where id = #{userId}
+    </update>
+
+    <!--int updateUserisIllegal(@Param("userId") Integer userId,@Param("isIllegal") String isIllegal);-->
+    <update id="updateUserisIllegal">
+        update user set isIllegal = #{isIllegal} where id = #{userId}
+    </update>
 </mapper>

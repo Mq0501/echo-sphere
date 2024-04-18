@@ -51,4 +51,21 @@ public interface UserMapper {
      * @return 用户所有信息的集合
      */
     List<User> selectAlluser();
+
+    /**
+     * 删除指定的用户
+     * @param userId 用户id
+     * @return 影响数据库的行数
+     */
+    int deleteUser(@Param("userId") Integer userId);
+
+
+    /**
+     * 修改指定用户是否违规
+     * @param userId 用户的id
+     * @param isIllegal 是否为违规
+     * @return 影响数据库的行数
+     */
+    int updateUserisIllegal(@Param("userId") Integer userId,@Param("isIllegal") String isIllegal);
+
 }
