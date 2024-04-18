@@ -122,24 +122,24 @@
                     <div class="postText">
                         <p>用户名</p>
                         <div class="edit">
-                            <form class="editText">
+                            <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump(this)">
                                 <div class="editTitle">
-                                    <input type="text" class="editFill" placeholder="标题（可不填）" th:value="${query.textTitle}">
+                                    <input type="text" class="editFill" name="textTitle" placeholder="标题（可不填）">
                                 </div>
                                 <div class="editBody">
-                                    <textarea name="" id="bodyInput" cols="" rows="" th:value="${query!=null}?${query.test}"></textarea>
+                                    <textarea name="test" id="bodyInput" cols="" rows=""></textarea>
                                 </div>
                                 <div class="editTab">
                                     <div class="tabSearch">
                                         <span><i class="iconfont">&#xeb47;</i></span>
-                                        <input type="text" class="editFill" placeholder="输入搜索标签" th:value="${query.kindOfForumText}">
+                                        <input type="text" name="kindOfForumText" class="editFill" placeholder="输入搜索标签" th:field="${query.kindOfForumText}">
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
                                 </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
                                     <div class="selectFun">
-                                        <input type="button" class="truebtn" value="发布">
+                                        <input type="submit" class="truebtn" value="发布">
                                         <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
                                         <div class="editFun">
                                             <div class="editFunNav"><span></span><i class="iconfont selected">&#xe630;</i>现在发布
@@ -159,7 +159,7 @@
                                     <p><i class="iconfont">&#xe627;</i></p>
                                     <p>添加一张照片</p>
                                 </div>
-                                <input id="chooseImage"  class="chooseImage" type="file" name="file" accept="image/jpeg">
+                                <input id="chooseImage"  class="chooseImage" type="file" name="name" accept="image/jpeg">
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
                                     <div class="selectFun">
@@ -327,9 +327,12 @@
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
 </body>
-<script src="http://code.jquery.com/jquery-latest.js"></script>
+
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
-
+<script type="text/javascript" th:inline="javascript">
+    var isPut =[[${isPut}]]
+    console.log(isPut)
+</script>
 </html>

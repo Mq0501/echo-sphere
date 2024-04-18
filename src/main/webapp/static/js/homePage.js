@@ -28,7 +28,6 @@ function pubstyle(btn, box, h) {
         }, 250)
         pushTime = setTimeout(function () {
             postText.style.display = "block"
-            console.log(box)
             box.style.display = "block"
         }, 750)
     }
@@ -98,8 +97,6 @@ function choose(btn, funbtn, time, trueBtn, selectbtn) {
             trueBtn.value = "定时发布"
         }
 
-
-
         // 点其余地方隐藏
         let all = document.getElementsByTagName('body')[0]
         all.onclick = function (e) {
@@ -108,9 +105,28 @@ function choose(btn, funbtn, time, trueBtn, selectbtn) {
                 funbtn.style.display = "none"
             }
         }
-
     }
 }
+
+function push(btn){
+    btn.onclick = function() {
+        console.log(111)
+        var isPut =/*[[${isPut}]]*/{}
+        console.log(isPut)
+    }
+}
+
+function jump(){
+    let bodyInput = document.getElementById("bodyInput").value
+    if(bodyInput == ""){
+        console.log(111)
+        return false
+    }else{
+        console.log(222)
+        return true
+    }
+}
+
 const choosebtn = document.getElementsByClassName("choosebtn")
 const editFun = document.getElementsByClassName("editFun")
 const editTime = document.getElementsByClassName("editTime")
@@ -162,10 +178,13 @@ function addVideo() {
     }
 }
 
-
-
 addImg();
 addVideo();
+
+
+// var isPut=/*[[${isPut}]]*/{}
+// console.log(isPut)
+
 
 
 // $('#chooseImage').on('change',  function () { //PictureUrl为input file 的id

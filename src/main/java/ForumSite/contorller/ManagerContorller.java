@@ -82,8 +82,26 @@ public class ManagerContorller {
         response.setStatus(200);
     }
 
+    @ApiOperation("删除指定的贴子")
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "贴子的id",name = "id")})
+    @GetMapping("/forumManager/deleteForum")
+    public void deleteForum(Integer id,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(id != null){
+            model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
+        }
+        response.setStatus(200);
+    }
 
-
-
-
+    @ApiOperation("修改指定贴子的状态")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "贴子的id",name = "id"),
+            @ApiImplicitParam(value = "帖子的状态(0 可发布 /  1 判定违规 / 2 待审核)",name = "status"),
+    })
+    @GetMapping("/forumManager/updateForumStatus")
+    public void updateForumStatus(Integer id,String status,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(id != null){
+            model.addAttribute("isSuccess",managerService.updateStauts(id,status));
+        }
+        response.setStatus(200);
+    }
 }
