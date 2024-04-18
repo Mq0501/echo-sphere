@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
@@ -55,6 +56,16 @@ public class ManagerContorller {
     public void updateUserIsIlleage(Integer userId,String isIllegal,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(userId != null && isIllegal != null && (isIllegal.equals("0") || isIllegal.equals("1"))){
             model.addAttribute("isSuccess",managerService.updateUserIsIllegal(userId,isIllegal) != 0);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("修改用户的信息")
+    @ApiImplicitParam(value = "用户更新后的信息的内容",name = "userMessage")
+    @PostMapping("/forumManager/updateUserMessage")
+    public void updateUserMessage(User userMessage,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(userMessage != null){
+            model.addAttribute("isSuccess",managerService.updateUserMessage(userMessage));
         }
         response.setStatus(200);
     }

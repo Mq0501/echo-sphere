@@ -44,8 +44,13 @@
         update user set isIllegal = #{isIllegal} where id = #{userId}
     </update>
 
-    <!--List<User> fuzzySelect(String nickName);-->
+    <!--List<User> fuzzySelect(@Param("nickName") String nickName);-->
     <select id="fuzzySelect" resultType="User">
         select * from user where nickname like "%"#{nickName}"%";
     </select>
+
+    <!--int updateUserMassage(User userMassage);-->
+    <update id="updateUserMassage">
+        update user set nickname = #{nickname},gender = #{gender},vatar = #{vatar},introduce = #{introduce},isIllegal = #{isIllegal} where id = #{id}
+    </update>
 </mapper>

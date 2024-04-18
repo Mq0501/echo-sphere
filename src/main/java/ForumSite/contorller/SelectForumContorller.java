@@ -2,6 +2,7 @@ package ForumSite.contorller;
 
 import ForumSite.pojo.ForumText;
 import ForumSite.service.SelectForumService;
+import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -19,11 +20,15 @@ import java.util.List;
 public class  SelectForumContorller {
     @Autowired
     SelectForumService selectForumService;
-    @ApiOperation("获取所有的合法的贴子并返回 list<ForumText>集合")
+    @ApiOperation("获取所有的合法的贴子并分批次查询")
+    @ApiImplicitParam(value = "当前的批次",name = "pageNumber")
     @GetMapping("/select/selectAllAllowForums")
-    public void selectAllAllowForums(@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
-        List<ForumText> list = selectForumService.selectAllAllowForum();
-        model.addAttribute("AllForumList",list);
+    public void selectAllAllowForums(Integer pageNumber,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        if(pageNumber != null){
+            //实现无限滚动
+            PageInfo<ForumText> page = selectForumService.selectAllAllowForum(pageNumber);
+            model.addAttribute("page",page);
+        }
         response.setStatus(200);
     }
 

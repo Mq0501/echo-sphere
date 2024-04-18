@@ -39,6 +39,13 @@ public interface ManagerService {
     List<User> fuzzyQuery(String nickName);
 
     /**
+     * 修改用户的信息
+     * @param userMessage 更新后的用户的信息
+     * @return 影响数据哭的行数
+     */
+    int updateUserMessage(User userMessage);
+
+    /**
      * 查询贴子
      * @param type 查询的类型
      *             0 查询非违规、非审核、已发布的贴子
