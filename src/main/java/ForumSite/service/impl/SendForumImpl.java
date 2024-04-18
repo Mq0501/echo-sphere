@@ -51,6 +51,12 @@ public class SendForumImpl implements SendForumService {
                 //设置了定时时间
                 forumText.setIsDraft("1"); //设置文章为草稿
             }
+            if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
+                //是草稿
+                forumText.setIsIllegal("0");
+            } else {  //不是草稿
+                forumText.setIsIllegal("2");  //待审核
+            }
 
             //实现文件上传
             try {
@@ -94,9 +100,15 @@ public class SendForumImpl implements SendForumService {
             forumText.setTextVideoPath(finalPath);
 
             //判断是否设置定时时间
-            if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+            if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
                 //设置了定时时间
                 forumText.setIsDraft("1"); //设置文章为草稿
+            }
+            if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
+                //是草稿
+                forumText.setIsIllegal("0");
+            } else {  //不是草稿
+                forumText.setIsIllegal("2");  //待审核
             }
 
             //实现文件上传
@@ -120,9 +132,15 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumText(ForumText forumText) {
         //判断是否设置定时时间
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+        if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
             //设置了定时时间
             forumText.setIsDraft("1"); //设置文章为草稿
+        }
+        if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
+            //是草稿
+            forumText.setIsIllegal("0");
+        } else {  //不是草稿
+            forumText.setIsIllegal("2");  //待审核
         }
         int i = 0;
         if(forumText.getText() != null && !Objects.equals(forumText.getText(), "")){
@@ -157,9 +175,15 @@ public class SendForumImpl implements SendForumService {
             forumText.setTextImgPath(finalPath);
 
             //判断是否设置定时时间
-            if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+            if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
                 //设置了定时时间
                 forumText.setIsDraft("1"); //设置文章为草稿
+            }
+            if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
+                //是草稿
+                forumText.setIsIllegal("0");
+            } else {  //不是草稿
+                forumText.setIsIllegal("2");  //待审核
             }
 
             //实现文件上传

@@ -47,4 +47,22 @@ public interface ManagerService {
      * @return 符合要求的帖子的集合
      */
     List<ForumText> selectForumManager(String type);
+
+    /**
+     * 根据指定的id删除贴子
+     * @param id 贴子的id
+     * @return 影响数据库的行数
+     */
+    int deleteForum(Integer id);
+
+    /**
+     * 根据指定的id改变作品的Illegal属性
+     * @param id 作品的id
+     * @param status 状态属性
+     *               0 表示可以发布
+     *               1 表示判定违规
+     *               2 表示待审核
+     * @return 影响数据库的行数
+     */
+    int updateStauts(Integer id,String status);
 }

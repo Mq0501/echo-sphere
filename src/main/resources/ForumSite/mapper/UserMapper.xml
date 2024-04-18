@@ -35,9 +35,9 @@
     </select>
 
     <!--int deleteUser(@Param("userId") Integer userId);-->
-    <update id="deleteUser">
+    <delete id="deleteUser">
         delete from user where id = #{userId}
-    </update>
+    </delete>
 
     <!--int updateUserisIllegal(@Param("userId") Integer userId,@Param("isIllegal") String isIllegal);-->
     <update id="updateUserisIllegal">

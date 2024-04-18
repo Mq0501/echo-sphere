@@ -85,4 +85,22 @@ public interface ForumTextMapper {
      * @return 符合要求的帖子的集合
      */
     List<ForumText> selectForumManager(@Param("type")String type);
+
+    /**
+     * 根据作品id删除指定的作品
+     * @param id 作品id
+     * @return 影响数据库的行数
+     */
+    int deleteForumManager(@Param("id") Integer id);
+
+    /**
+     * 根据作品的 id 更新作品的 状态属性
+     * @param id 作品的 id
+     * @param status 状态属性
+     *               0 表示可以发布
+     *               1 表示判定违规
+     *               2 表示待审核
+     * @return
+     */
+    int updateForumIllegalStatus(@Param("id") Integer id,@Param("status")String status);
 }
