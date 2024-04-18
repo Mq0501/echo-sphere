@@ -19,11 +19,9 @@ html {
 
 .centerOut .center {
     width: 900px;
-    height: 500px;
     height: 100%;
     overflow: hidden;
-    margin: 0 auto;
-    margin-top: 64px;
+    margin: 64px auto 0;
     background-color: aqua;
     position: relative;
 }
@@ -415,7 +413,6 @@ html {
 .message {
     width: 662px;
     height: 570px;
-    background-color: antiquewhite;
     float: left;
     overflow: hidden;
     background-color: white;
