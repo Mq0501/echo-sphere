@@ -6,6 +6,7 @@ import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import springfox.documentation.annotations.ApiIgnore;
 
@@ -62,9 +63,7 @@ public class LoginContorller {
             @ApiImplicitParam(value = "用户输入的验证码",name = "readUserConfirmCode")
     })
     @GetMapping ("/Login/loginAndRegister")
-    @ResponseBody
-    public Map<String,Integer> login(String email,String readUserConfirmCode,@ApiIgnore("session")HttpSession session,@ApiIgnore("response")HttpServletResponse response) {
-        Map<String,Integer> map = new HashMap();
+    public String login(String email, String readUserConfirmCode, @ApiIgnore("session")HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response) {
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         //从 session 对象中获取验证码的时间
@@ -73,25 +72,25 @@ public class LoginContorller {
                 //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
-                    // 该用户已经登陆过 ----》 直接进入首页 或  验证码和邮箱都没问题  --- 重置密码;
+                    // 该用户已经登陆过 ----》 直接进入首页
                     session.setAttribute("userId",userByEmail.getId());
                     session.setAttribute("email",userByEmail.getEmail());
-                    map.put("isNewUser",-1);
-                    return map;
+                    return "homePage";
                 } else {
-                    // 该用户是 新用户 或  在忘记密码中说明该用户的邮箱虽然正确但是并没有注册，因此无法改密码
-                    map.put("isNewUser",1);
-                    return map;
+                    // 该用户是 新用户
+                    return "SetNewUserMassage";
                 }
             } else {
-                // 输入的验证码错误
-                map.put("isNewUser",0);
-                return map;
+                model.addAttribute("checkCode","验证码错误");
+                model.addAttribute("color","#ff6cae");
+                model.addAttribute("classList","#ronblur");
+                model.addAttribute("boxShadow","0px 0px 3px 1px pink");
+                model.addAttribute("border","solid 1px #ff6cae");
+                return "Login";
             }
+        } else {
+            return "Login";
         }
-        map.put("isNewUser",0);
-        response.setStatus(200);
-        return new HashMap();
     }
 
     /**
@@ -190,8 +189,7 @@ public class LoginContorller {
             @ApiImplicitParam(value = "密码",name = "password")
     })
     @ResponseBody
-    public Map<String,Integer> loginByEmailAndPassword(String email,String password,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
-        Map<String,Integer> map = new HashMap();
+    public String loginByEmailAndPassword(String email,String password,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
         if(email != null && password != null && !email.isEmpty() && !password.isEmpty()) {
             boolean isExistence = login.selectUserByEmailAndPassword(email, password);
             User userMassage = login.getUserByEmail(email);
@@ -200,23 +198,32 @@ public class LoginContorller {
                 response.setStatus(HttpServletResponse.SC_OK);
                 session.setAttribute("userId", userMassage.getId());
                 session.setAttribute("email", email);
-                map.put("check", 1);
-                return map;
+                return "homePage";
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
-                    response.setStatus(HttpServletResponse.SC_OK);
-                    map.put("check", 0);
-                    return map;
+                    model.addAttribute("password",password);
+                    model.addAttribute("color","#ff6cae");
+                    model.addAttribute("classList","#ronblur");
+                    model.addAttribute("boxShadow","0px 0px 3px 1px pink");
+                    model.addAttribute("border","solid 1px #ff6cae");
+                    return "Login";
                 } else {  //密码错误  userByEmail != null
-                    response.setStatus(HttpServletResponse.SC_OK);
-                    map.put("check", -1);
-                    return map;
+                    model.addAttribute("email",email);
+                    model.addAttribute("color","#ff6cae");
+                    model.addAttribute("classList","#ronblur");
+                    model.addAttribute("boxShadow","0px 0px 3px 1px pink");
+                    model.addAttribute("border","solid 1px #ff6cae");
+                    return "Login";
                 }
             }
+        } else {
+            model.addAttribute("color","#ff6cae");
+            model.addAttribute("classList","#ronblur");
+            model.addAttribute("boxShadow","0px 0px 3px 1px pink");
+            model.addAttribute("border","solid 1px #ff6cae");
+            return "Login";
         }
-        response.setStatus(HttpServletResponse.SC_OK);
-        map.put("check", 0);
-        return map;
+
     }
 }
