@@ -71,8 +71,18 @@ public interface ForumTextMapper {
 
     /**
      * 通过用户的id获得该用户的所有草稿
-     * @param userId
-     * @return
+     * @param userId 用户的id
+     * @return 用户定时贴子的集合
      */
     List<ForumText> selectOwnDraftWithTimeLimitForum(@Param("userId") Integer userId);
+
+    /**
+     * 查询贴子
+     * @param type 查询的类型
+     *             0 查询非违规、非审核、已发布的贴子
+     *             1 查询违规、已发布的贴子
+     *             2 查询审核、已发布的贴子
+     * @return 符合要求的帖子的集合
+     */
+    List<ForumText> selectForumManager(@Param("type")String type);
 }

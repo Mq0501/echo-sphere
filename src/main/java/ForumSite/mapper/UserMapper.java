@@ -2,6 +2,7 @@ package ForumSite.mapper;
 
 import ForumSite.pojo.User;
 import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiOperation;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -67,5 +68,12 @@ public interface UserMapper {
      * @return 影响数据库的行数
      */
     int updateUserisIllegal(@Param("userId") Integer userId,@Param("isIllegal") String isIllegal);
+
+    /**
+     * 根据用户昵称模糊查询
+     * @param nickName 用户昵称
+     * @return 符合要求的所有用户集合
+     */
+    List<User> fuzzySelect(String nickName);
 
 }

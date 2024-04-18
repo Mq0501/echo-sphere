@@ -21,6 +21,10 @@ import javax.servlet.http.HttpServletResponse;
 public class ManagerContorller {
     @Autowired
     ManagerService managerService;
+
+    /**
+     * 对用户的管理
+     */
     @ApiOperation("分页查询所有用户信息")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "当前页码",name = "pageNumber")})
     @GetMapping("/forumManager/selectAllUser")
@@ -54,4 +58,32 @@ public class ManagerContorller {
         }
         response.setStatus(200);
     }
+
+    @ApiOperation("根据昵称模糊查询用户")
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户昵称",name = "nickName")})
+    @GetMapping("/forumManager/fuzzyQuery")
+    public void fuzzyQuery(String nickName,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(nickName != null && !nickName.isEmpty()){
+            model.addAttribute("fuzzyUserList",managerService.fuzzyQuery(nickName));
+        }
+        response.setStatus(200);
+    }
+
+    /**
+     * 对作品的管理
+     */
+    @ApiOperation("查询所有指定类型的贴子")
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "要查询的类型(0 非违规、非草稿、已发布 / 1 违规、已发布 / 2 待审核)",name = "type")})
+    @GetMapping("/forumManager/queryAllowForum")
+    public void queryAllowForum(String type,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(type != null && (type.equals("0") || type.equals("1") || type.equals("2"))){
+            model.addAttribute("orderTypeForum",managerService.selectForumManager(type));
+        }
+        response.setStatus(200);
+    }
+
+
+
+
+
 }

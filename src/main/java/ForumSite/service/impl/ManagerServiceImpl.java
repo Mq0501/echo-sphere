@@ -1,6 +1,8 @@
 package ForumSite.service.impl;
 
+import ForumSite.mapper.ForumTextMapper;
 import ForumSite.mapper.UserMapper;
+import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
 import com.github.pagehelper.PageHelper;
@@ -14,6 +16,9 @@ import java.util.List;
 public class ManagerServiceImpl implements ManagerService {
     @Autowired
     UserMapper userMapper;
+    @Autowired
+    ForumTextMapper forumTextMapper;
+
     @Override
     public PageInfo<User> selectUserPage(int pageNumber) {
         PageHelper.startPage(pageNumber,5); //每个页面显示 5 条用户信息
@@ -32,5 +37,15 @@ public class ManagerServiceImpl implements ManagerService {
     @Override
     public int updateUserIsIllegal(Integer userId, String isIllegal) {
         return userMapper.updateUserisIllegal(userId,isIllegal);
+    }
+
+    @Override
+    public List<User> fuzzyQuery(String nickName) {
+        return userMapper.fuzzySelect(nickName);
+    }
+
+    @Override
+    public List<ForumText> selectForumManager(String type) {
+        return forumTextMapper.selectForumManager(type);
     }
 }
