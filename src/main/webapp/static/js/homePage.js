@@ -95,6 +95,8 @@ function choose(btn, funbtn, time, trueBtn, selectbtn) {
             }
             trueBtn.style.letterSpacing = "0"
             trueBtn.value = "定时发布"
+            let i = time.getElementsByClassName("iconfont")[0]
+            i.className = "iconfont selected";
         }
 
         // 点其余地方隐藏
@@ -141,22 +143,26 @@ for (let i = 0; i < choosebtn.length; i++) {
 
 // 选中
 const editFunNav = document.getElementsByClassName("editFunNav")
-let index = 0;
-let icon = editFunNav[index].getElementsByClassName("iconfont")[0]
-icon.className = "iconfont selected";
-for (let i = 0; i < editFunNav.length; i++) {
-    editFunNav[i].num = i;
-    editFunNav[i].onclick = function () {
+function selected(btn,text,trueBtn){
+    btn.onclick = function () {
         for (let i = 0; i < editFunNav.length; i++) {
             icon = editFunNav[i].getElementsByClassName("iconfont")[0]
             icon.className = "iconfont";
         }
-        index = this.num;
-        icon = editFunNav[index].getElementsByClassName("iconfont")[0]
+        icon = btn.getElementsByClassName("iconfont")[0]
         icon.className = "iconfont selected";
+        console.log(text)
+        trueBtn.value = text
     }
 }
 
+const nowPub = document.getElementById("nowPub")
+const timePub = document.getElementById("timePub")
+const draft = document.getElementById("draft")
+const onlyme = document.getElementById("onlyme")
+selected(nowPub,"发布",truebtn[0]);
+selected(draft,"存为草稿",truebtn[2]);
+selected(onlyme,"仅自己可见",truebtn[3]);
 
 //  添加照片
 function addImg() {
