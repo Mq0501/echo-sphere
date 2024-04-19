@@ -2,7 +2,10 @@ package ForumSite.service.impl;
 
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
+import ForumSite.pojo.User;
 import ForumSite.service.SelectForumService;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,8 +17,12 @@ public class SelectForumImpl implements SelectForumService {
     ForumTextMapper forumTextMapper;
 
     @Override
-    public List<ForumText> selectAllAllowForum() {
-        return forumTextMapper.selectAllAllowForum();
+    public PageInfo<ForumText> selectAllAllowForum(int pageNumber) {
+        PageHelper.startPage(pageNumber,5); //每页显示 5 条贴子信息
+        //查询所有贴子
+        List<ForumText> list = forumTextMapper.selectAllAllowForum();
+        PageInfo<ForumText> page = new PageInfo(list,1);
+        return page;
     }
 
     @Override

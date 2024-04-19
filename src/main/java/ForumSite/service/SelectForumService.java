@@ -1,6 +1,8 @@
 package ForumSite.service;
 
 import ForumSite.pojo.ForumText;
+import ForumSite.pojo.User;
+import com.github.pagehelper.PageInfo;
 
 import java.util.List;
 
@@ -9,7 +11,7 @@ public interface SelectForumService {
      * 查询所有合法的贴子
      * @return 贴子所有信息的集合
      */
-    List<ForumText> selectAllAllowForum();
+    PageInfo<ForumText> selectAllAllowForum(int pageNumber);
 
     /**
      * 查询登录用户已经发布的贴子
@@ -31,6 +33,4 @@ public interface SelectForumService {
      * @return 回包含该用户定时发送的贴子的所有信息
      */
     List<ForumText> selectDraftWilhTimeLimitForum(Integer userId);
-
-
 }

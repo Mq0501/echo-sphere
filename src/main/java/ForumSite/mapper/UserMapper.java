@@ -74,6 +74,13 @@ public interface UserMapper {
      * @param nickName 用户昵称
      * @return 符合要求的所有用户集合
      */
-    List<User> fuzzySelect(String nickName);
+    List<User> fuzzySelect(@Param("nickName") String nickName);
+
+    /**
+     * 修改用户的非必要信息
+     * @param userMassage 用户信息
+     * @return 影响数据库的行数
+     */
+    int updateUserMassage(User userMassage);
 
 }

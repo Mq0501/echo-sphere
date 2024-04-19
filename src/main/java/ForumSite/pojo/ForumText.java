@@ -24,6 +24,8 @@ public class ForumText {
     private String isDraft;
     @ApiModelProperty(value = "定时时间",name = "time")
     private String time;
+    @ApiModelProperty(value = "该帖子的发布时间",name = "putTime")
+    private String putTime;
     @ApiModelProperty(value = "是否仅自己可见('0' 没有 '1' 有)",name = "isOnlyMe")
     private String isOnlyMe;
     @ApiModelProperty(value = "点赞数",name = "likeCount")
@@ -132,6 +134,13 @@ public class ForumText {
     public void setTime(String time) {
         this.time = time;
     }
+    public String getPutTime() {
+        return putTime;
+    }
+
+    public void setPutTime(String putTime) {
+        this.putTime = putTime;
+    }
 
     public String getIsOnlyMe() {
         return isOnlyMe;
@@ -193,6 +202,7 @@ public class ForumText {
                 ", kindOfForumText='" + kindOfForumText + '\'' +
                 ", isDraft='" + isDraft + '\'' +
                 ", time='" + time + '\'' +
+                ", putTime='" + putTime + '\'' +
                 ", isOnlyMe='" + isOnlyMe + '\'' +
                 ", likeCount=" + likeCount +
                 ", viewCount=" + viewCount +
@@ -207,11 +217,11 @@ public class ForumText {
         if (this == object) return true;
         if (object == null || getClass() != object.getClass()) return false;
         ForumText forumText = (ForumText) object;
-        return likeCount == forumText.likeCount && viewCount == forumText.viewCount && collectionCount == forumText.collectionCount && commentCount == forumText.commentCount && Objects.equals(id, forumText.id) && Objects.equals(userId, forumText.userId) && Objects.equals(textTitle, forumText.textTitle) && Objects.equals(text, forumText.text) && Objects.equals(textImgPath, forumText.textImgPath) && Objects.equals(textVideoPath, forumText.textVideoPath) && Objects.equals(kindOfForumText, forumText.kindOfForumText) && Objects.equals(isDraft, forumText.isDraft) && Objects.equals(time, forumText.time) && Objects.equals(isOnlyMe, forumText.isOnlyMe) && Objects.equals(isIllegal, forumText.isIllegal);
+        return likeCount == forumText.likeCount && viewCount == forumText.viewCount && collectionCount == forumText.collectionCount && commentCount == forumText.commentCount && Objects.equals(id, forumText.id) && Objects.equals(userId, forumText.userId) && Objects.equals(textTitle, forumText.textTitle) && Objects.equals(text, forumText.text) && Objects.equals(textImgPath, forumText.textImgPath) && Objects.equals(textVideoPath, forumText.textVideoPath) && Objects.equals(kindOfForumText, forumText.kindOfForumText) && Objects.equals(isDraft, forumText.isDraft) && Objects.equals(time, forumText.time) && Objects.equals(putTime, forumText.putTime) && Objects.equals(isOnlyMe, forumText.isOnlyMe) && Objects.equals(isIllegal, forumText.isIllegal);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, userId, textTitle, text, textImgPath, textVideoPath, kindOfForumText, isDraft, time, isOnlyMe, likeCount, viewCount, collectionCount, commentCount, isIllegal);
+        return Objects.hash(id, userId, textTitle, text, textImgPath, textVideoPath, kindOfForumText, isDraft, time, putTime, isOnlyMe, likeCount, viewCount, collectionCount, commentCount, isIllegal);
     }
 }

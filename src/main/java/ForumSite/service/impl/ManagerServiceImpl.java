@@ -45,13 +45,18 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
+    public int updateUserMessage(User userMessage) {
+        return userMapper.updateUserMassage(userMessage);
+    }
+
+    @Override
     public List<ForumText> selectForumManager(String type) {
         return forumTextMapper.selectForumManager(type);
     }
 
     @Override
-    public int deleteForum(Integer id) {
-        return forumTextMapper.deleteForumManager(id);
+    public int deleteForum(Integer[] ids) {
+        return forumTextMapper.deleteForumManager(ids);
     }
 
     @Override
