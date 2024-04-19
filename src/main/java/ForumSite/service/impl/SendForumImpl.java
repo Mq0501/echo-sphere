@@ -12,6 +12,7 @@ import javax.servlet.http.HttpSession;
 import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
@@ -45,6 +46,10 @@ public class SendForumImpl implements SendForumService {
 
             //将图片的路径添加到图片信息中
             forumText.setTextImgPath(finalPath);
+            //将现在的时间添加到信息中
+            LocalDateTime now = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            forumText.setPutTime(now.format(formatter));
 
             //判断是否设置定时时间
             if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
@@ -98,6 +103,10 @@ public class SendForumImpl implements SendForumService {
 
             //将图片的路径添加到视频信息中
             forumText.setTextVideoPath(finalPath);
+            //将现在的时间添加到信息中
+            LocalDateTime now = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            forumText.setPutTime(now.format(formatter));
 
             //判断是否设置定时时间
             if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
@@ -131,6 +140,10 @@ public class SendForumImpl implements SendForumService {
 
     @Override
     public boolean putForumText(ForumText forumText) {
+        //将现在的时间添加到信息中
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        forumText.setPutTime(now.format(formatter));
         //判断是否设置定时时间
         if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
             //设置了定时时间
@@ -173,6 +186,10 @@ public class SendForumImpl implements SendForumService {
 
             //将图片的路径添加到图片信息中
             forumText.setTextImgPath(finalPath);
+            //将现在的时间添加到信息中
+            LocalDateTime now = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            forumText.setPutTime(now.format(formatter));
 
             //判断是否设置定时时间
             if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
