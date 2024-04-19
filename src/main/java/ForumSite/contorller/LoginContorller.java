@@ -76,7 +76,9 @@ public class LoginContorller {
                     return "homePage";
                 } else {
                     // 该用户是 新用户
-                    return "SetNewUserMassage";
+                    model.addAttribute("email",email);
+
+                    return "SetNewUserPassword";
                 }
             } else {
                 model.addAttribute("checkCode","验证码错误");
@@ -103,28 +105,38 @@ public class LoginContorller {
             @ApiImplicitParam(value = "密码(必须包含数字，字母6-10位)",name = "password")
     })
     @GetMapping("/Login/setPasswordAndEmail")
-    public void setPasswordAndEmail(String email,String password,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+    public String setPasswordAndEmail(String email,String password,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
         if(!Objects.equals(password, "") &&
                 password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
                 !Objects.equals(email, "") &&
                 email.matches("^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+\\.([a-zA-Z0-9_-])+$") &&
-                login.emailTest(email)){
+                login.emailTest(email)) {
             User user = new User();
             user.setEmail(email);
             user.setPassword(password);
             int rows = login.addNewUser(user);
-            if(rows !=0 ){
+            if (rows != 0) {
                 //TODO 添加用户成功
-                User userMassage = login.getUserByEmail(email);
-                session.setAttribute("userId",userMassage.getId());
-                session.setAttribute("email",email);
+//                User userMassage = login.getUserByEmail(email);
+//                session.setAttribute("userId",userMassage.getId());
+//                session.setAttribute("email",email);
+                return "SetNewUserMassage";
             } else {
                 //TODO 添加用户失败
+                model.addAttribute("boxShadow", "0px 0px 3px 1px pink");
+
+                return "SetNewUserPassword";
             }
         } else {
             //TODO 密码或邮箱不对
+            model.addAttribute("boxshadow","0px 0px 3px 1px pink");
+            model.addAttribute("border","solid 1px #ff6cae");
+            model.addAttribute("error","密码格式错误");
+            model.addAttribute("email",email);
+
+            return "SetNewUserPassword";
+
         }
-        response.setStatus(200);
     }
 
     /**
