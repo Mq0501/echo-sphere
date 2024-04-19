@@ -1,4 +1,8 @@
-// 发布文章样式变化
+﻿// 发布文章样式变化
+let maskTime
+let publishTime
+let pushTime
+
 function pubstyle(btn, box, h) {
     btn.onclick = function () {
         const mask = document.getElementsByClassName("mask")[0]
@@ -10,24 +14,21 @@ function pubstyle(btn, box, h) {
         mask.style.display = "block"
         editText.style.display = "none"
         postVideo.style.display = "none"
-        setTimeout(function () {
+        postImg.style.display = "none"
+        longText.style.display = "none"
+        maskTime = setTimeout(function () {
             mask.style.opacity = "0.7"
         }, 1)
         publishOut.style.zIndex = "1000"
         pubAll.style.opacity = "0"
-        setTimeout(function () {
+        publishTime = setTimeout(function () {
             publish.style.height = h
             cenAvatarimg.style.height = "60px"
             cenAvatarimg.style.width = "60px"
         }, 250)
-        setTimeout(function () {
+        pushTime = setTimeout(function () {
             postText.style.display = "block"
             box.style.display = "block"
-            if(btn.className == "pubEssay pubNav" || btn.className == "pubPhoto pubNav"){
-                postImg.style.display = "block"
-            }else{
-                postImg.style.display = "none"
-            }
         }, 750)
     }
 }
@@ -35,10 +36,11 @@ const pubNav = document.getElementsByClassName("pubNav")
 const editText = document.getElementsByClassName("editText")[0]
 const postImg = document.getElementsByClassName("postImg")[0]
 const postVideo = document.getElementsByClassName("postVideo")[0]
+const longText = document.getElementsByClassName("longText")[0]
 pubstyle(pubNav[0], editText, "480px")
 pubstyle(pubNav[1], postImg, "480px")
 pubstyle(pubNav[2], postVideo, "480px")
-pubstyle(pubNav[3], editText, "780px")
+pubstyle(pubNav[3], longText, "780px")
 
 // 取消
 function collapse(btn) {
@@ -60,11 +62,14 @@ function collapse(btn) {
         setTimeout(function () {
             mask.style.display = "none"
             publishOut.style.zIndex = ""
-        }, 1000)
+        }, 500)
     }
 }
-const liftedbtn = document.getElementsByClassName("liftedbtn")[0]
-collapse(liftedbtn)
+const liftedbtn = document.getElementsByClassName("liftedbtn")
+for (let i = 0; i < liftedbtn.length; i++) {
+    collapse(liftedbtn[i])
+}
+
 
 // 显示标签搜索结果
 const tabSearch = document.getElementsByClassName("tabSearch")[0]
@@ -74,43 +79,62 @@ tabSearch.onclick = function () {
     editTab.style.height = "84px"
 }
 
-function choose() {
-    const choosebtn = document.getElementsByClassName("choosebtn")[0]
+function choose(btn, funbtn, time, trueBtn, selectbtn) {
     // 发布选择
-    choosebtn.onclick = function () {
-        const editFun = document.getElementsByClassName("editFun")[0]
-        editFun.style.display = "block"
-        // 定时发布
-        const editTime = document.getElementsByClassName("editTime")[0]
-        editTime.onclick = function () {
-            const truebtn = document.getElementsByClassName("truebtn")[0]
-            editTime.style.height = "70px"
+    btn.onclick = function () {
+        funbtn.style.display = "block"
+        time.onclick = function () {
+            const editFunNav = funbtn.getElementsByClassName("editFunNav")
+            time.style.height = "70px"
             for (let i = 0; i < editFunNav.length; i++) {
                 icon = editFunNav[i].getElementsByClassName("iconfont")[0]
                 icon.className = "iconfont";
+                if (icon.className == "iconfont selected") {
+                    icon.style.opacity = "1"
+                }
             }
-            icon = editFunNav[1].getElementsByClassName("iconfont")[0]
-            icon.className = "iconfont selected";
-            truebtn.style.letterSpacing = "0"
-            truebtn.innerHTML = "定时发布"
+            trueBtn.style.letterSpacing = "0"
+            trueBtn.value = "定时发布"
         }
-
-
 
         // 点其余地方隐藏
         let all = document.getElementsByTagName('body')[0]
         all.onclick = function (e) {
-            const selectFun = document.getElementsByClassName("selectFun")[0]
-            // console.log(e.target)
             let elem = e.target
-            if (all && !selectFun.contains(elem)) {
-                editFun.style.display = "none"
+            if (all && !selectbtn.contains(elem)) {
+                funbtn.style.display = "none"
             }
         }
-
     }
 }
-choose();
+
+function push(btn){
+    btn.onclick = function() {
+        console.log(111)
+        var isPut =/*[[${isPut}]]*/{}
+        console.log(isPut)
+    }
+}
+
+function jump(){
+    let bodyInput = document.getElementById("bodyInput").value
+    if(bodyInput == ""){
+        console.log(111)
+        return false
+    }else{
+        console.log(222)
+        return true
+    }
+}
+
+const choosebtn = document.getElementsByClassName("choosebtn")
+const editFun = document.getElementsByClassName("editFun")
+const editTime = document.getElementsByClassName("editTime")
+const truebtn = document.getElementsByClassName("truebtn")
+const selectFun = document.getElementsByClassName("selectFun")
+for (let i = 0; i < choosebtn.length; i++) {
+    choose(choosebtn[i], editFun[i], editTime[i], truebtn[i], selectFun[i]);
+}
 
 
 // 选中
@@ -134,12 +158,12 @@ for (let i = 0; i < editFunNav.length; i++) {
 
 //  添加照片
 function addImg() {
-    const imgputstyle = document.getElementsByClassName("imgputstyle")[0];
-    imgputstyle.onclick = function () {
-        const chooseImage = document.getElementById("chooseImage")
-        chooseImage.click()
-        let imgPath = chooseImage.value;
-        console.log(imgPath)
+    const imgputstyle = document.getElementsByClassName("imgputstyle");
+    for (let i = 0; i < imgputstyle.length; i++) {
+        imgputstyle[i].onclick = function () {
+            const chooseImage = document.getElementsByClassName("chooseImage")
+            chooseImage[i].click()
+        }
     }
 }
 
@@ -154,10 +178,13 @@ function addVideo() {
     }
 }
 
-
-
 addImg();
 addVideo();
+
+
+// var isPut=/*[[${isPut}]]*/{}
+// console.log(isPut)
+
 
 
 // $('#chooseImage').on('change',  function () { //PictureUrl为input file 的id

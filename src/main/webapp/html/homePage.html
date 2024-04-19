@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
@@ -48,7 +48,7 @@
                         <p class="resultH1"><i class="iconfont">&#xe64c;</i><span class="searchName">123</span>相关的人</p>
                         <div class="peopleNav">
                             <div class="aPeople">
-                                <img src="../static/img/avatar.jpg" alt="">
+                                <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
                                 <div class="peopleInform">
                                     <p class="peopleName">用户名</p>
                                     <p class="peopleId">ID：123456</p>
@@ -121,30 +121,64 @@
                     <!-- 文字 -->
                     <div class="postText">
                         <p>用户名</p>
-                        <form class="edit">
-                            <div class="editText">
+                        <div class="edit">
+                            <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump(this)">
                                 <div class="editTitle">
-                                    <input type="text" class="editFill" placeholder="标题（可不填）">
+                                    <input type="text" class="editFill" name="textTitle" placeholder="标题（可不填）">
                                 </div>
                                 <div class="editBody">
-                                    <textarea name="" id="bodyInput" cols="" rows=""></textarea>
+                                    <textarea name="text" id="bodyInput" cols="" rows=""></textarea>
                                 </div>
                                 <div class="editTab">
                                     <div class="tabSearch">
                                         <span><i class="iconfont">&#xeb47;</i></span>
-                                        <input type="text" class="editFill" placeholder="输入搜索标签">
+                                        <input type="text" name="kindOfForumText" class="editFill" placeholder="输入搜索标签">
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
                                 </div>
-                            </div>
-                            <div class="postImg">
+                                <div class="editbtn">
+                                    <input type="button" class="liftedbtn" value="取消">
+                                    <div class="selectFun">
+                                        <input type="submit" class="truebtn" value="发布">
+                                        <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
+                                        <div class="editFun">
+                                            <div class="editFunNav"><span></span><i class="iconfont selected">&#xe630;</i>现在发布
+                                            </div>
+                                            <div class="editFunNav editTime">
+                                                <p><i class="iconfont">&#xe630;</i>定时发布</p>
+                                                <input name="time" type="datetime-local" class="dateTime" />
+                                            </div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>保存为草稿</div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>仅自己可见</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                             <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post">
                                 <div class="imgputstyle">
                                     <p><i class="iconfont">&#xe627;</i></p>
                                     <p>添加一张照片</p>
                                 </div>
-                                <input id="chooseImage" type="file" name="file" accept="image/jpeg">
-                            </div>
-                            <div class="postVideo">
+                                <input id="chooseImage"  class="chooseImage" type="file" name="photo" accept="image/jpeg">
+                                <div class="editbtn">
+                                    <input type="button" class="liftedbtn" value="取消">
+                                    <div class="selectFun">
+                                        <input type="submit" class="truebtn" value="发布">
+                                        <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
+                                        <div class="editFun">
+                                            <div class="editFunNav"><span></span><i class="iconfont selected">&#xe630;</i>现在发布
+                                            </div>
+                                            <div class="editFunNav editTime">
+                                                <p><i class="iconfont">&#xe630;</i>定时发布</p>
+                                                <input name="time" type="datetime-local" class="dateTime" />
+                                            </div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>保存为草稿</div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>仅自己可见</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                            <form th:action="@{/option/sendForumVideo}" class="postVideo" enctype="multipart/form-data" method="post">
                                 <div class="imgputstyle">
                                     <p><i class="iconfont">&#xe632;</i></p>
                                     <p>选择要上传的文件</p>
@@ -152,28 +186,63 @@
                                         不得上传未经授权的他人作品，以及色情、反动等违法视频。
                                     </p>
                                 </div>
-                                <input type="file" accept="video/*" name="file" id="chooseVideo" />
-                            </div>
-                            <div class="editbtn">
-                                <button class="liftedbtn">取消</button>
-                                <div class="selectFun">
-                                    <button class="truebtn">发布</button>
-                                    <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
-                                    <div class="editFun">
-                                        <div class="editFunNav"><span></span><i class="iconfont">&#xe630;</i>现在发布
+                                <input type="file" accept="video/*" name="video" id="chooseVideo" />
+                                <div class="editbtn">
+                                    <input type="button" class="liftedbtn" value="取消">
+                                    <div class="selectFun">
+                                        <input type="submit" class="truebtn" value="发布">
+                                        <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
+                                        <div class="editFun">
+                                            <div class="editFunNav"><span></span><i class="iconfont selected">&#xe630;</i>现在发布
+                                            </div>
+                                            <div class="editFunNav editTime">
+                                                <p><i class="iconfont">&#xe630;</i>定时发布</p>
+                                                <input name="time" type="datetime-local" class="dateTime" />
+                                            </div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>保存为草稿</div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>仅自己可见</div>
                                         </div>
-                                        <div class="editFunNav editTime">
-                                            <p><i class="iconfont">&#xe630;</i>定时发布</p>
-                                            <!-- <input type="date" class="editDate" />
-                                        <input type="time" /> -->
-                                            <input type="datetime-local" class="dateTime" />
-                                        </div>
-                                        <div class="editFunNav"><i class="iconfont">&#xe630;</i>保存为草稿</div>
-                                        <div class="editFunNav"><i class="iconfont">&#xe630;</i>仅自己可见</div>
                                     </div>
                                 </div>
-                            </div>
-                        </form>
+                            </form>
+                            <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post">
+                                <div class="editTitle">
+                                    <input name="textTitle" type="text" class="editFill" placeholder="标题（可不填）">
+                                </div>
+                                <div class="editBody">
+                                    <textarea name="text" id="textInput" cols="" rows=""></textarea>
+                                </div>
+                                <div class="editTab longTab">
+                                    <div class="tabSearch">
+                                        <span><i class="iconfont">&#xeb47;</i></span>
+                                        <input name="kindOfForumText" type="text" class="editFill" placeholder="输入搜索标签">
+                                    </div>
+                                    <div class="outcome">暂无相关标签</div>
+                                </div>
+                                <div class="imgputstyle">
+                                    <p><i class="iconfont">&#xe627;</i></p>
+                                    <p>添加一张照片</p>
+                                </div>
+                                <input id="chooseImg" class="chooseImage" type="file" name="photo" accept="image/jpeg">
+                                <div class="editbtn">
+                                    <input type="button" class="liftedbtn" value="取消">
+                                    <div class="selectFun">
+                                        <input type="submit" class="truebtn" value="发布">
+                                        <span class="choosebtn"><i class="iconfont">&#xe68f;</i></span>
+                                        <div class="editFun">
+                                            <div class="editFunNav"><span></span><i class="iconfont selected">&#xe630;</i>现在发布
+                                            </div>
+                                            <div class="editFunNav editTime">
+                                                <p><i class="iconfont">&#xe630;</i>定时发布</p>
+                                                <input name="time" type="datetime-local" class="dateTime" />
+                                            </div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>保存为草稿</div>
+                                            <div class="editFunNav"><i class="iconfont">&#xe630;</i>仅自己可见</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
 
@@ -242,7 +311,7 @@
                 <p>123456参与</p>
                 <div class="recommendImg">
                     <div><img class="imgleft" src="../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="推荐1"></div>
-                    <div><img src="../static/img/推荐2.png" th:src="@{/static/img/推荐2.jpg}" alt="" ></div>
+                    <div><img src="../static/img/推荐2.png" th:src="@{/static/img/推荐2.png}" alt="" ></div>
                     <div><img class="imgleft" src="../static/img/推荐3.jpg" th:src="@{/static/img/推荐3.jpg}" alt=""></div>
                     <div><img src="../static/img/推荐4.jpg" th:src="@{/static/img/推荐4.jpg}" alt=""></div>
                 </div>
@@ -258,8 +327,12 @@
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
 </body>
+
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
-
+<script type="text/javascript" th:inline="javascript">
+    var isPut =[[${isPut}]]
+    console.log(isPut)
+</script>
 </html>

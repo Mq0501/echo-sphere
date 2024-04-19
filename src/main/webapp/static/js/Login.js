@@ -1,4 +1,4 @@
-
+﻿
 
 //变量声明 UTF-8 测试
 let emailnumber = document.querySelector('.emailnumber')
@@ -151,7 +151,7 @@ function PasswordLoginUser() {
         passwordnumber.classList.remove('gonfocus')
         passwordnumber .classList.add('ronblur')
         passwordrightemail.innerHTML = "请输入邮箱"
-       
+
 
     } else if(!regEmail.test(passwordnumberValue) && !passwordcoreValue){
         passwordnumber.classList.remove('gonfocus')
@@ -164,29 +164,30 @@ function PasswordLoginUser() {
         passwordnumber.classList.remove('gonfocus')
         passwordnumber .classList.add('ronblur')
         passwordrightemail.innerHTML = "请输入正确的邮箱"
-     
-    }else{
 
-        $.ajax({
-            url:"http://localhost:8080/Login/loginByEmailAndPassword",
-            type:'get',
-            data:{
-                email:passwordnumberValue,
-                password:passwordcoreValue,
-            },
-            success:function(data){
-                if(data.check == 1){  //账号密码都正确
-                    location.href = 'html/homePage.html';
-                } else if (data.check == 0){  //账号错误
-                    console.log("账号错误")
-                } else if (data.check == -1) {  //密码错误
-                    console.log("密码错误")
-                }
-            },
-            error:function(data){
-                console.log(data)
-            }
-        })
+    }else{
+        var b = window.document.getElementsByClassName("password")
+        b[0].submit();
+        // $.ajax({
+        //     url:"http://localhost:8080/Login/loginByEmailAndPassword",
+        //     type:'get',
+        //     data:{
+        //         email:passwordnumberValue,
+        //         password:passwordcoreValue,
+        //     },
+        //     success:function(data){
+        //         if(data.check == 1){  //账号密码都正确
+        //             //location.href = 'html/homePage.html';
+        //         } else if (data.check == 0){  //账号错误
+        //             console.log("账号错误")
+        //         } else if (data.check == -1) {  //密码错误
+        //             console.log("密码错误")
+        //         }
+        //     },
+        //     error:function(data){
+        //         console.log(data)
+        //     }
+        // })
     }
 }
 
@@ -222,7 +223,7 @@ function sendrestcode() {
 
 
 function Corelogin() {
-let coreargee = document.querySelector('.coreargee');
+    let coreargee = document.querySelector('.coreargee');
 
     let emailnumberValue = document.querySelector('.emailnumber').value;
     let coreValue = document.querySelector('.emailcore').value;
@@ -236,13 +237,13 @@ let coreargee = document.querySelector('.coreargee');
         emailcore.classList.add('ronblur')
         emailcore.style.color = '#ff6cae'
         emailcore.value = '请输入验证码'
-
     } else if (!emailnumberValue && coreValue) {
-
         corerightemail.innerHTML = '请输入邮箱'
         emailnumber.classList.add('ronblur')
-
-
+    }else if (emailnumberValue && !coreValue) {
+        emailcore.classList.add('ronblur')
+        emailcore.style.color = '#ff6cae'
+        emailcore.value = '请输入验证码'
     } else if (!regEmail.test(emailnumberValue) && !coreValue) {
         emailcore.classList.add('ronblur')
         emailcore.style.color = '#ff6cae'
@@ -253,55 +254,33 @@ let coreargee = document.querySelector('.coreargee');
     else if (!regEmail.test(emailnumberValue) && coreValue) {
         corerightemail.innerHTML = '请输入正确的邮箱'
         emailnumber.classList.add('ronblur')
-
-
-    }else{
-        $.ajax({
-            type: "get",
-            url: "http://localhost:8080/Login/loginAndRegister",
-            data: {
-                email: emailnumberValue,
-                readUserConfirmCode: coreValue,
-            },
-            success: function (data) {
-                if (data.isNewUser == 1) { //是新用户
-                    location.href = 'html/SetNewUserMassage.html';
-                } else if (data.isNewUser == 0) {  //验证码输入错误
-                    emailcore.classList.add('ronblur')
-                    emailcore.style.color = '#ff6cae'
-                    emailcore.value = '验证码错误'
-                }else if(data.isNewUser == -1){  //不是新用户，直接进入首页
-                    location.href = 'html/homePage.html';
-                }
-            },
-            error: function (data) {
-                console.log(data);
-            }
-        })
+    } else {
+        var a = window.document.getElementsByClassName("core")
+        a[0].submit();
     }
 }
 
 function passwordlogin() {
-    centerbox.style.height = "68%";
-    findpassword.style.display = 'block'
-    coreradiusbox.style.display = 'none'
-    coreloginRegister.classList.add('fontcolorgray')
-    passwordloginRegister.classList.add('fontcolorblack')
-    passwordradiusbox.style.display = 'block'
-    passwordloginbox.classList.add('absolute')
-    coreloginbox.classList.remove('absolute')
-    coreradiusbox.classList.add('disabled')
+    centerbox.style.height = "68%";//
+    findpassword.style.display = 'block'//
+    coreradiusbox.style.display = 'none'//
+    coreloginRegister.style.color='#dadada'//
+    passwordloginRegister.style.color='black'//
+    passwordradiusbox.style.display = 'block'//
+    passwordloginbox.style.display='block'//
+    coreloginbox.style.display='none'
+    // coreradiusbox.style.display='none'
 }
 function corelogin() {
     centerbox.style.height = "60%";
     findpassword.style.display = 'none'
-    coreloginRegister.classList.remove('fontcolorgray')
-    passwordloginRegister.classList.remove('fontcolorblack')
-    passwordradiusbox.style.display = 'none'
     coreradiusbox.style.display = 'block'
-    passwordloginbox.classList.remove('absolute')
-    coreloginbox.classList.add('absolute')
-    coreradiusbox.classList.remove('disabled');
+    coreloginRegister.style.color='black'
+    passwordloginRegister.style.color='#dadada'
+    passwordradiusbox.style.display = 'none'
+    passwordloginbox.style.display='none'
+    coreloginbox.style.display='block'
+    // coreradiusbox.style.display='block'
 }
 
 
@@ -325,6 +304,8 @@ function emailcoreonfocus() {
     console.log(111);
     emailcore.classList.remove('ronblur')
     emailcore.classList.add('gonfocus')
+    emailcore.style.boxShadow = '0px 0px 3px 1px #16dad1';
+    emailcore.style.border = 'solid 1px #14c4bc';
     emailcore.style.color = 'black'
     emailcore.value = ''
 }
@@ -388,22 +369,37 @@ function passwordnumberonblur() {
     let passwordnumberValue = document.querySelector('.passwordnumber').value
     console.log(passwordnumberValue == null || passwordnumberValue == '');
     if (passwordnumberValue == null || passwordnumberValue == '') {
-        passwordnumber.classList.add('ronblur')
+        // 变成红色
+        passwordnumber.style.boxShadow=' 0px 0px 3px 1px pink';
+        passwordnumber.style.border=' solid 1px #ff6cae';
+
+
         passwordrightemail.innerHTML = '请输入邮箱'
     } else if (!regEmail.test(passwordnumberValue)) {
         passwordrightemail.innerHTML = '请输入正确的邮箱'
-        passwordnumber.classList.add('ronblur')
+        // 变成红色
+        passwordnumber.style.boxShadow=' 0px 0px 3px 1px pink';
+        passwordnumber.style.border=' solid 1px #ff6cae';
+
     }
 
 }
 function passwordnumberonfocus() {
     passwordnumber.classList.remove('ronblur')
     passwordnumber.classList.add('gonfocus')
+    //变成绿色
+    passwordnumber.style.boxShadow = '0px 0px 3px 1px #16dad1';
+    passwordnumber.style.border = 'solid 1px #14c4bc';
+    passwordnumber.style.color = 'black'
     passwordrightemail.innerHTML = '';
 }
 function passwordcoreonfocus() {
     passwordcore.classList.add('gonfocus')
     passwordcore.classList.remove('ronblur')
+    //变成绿色
+    passwordcore.style.boxShadow = '0px 0px 3px 1px #16dad1';
+    passwordcore.style.border = 'solid 1px #14c4bc';
+    passwordcore.style.color = 'black'
     passwordcorerightemail.innerHTML = ''
 
 }
@@ -411,9 +407,10 @@ function passwordcoreonblur() {
     let passwordcoreValue = document.querySelector('.passwordcore').value
 
     if (passwordcoreValue == null || passwordcoreValue == '') {
-        passwordcore.classList.add('ronblur')
+        passwordcore.style.boxShadow=' 0px 0px 3px 1px pink';
+        passwordcore.style.border=' solid 1px #ff6cae';
         passwordcorerightemail.innerHTML = '请输入密码'
-    } 
+    }
 }
 
 //找回密码页

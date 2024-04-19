@@ -19,11 +19,9 @@ html {
 
 .centerOut .center {
     width: 900px;
-    height: 500px;
     height: 100%;
     overflow: hidden;
-    margin: 0 auto;
-    margin-top: 64px;
+    margin: 64px auto 0;
     background-color: aqua;
     position: relative;
 }
@@ -153,7 +151,7 @@ html {
 .cenCenter .publishOut .postText .edit .imgputstyle {
     width: 472px;
     height: 300px;
-    border: dashed 1px black;
+    border: dashed 1px #a4a4a4;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -180,6 +178,10 @@ html {
     text-align: center;
 }
 
+.cenCenter .publishOut .postText .edit #chooseImg {
+    display: none;
+}
+
 .cenCenter .publishOut .postText .edit #chooseImage {
     display: none;
 }
@@ -192,7 +194,7 @@ html {
     display: none;
 }
 
-.cenCenter .publishOut .postText .edit .editText .editFill {
+.cenCenter .publishOut .postText .edit .editFill {
     width: 420px;
     height: 20px;
     /* 输入框点击样式清除 */
@@ -201,40 +203,20 @@ html {
     padding: 10px;
 }
 
-.cenCenter .publishOut .postText .edit .editText .editTitle {
-    border: solid 1px #a4a4a4;
-    border-bottom: dashed 1px #a4a4a4;
+.cenCenter .publishOut .postText .edit #textInput {
+    width: 452px;
+    height: 200px;
+    padding: 5px 10px;
+    border: none;
+    font-size: 18px;
+    border-left: solid 1px #a4a4a4;
+    border-right: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
 }
 
-.cenCenter .publishOut .postText .edit .editText .editTab {
-    border: solid 1px #a4a4a4;
-    height: 40px;
-    overflow: hidden;
-    transition: all ease 0.25s;
-}
-
-.cenCenter .publishOut .postText .edit .editText .editTab span {
-    position: absolute;
-    left: 35px;
-    bottom: 130px;
-}
-
-.cenCenter .publishOut .postText .edit .editText .editTab span i {
-    font-size: 30px;
-}
-
-.cenCenter .publishOut .postText .edit .editText .editTab .tabSearch {
-    padding-left: 30px;
-}
-
-.cenCenter .publishOut .postText .edit .editText .editTab .outcome {
-    margin: 0 5px;
-    padding: 10px;
-    font-size: 14px;
-    border-top: dashed 1px #a4a4a4;
-}
-
-.cenCenter .publishOut .postText .edit .editText #bodyInput {
+.cenCenter .publishOut .postText .edit #bodyInput {
     width: 450px;
     height: 200px;
     padding: 5px 10px;
@@ -245,6 +227,40 @@ html {
     resize: none;
     vertical-align: top;
     outline: none;
+}
+
+.cenCenter .publishOut .postText .edit .editTitle {
+    border: solid 1px #a4a4a4;
+    border-bottom: dashed 1px #a4a4a4;
+}
+
+.cenCenter .publishOut .postText .edit .editTab {
+    border: solid 1px #a4a4a4;
+    height: 40px;
+    overflow: hidden;
+    transition: all ease 0.25s;
+    position: relative;
+}
+
+.cenCenter .publishOut .postText .edit .editTab span {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+}
+
+.cenCenter .publishOut .postText .edit .editTab span i {
+    font-size: 30px;
+}
+
+.cenCenter .publishOut .postText .edit .editTab .tabSearch {
+    padding-left: 30px;
+}
+
+.cenCenter .publishOut .postText .edit .editTab .outcome {
+    margin: 0 5px;
+    padding: 10px;
+    font-size: 14px;
+    border-top: dashed 1px #a4a4a4;
 }
 
 .cenCenter .publishOut .postText .edit .editbtn {
@@ -377,6 +393,16 @@ html {
     height: 24px;
 }
 
+.cenCenter .publishOut .postText .edit .longText {
+    display: none;
+}
+
+.cenCenter .publishOut .postText .edit .longText .longTab {
+    border: solid 1px #a4a4a4;
+    border-top: 1px dashed #a4a4a4;
+    border-bottom: none;
+}
+
 .cenCenter .post {
     margin-top: 50px;
     width: 100%;
@@ -387,7 +413,6 @@ html {
 .message {
     width: 662px;
     height: 570px;
-    background-color: antiquewhite;
     float: left;
     overflow: hidden;
     background-color: white;

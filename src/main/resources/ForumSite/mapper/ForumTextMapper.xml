@@ -33,8 +33,8 @@
     </insert>
 
     <!--int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);-->
-    <update id="updataTime">
-        update forumText set time = #{time},isDraft = #{isDraft} where id = #{id}
+    <update id="updataTimeAndisDraft">
+        update forumText set time = #{time},isDraft = #{isDraft},isIllegal = '2' where id = #{id}
     </update>
 
     <!--int setForumTimeToZero(@Param("id") Integer id);-->
@@ -44,7 +44,7 @@
 
     <!--List<ForumText> selectAllAllowForum();-->
     <select id="selectAllAllowForum" resultType="ForumText">
-        select * from forumText where isDraft = '0' and time = '0' and isOnlyMe = '0' and isIllegal = '0'
+        select * from forumText where isDraft = '0' and time = '0' and isOnlyMe = '0' and isIllegal != '2'
     </select>
 
     <!--List<ForumText> selectOwnForum(@Param("userId") Integer userId);-->
@@ -61,4 +61,19 @@
     <select id="selectOwnDraftWithTimeLimitForum" resultType="ForumText">
         select * from forumText where isDraft = '1' and time != '0' and isIllegal = '0' and userId = #{userId}
     </select>
+
+    <!--List<ForumText> selectForumManager(@Param("type")String type);-->
+    <select id="selectForumManager" resultType="ForumText">
+        select * from forumText where isIllegal = #{type} and isDraft = '0' and time != '0'
+    </select>
+
+    <!--int deleteForumManager(@Param("id") Integer id);-->
+    <delete id="deleteForumManager">
+        delete from forumText where id = #{id}
+    </delete>
+
+    <!--int updateForumIllegalStatus(@Param("id") Integer id,@Param("status")String status);-->
+    <update id="updateForumIllegalStatus">
+        update forumText set isIllegal = #{status} where id = #{id}
+    </update>
 </mapper>

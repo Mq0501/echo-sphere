@@ -71,8 +71,36 @@ public interface ForumTextMapper {
 
     /**
      * 通过用户的id获得该用户的所有草稿
-     * @param userId
-     * @return
+     * @param userId 用户的id
+     * @return 用户定时贴子的集合
      */
     List<ForumText> selectOwnDraftWithTimeLimitForum(@Param("userId") Integer userId);
+
+    /**
+     * 查询贴子
+     * @param type 查询的类型
+     *             0 查询非违规、非审核、已发布的贴子
+     *             1 查询违规、已发布的贴子
+     *             2 查询审核、已发布的贴子
+     * @return 符合要求的帖子的集合
+     */
+    List<ForumText> selectForumManager(@Param("type")String type);
+
+    /**
+     * 根据作品id删除指定的作品
+     * @param id 作品id
+     * @return 影响数据库的行数
+     */
+    int deleteForumManager(@Param("id") Integer id);
+
+    /**
+     * 根据作品的 id 更新作品的 状态属性
+     * @param id 作品的 id
+     * @param status 状态属性
+     *               0 表示可以发布
+     *               1 表示判定违规
+     *               2 表示待审核
+     * @return
+     */
+    int updateForumIllegalStatus(@Param("id") Integer id,@Param("status")String status);
 }

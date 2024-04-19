@@ -1,0 +1,95 @@
+package ForumSite.pojo;
+
+import io.swagger.annotations.ApiModel;
+import io.swagger.annotations.ApiModelProperty;
+
+import java.util.Objects;
+
+@ApiModel("私信和评论的实体类")
+public class MessageAndComment {
+    @ApiModelProperty(value = "该条私信或评论的id",name = "id")
+    private Integer id;
+    @ApiModelProperty(value ="发私信或评论的id",name = "sendId")
+    private Integer sendId;
+    @ApiModelProperty(value = "私信或评论的内容",name = "context")
+    private String context;
+    @ApiModelProperty(value ="接收私信的用户 或 被评论的作品",name = "receiveId")
+    private Integer receiveId;
+    @ApiModelProperty(value ="标记 0 为私信  1 为评论",name = "flag")
+    private String flag;
+
+    public MessageAndComment() {
+    }
+
+    public MessageAndComment(Integer id, Integer sendId, String context, Integer receiveId, String flag) {
+        this.id = id;
+        this.sendId = sendId;
+        this.context = context;
+        this.receiveId = receiveId;
+        this.flag = flag;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public Integer getSendId() {
+        return sendId;
+    }
+
+    public void setSendId(Integer sendId) {
+        this.sendId = sendId;
+    }
+
+    public String getContext() {
+        return context;
+    }
+
+    public void setContext(String context) {
+        this.context = context;
+    }
+
+    public Integer getReceiveId() {
+        return receiveId;
+    }
+
+    public void setReceiveId(Integer receiveId) {
+        this.receiveId = receiveId;
+    }
+
+    public String getFlag() {
+        return flag;
+    }
+
+    public void setFlag(String flag) {
+        this.flag = flag;
+    }
+
+    @Override
+    public String toString() {
+        return "MessageAndComment{" +
+                "id=" + id +
+                ", sendId=" + sendId +
+                ", context='" + context + '\'' +
+                ", receiveId=" + receiveId +
+                ", flag='" + flag + '\'' +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        MessageAndComment that = (MessageAndComment) object;
+        return Objects.equals(id, that.id) && Objects.equals(sendId, that.sendId) && Objects.equals(context, that.context) && Objects.equals(receiveId, that.receiveId) && Objects.equals(flag, that.flag);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, sendId, context, receiveId, flag);
+    }
+}

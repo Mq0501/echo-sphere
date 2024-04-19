@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帖子详情</title>
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/PersonalCenter.css" th:href="@{/static/css/PersonalCenter.css}">
+    <link rel="stylesheet" href="../static/css/article.css" th:href="@{/static/css/article.css}">
+</head>
+<body>
+<div class="headFun" th:replace="~{PersonalCenter :: centerFun}">
+</div>
+<div class="center">
+    <div class="centerHead" th:replace="~{PersonalCenter :: centerFun}">
+    </div>
+    <div class="article">
+        <!-- 文章详情 -->
+        <div class="anArticle">
+            <div class="category">
+                <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
+                <div class="imgPost postCate"><i class="iconfont">&#xe694;</i></div>
+                <!-- <div class="postLike"><i class="iconfont">&#xe60d;</i>520</div> -->
+            </div>
+            <div class="articleCen">
+                <div class="articleBody">
+                    <h3>标题</h3>
+                    <p>文章内容</p>
+                    <div>
+                        <img src="../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="文章图片">
+                    </div>
+                </div>
+                <div class="articleTag">
+                    <span><i class="iconfont">&#xeb47;</i>标签1</span>
+                    <span><i class="iconfont">&#xeb47;</i>标签2</span>
+                </div>
+                <div class="pageChange">
+                    <span>上一篇</span>
+                    <span>下一篇</span>
+                </div>
+                <form class="articleComments">
+                    <p>评论</p>
+                    <textarea name="" id="comments" cols="" rows=""></textarea>
+                    <button class="commentsPush">发布</button>
+                </form>
+            </div>
+            <div class="postTime">4.6.2024</div>
+        </div>
+        <!-- 分页导航 -->
+        <div class="pagination">
+            <span class="beforePage">上一页</span>
+            <span class="nowPage">1</span>
+            <span>2</span>
+            <span>3</span>
+            <span>4</span>
+            <span class="afterPage">下一页</span>
+        </div>
+    </div>
+    <div class="copyright" th:replace="~{PersonalCenter :: copyright}"></div>
+</div>
+</body>
+<script type="text/javascript" src="../static/js/article.js" th:src="@{/static/js/article.js}"></script>
+
+</html>

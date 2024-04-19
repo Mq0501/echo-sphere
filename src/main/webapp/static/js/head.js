@@ -3,7 +3,7 @@ let headMove = document.getElementsByClassName("headMove")[0];
 let timer;
 headMove.onclick = function () {
     let moveAdd = document.getElementsByClassName("moveAdd")[0];
-    moveAdd.style.top = "70px"
+    moveAdd.style.top = "55px"
     clearInterval(timer);
     timer = setTimeout(function () {
         moveAdd.style.opacity = "1"
