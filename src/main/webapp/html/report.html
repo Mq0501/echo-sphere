@@ -14,8 +14,162 @@
 <div class="head" th:replace="~{backStage :: stageHead}"></div>
 <div class="right">
     <div class="top"  th:replace="~{backStage :: stageTop}"></div>
-    <div class="center"></div>
+    <div class="center">
+        <div class="reportBox">
+            <div class="reportTitle"><i class="iconfont">&#xe89c;</i><span>举报反馈</span></div>
+            <div class="process">
+                <div class="case">
+                    <span>用户举报情况</span>
+                    <div class="message">您目前一共收到了来自用户的<span>8</span>条未处理状态的举报信息</div>
+                </div>
+                <div class="handle"><span class="noHandle">未处理</span></div>
+                <!-- 未处理显示框 -->
+                <div class="messageBox" >
+                    <ul>
+                        <li>
+                            <div class="number">1</div>
+                            <div class="userImg"><img src="/static/img/img6.jpg"/></div>
+                            <span>核桃蛋的博物馆</span>
+                            <div class="time">2024年4月15日16:00</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="number">2</div>
+                            <div class="userImg"><img src="/static/img/img5.jpg"/></div>
+                            <span>爱摸鱼的特</span>
+                            <div class="time">2024年4月15日16:45</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="number">3</div>
+                            <div class="userImg"><img src="/static/img/img4.jpg"/></div>
+                            <span>半杯柠檬水</span>
+                            <div class="time">2024年4月15日17:40</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="number">4</div>
+                            <div class="userImg"><img src="/static/img/img3.jpg"/></div>
+                            <span>一格格</span>
+                            <div class="time">2024年4月15日18:02</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                        <li><div class="number">5</div>
+                            <div class="userImg"><img src="/static/img/img2.jpg"/></div>
+                            <span>一格格</span>
+                            <div class="time">2024年4月16日8:02</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                        <li><div class="number">6</div>
+                            <div class="userImg"><img src="/static/img/ig3.jpg"/></div>
+                            <span>一格格</span>
+                            <div class="time">2024年4月16日10:32</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                        <li><div class="number">7</div>
+                            <div class="userImg"><img src="/static/img/ig4.jpg"/></div>
+                            <span>一格格</span>
+                            <div class="time">2024年4月16日12:13</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                        <li><div class="number">8</div>
+                            <div class="userImg"><img src="/static/img/ig1.jpg"/></div>
+                            <span>一格格</span>
+                            <div class="time">2024年4月16日14:13</div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject"><i class="iconfont">&#xe65b;</i>拒收</button>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pageQuery">
+                    <div class="pre" title="上一页"><i class="iconfont">&#xe764;</i></div>
+                    <div class="showPage"><span class="current">1</span>/<span class="allPage">1<span></div>
+                    <div class="next" title="下一页"><i class="iconfont">&#xe765;</i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" style="display: none;">
+    <div class="modalLook">
+        <span class="close">&times;</span>
+        <div class="rePeople">
+            <span class="reporter">举报用户</span>
+            <div class="reImg"><img src="/static/img/img3.jpg"/><span class="rename">一格格</span>
+            </div>
+        </div>
+        <div class="reported">
+            <span class="reporteder">被举报对象</span>
+            <div class="imged"><img src="/static/img/img6.jpg"/><span class="named">爱摸鱼的特</span>
+            </div>
+        </div>
+        <div class="reasonBox">
+            <span class="reason">举报原因</span>
+            <div class="cause">
+                <!-- 文本内容 -->
+                该用户2024年4月18号发布的贴子涉嫌抄袭我的帖子
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 处理弹窗 -->
+<div class="modalBox" style="display: none;">
+    <div class="modalHandle">
+        <span class="closeHandle">&times;</span>
+        <div class="toReport">
+            <div class="toReporter">To:<div class="toReportImg"><img src="/static/img/pic6.jpg"/></div><span class="reportPe">一格格</span></div>
+            <div class="back">反馈给举报者结果</div>
+            <textarea class="backLetter"></textarea>
+            <div class="butn">
+                <button class="backBtn">反馈</button>
+                <button class="backCancle">取消反馈</button>
+            </div>
+        </div>
+        <div class="toReported">
+            <div class="toReportered">To:<div class="toReportedImg"><img src="/static/img/pic4.jpg"/></div><span class="reportedPe">爱摸鱼的特</span></div>
+            <div class="feedback">反馈给被举报对象结果</div>
+            <textarea class="feedbackLetter"></textarea>
+            <div class="butn">
+                <button class="feedbackBtn">反馈</button>
+                <button class="feedbackCancle">取消反馈</button>
+            </div>
+        </div>
+        <button class="end">处理完成</button>
+    </div>
+</div>
 </div>
 </body>
+<script src="../static/js/report.js"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 </html>
