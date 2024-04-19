@@ -10,17 +10,196 @@ body {
     background-color: #d9dee4;
 }
 
-.rightBox {
+.navRight {
     width: 100%;
     height: 100vh;
     background-color: #d9dee4;
 }
 
 .center {
-    width: 100%;
-    height: 1000px;
+    height: 610px;
+    margin: 10px;
+    background-color: white;
+    border-radius: 3px;
+    padding: 10px;
 }
 
-.auditTab{
+.center .centerTitle {
+    font-size: 18px;
+    color: #2c84fb;
+    margin-bottom: 30px;
+}
+
+.center .centerTitle i {
+    font-size: 25px;
+    position: relative;
+    top: 3px;
+}
+
+.center .count {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.center .count .countNum {
+    color: red;
+}
+
+.center .notProcessed {
+    font-size: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid green;
+}
+
+.auditChartOut {
+    margin-top: 20px;
+    height: 400px;
+    background-color: white;
+}
+
+.auditChartOut .auditTab {
+    border-collapse: collapse;
     width: 100%;
+}
+
+.auditChartOut .auditTab tr {
+    border-bottom: 1px solid #d9dee4;
+}
+
+.auditChartOut td {
+    word-break: break-all;
+}
+
+.auditChartOut #audit_Head {
+    height: 50px;
+    font-size: 18px;
+    background-color: #f6f7fb;
+    border-top: 1px solid #d9dee4;
+}
+
+.auditChartOut #audit_Head .pick {
+    margin-left: 50px;
+    width: 120px;
+}
+
+.auditChartOut #audit_Head .pick input {
+    margin-left: 50px;
+}
+
+.auditChartOut #audit_Head .name {
+    width: 180px;
+}
+
+.auditChartOut #audit_Head .time {
+    width: 238px;
+}
+
+.auditChartOut #audit_Head .content {
+    width: 260px;
+}
+
+.auditChartOut #audit_Head .classify {
+    width: 260px;
+}
+
+.auditChartOut #audit_Head .operate {
+    width: 250px;
+}
+
+.auditChartOut .chartList tr {
+    height: 50px;
+}
+
+.auditChartOut .chartList .original {
+    cursor: pointer;
+    height: 25px;
+    width: 80px;
+    background-color: #5bbf65;
+    color: white;
+    border: none;
+}
+
+.auditChartOut .chartList .original:hover {
+    background-color: #6bd976;
+}
+
+.auditChartOut .chartList .original:active {
+    background-color: #8fe698;
+}
+
+.auditChartOut .chartList .postContent {
+    display: flex;
+    padding-top: 13px;
+}
+
+.auditChartOut .chartList .postContent .kind {
+    width: 100px;
+}
+
+.auditChartOut .chartList .postcategory .category {
+    margin-left: 40px;
+    padding-left: 5px;
+    height: 25px;
+    width: 70px;
+    outline: none;
+    background-color: #2c84fb;
+    color: white;
+}
+
+.auditChartOut .chartList .operate .revise {
+    height: 25px;
+    width: 70px;
+    border: none;
+    color: white;
+    background-color: #5bbf65;
+}
+
+.auditChartOut .chartList .operate .revise:hover {
+    background-color: #6bd976;
+}
+
+.auditChartOut .chartList .operate .revise:active {
+    background-color: #8fe698;
+}
+
+.auditChartOut .chartList .operate .delete {
+    height: 25px;
+    width: 70px;
+    border: none;
+    background-color: #eb635c;
+    color: white;
+}
+
+.auditChartOut .chartList .operate .delete:hover {
+    background-color: #e6736d;
+}
+
+.auditChartOut .chartList .operate .delete:active {
+    background-color: #ea8d88;
+}
+
+.auditChartOut .chartList .choose input {
+    margin-left: 50px;
+}
+
+.auditChartOut .changePage {
+    margin-top: 30px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.auditChartOut .changePage .pageNum {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;
+    height: 25px;
+    margin: 0 10px;
+    border: 1px solid #d9dee4;
+}
+
+.auditChartOut .changePage i {
+    font-size: 30px;
+    color: #999;
 }

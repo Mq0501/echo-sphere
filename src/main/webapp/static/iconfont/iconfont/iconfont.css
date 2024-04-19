@@ -1,8 +1,8 @@
 @font-face {
   font-family: "iconfont"; /* Project id 4491272 */
-  src: url('iconfont.woff2?t=1713340745008') format('woff2'),
-       url('iconfont.woff?t=1713340745008') format('woff'),
-       url('iconfont.ttf?t=1713340745008') format('truetype');
+  src: url('iconfont.woff2?t=1713543520111') format('woff2'),
+       url('iconfont.woff?t=1713543520111') format('woff'),
+       url('iconfont.ttf?t=1713543520111') format('truetype');
 }
 
 .iconfont {
@@ -11,6 +11,58 @@
   font-style: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-fankui:before {
+  content: "\e738";
+}
+
+.icon-xuanze:before {
+  content: "\e666";
+}
+
+.icon-xuanze1:before {
+  content: "\e668";
+}
+
+.icon-xuanze2:before {
+  content: "\e66a";
+}
+
+.icon-shenhe1:before {
+  content: "\e65d";
+}
+
+.icon-pass-2-copy:before {
+  content: "\e65e";
+}
+
+.icon-shenhe2:before {
+  content: "\e7ed";
+}
+
+.icon-shangyiyeqianyiye:before {
+  content: "\e764";
+}
+
+.icon-xiayiyehouyiye:before {
+  content: "\e765";
+}
+
+.icon-jushouxiaoxi:before {
+  content: "\e65b";
+}
+
+.icon-chakan:before {
+  content: "\e65c";
+}
+
+.icon-chuli:before {
+  content: "\e6dd";
+}
+
+.icon-chakangengduo:before {
+  content: "\e65a";
 }
 
 .icon-gengduo4:before {
