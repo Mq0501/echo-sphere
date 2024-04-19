@@ -42,8 +42,15 @@ pubstyle(pubNav[1], postImg, "480px")
 pubstyle(pubNav[2], postVideo, "480px")
 pubstyle(pubNav[3], longText, "780px")
 
+// 发布功能默认选中
+function start(fun){
+    let now = fun.getElementsByClassName("editFunNav")[0]
+    now.getElementsByClassName("iconfont")[0].className = "iconfont selected"
+}
+
 // 取消
-function collapse(btn) {
+const editFunNav = document.getElementsByClassName("editFunNav")
+function collapse(btn,trueBtn,fun) {
     btn.onclick = function () {
         const postText = document.getElementsByClassName("postText")[0]
         const publish = document.getElementsByClassName("publish")[0]
@@ -63,12 +70,24 @@ function collapse(btn) {
             mask.style.display = "none"
             publishOut.style.zIndex = ""
         }, 500)
+        for (let i = 0; i < editFunNav.length; i++) {
+            icon = editFunNav[i].getElementsByClassName("iconfont")[0]
+            icon.className = "iconfont";
+        }
+        trueBtn.value = "发布"
+        start(fun)
     }
 }
+const editFun = document.getElementsByClassName("editFun")
 const liftedbtn = document.getElementsByClassName("liftedbtn")
+const truebtn = document.getElementsByClassName("truebtn")
 for (let i = 0; i < liftedbtn.length; i++) {
-    collapse(liftedbtn[i])
+    collapse(liftedbtn[i],truebtn[i],editFun[i])
+    start(editFun[i])
 }
+
+
+
 
 
 // 显示标签搜索结果
@@ -79,6 +98,7 @@ tabSearch.onclick = function () {
     editTab.style.height = "84px"
 }
 
+// 定时发布
 function choose(btn, funbtn, time, trueBtn, selectbtn) {
     // 发布选择
     btn.onclick = function () {
@@ -110,14 +130,12 @@ function choose(btn, funbtn, time, trueBtn, selectbtn) {
     }
 }
 
-// function push(btn){
-//     btn.onclick = function() {
-//         console.log(111)
-//         var isPut =/*[[${isPut}]]*/{}
-//         console.log(isPut)
-//     }
-// }
-
+const choosebtn = document.getElementsByClassName("choosebtn")
+const editTime = document.getElementsByClassName("editTime")
+const selectFun = document.getElementsByClassName("selectFun")
+for (let i = 0; i < choosebtn.length; i++) {
+    choose(choosebtn[i], editFun[i], editTime[i], truebtn[i], selectFun[i]);
+}
 
 // 文本发布判空
 function jump(){
@@ -131,18 +149,15 @@ function jump(){
     }
 }
 
-const choosebtn = document.getElementsByClassName("choosebtn")
-const editFun = document.getElementsByClassName("editFun")
-const editTime = document.getElementsByClassName("editTime")
-const truebtn = document.getElementsByClassName("truebtn")
-const selectFun = document.getElementsByClassName("selectFun")
-for (let i = 0; i < choosebtn.length; i++) {
-    choose(choosebtn[i], editFun[i], editTime[i], truebtn[i], selectFun[i]);
-}
-
+// function push(btn){
+//     btn.onclick = function() {
+//         console.log(111)
+//         var isPut =/*[[${isPut}]]*/{}
+//         console.log(isPut)
+//     }
+// }
 
 // 选中
-const editFunNav = document.getElementsByClassName("editFunNav")
 function selected(btn,text,trueBtn){
     btn.onclick = function () {
         for (let i = 0; i < editFunNav.length; i++) {
@@ -151,18 +166,19 @@ function selected(btn,text,trueBtn){
         }
         icon = btn.getElementsByClassName("iconfont")[0]
         icon.className = "iconfont selected";
-        console.log(text)
+        trueBtn.style.letterSpacing = "0"
         trueBtn.value = text
     }
 }
 
-const nowPub = document.getElementById("nowPub")
-const timePub = document.getElementById("timePub")
-const draft = document.getElementById("draft")
-const onlyme = document.getElementById("onlyme")
-selected(nowPub,"发布",truebtn[0]);
-selected(draft,"存为草稿",truebtn[2]);
-selected(onlyme,"仅自己可见",truebtn[3]);
+const nowPub = document.getElementsByClassName("nowPub")
+const draft = document.getElementsByClassName("draft")
+const onlyme = document.getElementsByClassName("onlyme")
+for(let i = 0; i < 4;i++){
+    selected(nowPub[i],"发布",truebtn[i])
+    selected(draft[i],"存为草稿",truebtn[i])
+    selected(onlyme[i],"仅自己可见",truebtn[i])
+}
 
 //  添加照片
 function addImg() {
