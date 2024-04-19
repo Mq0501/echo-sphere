@@ -52,7 +52,7 @@
             <table></table>
 <!--            验证码登录-->
             <div class="coreloginbox " th:style="'display:' + ${none} + ';'">
-                <form th:action="@{/Login/loginAndRegister}" class="core">
+                <form th:action="@{/Login/loginAndRegister}" class="core" method="post">
                     <input name='email' th:value="${email}"  th:style="'color:' + ${color1} + ';' + 'box-shadow:' + ${boxShadow1} + ';' +'border:' + ${border1}" type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
                            onfocus="emailnumberonfocus()">
                     <div class='corerightemail'></div>
@@ -68,7 +68,7 @@
             </div>
 <!--            邮箱密码登录-->
             <div class="passwordloginbox " th:style="'display:' + ${block} +';'">
-                <form th:action="@{/Login/loginByEmailAndPassword}" class="password">
+                <form th:action="@{/Login/loginByEmailAndPassword}" class="password" method="post">
                     <input name='email' th:value="${email}" th:style="'color:' + ${color3} + ';' + 'box-shadow:' + ${boxShadow3} + ';' +'border:' + ${border3}" type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
                            onfocus="passwordnumberonfocus()">
                     <div class='passwordrightemail' th:text="${passwordrightemail}"></div>
@@ -106,7 +106,7 @@
             </div>
             <!-- 注册 -->
             <div class="NewuserBox ">
-                <form action="" class="Newuser">
+                <form action="" class="Newuser" method="post">
                     <input type="text" class="NewUsernumber" placeholder="请输入邮箱" onblur="NewUsernumberonblur()"
                            onfocus="NewUsernumberonfocus()">
                     <div class='NewUserrightemail'></div>

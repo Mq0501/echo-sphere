@@ -1,6 +1,7 @@
 package ForumSite.service;
 
 import ForumSite.pojo.ForumText;
+import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
 import com.github.pagehelper.PageInfo;
 
@@ -53,7 +54,7 @@ public interface ManagerService {
      *             2 查询审核、已发布的贴子
      * @return 符合要求的帖子的集合
      */
-    List<ForumText> selectForumManager(String type);
+    PageInfo<ForumText> selectForumManager(Integer pageNumber,String type);
 
     /**
      * 根据指定的id删除贴子
@@ -72,4 +73,10 @@ public interface ManagerService {
      * @return 影响数据库的行数
      */
     int updateStauts(Integer id,String status);
+
+    /**
+     * 分页查询所有举报数据
+     * @return 返回举报数据的所有信息
+     */
+    PageInfo<MessageAndComment> selectReportMessage(int pageNumber);
 }

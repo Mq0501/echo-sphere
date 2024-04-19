@@ -15,17 +15,20 @@ public class MessageAndComment {
     private String context;
     @ApiModelProperty(value ="接收私信的用户 或 被评论的作品",name = "receiveId")
     private Integer receiveId;
-    @ApiModelProperty(value ="标记 0 为私信  1 为评论",name = "flag")
+    @ApiModelProperty(value ="发送时间",name = "reportTime")
+    private String time;
+    @ApiModelProperty(value ="标记 0 为私信 / 1 为评论 / 2 为举报信",name = "flag")
     private String flag;
 
     public MessageAndComment() {
     }
 
-    public MessageAndComment(Integer id, Integer sendId, String context, Integer receiveId, String flag) {
+    public MessageAndComment(Integer id, Integer sendId, String context, Integer receiveId, String time, String flag) {
         this.id = id;
         this.sendId = sendId;
         this.context = context;
         this.receiveId = receiveId;
+        this.time = time;
         this.flag = flag;
     }
 
@@ -61,6 +64,14 @@ public class MessageAndComment {
         this.receiveId = receiveId;
     }
 
+    public String getTime() {
+        return time;
+    }
+
+    public void setTime(String time) {
+        this.time = time;
+    }
+
     public String getFlag() {
         return flag;
     }
@@ -76,6 +87,7 @@ public class MessageAndComment {
                 ", sendId=" + sendId +
                 ", context='" + context + '\'' +
                 ", receiveId=" + receiveId +
+                ", time='" + time + '\'' +
                 ", flag='" + flag + '\'' +
                 '}';
     }
@@ -85,11 +97,11 @@ public class MessageAndComment {
         if (this == object) return true;
         if (object == null || getClass() != object.getClass()) return false;
         MessageAndComment that = (MessageAndComment) object;
-        return Objects.equals(id, that.id) && Objects.equals(sendId, that.sendId) && Objects.equals(context, that.context) && Objects.equals(receiveId, that.receiveId) && Objects.equals(flag, that.flag);
+        return Objects.equals(id, that.id) && Objects.equals(sendId, that.sendId) && Objects.equals(context, that.context) && Objects.equals(receiveId, that.receiveId) && Objects.equals(time, that.time) && Objects.equals(flag, that.flag);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, sendId, context, receiveId, flag);
+        return Objects.hash(id, sendId, context, receiveId, time, flag);
     }
 }

@@ -1,8 +1,10 @@
 package ForumSite.service.impl;
 
 import ForumSite.mapper.ForumTextMapper;
+import ForumSite.mapper.MessageAndCommentMapper;
 import ForumSite.mapper.UserMapper;
 import ForumSite.pojo.ForumText;
+import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
 import com.github.pagehelper.PageHelper;
@@ -18,6 +20,8 @@ public class ManagerServiceImpl implements ManagerService {
     UserMapper userMapper;
     @Autowired
     ForumTextMapper forumTextMapper;
+    @Autowired
+    MessageAndCommentMapper messageAndCommentMapper;
 
     @Override
     public PageInfo<User> selectUserPage(int pageNumber) {
@@ -25,7 +29,7 @@ public class ManagerServiceImpl implements ManagerService {
         //查询所有用户
         List<User> usersList = userMapper.selectAlluser();
         //navigatePages ：导航页数  上一页 2 3 4 下一页 导航页数为 3
-        PageInfo<User> page = new PageInfo(usersList,3);
+        PageInfo<User> page = new PageInfo(usersList);
         return page;
     }
 
@@ -50,8 +54,11 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public List<ForumText> selectForumManager(String type) {
-        return forumTextMapper.selectForumManager(type);
+    public PageInfo<ForumText> selectForumManager(Integer pageNumber,String type) {
+        PageHelper.startPage(pageNumber,5);
+        List<ForumText> list = forumTextMapper.selectForumManager(type);
+        PageInfo<ForumText> p = new PageInfo(list);
+        return p;
     }
 
     @Override
@@ -62,5 +69,15 @@ public class ManagerServiceImpl implements ManagerService {
     @Override
     public int updateStauts(Integer id, String status) {
         return forumTextMapper.updateForumIllegalStatus(id, status);
+    }
+
+    @Override
+    public PageInfo<MessageAndComment> selectReportMessage(int pageNumber) {
+        PageHelper.startPage(pageNumber,5); //每个页面显示 5 条用户信息
+        //查询所有用户
+        List<MessageAndComment> reportMessageList = messageAndCommentMapper.selectReportMessage();
+        //navigatePages ：导航页数  上一页 2 3 4 下一页 导航页数为 3
+        PageInfo<MessageAndComment> page = new PageInfo(reportMessageList);
+        return page;
     }
 }

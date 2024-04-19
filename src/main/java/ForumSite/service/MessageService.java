@@ -1,23 +1,38 @@
 package ForumSite.service;
 
 import ForumSite.pojo.MessageAndComment;
+import com.github.pagehelper.PageInfo;
 
 import java.util.List;
 
 public interface MessageService {
     /**
-     * 发送私信
+     * 发送信息
      * @param messageAndComment 封装了发私信的用户和收信的对象id和内容
      * @return 返回影响数据的行数
      */
-    int sendPrivateMessage(MessageAndComment messageAndComment);
+    int sendMessage(MessageAndComment messageAndComment);
 
     /**
      * 查询指定作品的评论
      * @param messageId 作品的id
      * @return 返回该作品的所有评论
      */
-    List<MessageAndComment> selectCommentMessage(Integer messageId);
+    PageInfo<MessageAndComment> selectCommentMessage(Integer pageNumber,Integer messageId);
+
+    /**
+     * 查询指定用户接收的私信
+     * @param receiveId 用户的id
+     * @return 返回该用户接收的所有信息
+     */
+    PageInfo<MessageAndComment> selectReceiveMessage(Integer pageNumber,Integer receiveId);
+
+    /**
+     * 查询指定用户的被举报信息
+     * @param receiveId 用户id
+     * @return 被举报的信息
+     */
+    PageInfo<MessageAndComment> selectReportMessage(Integer pageNumber,Integer receiveId);
 
     /**
      * 根据用户的id查询该用户发的所有信息
@@ -26,12 +41,6 @@ public interface MessageService {
      */
     List<MessageAndComment> selectSendMessage(Integer sendId);
 
-    /**
-     * 查询指定用户接收的信息
-     * @param receiveId 用户的id
-     * @return 返回该用户接收的所有信息
-     */
-    List<MessageAndComment> selectReceiveMessage(Integer receiveId);
 
     /**
      * 删除指定id的信息
@@ -39,4 +48,6 @@ public interface MessageService {
      * @return 返回影响数据库的行数
      */
     int deleteMessageById(Integer id);
+
+
 }
