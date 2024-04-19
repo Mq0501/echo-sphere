@@ -30,7 +30,7 @@ public class LoginContorller {
      */
     @ApiOperation("获取验证码")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "邮箱",name = "email")
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true)
     })
     @GetMapping ("/Login/sendConfirmCode")
     public void sendConfirmCode(String email,@ApiIgnore("session") HttpSession session, @ApiIgnore("response")HttpServletResponse response){
@@ -57,8 +57,8 @@ public class LoginContorller {
      */
     @ApiOperation(value = "登录并验证验证码是否正确的请求")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "邮箱",name = "email"),
-            @ApiImplicitParam(value = "用户输入的验证码",name = "readUserConfirmCode")
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "用户输入的验证码",name = "readUserConfirmCode",required = true)
     })
     @GetMapping ("/Login/loginAndRegister")
     public String login(String email, String readUserConfirmCode, @ApiIgnore("session")HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response) {
@@ -99,8 +99,8 @@ public class LoginContorller {
      */
     @ApiOperation(value = "设置用户的邮箱和密码")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "邮箱",name = "email"),
-            @ApiImplicitParam(value = "密码(必须包含数字，字母6-10位)",name = "password")
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "密码(必须包含数字，字母6-10位)",name = "password",required = true)
     })
     @GetMapping("/Login/setPasswordAndEmail")
     public void setPasswordAndEmail(String email,String password,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
@@ -135,9 +135,9 @@ public class LoginContorller {
      */
     @ApiOperation(value = "接收用户的修改和设置昵称和性别")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "邮箱",name = "email"),
-            @ApiImplicitParam(value = "昵称",name = "nickname"),
-            @ApiImplicitParam(value = "性别",name = "sex")
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "昵称",name = "nickname",required = true),
+            @ApiImplicitParam(value = "性别",name = "sex",required = true)
     })
     @GetMapping("/Login/setUserNicknameAndSex")
     public void setUserNicknameAndSex(String email,String nickname,String sex,@ApiIgnore("response")HttpServletResponse response){
@@ -158,8 +158,8 @@ public class LoginContorller {
      */
     @ApiOperation(value = "修改密码")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "邮箱",name = "email"),
-            @ApiImplicitParam(value = "密码",name = "password")
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "密码",name = "password",required = true)
     })
     @GetMapping("/Login/overwritePassword")
     public void overwritePassword(String email,String password,@ApiIgnore("response")HttpServletResponse response){
@@ -184,8 +184,8 @@ public class LoginContorller {
     @ApiOperation(value = "用户使用邮箱和密码登录")
     @GetMapping ("/Login/loginByEmailAndPassword")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "邮箱",name = "email"),
-            @ApiImplicitParam(value = "密码",name = "password")
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "密码",name = "password",required = true)
     })
     public String loginByEmailAndPassword(String email,String password,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
         if(email != null && password != null && !email.isEmpty() && !password.isEmpty()) {

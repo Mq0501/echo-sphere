@@ -103,7 +103,7 @@ public class SendForumContorller {
 
     @ApiOperation(value = "取消定时发送")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "被取消的贴子id",name = "forumId"),
+            @ApiImplicitParam(value = "被取消的贴子id",name = "forumId",required = true),
     })
     @GetMapping("/option/cancelTiming")
     public void cancelTiming(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
@@ -123,8 +123,8 @@ public class SendForumContorller {
 
     @ApiOperation(value = "重新设置定时发送")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "操作的贴子id",name = "forumId"),
-            @ApiImplicitParam(value = "重新设置的发送时间",name = "time"),
+            @ApiImplicitParam(value = "操作的贴子id",name = "forumId",required = true),
+            @ApiImplicitParam(value = "重新设置的发送时间",name = "time",required = true),
     })
     @GetMapping("/option/overSetTimingTask")
     public void overSetTimingTask(Integer forumId,String time,@ApiIgnore("response")HttpServletResponse response){

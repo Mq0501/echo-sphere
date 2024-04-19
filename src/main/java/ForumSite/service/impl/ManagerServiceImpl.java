@@ -55,8 +55,8 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public int deleteForum(Integer id) {
-        return forumTextMapper.deleteForumManager(id);
+    public int deleteForum(Integer[] ids) {
+        return forumTextMapper.deleteForumManager(ids);
     }
 
     @Override

@@ -67,9 +67,12 @@
         select * from forumText where isIllegal = #{type} and isDraft = '0' and time != '0'
     </select>
 
-    <!--int deleteForumManager(@Param("id") Integer id);-->
+    <!--int deleteForumManager(@Param("ids") Integer[] ids);-->
     <delete id="deleteForumManager">
-        delete from forumText where id = #{id}
+        delete from user where id in
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
     </delete>
 
     <!--int updateForumIllegalStatus(@Param("id") Integer id,@Param("status")String status);-->

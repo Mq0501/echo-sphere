@@ -21,7 +21,7 @@ public class  SelectForumContorller {
     @Autowired
     SelectForumService selectForumService;
     @ApiOperation("获取所有的合法的贴子并分批次查询")
-    @ApiImplicitParam(value = "当前的批次",name = "pageNumber")
+    @ApiImplicitParam(value = "当前的批次",name = "pageNumber",required = true)
     @GetMapping("/select/selectAllAllowForums")
     public void selectAllAllowForums(Integer pageNumber,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null){
@@ -33,7 +33,7 @@ public class  SelectForumContorller {
     }
 
     @ApiOperation("获取自己已经发布的贴子")
-    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId")})
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId",required = true)})
     @GetMapping("/select/selectOwnForum")
     public void selectOwnForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         if(userId != null){
@@ -44,7 +44,7 @@ public class  SelectForumContorller {
     }
 
     @ApiOperation("获取自己的草稿和定时贴子")
-    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId")})
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId",required = true)})
     @GetMapping("/select/selectOwnDraftForum")
     public void selectOwnDraftForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         if(userId != null) {

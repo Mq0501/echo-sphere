@@ -88,10 +88,10 @@ public interface ForumTextMapper {
 
     /**
      * 根据作品id删除指定的作品
-     * @param id 作品id
+     * @param ids 作品id的数组
      * @return 影响数据库的行数
      */
-    int deleteForumManager(@Param("id") Integer id);
+    int deleteForumManager(@Param("ids") Integer[] ids);
 
     /**
      * 根据作品的 id 更新作品的 状态属性

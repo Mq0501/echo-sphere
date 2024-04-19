@@ -57,10 +57,10 @@ public interface ManagerService {
 
     /**
      * 根据指定的id删除贴子
-     * @param id 贴子的id
+     * @param ids 贴子的id
      * @return 影响数据库的行数
      */
-    int deleteForum(Integer id);
+    int deleteForum(Integer[] ids);
 
     /**
      * 根据指定的id改变作品的Illegal属性
