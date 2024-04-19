@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="ForumSite.mapper.MessageAndCommentMapper">
+    <!--int sendMessage(MessageAndComment messageAndComment);-->
+    <insert id="sendMessage">
+        insert into messageAndComment(sendId, context, receiveId, flag) values(#{sendId},#{context},#{receiveId},#{flag})
+    </insert>
+
+    <!--List<MessageAndComment> selectMessageBySendId(@Param("userId") Integer userId, @Param("flag") String flag);-->
+    <select id="selectMessage" resultType="MessageAndComment">
+        select * from messageAndComment where sendId = #{userId} and flag = #{flag}
+    </select>
+
+    <!-- List<MessageAndComment> selectMessageByReceiveId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
+    <select id="selectMessageByReceiveId" resultType="MessageAndComment">
+        select * from messageAndComment where receiveId = #{reciveId} and flag = #{flag}
+    </select>
+
+    <!--int deleteMessageByID(@Param("id")Integer id);-->
+    <delete id="deleteMessageByID">
+        delete from messageAndComment where id = #{id}
+    </delete>
+</mapper>
