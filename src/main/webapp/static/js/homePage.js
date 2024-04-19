@@ -108,14 +108,16 @@ function choose(btn, funbtn, time, trueBtn, selectbtn) {
     }
 }
 
-function push(btn){
-    btn.onclick = function() {
-        console.log(111)
-        var isPut =/*[[${isPut}]]*/{}
-        console.log(isPut)
-    }
-}
+// function push(btn){
+//     btn.onclick = function() {
+//         console.log(111)
+//         var isPut =/*[[${isPut}]]*/{}
+//         console.log(isPut)
+//     }
+// }
 
+
+// 文本发布判空
 function jump(){
     let bodyInput = document.getElementById("bodyInput").value
     if(bodyInput == ""){
@@ -159,11 +161,12 @@ for (let i = 0; i < editFunNav.length; i++) {
 //  添加照片
 function addImg() {
     const imgputstyle = document.getElementsByClassName("imgputstyle");
-    for (let i = 0; i < imgputstyle.length; i++) {
-        imgputstyle[i].onclick = function () {
-            const chooseImage = document.getElementsByClassName("chooseImage")
-            chooseImage[i].click()
-        }
+    const chooseImage = document.getElementsByClassName("chooseImage")
+    imgputstyle[0].onclick = function () {
+        chooseImage[0].click()
+    }
+    imgputstyle[2].onclick = function () {
+        chooseImage[1].click()
     }
 }
 
