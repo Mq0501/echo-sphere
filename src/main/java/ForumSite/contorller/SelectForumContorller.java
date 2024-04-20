@@ -15,13 +15,13 @@ import springfox.documentation.annotations.ApiIgnore;
 import javax.servlet.http.HttpServletResponse;
 import java.util.List;
 
-@Api(tags = "获取贴子数据的API")
+@Api(tags = "贴子数据")
 @Controller
 public class  SelectForumContorller {
     @Autowired
     SelectForumService selectForumService;
-    @ApiOperation("获取所有的合法的贴子并分批次查询")
-    @ApiImplicitParam(value = "当前的批次",name = "pageNumber",required = true)
+    @ApiOperation("分页查询贴子")
+    @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/select/selectAllAllowForums")
     public void selectAllAllowForums(Integer pageNumber,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null){
@@ -32,7 +32,7 @@ public class  SelectForumContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("获取自己已经发布的贴子")
+    @ApiOperation("查询用户发布的贴子")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId",required = true)})
     @GetMapping("/select/selectOwnForum")
     public void selectOwnForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
@@ -43,7 +43,7 @@ public class  SelectForumContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("获取自己的草稿和定时贴子")
+    @ApiOperation("查询用户的草稿和定时发布的贴子")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId",required = true)})
     @GetMapping("/select/selectOwnDraftForum")
     public void selectOwnDraftForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){

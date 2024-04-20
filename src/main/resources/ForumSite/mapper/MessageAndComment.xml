@@ -5,7 +5,7 @@
 <mapper namespace="ForumSite.mapper.MessageAndCommentMapper">
     <!--int sendMessage(MessageAndComment messageAndComment);-->
     <insert id="sendMessage">
-        insert into messageAndComment(sendId, context, receiveId, flag) values(#{sendId},#{context},#{receiveId},#{flag})
+        insert into messageAndComment(sendId, context, receiveId,reportTime, flag) values(#{sendId},#{context},#{receiveId},#{reportTime},#{flag})
     </insert>
 
     <!--List<MessageAndComment> selectMessageBySendId(@Param("userId") Integer userId, @Param("flag") String flag);-->
@@ -16,6 +16,11 @@
     <!-- List<MessageAndComment> selectMessageByReceiveId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
     <select id="selectMessageByReceiveId" resultType="MessageAndComment">
         select * from messageAndComment where receiveId = #{reciveId} and flag = #{flag}
+    </select>
+
+    <!--List<MessageAndComment> selectReportMessage();-->
+    <select id="selectReportMessage" resultType="MessageAndComment">
+        select * from messageAndComment where flag = '2'
     </select>
 
     <!--int deleteMessageByID(@Param("id")Integer id);-->

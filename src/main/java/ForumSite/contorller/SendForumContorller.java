@@ -22,19 +22,18 @@ import java.util.Map;
 import java.util.TimerTask;
 
 @Controller
-@Api(tags = "发帖AIP")
+@Api(tags = "发帖")
 public class SendForumContorller {
     @Autowired
     SendForumService sendForum;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
     @ApiOperation(value = "仅发送照片")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不填)",name = "forumText"),
             @ApiImplicitParam(value = "照片文件",name = "photo"),
     })
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
-    // 前端：<form th:action="@{/option/sendForumText}" method="post" enctype="multipart/form-data">
     public String sendForumPhoto(ForumText forumText, MultipartFile photo, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model,@ApiIgnore("response") HttpServletResponse response) {
         if(sendForum.putForumPhoto(forumText,photo,session))  //上传图片
             model.addAttribute("isPut","true");  //成功
@@ -49,7 +48,7 @@ public class SendForumContorller {
 
     @ApiOperation(value = "仅发送视频")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不填)",name = "forumText"),
             @ApiImplicitParam(value = "视频文件",name = "video"),
     })
     @PostMapping("/option/sendForumVideo")
@@ -68,7 +67,7 @@ public class SendForumContorller {
 
     @ApiOperation(value = "仅发送文本")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不填)",name = "forumText"),
     })
     @PostMapping("/option/sendForumText")
     public String sendForumText(ForumText forumText,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
@@ -85,7 +84,7 @@ public class SendForumContorller {
 
     @ApiOperation(value = "仅发送照片和文本")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发帖的信息(该项不太填)",name = "forumText"),
+            @ApiImplicitParam(value = "发帖的信息(该项不填)",name = "forumText"),
             @ApiImplicitParam(value = "照片文件",name = "photo"),
     })
     @PostMapping("/option/sendForumTextAndPhoto")

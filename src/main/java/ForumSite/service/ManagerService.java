@@ -1,6 +1,7 @@
 package ForumSite.service;
 
 import ForumSite.pojo.ForumText;
+import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
 import com.github.pagehelper.PageInfo;
 
@@ -32,6 +33,13 @@ public interface ManagerService {
     int updateUserIsIllegal(Integer userId,String isIllegal);
 
     /**
+     * 根据用户的id查询用户对象
+     * @param id 用户id
+     * @return 一个用户对象
+     */
+    User selectUserById(Integer id);
+
+    /**
      * 模糊查询
      * @param nickName 昵称
      * @return 所有符合条件的用户集合
@@ -53,7 +61,7 @@ public interface ManagerService {
      *             2 查询审核、已发布的贴子
      * @return 符合要求的帖子的集合
      */
-    List<ForumText> selectForumManager(String type);
+    PageInfo<ForumText> selectForumManager(Integer pageNumber,String type);
 
     /**
      * 根据指定的id删除贴子
@@ -72,4 +80,10 @@ public interface ManagerService {
      * @return 影响数据库的行数
      */
     int updateStauts(Integer id,String status);
+
+    /**
+     * 分页查询所有举报数据
+     * @return 返回举报数据的所有信息
+     */
+    PageInfo<MessageAndComment> selectReportMessage(int pageNumber);
 }

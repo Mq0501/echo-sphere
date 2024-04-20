@@ -21,7 +21,7 @@ public class SelectForumImpl implements SelectForumService {
         PageHelper.startPage(pageNumber,5); //每页显示 5 条贴子信息
         //查询所有贴子
         List<ForumText> list = forumTextMapper.selectAllAllowForum();
-        PageInfo<ForumText> page = new PageInfo(list,1);
+        PageInfo<ForumText> page = new PageInfo(list);
         return page;
     }
 

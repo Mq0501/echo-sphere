@@ -12,75 +12,144 @@
 </div>
 <div class="rightBox">
   <div class="rightHead" th:replace="backStage :: stageTop"></div>
-  <div class="center">
-    <div class="auditChartOut">
-      <table class="auditTab" id="auditChart">
-        <thead>
-        <tr id="audit_Head">
-          <td class="pick">
-            <input type="checkbox" name="" id="pickBtn">
-          </td>
-          <td class="name">用户名</td>
-          <td class="time">发布时间</td>
-          <td class="content">发布内容</td>
-          <td class="operate">操作</td>
-        </tr>
-        </thead>
-        <tbody class="chartList">
-           <tr class="audit_Head">
-             <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
-             <td class="courseName">用户名</td>
-             <td class="postTime">2024/4/18</td>
-             <td class="postContent">文字</td>
-             <td class="operate">
-              <button type="button" class="revise" value="通过">通过</button>
-              <button type="button" class="delete" value="反馈">反馈</button>
-             </td>
-            </tr>
-           <tr class="audit_Head">
-               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
-               <td class="courseName">用户名</td>
-               <td class="postTime">2024/4/18</td>
-               <td class="postContent">文字</td>
-               <td class="operate">
-                   <button type="button" class="revise" value="通过">通过</button>
-                   <button type="button" class="delete" value="反馈">反馈</button>
-               </td>
-           </tr>
-           <tr class="audit_Head">
-               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
-               <td class="courseName">用户名</td>
-               <td class="postTime">2024/4/18</td>
-               <td class="postContent">文字</td>
-               <td class="operate">
-                   <button type="button" class="revise" value="通过">通过</button>
-                   <button type="button" class="delete" value="反馈">反馈</button>
-               </td>
-           </tr>
-           <tr class="audit_Head">
-               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
-               <td class="courseName">用户名</td>
-               <td class="postTime">2024/4/18</td>
-               <td class="postContent">文字</td>
-               <td class="operate">
-                   <button type="button" class="revise" value="通过">通过</button>
-                   <button type="button" class="delete" value="反馈">反馈</button>
-               </td>
-           </tr>
-           <tr class="audit_Head">
-               <td class="choose"><input type="checkbox" name="dx" data-isCheck="${stu[i].id}"></td>
-               <td class="courseName">用户名</td>
-               <td class="postTime">2024/4/18</td>
-               <td class="postContent">文字</td>
-               <td class="operate">
-                   <button type="button" class="revise" value="通过">通过</button>
-                   <button type="button" class="delete" value="反馈">反馈</button>
-               </td>
-           </tr>
-        </tbody>
-      </table>
+    <div class="center">
+        <p class="centerTitle"><i class="iconfont">&#xe65d;</i>审核分类</p>
+        <p class="count">您共有<span class="countNum">n</span>个未处理事件</p>
+        <span class="notProcessed">未处理</span>
+        <div class="auditChartOut">
+            <table class="auditTab" id="auditChart">
+                <thead>
+                <tr id="audit_Head">
+                    <td class="pick">
+                        <input type="checkbox" name="" id="pickBtn">
+                    </td>
+                    <td class="name">用户名</td>
+                    <td class="time">发布时间</td>
+                    <td class="content">发布内容</td>
+                    <td class="classify">分类</td>
+                    <td class="operate">操作</td>
+                </tr>
+                </thead>
+                <tbody class="chartList">
+                <tr class="audit_Head">
+                    <td class="choose"><input type="checkbox" name="dx"></td>
+                    <td class="courseName">用户名</td>
+                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                    <td class="postContent">
+                        <span class="kind">文字</span>
+                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
+                    </td>
+                    <td class="postcategory">
+                        <span>尚未选择</span>
+                        <select class="category">
+                            <option value="">文章</option>
+                            <option value="2">问答</option>
+                            <option value="3">分享</option>
+                            <option value="4">教程</option>
+                        </select>
+                    </td>
+                    <td class="operate">
+                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
+                    </td>
+                </tr>
+                <tr class="audit_Head">
+                    <td class="choose"><input type="checkbox" name="dx"></td>
+                    <td class="courseName">用户名1</td>
+                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                    <td class="postContent">
+                        <span class="kind">文字</span>
+                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
+                    </td>
+                    <td class="postcategory">
+                        <span>尚未选择</span>
+                        <select class="category">
+                            <option value="">文章</option>
+                            <option value="2">问答</option>
+                            <option value="3">分享</option>
+                            <option value="4">教程</option>
+                        </select>
+                    </td>
+                    <td class="operate">
+                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
+                    </td>
+                </tr>
+                <tr class="audit_Head">
+                    <td class="choose"><input type="checkbox" name="dx"></td>
+                    <td class="courseName">用户名2</td>
+                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                    <td class="postContent">
+                        <span class="kind">图片</span>
+                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
+                    </td>
+                    <td class="postcategory">
+                        <span>尚未选择</span>
+                        <select class="category">
+                            <option value="">文章</option>
+                            <option value="2">问答</option>
+                            <option value="3">分享</option>
+                            <option value="4">教程</option>
+                        </select>
+                    </td>
+                    <td class="operate">
+                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
+                    </td>
+                </tr>
+                <tr class="audit_Head">
+                    <td class="choose"><input type="checkbox" name="dx"></td>
+                    <td class="courseName">用户名34543</td>
+                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                    <td class="postContent">
+                        <span class="kind">长文章</span>
+                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
+                    </td>
+                    <td class="postcategory">
+                        <span>尚未选择</span>
+                        <select class="category">
+                            <option value="">文章</option>
+                            <option value="2">问答</option>
+                            <option value="3">分享</option>
+                            <option value="4">教程</option>
+                        </select>
+                    </td>
+                    <td class="operate">
+                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
+                    </td>
+                </tr>
+                <tr class="audit_Head">
+                    <td class="choose"><input type="checkbox" name="dx"></td>
+                    <td class="courseName">用户名123</td>
+                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                    <td class="postContent">
+                        <span class="kind">视频</span>
+                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
+                    </td>
+                    <td class="postcategory">
+                        <span>尚未选择</span>
+                        <select class="category">
+                            <option value="">文章</option>
+                            <option value="2">问答</option>
+                            <option value="3">分享</option>
+                            <option value="4">教程</option>
+                        </select>
+                    </td>
+                    <td class="operate">
+                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="changePage">
+                <span class="last"><i class="iconfont">&#xe764;</i></span>
+                <span class="pageNum">1/1</span>
+                <span class="next"><i class="iconfont">&#xe765;</i></span>
+            </div>
+        </div>
     </div>
-  </div>
 </div>
 </body>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>

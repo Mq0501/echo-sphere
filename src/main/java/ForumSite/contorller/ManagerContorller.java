@@ -1,29 +1,36 @@
 package ForumSite.contorller;
 
-import ForumSite.mapper.UserMapper;
+import ForumSite.pojo.ForumText;
+import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
+import ForumSite.service.MessageService;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.util.List;
 
-@Api(tags = "后台管理API")
+@Api(tags = "后台管理员")
 @Controller
 public class ManagerContorller {
     @Autowired
     ManagerService managerService;
+    @Autowired
+    MessageService messageService;
 
     /**
      * 对用户的管理
      */
-    @ApiOperation("分页查询所有用户信息")
+    @ApiOperation("分页查询用户")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)})
     @GetMapping("/forumManager/selectAllUser")
     public void selectAllUser(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
@@ -34,9 +41,9 @@ public class ManagerContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("删除指定用户")
+    @ApiOperation("删除用户")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户id",name = "userId",required = true)})
-    @GetMapping("/forumManager/deleteUser")
+    @DeleteMapping("/forumManager/deleteUser")
     public void deleteUser(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(userId != null){
             model.addAttribute("isSuccess",managerService.deleteUser(userId) != 0);
@@ -44,20 +51,27 @@ public class ManagerContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("修改指定用户的违规情况 0 没有违规  1 违规")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "用户id",name = "userId",required = true),
-            @ApiImplicitParam(value = "修改用户是否违规(0 违规 1 不违规)",name = "isIlleage",required = true)
-    })
-    @GetMapping("/forumManager/updateUserIsIlleage")
-    public void updateUserIsIlleage(Integer userId,String isIllegal,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        if(userId != null && isIllegal != null && (isIllegal.equals("0") || isIllegal.equals("1"))){
-            model.addAttribute("isSuccess",managerService.updateUserIsIllegal(userId,isIllegal) != 0);
+    @ApiOperation("取消用户违规")
+    @ApiImplicitParam(value = "用户id",name = "userId",required = true)
+    @GetMapping("/forumManager/updateUserIsNotIlleage")
+    public void updateUserIsNotIlleage(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(userId != null){
+            model.addAttribute("isSuccess",managerService.updateUserIsIllegal(userId,"0") != 0);
         }
         response.setStatus(200);
     }
 
-    @ApiOperation("修改用户的信息")
+    @ApiOperation("添加违规用户")
+    @ApiImplicitParam(value = "用户id",name = "userId",required = true)
+    @GetMapping("/forumManager/updateUserIsAlreadyIlleage")
+    public void updateUserIsAlreadyIlleage(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(userId != null){
+            model.addAttribute("isSuccess",managerService.updateUserIsIllegal(userId,"1") != 0);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("修改用户信息")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "用户ID",name = "id",required = true),
             @ApiImplicitParam(value = "昵称",name = "nickname",required = true),
@@ -73,7 +87,7 @@ public class ManagerContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("根据昵称模糊查询用户")
+    @ApiOperation("模糊查询用户")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户昵称",name = "nickName",required = true)})
     @GetMapping("/forumManager/fuzzyQuery")
     public void fuzzyQuery(String nickName,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
@@ -86,19 +100,36 @@ public class ManagerContorller {
     /**
      * 对作品的管理
      */
-    @ApiOperation("查询所有指定类型的贴子")
-    @ApiImplicitParams(value = {@ApiImplicitParam(value = "要查询的类型(0 非违规、非草稿、已发布 / 1 违规、已发布 / 2 待审核)",name = "type",required = true)})
+    @ApiOperation("分页查询已发布的贴子")
+    @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/forumManager/queryAllowForum")
-    public void queryAllowForum(String type,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        if(type != null && (type.equals("0") || type.equals("1") || type.equals("2"))){
-            model.addAttribute("orderTypeForum",managerService.selectForumManager(type));
-        }
+    public void queryAllowForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"0");
+        model.addAttribute("AllowForum",page);
         response.setStatus(200);
     }
 
-    @ApiOperation("删除指定的贴子")
+    @ApiOperation("分页查询待审核的贴子")
+    @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
+    @GetMapping("/forumManager/queryWillPutForum")
+    public void queryWillPutForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"2");
+        model.addAttribute("WillPutForum",page);
+        response.setStatus(200);
+    }
+
+    @ApiOperation("分页查询被举报的贴子")
+    @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
+    @GetMapping("/forumManager/queryIllegalForum")
+    public void queryIllegalForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"1");
+        model.addAttribute("IllegalForum",page);
+        response.setStatus(200);
+    }
+
+    @ApiOperation("删除贴子")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "贴子的id",name = "id",dataTypeClass = Integer[].class,required = true)})
-    @GetMapping("/forumManager/deleteForum")
+    @DeleteMapping("/forumManager/deleteForum")
     public void deleteForum(Integer[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(id != null){
             model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
@@ -106,16 +137,57 @@ public class ManagerContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("修改指定贴子的状态")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "贴子的id",name = "id",required = true),
-            @ApiImplicitParam(value = "帖子的状态(0 可发布 /  1 判定违规 / 2 待审核)",name = "status",required = true)
-    })
+    @ApiOperation("贴子通过审核")
+    @ApiImplicitParam(value = "贴子的id",name = "id",required = true)
     @GetMapping("/forumManager/updateForumStatus")
-    public void updateForumStatus(Integer id,String status,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public void updateForumStatus(Integer id,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(id != null){
-            model.addAttribute("isSuccess",managerService.updateStauts(id,status));
+            model.addAttribute("isSuccess",managerService.updateStauts(id,"0"));
         }
         response.setStatus(200);
+    }
+
+    @ApiOperation("分页查询待处理举报消息")
+    @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
+    @GetMapping("/forumManager/selectReportMessage")
+    public void selectReportMessage(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(pageNumber != null){
+            PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
+            List<MessageAndComment> list = page.getList();
+            for(MessageAndComment m : list){
+                model.addAttribute("sendUser",managerService.selectUserById(m.getSendId()));      // 举报人的所有信息
+                model.addAttribute("repordedUser",managerService.selectUserById(m.getReceiveId()));  // 被举报人的所有信息
+            }
+            model.addAttribute("page",page);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("反馈举报")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "举报人id",name = "Rid"),
+            @ApiImplicitParam(value = "举报人内容",name = "RC"),
+            @ApiImplicitParam(value = "被举报人id",name = "REDid"),
+            @ApiImplicitParam(value = "被举报人内容",name = "REDC"),
+    })
+    @PostMapping("/forumManager/feedback")
+    public void feedback(Integer Rid, Integer REDid, String RC, String REDC, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        Integer id = (Integer)session.getAttribute("userId");
+        MessageAndComment feedbackR = new MessageAndComment(null,id,RC,Rid,null,"0");
+        MessageAndComment feedbackRED = new MessageAndComment(null,id,REDC,REDid,null,"0");
+        messageService.sendMessage(feedbackR);
+        messageService.sendMessage(feedbackRED);
+        response.setStatus(200);
+    }
+
+    @ApiOperation("拒收举报")
+    @ApiImplicitParam(value = "举报信的id",name = "messageId")
+    @DeleteMapping("/forumManager/refuseReportMessage")
+    public void refuseReportMessage(Integer messageId){
+        if(messageService.deleteMessageById(messageId) != 0){
+            // 拒收成功
+        } else {
+            //拒收失败
+        }
     }
 }

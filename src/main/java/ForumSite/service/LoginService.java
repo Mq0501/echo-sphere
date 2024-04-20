@@ -1,6 +1,7 @@
 package ForumSite.service;
 
 import ForumSite.pojo.User;
+import org.springframework.ui.Model;
 
 import javax.servlet.http.HttpSession;
 
@@ -58,13 +59,18 @@ public interface LoginService {
     boolean selectUserByEmailAndPassword(String email,String password);
 
     /**
-     * 测试邮箱是否可用
-     * @param email 邮箱
-     * @return true 可用 false 不可用
+     * 设置验证码时效为1分钟
      */
-    boolean emailTest(String email);
-
     void setOneMinuteLimit(HttpSession session);
 
+    /**
+     * 检验验证码是否超时
+     */
     boolean checkOneMinuteTime(HttpSession session);
+
+    /**
+     * 更改前端样式
+     * @param type 样式类型
+     */
+    void getCSS(Model model,int type);
 }

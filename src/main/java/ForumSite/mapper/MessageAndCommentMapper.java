@@ -8,7 +8,7 @@ import java.util.List;
 public interface MessageAndCommentMapper {
 
     /**
-     * 发送私信 或 评论
+     * 发送私信 或 评论 或 举报信
      * @param messageAndComment 封装私信或评论的对象
      * @return 影响数据库的行数
      */
@@ -29,6 +29,12 @@ public interface MessageAndCommentMapper {
      * @return 返回封装了该用户或该作品的品论或私信
      */
     List<MessageAndComment> selectMessageByReceiveId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);
+
+    /**
+     * 查询所有举报信息
+     * @return 包含举报信息的集合
+     */
+    List<MessageAndComment> selectReportMessage();
 
     /**
      * 根据私信的id删除指定的信息
