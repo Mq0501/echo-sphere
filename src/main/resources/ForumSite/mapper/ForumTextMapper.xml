@@ -7,29 +7,29 @@
     <!--int sendForumPhoto(ForumText forumText);-->
     <insert id="sendForumPhoto" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,textImgPath,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textImgPath},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0')
+        isDraft,time,putTime,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textImgPath},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},'2')
     </insert>
 
     <!--int sendForumVideo(ForumText forumText);-->
     <insert id="sendForumVideo" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,textVideoPath,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textVideoPath},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0')
+        isDraft,time,putTime,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{textVideoPath},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal})
     </insert>
 
     <!--int sendForumText(ForumText forumText);-->
     <insert id="sendForumText" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,text,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0')
+        isDraft,time,putTime,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal})
     </insert>
 
     <!--int sendForumTextAndPhoto(ForumText forumText);-->
     <insert id="sendForumTextAndPhoto" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,text,textImgPath,kindOfForumText,
-        isDraft,time,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},#{textImgPath},
-        #{kindOfForumText},#{isDraft},#{time},#{isOnlyMe},'0')
+        isDraft,time,putTime,isOnlyMe,isIllegal) values (null,#{userId},#{textTitle},#{text},#{textImgPath},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal})
     </insert>
 
     <!--int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);-->
@@ -48,28 +48,28 @@
     </select>
 
     <!--List<ForumText> selectOwnForum(@Param("userId") Integer userId);-->
-    <select id="selectOwnForum" resultType="ForumText">
-        select * from forumText where isDraft = '0' and time = '0' and isIllegal = '0' and userId = #{userId}
+    <select id="selectOwnForum" resultType="ForumText">  <!--查的是自己的已发布的贴子 ==== 即所有人可见的贴子-->
+        select * from forumText where isDraft = '0' and time = '0' and isIllegal != '2' and userId = #{userId}
     </select>
 
     <!--List<ForumText> selectOwnDraftForum(@Param("userId") Integer userId);-->
-    <select id="selectOwnDraftForum" resultType="ForumText">
-        select * from forumText where isDraft = '1' and time = '0' and isIllegal = '0' and userId = #{userId}
+    <select id="selectOwnDraftForum" resultType="ForumText">  <!--自己的草稿-->
+        select * from forumText where isDraft = '1' and time = '0' and isIllegal = '2' and userId = #{userId}
     </select>
 
     <!--List<ForumText> selectOwnDraftWithTimeLimitForum(@Param("userId") Integer userId);-->
     <select id="selectOwnDraftWithTimeLimitForum" resultType="ForumText">
-        select * from forumText where isDraft = '1' and time != '0' and isIllegal = '0' and userId = #{userId}
+        select * from forumText where isDraft = '1' and time != '0' and isIllegal = '2' and userId = #{userId}
     </select>
 
     <!--List<ForumText> selectForumManager(@Param("type")String type);-->
     <select id="selectForumManager" resultType="ForumText">
-        select * from forumText where isIllegal = #{type} and isDraft = '0' and time != '0' and isOnlyMe = '0'
+        select * from forumText where isIllegal = #{type} and isDraft = '0' and time = '0' and isOnlyMe = '0'
     </select>
 
     <!--int deleteForumManager(@Param("ids") Integer[] ids);-->
     <delete id="deleteForumManager">
-        delete from user where id in
+        delete from forumText where id in
         <foreach collection="ids" item="id" separator="," open="(" close=")">
             #{id}
         </foreach>

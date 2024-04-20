@@ -1,6 +1,7 @@
 package ForumSite.contorller;
 
 import ForumSite.pojo.ForumText;
+import ForumSite.service.ManagerService;
 import ForumSite.service.SendForumService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
@@ -39,7 +40,7 @@ public class SendForumContorller {
             model.addAttribute("isPut","true");  //成功
         else
             model.addAttribute("isPut", "false");  //失败
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){  //不是空字符串
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
@@ -57,7 +58,7 @@ public class SendForumContorller {
             model.addAttribute("isPut","true");  //成功
         else
             model.addAttribute("isPut", "false");  //失败
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
@@ -75,7 +76,7 @@ public class SendForumContorller {
             model.addAttribute("isPut","true");  //成功
         else
             model.addAttribute("isPut", "false");  //失败
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
@@ -89,11 +90,11 @@ public class SendForumContorller {
     })
     @PostMapping("/option/sendForumTextAndPhoto")
     public String sendForumTextAndPhoto(ForumText forumText,MultipartFile photo,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        if(sendForum.putForumTextAndVideo(forumText,photo,session))  //上传图片和文本
+        if(sendForum.putForumTextAndPhoto(forumText,photo,session))  //上传图片和文本
             model.addAttribute("isPut","true");  //成功
         else
             model.addAttribute("isPut", "false");  //失败
-        if(forumText.getTime() != null && !forumText.getTime().isEmpty()){
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
@@ -134,6 +135,18 @@ public class SendForumContorller {
             sendForum.setNewTime(forumId, time);
             //添加新的定时时间
             managerMap.put(forumId, sendForum.setTimeTask(time, forumId));
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation(value = "发布草稿箱中的贴子")
+    @ApiImplicitParam(value = "贴子id",name = "forumId",required = true)
+    @GetMapping("/option/putOwnDraft")
+    public void putOwnDraft(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+        if(sendForum.cancelForumIsDraf(forumId) != 0){
+            //成功
+        } else {
+            //失败
         }
         response.setStatus(200);
     }
