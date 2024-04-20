@@ -138,16 +138,19 @@ public class LoginContorller {
             @ApiImplicitParam(value = "性别",name = "sex",required = true)
     })
     @GetMapping("/Login/setUserNicknameAndSex")
-    public void setUserNicknameAndSex(String nickname,String sex,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String setUserNicknameAndSex(String nickname,String sex,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         String email = (String) session.getAttribute("email");
         if(login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
             model.addAttribute("R", ResponUtil.OK);  // true
+            return "homePage";
         } else {
             //TODO 设置失败
             model.addAttribute("R", ResponUtil.ERROR);  // false
+            return "SetNewUserMassage";
+
+
         }
-        response.setStatus(200);
     }
 
     /**

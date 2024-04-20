@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -9,30 +9,59 @@
           href="../static/css/SetNewUserMassage.css">
     <link rel="stylesheet" th:href='@{/static/css/SetNewUserMassage.css}'
           href="../static/iconfont/iconfont.css">
+    <script th:inline="javascript">
+        function prompt() {
+            let timer;
+            let time = 50;
+            timer = setInterval(function () {
+                time--;
+                let waring = document.getElementsByClassName("waring")[0];
+                let alert = document.getElementsByClassName("alert")[0];
+                alert.innerHTML = '设置用户信息失败';
+                alert.style.color = 'white';
+                alert.style.borderColor = 'red';
+                alert.style.backgroundColor = 'red';
+                waring.style.opacity = "1";
+                waring.style.top = "5%";
+                if (time == 0) {
+                    clearInterval(timer);
+                    waring.style.opacity = "0";
+                    waring.style.top = "0";
+                }
+            }, 20)
+        }
 
+
+    </script>
 </head>
 
 <body>
+[[${R} ? 'prompt():' :'']]
+<!-- 提示框alert -->
+<div class="waring" >
+    <div class="alert" role="alert"></div>
+</div>
+<!-- 提示框 -->
 <div class="TopText">FUTURE</div>
 <div class="Center">
     <table></table>
     <div class="C-toptext">
-        <i class="iconfont SmailFace">&#xe688;</i>
+
         <div class="SmailText">欢迎开通FUTURE</div>
     </div>
-    <div class="C-centerbox">
+    <form th:action="@{/Login/setUserNicknameAndSex}" class="C-centerbox" id="Ccenterbox">
         <div class="UserName">
             <div class="UserNameText">昵称</div>
-            <input type='text' class="UserNameSet" placeholder="请输入昵称" onfocus="UserNameSetfocus()" onblur="UserNameSetblur()"></input>
+            <input name="nickname"  type='text' class="UserNameSet" placeholder="请输入昵称" onfocus="UserNameSetfocus()" onblur="UserNameSetblur()"></input>
         </div>
-        <div class="EmptyNameWaring"></div>
+        <div class="EmptyNameWaring" ></div>
 
         <div class="UserGender">
             <div class="UserGenderText">性别</div>
             <div class="GengerBox" onclick="ClearText()">
-                <input type='radio' name="gender" class="UserGenderSet" id='Grils' />
+                <input type='radio' name="sex" class="UserGenderSet" id='Grils' />
                 <label for="Grils" class="GrilsSet"> 女</label>
-                <input type='radio' name="gender" class="UserGenderSet" id="Boy" />
+                <input type='radio' name="sex" class="UserGenderSet" id="Boy" />
 
                 <label for="Boy" class="BoySet"> 男</label>
 
@@ -43,7 +72,7 @@
         <botton class="Next" onclick="SetUser()">下一步</botton>
 
 
-    </div>
+    </form>
 </div>
 <script src="../static/js/SetNewUserMassage.js" th:src="@{/static/js/SetNewUserMassage.js}"></script>
 </body>
