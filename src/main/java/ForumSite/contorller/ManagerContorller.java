@@ -170,12 +170,7 @@ public class ManagerContorller {
     public String selectReportMessage(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
-            List<MessageAndComment> list = page.getList();
-            for(MessageAndComment m : list){
-                model.addAttribute("sendUser",managerService.selectUserById(m.getSendId()));      // 举报人的所有信息
-                model.addAttribute("repordedUser",managerService.selectUserById(m.getReceiveId()));  // 被举报人的所有信息
-            }
-            model.addAttribute("page",page);
+            model.addAttribute("page",page);  //分页的所有信息
         }
         response.setStatus(200);
         return "report";
@@ -187,26 +182,33 @@ public class ManagerContorller {
             @ApiImplicitParam(value = "举报人内容",name = "RC"),
             @ApiImplicitParam(value = "被举报人id",name = "REDid"),
             @ApiImplicitParam(value = "被举报人内容",name = "REDC"),
+            @ApiImplicitParam(value = "当前页页码",name = "pageNumber"),
     })
     @PostMapping("/forumManager/feedback")
-    public void feedback(Integer Rid, Integer REDid, String RC, String REDC, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+    public String feedback(String pageNumber,Integer Rid, Integer REDid, String RC, String REDC, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
         Integer id = (Integer)session.getAttribute("userId");
         MessageAndComment feedbackR = new MessageAndComment(null,id,RC,Rid,null,"0");
         MessageAndComment feedbackRED = new MessageAndComment(null,id,REDC,REDid,null,"0");
         messageService.sendMessage(feedbackR);
         messageService.sendMessage(feedbackRED);
         response.setStatus(200);
+        return "redirect:/forumManager/selectReportMessage?pageNumber=" + pageNumber;
     }
 
     @ApiOperation("拒收举报")
-    @ApiImplicitParam(value = "举报信的id",name = "messageId")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "举报信的id",name = "messageId"),
+            @ApiImplicitParam(value = "当前页页码",name = "pageNumber"),
+    })
+
     @DeleteMapping("/forumManager/refuseReportMessage")
-    public void refuseReportMessage(Integer messageId,@ApiIgnore("response") HttpServletResponse response){
+    public String refuseReportMessage(Integer messageId,String pageNumber,@ApiIgnore("response") HttpServletResponse response){
         if(messageService.deleteMessageById(messageId) != 0){
             // 拒收成功
+            return "redirect:/forumManager/selectReportMessage?pageNumber=" + pageNumber;
         } else {
             //拒收失败
+            return "redirect:/forumManager/selectReportMessage?pageNumber=" + pageNumber;
         }
-        response.setStatus(200);
     }
 }
