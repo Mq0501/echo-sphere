@@ -7,14 +7,6 @@ body {
   background-color: #ededef;
 }
 
-.navTop {
-  width: 100%;
-  height: 60px;
-  position: fixed;
-  z-index: 10;
-  background-color: #1f3149;
-}
-
 .box {
   width: 100%;
   height: 60px;
@@ -49,7 +41,6 @@ body {
 
 .talentContainer {
   width: 100%;
-  height: 900px;
   background-color: #ededef;
   display: flex;
   justify-content: center;
@@ -57,7 +48,6 @@ body {
 
 .talentContainer .talentContent {
   width: 900px;
-  height: 800px;
   margin-top: 50px;
   background-color: white;
   box-shadow: 1px 1px 2px #c0bebe;
@@ -127,14 +117,12 @@ body {
 
 .talentContainer .talentContent .postBox {
   width: 900px;
-  height: 720px;
   display: flex;
   flex-wrap: nowrap;
 }
 
 .talentContainer .talentContent .postBox .talentPost {
   width: 660px;
-  height: 720px;
   border-top: 1px solid #e1e0e0;
   border-right: 1px solid #e1e0e0;
 }
@@ -258,13 +246,11 @@ body {
 
 .talentContainer .talentContent .postBox .rightNav {
   width: 240px;
-  height: 720px;
   background-color: #f8f8f8;
 }
 
 .talentContainer .talentContent .postBox .rightNav ul {
   width: 240px;
-  height: 720px;
 }
 
 .talentContainer .talentContent .postBox .rightNav ul li {

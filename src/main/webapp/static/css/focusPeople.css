@@ -7,14 +7,6 @@ body {
   background-color: #ededef;
 }
 
-.navTop {
-  width: 100%;
-  height: 60px;
-  position: fixed;
-  z-index: 10;
-  background-color: #1f3149;
-}
-
 .box {
   width: 100%;
   height: 60px;
@@ -49,7 +41,7 @@ body {
 
 .talentContainer {
   width: 100%;
-  height: 700px;
+  height: 750px;
   background-color: #ededef;
   display: flex;
   justify-content: center;
@@ -57,7 +49,7 @@ body {
 
 .talentContainer .talentContent {
   width: 900px;
-  height: 600px;
+  height: 680px;
   margin-top: 50px;
   background-color: white;
   box-shadow: 1px 1px 2px #c0bebe;
@@ -127,7 +119,7 @@ body {
 
 .focusPeople {
   width: 610px;
-  height: 450px;
+  height: 550px;
   float: left;
   margin: 35px 0 0 30px;
 }
