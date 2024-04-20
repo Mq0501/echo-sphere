@@ -623,6 +623,7 @@ function restnextbotton() {
        restcore.value = '请输入验证码'
     }
     else {
+       console.log(11111)
        let rest = document.querySelector('.rest')
        rest.submit();
     }
