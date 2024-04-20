@@ -33,6 +33,13 @@ public interface ManagerService {
     int updateUserIsIllegal(Integer userId,String isIllegal);
 
     /**
+     * 根据用户的id查询用户对象
+     * @param id 用户id
+     * @return 一个用户对象
+     */
+    User selectUserById(Integer id);
+
+    /**
      * 模糊查询
      * @param nickName 昵称
      * @return 所有符合条件的用户集合

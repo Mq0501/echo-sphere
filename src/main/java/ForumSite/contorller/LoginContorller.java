@@ -142,10 +142,10 @@ public class LoginContorller {
         String email = (String) session.getAttribute("email");
         if(login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
-            model.addAttribute("R", ResponUtil.OK);  // 200
+            model.addAttribute("R", ResponUtil.OK);  // true
         } else {
             //TODO 设置失败
-            model.addAttribute("R", ResponUtil.ERROR);  //500
+            model.addAttribute("R", ResponUtil.ERROR);  // false
         }
         response.setStatus(200);
     }

@@ -101,7 +101,7 @@ public class MessageContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("分页查询用户举报信")
+    @ApiOperation("分页查询用户收到的举报信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
             @ApiImplicitParam(value = "用户的id",name = "userId",required = true)

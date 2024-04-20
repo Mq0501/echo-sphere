@@ -4,6 +4,7 @@ import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
+import ForumSite.service.MessageService;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,12 +16,16 @@ import org.springframework.web.bind.annotation.PostMapping;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.util.List;
 
 @Api(tags = "后台管理员")
 @Controller
 public class ManagerContorller {
     @Autowired
     ManagerService managerService;
+    @Autowired
+    MessageService messageService;
 
     /**
      * 对用户的管理
@@ -148,8 +153,41 @@ public class ManagerContorller {
     public void selectReportMessage(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
+            List<MessageAndComment> list = page.getList();
+            for(MessageAndComment m : list){
+                model.addAttribute("sendUser",managerService.selectUserById(m.getSendId()));      // 举报人的所有信息
+                model.addAttribute("repordedUser",managerService.selectUserById(m.getReceiveId()));  // 被举报人的所有信息
+            }
             model.addAttribute("page",page);
         }
         response.setStatus(200);
+    }
+
+    @ApiOperation("反馈举报")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "举报人id",name = "Rid"),
+            @ApiImplicitParam(value = "举报人内容",name = "RC"),
+            @ApiImplicitParam(value = "被举报人id",name = "REDid"),
+            @ApiImplicitParam(value = "被举报人内容",name = "REDC"),
+    })
+    @PostMapping("/forumManager/feedback")
+    public void feedback(Integer Rid, Integer REDid, String RC, String REDC, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        Integer id = (Integer)session.getAttribute("userId");
+        MessageAndComment feedbackR = new MessageAndComment(null,id,RC,Rid,null,"0");
+        MessageAndComment feedbackRED = new MessageAndComment(null,id,REDC,REDid,null,"0");
+        messageService.sendMessage(feedbackR);
+        messageService.sendMessage(feedbackRED);
+        response.setStatus(200);
+    }
+
+    @ApiOperation("拒收举报")
+    @ApiImplicitParam(value = "举报信的id",name = "messageId")
+    @DeleteMapping("/forumManager/refuseReportMessage")
+    public void refuseReportMessage(Integer messageId){
+        if(messageService.deleteMessageById(messageId) != 0){
+            // 拒收成功
+        } else {
+            //拒收失败
+        }
     }
 }

@@ -16,6 +16,13 @@ public interface UserMapper {
     User getUserByEmail(@Param("email") String email);
 
     /**
+     * 根据用户的id查询特定的用户
+     * @param id 用户id
+     * @return 用户对象
+     */
+    User getUserById(@Param("id") Integer id);
+
+    /**
      * 增加用户 的邮箱和密码
      * @param user 用户的信息
      * @return 影响数据的行数

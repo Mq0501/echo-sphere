@@ -6,7 +6,12 @@
 <mapper namespace="ForumSite.mapper.UserMapper">
     <!-- User getUserByEmail(String email); -->
     <select id="getUserByEmail" resultType="User">
-        select * from user where email=#{email}
+        select * from user where email = #{email}
+    </select>
+
+    <!--ser getUserById(@Param("id") Integer id);-->
+    <select id="getUserById" resultType="User">
+        select * from user where id = #{id}
     </select>
 
     <!-- int addUser(User user);-->
