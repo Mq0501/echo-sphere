@@ -42,12 +42,10 @@ body {
 
 .navHeader ul li:first-child {
   border-bottom: 3px solid #1b9c35;
-  /* 第一个li直接显示边框 */
 }
 
 .topicContent {
   width: 100%;
-  height: 1200px;
   background-color: #ededef;
   display: flex;
   justify-content: center;
@@ -55,7 +53,6 @@ body {
 
 .topicContent .postContainer {
   width: 900px;
-  height: 1100px;
   margin-top: 50px;
   background-color: white;
   flex-wrap: wrap;
@@ -86,19 +83,12 @@ body {
 
 .topicContent .postContainer .hotPost {
   width: 900px;
-  height: 450px;
   display: flex;
-  justify-content: center;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  margin-left: 22px;
 }
 
-.topicContent .postContainer .hotPost .postLeft {
-  width: 415px;
-  height: 950px;
-  margin-right: 21px;
-}
-
-.topicContent .postContainer .hotPost .postLeft .imgBox, .topicContent .postContainer .hotPost .postLeft .imgContainer {
+.topicContent .postContainer .hotPost .imgBox, .topicContent .postContainer .hotPost .imgContainer {
   width: 390px;
   height: 260px;
   margin: 20px 0 0 15px;
@@ -108,42 +98,43 @@ body {
   flex-wrap: wrap;
 }
 
-.topicContent .postContainer .hotPost .postLeft .imgBox .container, .topicContent .postContainer .hotPost .postLeft .imgContainer .container {
+.topicContent .postContainer .hotPost .imgBox .container, .topicContent .postContainer .hotPost .imgContainer .container {
   width: 126px;
   height: 126px;
   margin-right: 2px;
 }
 
-.topicContent .postContainer .hotPost .postLeft .imgBox img, .topicContent .postContainer .hotPost .postLeft .imgContainer img {
+.topicContent .postContainer .hotPost .imgBox img, .topicContent .postContainer .hotPost .imgContainer img {
   width: 126px;
   height: 126px;
   object-fit: cover;
 }
 
-.topicContent .postContainer .hotPost .postLeft .imgContainer .boo {
+.topicContent .postContainer .hotPost .imgContainer .boo {
   width: 126px;
   height: 126px;
   margin-right: 2px;
 }
 
-.topicContent .postContainer .hotPost .postLeft .con {
+.topicContent .postContainer .hotPost .con {
   width: 415px;
   height: 380px;
+  margin-right: 21px;
   margin-bottom: 20px;
   border: 1.5px solid #d5d5d8;
 }
 
-.topicContent .postContainer .hotPost .postLeft .con h4 {
+.topicContent .postContainer .hotPost .con h4 {
   color: #424141;
   margin: 20px 0 15px 20px;
   cursor: pointer;
 }
 
-.topicContent .postContainer .hotPost .postLeft .con h4:hover {
+.topicContent .postContainer .hotPost .con h4:hover {
   color: #abc4e7;
 }
 
-.topicContent .postContainer .hotPost .postLeft .con p {
+.topicContent .postContainer .hotPost .con p {
   width: 100px;
   height: 15px;
   color: #b4b4b4;
@@ -151,26 +142,21 @@ body {
   margin: 0 0 0 20px;
 }
 
-.topicContent .postContainer .hotPost .postLeft .con p i {
+.topicContent .postContainer .hotPost .con p i {
   font-size: 15px;
 }
 
-.topicContent .postContainer .hotPost .postRight {
-  width: 415px;
-  height: 950px;
-}
-
-.topicContent .postContainer .hotPost .postRight h4 {
+.topicContent .postContainer h4 {
   color: #424141;
   margin: 20px 0 15px 20px;
   cursor: pointer;
 }
 
-.topicContent .postContainer .hotPost .postRight h4:hover {
+.topicContent .postContainer h4:hover {
   color: #abc4e7;
 }
 
-.topicContent .postContainer .hotPost .postRight p {
+.topicContent .postContainer p {
   width: 100px;
   height: 15px;
   color: #b4b4b4;
@@ -178,11 +164,11 @@ body {
   margin: 0 0 0 20px;
 }
 
-.topicContent .postContainer .hotPost .postRight p i {
+.topicContent .postContainer p i {
   font-size: 15px;
 }
 
-.topicContent .postContainer .hotPost .postRight .imgBlock, .topicContent .postContainer .hotPost .postRight .imgCon {
+.topicContent .postContainer .imgBlock, .topicContent .postContainer .imgCon {
   width: 390px;
   height: 260px;
   margin: 20px 0 0 15px;
@@ -192,19 +178,19 @@ body {
   flex-wrap: wrap;
 }
 
-.topicContent .postContainer .hotPost .postRight .imgBlock .container, .topicContent .postContainer .hotPost .postRight .imgCon .container {
+.topicContent .postContainer .imgBlock .container, .topicContent .postContainer .imgCon .container {
   width: 126px;
   height: 126px;
   margin-right: 2px;
 }
 
-.topicContent .postContainer .hotPost .postRight .imgBlock img, .topicContent .postContainer .hotPost .postRight .imgCon img {
+.topicContent .postContainer .imgBlock img, .topicContent .postContainer .imgCon img {
   width: 126px;
   height: 126px;
   object-fit: cover;
 }
 
-.topicContent .postContainer .hotPost .postRight .con {
+.topicContent .postContainer .con {
   width: 415px;
   height: 380px;
   margin-bottom: 20px;
