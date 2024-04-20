@@ -171,6 +171,13 @@ public class ManagerContorller {
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
             model.addAttribute("page",page);  //分页的所有信息
+            int i = 1,j = 1;
+            for (MessageAndComment m : page.getList()) {
+                User user1 = managerService.selectUserById(m.getSendId());  //举报人id
+                User user2 = managerService.selectUserById(m.getReceiveId());  //被举报人id
+                model.addAttribute("user1" + i++,user1);
+                model.addAttribute("user2" + j++,user2);
+            }
         }
         response.setStatus(200);
         return "report";
