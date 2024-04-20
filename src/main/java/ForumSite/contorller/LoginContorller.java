@@ -62,7 +62,7 @@ public class LoginContorller {
             @ApiImplicitParam(value = "用户输入的验证码",name = "readUserConfirmCode",required = true)
     })
     @PostMapping ("/Login/loginAndRegister")
-    public String login(String email, String readUserConfirmCode, @ApiIgnore("session")HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response) {
+    public String login(String email, String readUserConfirmCode, String isForgetPassword,@ApiIgnore("session")HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response) {
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         //从 session 对象中获取验证码的时间
@@ -71,17 +71,31 @@ public class LoginContorller {
                 //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
+                    if(isForgetPassword.equals("true")){  //老用户 忘记密码
+                        model.addAttribute("R",ResponUtil.OK);
+                    }
                     // 该用户已经登陆过 ----》 直接进入首页
                     session.setAttribute("userId",userByEmail.getId());
                     session.setAttribute("email",userByEmail.getEmail());
                     return "homePage";
                 } else {
-                    // 该用户是 新用户
+                    // 新用户 忘记密码
+                    if(isForgetPassword.equals("true")){
+                        model.addAttribute("R",ResponUtil.ERROR);
+                        return "Login";
+                    }
+                    // 登录该用户是 新用户
                     model.addAttribute("email",email);
                     session.setAttribute("email",email);
                     return "SetNewUserPassword";
                 }
             } else {
+                //忘记密码 验证码错误
+                if(isForgetPassword.equals("true")){
+                    model.addAttribute("R",ResponUtil.ERROR);  //false
+                    return "FindPassword";
+                }
+                //登录验证码错误
                 login.getCSS(model,0);
                 model.addAttribute("email",email);
                 return "Login";
