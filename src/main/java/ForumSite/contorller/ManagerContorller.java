@@ -151,9 +151,9 @@ public class ManagerContorller {
 
     @ApiOperation("审核反馈")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "反馈人id",name = "id"),
-            @ApiImplicitParam(value = "反馈内容",name = "content"),
-            @ApiImplicitParam(value = "贴子id",name = "messageId"),
+            @ApiImplicitParam(value = "反馈人id",name = "id",required = true),
+            @ApiImplicitParam(value = "反馈内容",name = "content",required = true),
+            @ApiImplicitParam(value = "贴子id",name = "messageId",required = true),
     })
     @DeleteMapping("/forumManager/feedbackWillPutForum")
     public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
@@ -178,11 +178,11 @@ public class ManagerContorller {
 
     @ApiOperation("反馈举报")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "举报人id",name = "Rid"),
-            @ApiImplicitParam(value = "举报人内容",name = "RC"),
-            @ApiImplicitParam(value = "被举报人id",name = "REDid"),
-            @ApiImplicitParam(value = "被举报人内容",name = "REDC"),
-            @ApiImplicitParam(value = "当前页页码",name = "pageNumber"),
+            @ApiImplicitParam(value = "举报人id",name = "Rid",required = true),
+            @ApiImplicitParam(value = "举报人内容",name = "RC",required = true),
+            @ApiImplicitParam(value = "被举报人id",name = "REDid",required = true),
+            @ApiImplicitParam(value = "被举报人内容",name = "REDC",required = true),
+            @ApiImplicitParam(value = "当前页页码",name = "pageNumber",required = true),
     })
     @PostMapping("/forumManager/feedback")
     public String feedback(String pageNumber,Integer Rid, Integer REDid, String RC, String REDC, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
@@ -197,8 +197,8 @@ public class ManagerContorller {
 
     @ApiOperation("拒收举报")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "举报信的id",name = "messageId"),
-            @ApiImplicitParam(value = "当前页页码",name = "pageNumber"),
+            @ApiImplicitParam(value = "举报信的id",name = "messageId",required = true),
+            @ApiImplicitParam(value = "当前页页码",name = "pageNumber",required = true),
     })
 
     @DeleteMapping("/forumManager/refuseReportMessage")

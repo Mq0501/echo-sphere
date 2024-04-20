@@ -236,4 +236,10 @@ public class LoginContorller {
             return "Login";
         }
     }
+
+    @ApiOperation("跳转找回密码页面")
+    @GetMapping("/Login/FindPasswordHTML")
+    public String FindPasswordHTML(){
+        return "FindPassword";
+    }
 }
