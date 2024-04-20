@@ -637,8 +637,8 @@ i {
 }
 
 /*//其他页*/
-  .toprest,
-  .topset {
+  .toprest
+  {
       border-bottom: solid 1px gainsboro;
   /*// position: relative;*/
   /*// top:20px;*/
@@ -652,6 +652,20 @@ i {
       text-align: center;
       line-height: 40px;
   }
+.topset{
+    border-bottom: solid 1px gainsboro;
+    /*// position: relative;*/
+    /*// top:20px;*/
+    margin-bottom: 20px;
+    display: none;
+    width: 100%;
+    height: 15%;
+    position: relative;
+    top: 20px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 40px;
+}
 
 .restbox {
     position: relative;

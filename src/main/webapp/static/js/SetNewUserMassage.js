@@ -82,7 +82,7 @@ function SetUser(){
     }
     else if (UserNameSetValue != null&& (Grils.checked == false  && Boy.checked ==false)){
         EmptyGangerWaring.innerHTML = '请选择性别'
-
+        console.log(11111)
     }else{
         console.log(2222)
         let Ccenterbox = document.getElementById('Ccenterbox')
