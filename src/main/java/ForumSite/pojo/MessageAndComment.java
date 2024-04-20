@@ -15,7 +15,7 @@ public class MessageAndComment {
     private String context;
     @ApiModelProperty(value ="接收私信的用户 或 被评论的作品",name = "receiveId")
     private Integer receiveId;
-    @ApiModelProperty(value ="发送时间",name = "reportTime")
+    @ApiModelProperty(value ="发送时间",name = "time")
     private String time;
     @ApiModelProperty(value ="标记 0 为私信 / 1 为评论 / 2 为举报信",name = "flag")
     private String flag;

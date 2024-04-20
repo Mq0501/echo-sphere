@@ -147,6 +147,21 @@ public class ManagerContorller {
         response.setStatus(200);
     }
 
+    @ApiOperation("审核反馈")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "反馈人id",name = "id"),
+            @ApiImplicitParam(value = "反馈内容",name = "content"),
+            @ApiImplicitParam(value = "贴子id",name = "messageId"),
+    })
+    @DeleteMapping("/forumManager/feedbackWillPutForum")
+    public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        Integer Mid = (Integer)session.getAttribute("userId");
+        MessageAndComment feedback = new MessageAndComment(null,Mid,content,id,null,"0");
+        messageService.sendMessage(feedback);  // 发送反馈信息
+        messageService.deleteMessageById(messageId); // 删除贴子
+        response.setStatus(200);
+    }
+
     @ApiOperation("分页查询待处理举报消息")
     @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/forumManager/selectReportMessage")
@@ -183,11 +198,12 @@ public class ManagerContorller {
     @ApiOperation("拒收举报")
     @ApiImplicitParam(value = "举报信的id",name = "messageId")
     @DeleteMapping("/forumManager/refuseReportMessage")
-    public void refuseReportMessage(Integer messageId){
+    public void refuseReportMessage(Integer messageId,@ApiIgnore("response") HttpServletResponse response){
         if(messageService.deleteMessageById(messageId) != 0){
             // 拒收成功
         } else {
             //拒收失败
         }
+        response.setStatus(200);
     }
 }
