@@ -10,14 +10,14 @@ body {
     background-color: #d9dee4;
 }
 
-.navRight {
+.rightBox {
     width: 100%;
     height: 100vh;
     background-color: #d9dee4;
 }
 
 .center {
-    height: 610px;
+    height: 590px;
     margin: 10px;
     background-color: white;
     border-radius: 3px;
