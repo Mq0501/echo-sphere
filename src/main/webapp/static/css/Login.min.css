@@ -635,6 +635,11 @@ i {
 
 
 }
+.red{
+    box-shadow: 0px 0px 3px 1px #16dad1;
+    border: solid 1px #14c4bc;
+    color:black;
+}
 
 /*//其他页*/
   .toprest

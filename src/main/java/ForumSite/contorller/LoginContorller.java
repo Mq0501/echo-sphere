@@ -83,6 +83,7 @@ public class LoginContorller {
                     // 新用户 忘记密码
                     if("true".equals(isForgetPassword)){
                         model.addAttribute("R",ResponUtil.ERROR);
+                        model.addAttribute("login","用户未注册，请返回注册页面");
                         return "Login";
                     }
                     // 登录该用户是 新用户
@@ -93,7 +94,10 @@ public class LoginContorller {
             } else {
                 //忘记密码 验证码错误
                 if("true".equals(isForgetPassword)){
-                    model.addAttribute("R",ResponUtil.ERROR);  //false
+                    model.addAttribute("R",ResponUtil.ERROR);
+                    model.addAttribute("core","验证码错误");
+                    //false
+
                     return "FindPassword";
                 }
                 //登录验证码错误
