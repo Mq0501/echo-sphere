@@ -3,6 +3,36 @@
     padding: 0;
 }
 
+/*//提示框*/
+.waring {
+    display: none;
+    /*// z-index: 10;*/
+    position: absolute;
+    top: 0;
+    z-index: 99;
+    display: flex;
+    width: 100%;
+    /*// justify-content: center;*/
+    /*// align-items: center;*/
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.alert {
+    text-align: center;
+    line-height: 50px;
+    height: 50px;
+    width: 300px;
+    /*// display: flex;*/
+    /*// justify-content: center;*/
+    /*// align-items: center;*/
+    margin: auto;
+    border-radius: 10px;
+    border: #cfdcc3 2px solid;
+}
+
+/*//提示框*/
+
 html {
     background-color: #ededef;
 }
@@ -29,8 +59,8 @@ html {
     line-height: 60px;
     font-size: 2em;
     color: black;
-    display: flex;
-    justify-content: space-between;
+    /*display: flex;*/
+    /*justify-content: space-between;*/
     margin: 0 auto;
     margin-top: 10%;
     margin-bottom: 5%;
@@ -38,12 +68,6 @@ html {
     height: 60px;
 }
 
-.SmailFace {
-    text-align: center;
-    font-size: 3em;
-    width: 40px;
-    height: 100%;
-}
 
 .C-centerbox {
     position: relative;
@@ -92,6 +116,34 @@ html {
     margin: auto 0;
     transition: all 0.4s ease;
 }
+.UserNameSetr{
+    font-size: 0.8em;
+    letter-spacing: 0.05em;
+    outline: none;
+    box-shadow: 2px 2px gainsboro;
+    border: none;
+    text-indent: 1.5em;
+    width: 75%;
+    height: 80%;
+    margin: auto 0;
+    transition: all 0.4s ease;
+    box-shadow: 0px 0px 5px red;
+
+}
+.UserNameSetg{
+    font-size: 0.8em;
+    letter-spacing: 0.05em;
+    outline: none;
+    box-shadow: 2px 2px gainsboro;
+    border: none;
+    text-indent: 1.5em;
+    width: 75%;
+    height: 80%;
+    margin: auto 0;
+    transition: all 0.4s ease;
+    box-shadow: 0px 0px 5px #8ebb00;
+}
+
 
 .g {
     box-shadow: 0px 0px 5px #8ebb00;
