@@ -10,6 +10,12 @@ body {
     background-color: #d9dee4;
 }
 
+.right {
+    width: 100%;
+    height: 100vh;
+    background-color: #d9dee4;
+}
+
 .rightBox {
     width: 100%;
     height: 100vh;
