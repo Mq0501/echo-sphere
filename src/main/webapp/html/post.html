@@ -6,14 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>帖子详情</title>
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
-    <link rel="stylesheet" href="../static/css/PersonalCenter.css" th:href="@{/static/css/PersonalCenter.css}">
+    <link rel="stylesheet" href="../static/css/personHead.css" th:href="@{/static/css/personHead.css}">
     <link rel="stylesheet" href="../static/css/article.css" th:href="@{/static/css/article.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="headFun" th:replace="~{PersonalCenter :: centerFun}">
 </div>
 <div class="center">
-    <div class="centerHead" th:replace="~{PersonalCenter :: centerFun}">
+    <div class="centerHead" th:replace="~{PersonalCenter :: centerHead}">
     </div>
     <div class="article">
         <!-- 文章详情 -->
@@ -60,6 +62,7 @@
     <div class="copyright" th:replace="~{PersonalCenter :: copyright}"></div>
 </div>
 </body>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/article.js" th:src="@{/static/js/article.js}"></script>
-
+<script type="text/javascript" src="../static/js/searchInput.js" th:src="@{/static/js/searchInput.js}"></script>
 </html>
