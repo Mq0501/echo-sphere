@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import springfox.documentation.annotations.ApiIgnore;
 
@@ -166,7 +167,7 @@ public class ManagerContorller {
     @ApiOperation("分页查询待处理举报消息")
     @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/forumManager/selectReportMessage")
-    public void selectReportMessage(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String selectReportMessage(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
             List<MessageAndComment> list = page.getList();
@@ -177,6 +178,7 @@ public class ManagerContorller {
             model.addAttribute("page",page);
         }
         response.setStatus(200);
+        return "report";
     }
 
     @ApiOperation("反馈举报")
