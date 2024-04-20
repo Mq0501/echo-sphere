@@ -78,6 +78,7 @@ public class LoginContorller {
                 } else {
                     // 该用户是 新用户
                     model.addAttribute("email",email);
+                    session.setAttribute("email",email);
                     return "SetNewUserPassword";
                 }
             } else {
