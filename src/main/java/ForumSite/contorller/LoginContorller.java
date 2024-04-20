@@ -71,8 +71,9 @@ public class LoginContorller {
                 //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
                 User userByEmail = login.getUserByEmail(email);
                 if(userByEmail != null){
-                    if(isForgetPassword.equals("true")){  //老用户 忘记密码
+                    if("true".equals(isForgetPassword)){  //老用户 忘记密码
                         model.addAttribute("R",ResponUtil.OK);
+                        return "FindPassword";
                     }
                     // 该用户已经登陆过 ----》 直接进入首页
                     session.setAttribute("userId",userByEmail.getId());
@@ -80,7 +81,7 @@ public class LoginContorller {
                     return "homePage";
                 } else {
                     // 新用户 忘记密码
-                    if(isForgetPassword.equals("true")){
+                    if("true".equals(isForgetPassword)){
                         model.addAttribute("R",ResponUtil.ERROR);
                         return "Login";
                     }
@@ -91,7 +92,7 @@ public class LoginContorller {
                 }
             } else {
                 //忘记密码 验证码错误
-                if(isForgetPassword.equals("true")){
+                if("true".equals(isForgetPassword)){
                     model.addAttribute("R",ResponUtil.ERROR);  //false
                     return "FindPassword";
                 }
