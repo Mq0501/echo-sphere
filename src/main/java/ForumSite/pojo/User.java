@@ -7,19 +7,19 @@ import io.swagger.annotations.ApiModelProperty;
 public class User {
     @ApiModelProperty(value = "用户id",name = "id")
     private Integer id;
-    @ApiModelProperty(value = "昵称",name = "id")
+    @ApiModelProperty(value = "昵称",name = "nickname")
     private String nickname;
-    @ApiModelProperty(value = "邮箱",name = "id")
+    @ApiModelProperty(value = "邮箱",name = "email")
     private String email;
-    @ApiModelProperty(value = "密码",name = "id")
+    @ApiModelProperty(value = "密码",name = "password")
     private String password;
-    @ApiModelProperty(value = "性别",name = "id")
+    @ApiModelProperty(value = "性别",name = "gender")
     private String gender;
-    @ApiModelProperty(value = "头像地址路径",name = "id")
+    @ApiModelProperty(value = "头像地址路径",name = "vatar")
     private String vatar;
-    @ApiModelProperty(value = "自我介绍",name = "id")
+    @ApiModelProperty(value = "自我介绍",name = "introduce")
     private String introduce;
-    @ApiModelProperty(value = "是否被举报('0' 没有 '1' 有)",name = "id")
+    @ApiModelProperty(value = "是否被举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;
 
     public User() {
