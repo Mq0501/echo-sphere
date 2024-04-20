@@ -26,7 +26,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(photo != null && photo.getSize() <= 1048576 * 5){//获取照片的名字
+        if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5){//获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
@@ -51,17 +51,20 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
             forumText.setPutTime(now.format(formatter));
 
-            //判断是否设置定时时间
-            if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
-                //设置了定时时间
-                forumText.setIsDraft("1"); //设置文章为草稿
+            if(forumText.getTime().isEmpty()){
+               forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
+            } else {
+                forumText.setIsDraft("1");  //设定时间后，放入草稿箱
             }
-            if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
-                //是草稿
-                forumText.setIsIllegal("0");
-            } else {  //不是草稿
-                forumText.setIsIllegal("2");  //待审核
+
+            if(forumText.getIsDraft() == null || forumText.getIsDraft().isEmpty()){
+                forumText.setIsDraft("0");  //如果草稿为空，就设为非草稿
             }
+
+            if(forumText.getIsOnlyMe() == null || forumText.getIsOnlyMe().isEmpty()){
+                forumText.setIsOnlyMe("0");  //如果尽自己可见为空 就设为所有人可见
+            }
+            forumText.setIsIllegal("2"); //设为未审核通过
 
             //实现文件上传
             try {
@@ -82,7 +85,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumVideo(ForumText forumText, MultipartFile video, HttpSession session) {
         boolean flag = true;
-        if(video != null && video.getSize() <= 1048576 * 1024){
+        if(!video.isEmpty() && video.getSize() <= 1048576 * 1024){
             //获取视频的名字
             String videoName = video.getOriginalFilename();
             //获取后缀
@@ -108,17 +111,20 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
             forumText.setPutTime(now.format(formatter));
 
-            //判断是否设置定时时间
-            if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
-                //设置了定时时间
-                forumText.setIsDraft("1"); //设置文章为草稿
+            if(forumText.getTime().isEmpty()){
+                forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
+            } else {
+                forumText.setIsDraft("1");  //设定时间后，放入草稿箱
             }
-            if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
-                //是草稿
-                forumText.setIsIllegal("0");
-            } else {  //不是草稿
-                forumText.setIsIllegal("2");  //待审核
+
+            if(forumText.getIsDraft() == null || forumText.getIsDraft().isEmpty()){
+                forumText.setIsDraft("0");  //如果草稿为空，就设为非草稿
             }
+
+            if(forumText.getIsOnlyMe() == null || forumText.getIsOnlyMe().isEmpty()){
+                forumText.setIsOnlyMe("0");  //如果尽自己可见为空 就设为所有人可见
+            }
+            forumText.setIsIllegal("2"); //设为未审核通过
 
             //实现文件上传
             try {
@@ -144,17 +150,20 @@ public class SendForumImpl implements SendForumService {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
         forumText.setPutTime(now.format(formatter));
-        //判断是否设置定时时间
-        if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
-            //设置了定时时间
-            forumText.setIsDraft("1"); //设置文章为草稿
+        if(forumText.getTime().isEmpty()){
+            forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
+        } else {
+            forumText.setIsDraft("1");  //设定时间后，放入草稿箱
         }
-        if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
-            //是草稿
-            forumText.setIsIllegal("0");
-        } else {  //不是草稿
-            forumText.setIsIllegal("2");  //待审核
+
+        if(forumText.getIsDraft() == null || forumText.getIsDraft().isEmpty()){
+            forumText.setIsDraft("0");  //如果草稿为空，就设为非草稿
         }
+
+        if(forumText.getIsOnlyMe() == null || forumText.getIsOnlyMe().isEmpty()){
+            forumText.setIsOnlyMe("0");  //如果尽自己可见为空 就设为所有人可见
+        }
+        forumText.setIsIllegal("2"); //设为未审核通过
         int i = 0;
         if(forumText.getText() != null && !Objects.equals(forumText.getText(), "")){
             i = forumTextMapper.sendForumText(forumText);
@@ -163,9 +172,9 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public boolean putForumTextAndVideo(ForumText forumText, MultipartFile photo, HttpSession session) {
+    public boolean putForumTextAndPhoto(ForumText forumText, MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(photo != null){
+        if(!photo.isEmpty()){
             //获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
@@ -191,17 +200,20 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
             forumText.setPutTime(now.format(formatter));
 
-            //判断是否设置定时时间
-            if (forumText.getTime() != null && !forumText.getTime().isEmpty()) {
-                //设置了定时时间
-                forumText.setIsDraft("1"); //设置文章为草稿
+            if(forumText.getTime().isEmpty()){
+                forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
+            } else {
+                forumText.setIsDraft("1");  //设定时间后，放入草稿箱
             }
-            if(forumText.getIsDraft() != null && forumText.getIsDraft().equals("1")){
-                //是草稿
-                forumText.setIsIllegal("0");
-            } else {  //不是草稿
-                forumText.setIsIllegal("2");  //待审核
+
+            if(forumText.getIsDraft() == null || forumText.getIsDraft().isEmpty()){
+                forumText.setIsDraft("0");  //如果草稿为空，就设为非草稿
             }
+
+            if(forumText.getIsOnlyMe() == null || forumText.getIsOnlyMe().isEmpty()){
+                forumText.setIsOnlyMe("0");  //如果尽自己可见为空 就设为所有人可见
+            }
+            forumText.setIsIllegal("2"); //设为未审核通过
 
             //实现文件上传
             try {
@@ -232,7 +244,7 @@ public class SendForumImpl implements SendForumService {
                 t.get(Calendar.YEAR),
                 t.get(Calendar.MONTH) + 1,
                 t.get(Calendar.DATE),
-                t.get(Calendar.HOUR),
+                t.get(Calendar.HOUR_OF_DAY),  // 24 小时制的时间
                 t.get(Calendar.MINUTE));
         LocalDateTime endTime = LocalDateTime.of(
                 Integer.parseInt(split1[0]),
@@ -252,6 +264,7 @@ public class SendForumImpl implements SendForumService {
                 forumTextMapper.updataTimeAndisDraft(forumId,"0","0");
             }
         };
+        System.out.println(betweenNowTime);
         time.schedule(task,betweenNowTime);
         return task;
     }
@@ -264,5 +277,10 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean setNewTime(Integer forumId, String time) {
         return forumTextMapper.updataTimeAndisDraft(forumId,time,"1") != 0;
+    }
+
+    @Override
+    public int cancelForumIsDraf(Integer id) {
+        return forumTextMapper.updataTimeAndisDraft(id,"0","0");
     }
 }

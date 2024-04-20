@@ -40,7 +40,7 @@ public interface SendForumService {
      * @param session 文本对象
      * @return false 上传失败  true 上传成功
      */
-    boolean putForumTextAndVideo(ForumText forumText,MultipartFile photo, HttpSession session);
+    boolean putForumTextAndPhoto(ForumText forumText,MultipartFile photo, HttpSession session);
 
     /**
      * 定时任务器，用于计算输入的时间与当前的时间相差多少分钟并返回
@@ -70,4 +70,11 @@ public interface SendForumService {
      * @return 是否设置成功
      */
     boolean setNewTime(Integer forumId,String time);
+
+    /**
+     * 取消贴子的草稿状态
+     * @param id 贴子的id
+     * @return 返回影响数据库的行数
+     */
+    int cancelForumIsDraf(Integer id);
 }

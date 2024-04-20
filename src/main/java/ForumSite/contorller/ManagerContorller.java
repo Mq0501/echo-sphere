@@ -115,6 +115,7 @@ public class ManagerContorller {
     public void queryWillPutForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"2");
         model.addAttribute("WillPutForum",page);
+        System.out.println(page.getSize());
         response.setStatus(200);
     }
 
