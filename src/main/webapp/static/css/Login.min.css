@@ -560,7 +560,7 @@ i {
     border-radius: 15px;
 }
 
-.red {
+.redweibo {
     background-color: #f16d6d;
 }
 
@@ -634,6 +634,11 @@ i {
     border:solid 1px red;
 
 
+}
+.red{
+    box-shadow: 0px 0px 3px 1px #16dad1;
+    border: solid 1px #14c4bc;
+    color:black;
 }
 
 /*//其他页*/

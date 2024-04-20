@@ -1,4 +1,4 @@
-﻿
+
 
 //变量声明 UTF-8 测试
 let emailnumber = document.querySelector('.emailnumber')
@@ -91,6 +91,7 @@ function ReturnLogin() {
 
 
 function sendcode() {
+    let sendcoreValue = document.querySelector('.sendcore').innerHTML
     let emailnumberValue = document.querySelector('.emailnumber').value
     if (emailnumberValue == null || emailnumberValue == '') {
         emailnumber.classList.add('ronblur')
@@ -98,6 +99,8 @@ function sendcode() {
     } else if (!regEmail.test(emailnumberValue)) {
         corerightemail.innerHTML = '请输入正确的邮箱'
         emailnumber.classList.add('ronblur')
+    } else if(sendcoreValue != '获取验证码'){
+
     } else {
         $.ajax({
             url:"http://localhost:8080/Login/sendConfirmCode",
@@ -114,7 +117,7 @@ function sendcode() {
                         sendcore.innerHTML = coretime + 's后重新发送'
                     } else if (coretime == 0) {
                         clearInterval(registercore);
-                        sendcore.innerHTML = '发送验证码'
+                        sendcore.innerHTML = '获取验证码'
                         coretime = 60;
                     }
                 }, 1000)
@@ -195,29 +198,49 @@ function PasswordLoginUser() {
 //重置密码
 
 function sendrestcode() {
-    let restemailValue = document.querySelector('.restemail')
+    let restpasswordcore;
+    let getrestcore=document.querySelector('.getrestcore')
+    let getrestcoreIn= document.querySelector('.getrestcore').innerHTML
+    let restemailValue = document.querySelector('.restemail').value
     if(!restemailValue){
         restrightemail.innerHTML='请输入邮箱'
         restemail.classList.add('ronblur')
 
-    }else if(!regEmail.test(restemailValue)){
-        restrightemail.innerHTML='请输入正确的邮箱'
+    }else if(!regEmail.test(restemailValue)) {
+        restrightemail.innerHTML = '请输入正确的邮箱'
         restemail.classList.add('ronblur')
-    }else{
-        let rest=document.querySelector('.rest')
-        rest.submit();
-        clearInterval(restcode);
-        getrestcore.innerHTML = coretime + 's后重新发送'
-        restcode = setInterval(function () {
-            if (coretime > 0) {
-                coretime--;
+
+    }else if(getrestcoreIn != '获取验证码'){
+
+    }
+
+    else{
+        $.ajax({
+            url:"http://localhost:8080/Login/sendConfirmCode",
+            type:'get',
+            data:{
+                email:restemailValue,
+            },
+            success:function(data){
+                console.log(getrestcore)
+                clearInterval(restpasswordcore);
                 getrestcore.innerHTML = coretime + 's后重新发送'
-            } else if (coretime == 0) {
-                clearInterval(registercore);
-                getrestcore.innerHTML = '发送验证码'
-                coretime = 60;
+                restpasswordcore= setInterval(function () {
+                    if (coretime > 0) {
+                        coretime--;
+                        getrestcore.innerHTML = coretime + 's后重新发送'
+                    } else if (coretime == 0) {
+                        clearInterval(restpasswordcore);
+                        getrestcore.innerHTML = '获取验证码'
+                        coretime = 60;
+                    }
+                }, 1000)
+            },
+            error:function(data){
+                console.log(data)
             }
-        }, 1000)
+        })
+
 
     }
 
@@ -540,17 +563,75 @@ function restemailonfocus() {
     restrightemail.innerHTML = '';
 }
 function restcoreonfocus() {
+    restcore.classList.remove('ronblur')
+
     restcore.classList.add('gonfocus')
+    restcore.style.color='black'
+    restcore.value=''
 }
 function restcoreonblur() {
     restcore.classList.remove('gonfocus')
 }
 
 function restnextbotton() {
-    toprest.style.display = 'none'
-    topset.style.display = 'block'
-    restpasswordbox.style.display = 'none'
-    setpasswordbox.style.display = 'block'
+    let restemailValue = document.querySelector('.restemail').value;
+    let restcoreValue = document.querySelector('.restcore').value;
+   if (!restemailValue && !restcoreValue) {
+       restemail.classList.add('ronblur')
+        restrightemail.innerHTML = '请输入邮箱'
+       restemail.classList.remove('gonfocus')
+       restcore.classList.add('ronblur')
+        // emailcore.style.boxShadow='0px 0px 3px 1px pink'
+        // emailcore.style.border='solid 1px red'
+       restcore.style.color = '#ff6c93'
+       restcore.value = '请输入验证码'
+    } else if (!restemailValue && restcoreValue) {
+       restemail.classList.add('ronblur')
+       restrightemail.innerHTML = '请输入邮箱'
+       restemail.classList.remove('gonfocus')
+
+   }else if (restemailValue && !restcoreValue) {
+       restcore.classList.remove('gonfocus')
+        // emailcore.style.boxShadow='0px 0px 3px 1px pink'
+        // emailcore.style.border='solid 1px red'
+       restcore.classList.add('ronblur')
+       // emailcore.style.boxShadow='0px 0px 3px 1px pink'
+       // emailcore.style.border='solid 1px red'
+       restcore.style.color = '#ff6c93'
+       restcore.value = '请输入验证码'
+    } else if (!regEmail.test(restemailValue) && !restcoreValue) {
+       restcore.classList.add('ronblur')
+       // emailcore.style.boxShadow='0px 0px 3px 1px pink'
+       // emailcore.style.border='solid 1px red'
+       restcore.style.color = '#ff6c93'
+       restcore.value = '请输入验证码'
+        // emailcore.style.boxShadow='0px 0px 3px 1px pink'
+        // emailcore.style.border='solid 1px red'
+       restemail.classList.add('ronblur')
+       restrightemail.innerHTML = '请输入正确的邮箱'
+       restemail.classList.remove('gonfocus')
+    }
+    else if (!regEmail.test(restemailValue) && restcoreValue) {
+       restemail.classList.add('ronblur')
+       restrightemail.innerHTML = '请输入正确的邮箱'
+       restemail.classList.remove('gonfocus')
+    } else if(restcoreValue=='请输入验证码'){
+       restcore.classList.add('ronblur')
+       // emailcore.style.boxShadow='0px 0px 3px 1px pink'
+       // emailcore.style.border='solid 1px red'
+       restcore.style.color = '#ff6c93'
+       restcore.value = '请输入验证码'
+    }
+    else {
+       console.log(11111)
+       let rest = document.querySelector('.rest')
+       rest.submit();
+    }
+    // toprest.style.display = 'none'
+    // topset.style.display = 'block'
+    // restpasswordbox.style.display = 'none'
+    // setpasswordbox.style.display = 'block'
+
 }
 
 function setnewpassword() {
