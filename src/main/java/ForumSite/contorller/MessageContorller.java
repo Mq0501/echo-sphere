@@ -15,7 +15,7 @@ import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
 
-@Api(tags = "私信、评论、举报")
+@Api(tags = "私信、评论、举报",description = " ")
 @Controller
 public class MessageContorller {
     @Autowired

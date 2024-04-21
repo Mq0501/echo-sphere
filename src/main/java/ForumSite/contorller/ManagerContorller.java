@@ -20,7 +20,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.util.List;
 
-@Api(tags = "后台管理员")
+@Api(tags = "后台管理员",description = " ")
 @Controller
 public class ManagerContorller {
     @Autowired

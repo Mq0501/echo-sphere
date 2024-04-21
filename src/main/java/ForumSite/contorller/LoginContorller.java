@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.Objects;
 
 @Controller
-@Api(tags = "登录注册")
+@Api(tags = "登录注册",description = " ")
 public class LoginContorller {
     @Autowired
     private LoginService login;

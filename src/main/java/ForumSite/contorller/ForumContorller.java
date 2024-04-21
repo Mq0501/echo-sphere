@@ -1,7 +1,6 @@
 package ForumSite.contorller;
 
 import ForumSite.pojo.ForumText;
-import ForumSite.service.ManagerService;
 import ForumSite.service.SelectForumService;
 import ForumSite.service.SendForumService;
 import com.github.pagehelper.PageInfo;
@@ -27,8 +26,8 @@ import java.util.Map;
 import java.util.TimerTask;
 
 @Controller
-@Api(tags = "对帖子的操作")
-public class SendForumContorller {
+@Api(tags = "对帖子的操作",description = " ")
+public class ForumContorller {
     @Autowired
     SendForumService sendForum;
     @Autowired
