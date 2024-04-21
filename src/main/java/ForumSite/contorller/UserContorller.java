@@ -1,0 +1,501 @@
+package ForumSite.contorller;
+
+import ForumSite.Util.ResponUtil;
+import ForumSite.pojo.ForumText;
+import ForumSite.pojo.MessageAndComment;
+import ForumSite.pojo.User;
+import ForumSite.service.*;
+import com.github.pagehelper.PageInfo;
+import io.swagger.annotations.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.multipart.MultipartFile;
+import springfox.documentation.annotations.ApiIgnore;
+
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+import java.util.*;
+
+@Api(tags = "用户",description = " ")
+@Controller
+public class UserContorller {
+    @Autowired
+    private LoginService login;
+    @Autowired
+    MessageService messageService;
+    @Autowired
+    ManagerService managerService;
+    @Autowired
+    SelectForumService selectForumService;
+    @Autowired
+    SendForumService sendForum;
+
+    /**
+     * 捕获 获取验证码 的请求
+     * @param email 邮箱
+     * @param session session对象
+     */
+    @ApiOperation("获取验证码")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true)
+    })
+    @GetMapping("/Login/sendConfirmCode")
+    public void sendConfirmCode(String email, @ApiIgnore("session") HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
+            String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
+            //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+            session.setAttribute("realConfirmCode",confirmCode);
+            login.setOneMinuteLimit(session);
+        } else if(session.getAttribute("minute") != null && !Objects.equals(email, "")){
+            if(login.checkOneMinuteTime(session)){  //第一次发送的验证码超时了 要在册发送验证码
+                String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
+                //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
+                session.setAttribute("realConfirmCode",confirmCode);
+                login.setOneMinuteLimit(session);
+            }
+        }
+        response.setStatus(200);
+    }
+
+    /**
+     * 捕获 登录并验证验证码是否正确 的请求
+     * @param readUserConfirmCode 获取验证码
+     * @param session 获取session对象
+     */
+    @ApiOperation(value = "检验验证码")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "用户输入的验证码",name = "readUserConfirmCode",required = true)
+    })
+    @PostMapping("/Login/loginAndRegister")
+    public String login(String email, String readUserConfirmCode, String isForgetPassword, @ApiIgnore("session")HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response) {
+        //从 session 对象中获取真正的验证码
+        String realConfirmCode = (String)session.getAttribute("realConfirmCode");
+        //从 session 对象中获取验证码的时间
+        if(session.getAttribute("minute")!=null){
+            if(!(login.checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
+                //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
+                User userByEmail = login.getUserByEmail(email);
+                if(userByEmail != null){
+                    if("true".equals(isForgetPassword)){  //老用户 忘记密码
+                        model.addAttribute("R", ResponUtil.OK);
+                        session.setAttribute("email",email);
+                        return "FindPassword";
+                    }
+                    // 该用户已经登陆过 ----》 直接进入首页
+                    session.setAttribute("userId",userByEmail.getId());
+                    session.setAttribute("email",userByEmail.getEmail());
+                    return "homePage";
+                } else {
+                    // 新用户 忘记密码
+                    if("true".equals(isForgetPassword)){
+                        model.addAttribute("L",ResponUtil.OK);
+                        model.addAttribute("core","用户未注册，请返回注册");
+
+                        return "Login";
+                    }
+                    // 登录该用户是 新用户
+                    model.addAttribute("email",email);
+                    session.setAttribute("email",email);
+                    return "SetNewUserPassword";
+                }
+            } else {
+                //忘记密码 验证码错误
+                if("true".equals(isForgetPassword)){
+                    model.addAttribute("L",ResponUtil.OK);
+                    model.addAttribute("core","验证码错误");
+                    //false
+                    return "FindPassword";
+                }
+                //登录验证码错误
+                login.getCSS(model,0);
+                model.addAttribute("email",email);
+                return "Login";
+            }
+        } else {
+            return "Login";
+        }
+    }
+
+    /**
+     * 处理 新建用户的请求 注册邮箱和密码
+     * @param email 用户的邮箱
+     * @param password 用户的密码
+     */
+    @ApiOperation(value = "设置邮箱和密码")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "密码(必须包含数字，字母6-10位)",name = "password",required = true)
+    })
+    @PostMapping("/Login/setPasswordAndEmail")
+    public String setPasswordAndEmail(String email,String password,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+        if(!Objects.equals(password, "") &&
+                password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
+                !Objects.equals(email, "") &&
+                email.matches("^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+\\.([a-zA-Z0-9_-])+$")) {
+            User user = new User();
+            user.setEmail(email);
+            user.setPassword(password);
+            int rows = login.addNewUser(user);
+            if (rows != 0) {
+                //TODO 添加用户成功
+                return "SetNewUserMassage";
+            } else {
+                //TODO 添加用户失败
+                model.addAttribute("boxShadow", "0px 0px 3px 1px pink");
+                return "SetNewUserPassword";
+            }
+        } else {
+            //TODO 密码或邮箱不对
+            login.getCSS(model,1);
+            model.addAttribute("email",email);
+            return "SetNewUserPassword";
+
+        }
+    }
+
+    /**
+     * 接收用户的 更改 或 设置 昵称和性别的请求
+     * @param nickname 昵称
+     * @param sex 性别
+     */
+    @ApiOperation(value = "设置昵称和性别")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "昵称",name = "nickname",required = true),
+            @ApiImplicitParam(value = "性别",name = "sex",required = true)
+    })
+    @GetMapping("/Login/setUserNicknameAndSex")
+    public String setUserNicknameAndSex(String nickname,String sex,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        String email = (String) session.getAttribute("email");
+        if(login.setUserMassage(nickname,sex,email) != 0){
+            //TODO 设置用户的昵称和性别成功
+            model.addAttribute("R", ResponUtil.OK);  // true
+            return "homePage";
+        } else {
+            //TODO 设置失败
+            model.addAttribute("R", ResponUtil.ERROR);  // false
+            return "SetNewUserMassage";
+
+
+        }
+    }
+
+    /**
+     * 处理 修改密码 的请求
+     * @param password 密码
+     */
+    @ApiOperation(value = "修改密码")
+    @ApiImplicitParam(value = "密码",name = "password",required = true)
+    @PostMapping("/Login/overwritePassword")
+    public String overwritePassword(String password,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+        String email = (String)session.getAttribute("email");
+        if(email != null && password != null){
+            int i = login.updatePasswordByEmail(email, password);
+            if(i > 0){
+                // TODO 修改成功
+                return "Login";
+            } else {  //i <= 0
+                // TODO 修改失败
+                return "FindPassword";
+            }
+        }
+        response.setStatus(200);
+        return "FindPassword";
+    }
+
+    /**
+     * 处理利用邮箱和密码进行登录的请求
+     * @param email 邮箱
+     * @param password 密码
+     */
+    @ApiOperation(value = "邮箱+密码登录")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
+            @ApiImplicitParam(value = "密码",name = "password",required = true)
+    })
+    @PostMapping ("/Login/loginByEmailAndPassword")
+    public String loginByEmailAndPassword(String email,String password,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
+        if(email != null && password != null && !email.isEmpty() && !password.isEmpty()) {
+            boolean isExistence = login.selectUserByEmailAndPassword(email, password);
+            User userMassage = login.getUserByEmail(email);
+            if (isExistence) {
+                //账号或密码都正确
+                response.setStatus(HttpServletResponse.SC_OK);
+                session.setAttribute("userId", userMassage.getId());
+                session.setAttribute("email", email);
+                return "homePage";
+            } else {
+                //账号或密码错误
+                if (userMassage == null) { //账号错误
+                    login.getCSS(model,2);
+                    model.addAttribute("email",email);
+                    return "Login";
+                } else {
+                    login.getCSS(model,3);
+                    //密码错误  userByEmail != null
+                    return "Login";
+                }
+            }
+        } else {
+            login.getCSS(model,4);
+            return "Login";
+        }
+    }
+
+    @ApiOperation("内部跳转")
+    @GetMapping("/Login/FindPasswordHTML")
+    public String FindPasswordHTML( @ApiIgnore("model") Model model){
+        return "FindPassword";
+    }
+
+    @ApiOperation("登录用户发私信")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
+            @ApiImplicitParam(value = "发私信的内容",name = "content",required = true)
+    })
+    @PostMapping("/message/sendPersonMessage")
+    public void sendPersonMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer sendId = (Integer)session.getAttribute("userId");
+        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,content,receiveId,null,"0");
+        if(!messageAndComment.getContext().isEmpty()){
+            if(messageService.sendMessage(messageAndComment)!=0){
+                //TODO 发送成功
+            } else {
+                //TODO 发送失败
+            }
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("登录用户发评论")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "被评论作品id",name = "receiveId",required = true),
+            @ApiImplicitParam(value = "评论的内容",name = "content",required = true)
+    })
+    @PostMapping("/message/sendCommentMessage")
+    public void sendCommentMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer sendId = (Integer)session.getAttribute("userId");
+        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,content,receiveId,null,"1");
+        if(!messageAndComment.getContext().isEmpty()){
+            if(messageService.sendMessage(messageAndComment)!=0){
+                //TODO 发送成功
+            } else {
+                //TODO 发送失败
+            }
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("登录用户发举报")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "被举报人id",name = "REDid",required = true),
+            @ApiImplicitParam(value = "被举报贴子",name = "forumId",required = true),
+            @ApiImplicitParam(value = "举报信息",name = "message",required = true),
+    })
+    @PostMapping("/message/reportForum")
+    public void reportForum(Integer REDid,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer Rid = (Integer)session.getAttribute("userId");
+        MessageAndComment report = new MessageAndComment(null, Rid, message, REDid, null, "2");
+        if(messageService.sendMessage(report) !=0 ){
+            //TODO 成功
+            managerService.updateStauts(forumId,"1");  //将贴子判定为违规
+        } else {
+            //TODO 失败
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("分页查询登录用户私信")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
+    })
+    @PostMapping("/message/selectPrivateMessage")
+    public void selectPrivateMessage(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer)session.getAttribute("userId");
+        PageInfo<MessageAndComment> page = messageService.selectReceiveMessage(pageNumber,userId);
+        model.addAttribute("privateMessage",page);
+        response.setStatus(200);
+    }
+
+    @ApiOperation("分页查询登录用户举报信")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
+    })
+    @PostMapping("/message/selectReportMessage")
+    public void selectReportMessage(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer)session.getAttribute("userId");
+        PageInfo<MessageAndComment> page = messageService.selectReportMessage(pageNumber,userId);
+        model.addAttribute("ReportMessage",page);
+        response.setStatus(200);
+    }
+
+    @ApiOperation("查询登录用户信息")
+    @GetMapping("/personalCenter/getCurrentUserMessage")
+    public void getCurrentUserMessage(@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer)session.getAttribute("userId");
+        User user = managerService.selectUserById(userId);
+        model.addAttribute("currentUserMessage",user);
+        model.addAttribute("UI",String.format("%08d",user.getId()));
+        response.setStatus(200);
+    }
+
+
+
+    @ApiOperation("登录用户修改信息")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "昵称",name = "nickname"),
+            @ApiImplicitParam(value = "性别",name = "sex"),
+            @ApiImplicitParam(value = "自我介绍",name = "introduce"),
+    })
+    @GetMapping("/personalCenter/updatePersonMessage")
+    public void updatePersonMessage(String nickname, String sex, String introduce, @ApiParam(value = "头像") MultipartFile vatar, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        Integer id = (Integer)session.getAttribute("userId");
+        User user = new User(null,nickname,null,null,sex,null,introduce,null);
+        if(managerService.updateUserMessage(id,user,session,vatar)!=0){
+            //成功
+        } else {
+            //失败
+        }
+        response.setStatus(200);
+    }
+
+    private static Map<Integer, TimerTask> managerMap = new HashMap();
+    @ApiOperation(value = "登录用户发送照片")
+    @PostMapping("/option/sendForumPhoto")
+    //这里的photo就是文件的属性的 name
+    public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText, @ApiParam(value = "图片文件") MultipartFile photo, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
+        forumText.setUserId((Integer)session.getAttribute("userId"));
+        if(sendForum.putForumPhoto(forumText,photo,session))  //上传图片
+            model.addAttribute("isPut","true");  //成功
+        else
+            model.addAttribute("isPut", "false");  //失败
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
+            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+        }
+        response.setStatus(200);
+        return "homePage";
+    }
+
+    @ApiOperation(value = "登录用户发送视频")
+    @PostMapping("/option/sendForumVideo")
+    public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+        forumText.setUserId((Integer)session.getAttribute("userId"));
+        if(sendForum.putForumVideo(forumText,video,session))//上传视频
+            model.addAttribute("isPut","true");  //成功
+        else
+            model.addAttribute("isPut", "false");  //失败
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
+            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+        }
+        response.setStatus(200);
+        return "homePage";
+
+    }
+
+    @ApiOperation(value = "登录用户发送文本")
+    @PostMapping("/option/sendForumText")
+    public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+        forumText.setUserId((Integer)session.getAttribute("userId"));
+        if(sendForum.putForumText(forumText))  //上传文本
+            model.addAttribute("isPut","true");  //成功
+        else
+            model.addAttribute("isPut", "false");  //失败
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
+            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+        }
+        response.setStatus(200);
+        return "homePage";
+    }
+
+    @ApiOperation(value = "登录用户发送照片和文本")
+    @PostMapping("/option/sendForumTextAndPhoto")
+    public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("照片文件") MultipartFile photo,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+        forumText.setUserId((Integer)session.getAttribute("userId"));
+        if(sendForum.putForumTextAndPhoto(forumText,photo,session))  //上传图片和文本
+            model.addAttribute("isPut","true");  //成功
+        else
+            model.addAttribute("isPut", "false");  //失败
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
+            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+        }
+        response.setStatus(200);
+        return "homePage";
+    }
+
+    @ApiOperation(value = "取消定时发送")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "被取消的贴子id",name = "forumId",required = true),
+    })
+    @GetMapping("/option/cancelTiming")
+    public void cancelTiming(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        //由于定时任务在设置了定时时间后，即被标记为草稿，定时执行时，有标记为非草稿
+        //因此，在这里只需要将时间更改为
+        if(sendForum.marketForumTimeToZero(forumId)){
+            //TODO 成功 就真的取消定时任务
+            managerMap.get(forumId).cancel();  //取消定时
+            managerMap.remove(forumId);  //删除对该定时任务的管理
+            model.addAttribute("isSuccess","true");
+        } else {
+            //TODO 失败不取消定时任务
+            model.addAttribute("isSuccess","false");
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation(value = "重新设置定时发送")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "操作的贴子id",name = "forumId",required = true),
+            @ApiImplicitParam(value = "重新设置的发送时间",name = "time",required = true),
+    })
+    @GetMapping("/option/overSetTimingTask")
+    public void overSetTimingTask(Integer forumId,String time,@ApiIgnore("response")HttpServletResponse response){
+        if(forumId != null && time != null && !time.isEmpty()) {
+            managerMap.get(forumId).cancel();  //取消原来的定时任务
+            managerMap.remove(forumId);  //从管理中删除
+            //将数据库中的时间改为新的时间
+            sendForum.setNewTime(forumId, time);
+            //添加新的定时时间
+            managerMap.put(forumId, sendForum.setTimeTask(time, forumId));
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation(value = "发布草稿箱中的贴子")
+    @ApiImplicitParam(value = "贴子id",name = "forumId",required = true)
+    @GetMapping("/option/putOwnDraft")
+    public void putOwnDraft(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+        if(sendForum.cancelForumIsDraf(forumId) != 0){
+            //成功
+        } else {
+            //失败
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("查询登录用户发布的贴子")
+    @GetMapping("/select/selectOwnForum")
+    public void selectOwnForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null){
+            List<ForumText> list = selectForumService.selectOwnForum(userId);
+            model.addAttribute("OwnForumList",list);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("查询登录用户的草稿和定时发布的贴子")
+    @GetMapping("/select/selectOwnDraftForum")
+    public void selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null) {
+            List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
+            List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
+            model.addAttribute("draftForum",draftForum);
+            model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
+        }
+        response.setStatus(200);
+    }
+}

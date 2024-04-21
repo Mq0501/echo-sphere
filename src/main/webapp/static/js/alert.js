@@ -1,9 +1,9 @@
 //提示框
-let timer
+let timimg
 function prompt(part, color, borColor, bacColor) {
-    clearInterval(timer);
+    clearInterval(timimg);
     let time = 50;
-    timer = setInterval(function () {
+    timimg = setInterval(function () {
         time--;
         let waring = document.getElementsByClassName("waring")[0];
         let alert = document.getElementsByClassName("alert")[0];
@@ -12,9 +12,9 @@ function prompt(part, color, borColor, bacColor) {
         alert.style.borderColor = borColor;
         alert.style.backgroundColor = bacColor;
         waring.style.opacity = "1";
-        waring.style.top = "5%";
+        waring.style.top = "1%";
         if (time == 0) {
-            clearInterval(timer);
+            clearInterval(timimg);
             waring.style.opacity = "0";
             waring.style.top = "-50px";
         }
