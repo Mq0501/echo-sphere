@@ -39,9 +39,12 @@
         select * from user
     </select>
 
-    <!--int deleteUser(@Param("userId") Integer userId);-->
+    <!--int deleteUser(@Param("userId") Integer[] userId);-->
     <delete id="deleteUser">
-        delete from user where id = #{userId}
+        delete from user where id in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
     </delete>
 
     <!--int updateUserisIllegal(@Param("userId") Integer userId,@Param("isIllegal") String isIllegal);-->

@@ -65,7 +65,7 @@ public interface UserMapper {
      * @param userId 用户id
      * @return 影响数据库的行数
      */
-    int deleteUser(@Param("userId") Integer userId);
+    int deleteUser(@Param("userId") Integer[] userId);
 
 
     /**

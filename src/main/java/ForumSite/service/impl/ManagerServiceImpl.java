@@ -11,8 +11,17 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.ServletContext;
+import javax.servlet.http.HttpSession;
+import java.io.File;
+import java.io.FilePermission;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class ManagerServiceImpl implements ManagerService {
@@ -34,7 +43,7 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public int deleteUser(Integer userId) {
+    public int deleteUser(Integer[] userId) {
         return userMapper.deleteUser(userId);
     }
 
@@ -54,8 +63,26 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public int updateUserMessage(User userMessage) {
-        return userMapper.updateUserMassage(userMessage);
+    public int updateUserMessage(Integer id,User userMessage, HttpSession session,MultipartFile photo) {
+        User user = selectUserById(id);
+        String nickname = userMessage.getNickname();
+        String sex = userMessage.getGender();
+        String introduce = userMessage.getIntroduce();
+        String isIllegal = userMessage.getIsIllegal();
+        if(nickname != null && !nickname.isEmpty())
+            user.setNickname(nickname);
+        if(sex != null && !sex.isEmpty())
+            user.setGender(sex);
+        if(introduce != null && !introduce.isEmpty())
+            user.setIntroduce(introduce);
+        if(photo != null) {
+            String v = updataUserVatar(photo,session,user.getVatar());
+            if(!v.isEmpty())
+                user.setVatar(v);
+        }
+        if(isIllegal!=null && !isIllegal.isEmpty())
+            user.setIsIllegal(isIllegal);
+        return userMapper.updateUserMassage(user);
     }
 
     @Override
@@ -84,5 +111,41 @@ public class ManagerServiceImpl implements ManagerService {
         //navigatePages ：导航页数  上一页 2 3 4 下一页 导航页数为 3
         PageInfo<MessageAndComment> page = new PageInfo(reportMessageList);
         return page;
+    }
+
+    @Override
+    public String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath) {
+        if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5) { //获取照片的名字
+            String photoName = photo.getOriginalFilename();
+            //获取后缀
+            String houzuiName = photoName.substring(photoName.lastIndexOf("."));
+            String uuid = UUID.randomUUID().toString();
+            photoName = uuid + houzuiName;
+            //获取ServletContext对象
+            ServletContext servletContext = session.getServletContext();
+            //获取当前工程下photo目录的真实路径
+            String photoPath = servletContext.getRealPath("UserVatar");
+            //如果文件夹不存在，则创建对应的文件夹
+            File file = new File(photoPath);
+            if (!file.exists()) {
+                file.mkdir();
+            }
+            //拼接文件的最终路径
+            String finalPath = photoPath + File.separator + photoName;
+            try {
+                photo.transferTo(new File(finalPath));
+                if(oldPath!=null) {
+                    File file1 = new File(oldPath);
+                    if (file1.exists()) {
+                        file1.delete();
+                    }
+                }
+                return finalPath;
+            } catch (IOException e) {
+                return "";
+            }
+        } else {
+            return "";
+        }
     }
 }

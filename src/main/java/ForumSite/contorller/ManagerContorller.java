@@ -14,13 +14,15 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
 
+import javax.mail.Session;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.util.List;
 
-@Api(tags = "后台管理员",description = " ")
+@Api(tags = "管理员",description = " ")
 @Controller
 public class ManagerContorller {
     @Autowired
@@ -43,9 +45,8 @@ public class ManagerContorller {
     }
 
     @ApiOperation("删除用户")
-    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户id",name = "userId",required = true)})
     @DeleteMapping("/forumManager/deleteUser")
-    public void deleteUser(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public void deleteUser(@ApiParam("用户id") Integer[] userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(userId != null){
             model.addAttribute("isSuccess",managerService.deleteUser(userId) != 0);
         }
@@ -74,17 +75,20 @@ public class ManagerContorller {
 
     @ApiOperation("修改用户信息")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "用户ID",name = "id",required = true),
-            @ApiImplicitParam(value = "昵称",name = "nickname",required = true),
-            @ApiImplicitParam(value = "性别",name = "sex",required = true),
-            @ApiImplicitParam(value = "头像路径",name = "vatarPath",required = true),
-            @ApiImplicitParam(value = "自我介绍",name = "introduce",required = true),
-            @ApiImplicitParam(value = "是否合法(0合法/1不合法)",name = "isIllegal",required = true)
+            @ApiImplicitParam(value = "用户ID",name = "id"),
+            @ApiImplicitParam(value = "昵称",name = "nickname"),
+            @ApiImplicitParam(value = "性别",name = "sex"),
+            @ApiImplicitParam(value = "自我介绍",name = "introduce"),
+            @ApiImplicitParam(value = "是否合法(0合法/1不合法)",name = "isIllegal")
     })
     @PostMapping("/forumManager/updateUserMessage")
-    public void updateUserMessage(Integer id,String nickname,String sex,String vatarPath,String introduce,String isIllegal,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        User userMessage = new User(id,nickname,null,null,sex,vatarPath,introduce,isIllegal);
-        model.addAttribute("isSuccess",managerService.updateUserMessage(userMessage));
+    public void updateUserMessage(Integer id, String nickname, String sex, @ApiParam(value = "头像") MultipartFile vatar, String introduce, String isIllegal, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response,@ApiIgnore("sesson") HttpSession session){
+        User user = new User(null, nickname, null, null, sex, null, introduce, isIllegal);
+        if(managerService.updateUserMessage(id,user,session,vatar)!=0){
+            //成功
+        } else {
+            //失败
+        }
         response.setStatus(200);
     }
 
@@ -130,16 +134,15 @@ public class ManagerContorller {
     }
 
     @ApiOperation("删除贴子")
-    @ApiImplicitParams(value = {@ApiImplicitParam(value = "贴子的id",name = "id",dataTypeClass = Integer[].class,required = true)})
     @DeleteMapping("/forumManager/deleteForum")
-    public void deleteForum(Integer[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    public void deleteForum(@ApiParam("贴子的id") Integer[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(id != null){
             model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
         }
         response.setStatus(200);
     }
 
-    @ApiOperation("贴子通过审核")
+    @ApiOperation("审核通过贴子")
     @ApiImplicitParam(value = "贴子的id",name = "id",required = true)
     @GetMapping("/forumManager/updateForumStatus")
     public void updateForumStatus(Integer id,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
@@ -151,7 +154,7 @@ public class ManagerContorller {
 
     @ApiOperation("审核反馈")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "反馈人id",name = "id",required = true),
+            @ApiImplicitParam(value = "反馈用户id",name = "id",required = true),
             @ApiImplicitParam(value = "反馈内容",name = "content",required = true),
             @ApiImplicitParam(value = "贴子id",name = "messageId",required = true),
     })

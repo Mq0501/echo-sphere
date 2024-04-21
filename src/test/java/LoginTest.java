@@ -12,9 +12,6 @@ import java.util.Calendar;
 public class LoginTest {
     @Test
     public void sixCodeTest(){
-        LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
-        String format = now.format(formatter);
-        System.out.println(format);
+        System.out.println();
     }
 }

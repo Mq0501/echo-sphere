@@ -4,7 +4,9 @@ import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
 import com.github.pagehelper.PageInfo;
+import org.springframework.web.multipart.MultipartFile;
 
+import javax.servlet.http.HttpSession;
 import java.util.List;
 
 public interface ManagerService {
@@ -21,7 +23,7 @@ public interface ManagerService {
      * @param userId 用户的id
      * @return 影响数据库的行数
      */
-    int deleteUser(Integer userId);
+    int deleteUser(Integer[] userId);
 
     /**
      * 修改用户是否违规
@@ -48,10 +50,10 @@ public interface ManagerService {
 
     /**
      * 修改用户的信息
-     * @param userMessage 更新后的用户的信息
+     * @param userMessage 新的用户的信息
      * @return 影响数据哭的行数
      */
-    int updateUserMessage(User userMessage);
+    int updateUserMessage(Integer id,User userMessage,HttpSession session,MultipartFile photo);
 
     /**
      * 查询贴子
@@ -86,4 +88,11 @@ public interface ManagerService {
      * @return 返回举报数据的所有信息
      */
     PageInfo<MessageAndComment> selectReportMessage(int pageNumber);
+
+    /**
+     * 修改用户的头像
+     * @param photo 头像文件
+     * @return 图片的储存路径
+     */
+    String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath);
 }
