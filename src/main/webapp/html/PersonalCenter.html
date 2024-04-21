@@ -7,17 +7,15 @@
     <title>个人中心</title>
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/PersonalCenter.css" th:href="@{/static/css/PersonalCenter.css}">
-    <link rel="stylesheet" href="../static/css/article.css" th:href="@{/static/css/article.css}">
+    <link rel="stylesheet" href="../static/css/personHead.css" th:href="@{/static/css/personHead.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
 
 <body>
-<!-- alert -->
-<div class="waring" th:fragment="waring">
-    <div class="alert" role="alert"></div>
-</div>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="centerOut">
     <!-- 修改个人信息 -->
     <div class="perInformation" id="perInformation">
@@ -136,6 +134,7 @@
     </div>
 </div>
 </body>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/PersonalCenter.js" th:src="@{/static/js/PersonalCenter.js}"></script>
-<script type="text/javascript" src="../static/js/article.js" th:src="@{/static/js/article.js}"></script>
+<script type="text/javascript" src="../static/js/searchInput.js" th:src="@{/static/js/searchInput.js}"></script>
 </html>

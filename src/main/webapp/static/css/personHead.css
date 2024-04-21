@@ -1,0 +1,180 @@
+@charset "UTF-8";
+.centerHead {
+    width: 100%;
+    height: 300px;
+    /*background-color: white;*/
+    padding-top: 20px;
+    border-bottom: solid 1px #dddcdc;
+    position: relative;
+}
+
+.centerHead .funNav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.centerHead .funNav .mess {
+    margin-right: 50px;
+}
+
+.centerHead .funNav li {
+    /* 删除默认项目符号 */
+    list-style: none;
+}
+
+.centerHead .funNav li .searchText {
+    display: block;
+}
+
+.centerHead .funNav li .personSearch {
+    display: none;
+    width: 100px;
+    height: 20px;
+    border: none;
+    outline: none;
+    text-align: center;
+    color: #999;
+}
+
+.centerHead .avatar {
+    margin-top: 20px;
+    height: 160px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.centerHead .avatar img {
+    width: 150px;
+    height: 150px;
+    border-radius: 100px;
+}
+
+.centerHead p {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.centerHead .personId {
+    font-size: 17px;
+}
+
+.centerHead .motto {
+    font-size: 13px;
+    color: #4b4a4a;
+}
+
+.centerHead::after {
+    content: '';
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 10px;
+    position: absolute;
+    bottom: -6px;
+    left: 390px;
+    z-index: 10;
+    border: solid 1px orange;
+    background-color: white;
+}
+
+.centerFun {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    display: flex;
+    flex-direction: row-reverse;
+    z-index: 10;
+}
+
+.centerFun span {
+    display: block;
+    margin-right: 10px;
+    background-color: #464545;
+    padding-top: 2px;
+    padding-left: 7px;
+    font-size: 13px;
+    color: white;
+    height: 22px;
+    border-radius: 3px;
+}
+
+.centerFun span:hover {
+    background-color: #716f6f;
+    cursor: pointer;
+}
+
+.centerFun span i {
+    font-size: 13px;
+    margin-right: 5px;
+}
+
+.centerFun .myself {
+    display: none;
+    flex-direction: row-reverse;
+}
+
+.centerFun .others {
+    display: none;
+    flex-direction: row-reverse;
+}
+
+.centerFun .returnHome {
+    width: 80px;
+}
+
+.centerFun .returnHome:hover {
+    background-color: #716f6f;
+    cursor: pointer;
+}
+
+.centerFun .concern {
+    width: 80px;
+}
+
+.centerFun .share {
+    width: 55px;
+}
+
+.centerFun .report {
+    width: 55px;
+}
+
+.centerFun .tsan {
+    width: 20px;
+}
+
+.centerFun .collection {
+    width: 20px;
+}
+
+.copyright {
+    background-color: white;
+    padding: 0px 0 100px 130px;
+    margin-top: 70px;
+}
+
+.copyright span {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 12px;
+    color: #a19f9f;
+}
+
+.copyright .copyId {
+    border-right: solid 1px #a19f9f;
+    cursor: pointer;
+}
+
+.copyright .copyId:hover {
+    color: #4c4b4b;
+}
+
+.copyright .copyApp {
+    cursor: pointer;
+}
+
+.copyright .copyApp:hover {
+    color: #4c4b4b;
+}
