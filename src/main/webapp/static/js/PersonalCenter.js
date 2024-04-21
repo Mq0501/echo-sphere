@@ -25,3 +25,11 @@ information.onclick = function () {
         }
     }
 }
+
+// 上传头像
+const upBtn = document.getElementById("upBtn")
+upBtn.onclick = function (){
+    const loadImg = document.getElementById("loadImg")
+    loadImg.click()
+}
+

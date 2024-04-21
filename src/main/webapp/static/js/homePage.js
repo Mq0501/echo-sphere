@@ -86,10 +86,6 @@ for (let i = 0; i < liftedbtn.length; i++) {
     start(editFun[i])
 }
 
-
-
-
-
 // 显示标签搜索结果
 const tabSearch = document.getElementsByClassName("tabSearch")[0]
 tabSearch.onclick = function () {
@@ -138,16 +134,48 @@ for (let i = 0; i < choosebtn.length; i++) {
 }
 
 // 文本发布判空
+// 文字
 function jump(){
     let bodyInput = document.getElementById("bodyInput").value
     if(bodyInput == ""){
         console.log(111)
+        prompt("请输入文章内容！！", "#a94442", "#ebccd1", "#f2dede");
         return false
     }else{
-        console.log(222)
         return true
     }
 }
+// 图片
+function judgment(){
+    let chooseImage = document.getElementById("chooseImage").value
+    if(chooseImage == ""){
+        prompt("请选择照片！！", "#a94442", "#ebccd1", "#f2dede");
+    return false
+    }else{
+        return true
+    }
+}
+// 视频
+function jumping(){
+    let chooseVideo = document.getElementById("chooseVideo").value
+    if(chooseVideo == ""){
+        prompt("请选择视频！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
+    }else{
+        return true
+    }
+}
+// 长文章
+function judg(){
+    let chooseImg = document.getElementById("chooseImg").value
+    let textInput = document.getElementById("textInput").value
+    if(textInput == "" && chooseImg == ""){
+        prompt("请输入文章内容或选择图片！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
+    }else{}
+    return true
+}
+
 
 // function push(btn){
 //     btn.onclick = function() {
@@ -206,9 +234,110 @@ function addVideo() {
 addImg();
 addVideo();
 
+// 定时发布
+let dateTime = document.getElementById("dateTime").value
+console.log(dateTime)
 
-// var isPut=/*[[${isPut}]]*/{}
-// console.log(isPut)
+//input date 限制选择的时间，只能选择之后的时间
+// function date() {
+//     //得到明天时间
+//     const t = new Date(new Date().getTime() + 86400000);
+//     //得到当前年份
+//     let year = t.getFullYear();
+//     //得到当前月份
+//     //注：
+//     //  1：js中获取Date中的month时，会比当前月份少一个月，所以这里需要先加一
+//     //  2: 判断当前月份是否小于10，如果小于，那么就在月份的前面加一个 '0' ， 如果大于，就显示当前月份
+//     let month = t.getMonth() + 1 < 10 ? "0" + (t.getMonth() + 1) : (t.getMonth() + 1);
+//
+//     // 明天多少号
+//
+//     const torr = t.getDate() < 10 ? "0" + t.getDate() : t.getDate();
+//
+//     //设置input标签的min属性 从明天选择之后的日期，max最大，只能选择之前的日期
+//     dateTime.attr("min", year + "-" + month + "-" + torr);
+// }
+// date()
+
+// 格式化日对象
+// function getNowDate() {
+//     let date = new Date();
+//     let sign2 = ":";
+//     let year = date.getFullYear() // 年
+//     let month = date.getMonth() + 1; // 月
+//     let day = date.getDate(); // 日
+//     let hour = date.getHours(); // 时
+//     let minutes = date.getMinutes(); // 分
+//     let seconds = date.getSeconds() //秒
+//     let weekArr = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期天'];
+//     let week = weekArr[date.getDay()];
+//     // 给一位数的数据前面加 “0”
+//     if (month >= 1 && month <= 9) {
+//         month = "0" + month;
+//     }
+//     if (day >= 0 && day <= 9) {
+//         day = "0" + day;
+//     }
+//     if (hour >= 0 && hour <= 9) {
+//         hour = "0" + hour;
+//     }
+//     if (minutes >= 0 && minutes <= 9) {
+//         minutes = "0" + minutes;
+//     }
+//     if (seconds >= 0 && seconds <= 9) {
+//         seconds = "0" + seconds;
+//     }
+//     let dateTimer =  year + "-" + month + "-" + day + " " + hour + sign2 + minutes + sign2 + seconds
+//     dateTime.min = `${dateTimer}`
+//     console.log(dateTime.min)
+// }
+// getNowDate()
+
+function a() {
+    //得到当前时间
+    var date_now = new Date();
+    //得到当前年份
+    var year = date_now.getFullYear();
+    //得到当前月份
+    var month = date_now.getMonth();
+    //当前的日子
+    var date = date_now.getDate();
+
+    let hour = date.getHours(); // 时
+    let minutes = date.getMinutes(); // 分
+    //判断闰年平年
+    //闰年能被4整除并且不能被100整除为闰年或者能被400整除为闰年
+    if(year%100!=0&&year%4==0||year%400==0){
+        switch(date){
+            case 29:
+                var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
+                var date = date - 28 < 10 ? "0" + (date-28) : (date-28);
+            case 30:
+                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+                var date = date - 29 < 10 ? "0" +(date - 29):(date - 29) ;
+            case 31:
+                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+                var date = date - 30 < 10 ? "0" + (date - 30) : date - 30;
+        }
+    }else{
+        switch(date){
+            case 28:
+                var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
+                var date = date - 27 < 10 ? "0" + (date-27) : (date-27);
+            case 30:
+                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+                var date = date - 29 < 10 ? "0" + (date-29) : (date-29);
+            case 31:
+                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+                var date = date - 30 < 10 ? "0" + (date-30) : (date-30);
+        }
+    }
+    //设置input标签属性
+    $("#dateTime").attr("min", year + "-" + month + "-" + date + " " + hour + ":" + minutes);
+    $("#dateTime").attr('value', year + "-" + month + "-" + date + " " + hour + ":" + minutes);
+}
+a()
+
 
 
 

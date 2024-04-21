@@ -190,7 +190,7 @@ body {
     color: #818181;
 }
 
-.reviseInform .revisehead .upload .upBtn {
+.reviseInform .revisehead .upload #upBtn {
     height: 30px;
     width: 100px;
     color: white;
@@ -200,13 +200,16 @@ body {
     cursor: pointer;
 }
 
-.reviseInform .revisehead .upload .upBtn:hover {
+.reviseInform .revisehead .upload #loadImg{
+    display: none;
+}
+
+.reviseInform .revisehead .upload #upBtn:hover {
     background-image: linear-gradient(#b5b4b4, #9a9999);
 }
 
-.reviseInform .revisehead .upload .upBtn:active {
-    background-image: linear-gradient(#615f5f, #4e4e4e);
-}
+.reviseInform .revisehead .upload #upBtn:active {
+    background-image: linear-gradient(#615f5f, #4e4e4e);}
 
 .reviseInform .reviseName input {
     margin-top: 5px;

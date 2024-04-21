@@ -9,13 +9,14 @@
     <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
-
 <body>
 <!--alert-->
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <!-- 首页导航栏 -->
 <div class="headOut" th:fragment="header">
     <div class="head">
@@ -147,7 +148,7 @@
                                             </div>
                                             <div class="editFunNav editTime">
                                                 <p><i class="iconfont">&#xe630;</i>定时发布</p>
-                                                <input name="time" type="datetime-local" class="dateTime" />
+                                                <input name="time" id="dateTime" type="datetime-local" class="dateTime" />
                                             </div>
                                             <div class="editFunNav draft"><i class="iconfont">&#xe630;</i>保存为草稿</div>
                                             <div class="editFunNav onlyme"><i class="iconfont">&#xe630;</i>仅自己可见</div>
@@ -155,7 +156,7 @@
                                     </div>
                                 </div>
                             </form>
-                             <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post">
+                             <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post" onsubmit = "return judgment(this)">
                                 <div class="imgputstyle">
                                     <p><i class="iconfont">&#xe627;</i></p>
                                     <p>添加一张照片</p>
@@ -179,7 +180,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumVideo}" class="postVideo" enctype="multipart/form-data" method="post">
+                            <form th:action="@{/option/sendForumVideo}" class="postVideo" enctype="multipart/form-data" method="post" onsubmit = "return jumping(this)">
                                 <div class="imgputstyle">
                                     <p><i class="iconfont">&#xe632;</i></p>
                                     <p>选择要上传的文件</p>
@@ -206,7 +207,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post">
+                            <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post" onsubmit = "return judg(this)">
                                 <div class="editTitle">
                                     <input name="textTitle" type="text" class="editFill" placeholder="标题（可不填）">
                                 </div>
@@ -328,12 +329,14 @@
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
 </body>
-
-<script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
 <script type="text/javascript" th:inline="javascript">
     var isPut =[[${isPut}]]
-    console.log(isPut)
+    if(isPut == "true"){
+        prompt("发布成功，正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+    }
 </script>
 </html>
