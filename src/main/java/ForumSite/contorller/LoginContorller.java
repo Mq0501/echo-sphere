@@ -73,6 +73,7 @@ public class LoginContorller {
                 if(userByEmail != null){
                     if("true".equals(isForgetPassword)){  //老用户 忘记密码
                         model.addAttribute("R",ResponUtil.OK);
+                        session.setAttribute("email",email);
                         return "FindPassword";
                     }
                     // 该用户已经登陆过 ----》 直接进入首页
@@ -175,27 +176,25 @@ public class LoginContorller {
 
     /**
      * 处理 修改密码 的请求
-     * @param email 邮箱
      * @param password 密码
      */
     @ApiOperation(value = "修改密码")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "邮箱",name = "email",required = true),
-            @ApiImplicitParam(value = "密码",name = "password",required = true)
-    })
+    @ApiImplicitParam(value = "密码",name = "password",required = true)
     @PostMapping("/Login/overwritePassword")
-    public void overwritePassword(String email,String password,@ApiIgnore("response")HttpServletResponse response){
+        public String overwritePassword(String password,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+        String email = (String)session.getAttribute("email");
         if(email != null && password != null){
             int i = login.updatePasswordByEmail(email, password);
             if(i > 0){
                 // TODO 修改成功
-
+                return "Login";
             } else {  //i <= 0
                 // TODO 修改失败
-
+                return "FindPassword";
             }
         }
         response.setStatus(200);
+        return "FindPassword";
     }
 
     /**

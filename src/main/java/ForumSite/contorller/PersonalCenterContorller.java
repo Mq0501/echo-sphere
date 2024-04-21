@@ -28,12 +28,12 @@ public class PersonalCenterContorller {
 
 
 
-//    @ApiImplicitParams(value = {
-//            @ApiImplicitParam(value = "用户id",name = "",required = true),
-//            @ApiImplicitParam(value = "更改头像",name = "",required = true)
-//    })
-//    @GetMapping("/personalCenter/updatePersonVatar")
-//    public void updatePersonVatar(Integer id,String nickname,String sex,String introduce,MultipartFile photo){
-//
-//    }
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "用户id",name = "",required = true),
+            @ApiImplicitParam(value = "更改头像",name = "",required = true)
+    })
+    @GetMapping("/personalCenter/updatePersonVatar")
+    public void updatePersonVatar(Integer id,String nickname,String sex,String introduce,MultipartFile photo){
+
+    }
 }

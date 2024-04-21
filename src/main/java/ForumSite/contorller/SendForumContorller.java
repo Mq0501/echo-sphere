@@ -2,7 +2,9 @@ package ForumSite.contorller;
 
 import ForumSite.pojo.ForumText;
 import ForumSite.service.ManagerService;
+import ForumSite.service.SelectForumService;
 import ForumSite.service.SendForumService;
+import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
@@ -13,20 +15,24 @@ import org.springframework.ui.Model;
 import org.springframework.util.FastByteArrayOutputStream;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TimerTask;
 
 @Controller
-@Api(tags = "发帖")
+@Api(tags = "对帖子的操作")
 public class SendForumContorller {
     @Autowired
     SendForumService sendForum;
+    @Autowired
+    SelectForumService selectForumService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
     @ApiOperation(value = "仅发送照片")
     @ApiImplicitParams(value = {
@@ -147,6 +153,44 @@ public class SendForumContorller {
             //成功
         } else {
             //失败
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("分页查询贴子")
+    @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
+    @GetMapping("/select/selectAllAllowForums")
+    @ResponseBody
+    public PageInfo<ForumText> selectAllAllowForums(Integer pageNumber, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        if(pageNumber != null){
+            //实现无限滚动
+            PageInfo<ForumText> page = selectForumService.selectAllAllowForum(pageNumber);
+            return page;
+        }
+        response.setStatus(200);
+        return null;
+    }
+
+    @ApiOperation("查询用户发布的贴子")
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId",required = true)})
+    @GetMapping("/select/selectOwnForum")
+    public void selectOwnForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        if(userId != null){
+            List<ForumText> list = selectForumService.selectOwnForum(userId);
+            model.addAttribute("OwnForumList",list);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("查询用户的草稿和定时发布的贴子")
+    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户的id",name = "userId",required = true)})
+    @GetMapping("/select/selectOwnDraftForum")
+    public void selectOwnDraftForum(Integer userId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        if(userId != null) {
+            List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
+            List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
+            model.addAttribute("draftForum",draftForum);
+            model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
         }
         response.setStatus(200);
     }
