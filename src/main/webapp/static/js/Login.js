@@ -566,8 +566,9 @@ function restemailonfocus() {
 }
 function restcoreonfocus() {
     restcore.classList.remove('ronblur')
-
+    restcore.classList.remove('red')
     restcore.classList.add('gonfocus')
+    restcore.style.boxShadow='0px 0px 3px 1px #16dad1'
     restcore.style.color='black'
     restcore.value=''
 }

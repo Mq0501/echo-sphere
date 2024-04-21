@@ -650,7 +650,7 @@ i {
 }
 .red{
     box-shadow: 0px 0px 3px 1px pink;
-    border: solid 1px #14c4bc;
+    border:solid 1px red;
     color:red;
 }
 .grenn{
