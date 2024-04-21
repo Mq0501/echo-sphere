@@ -8,6 +8,15 @@ let UpvoteInvitation = document.getElementById('UpvoteInvitation')
 let InvitationText = document.querySelector('.InvitationText')
 let RemarkBox = document.querySelector('.RemarkBox')
 let Remark = document.querySelector('.Remark')
+//帖子渲染页面
+function RendeInvitation(){
+    $.ajax({
+
+    })
+
+
+}
+
 
 //帖子展开按钮
 function Spread(event) {

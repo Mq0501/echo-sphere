@@ -6,7 +6,6 @@
 .BigInvitationBox {
     width: 670px;
     height: 2500px;
-    background-color: aqua;
 }
 
 .InvitationBox {
@@ -31,7 +30,7 @@
     flex-direction: column;
     transition: height 0.3s ease;
     display: flex;
-    background-color: palegoldenrod;
+    background-color: whitesmoke;
     position: relative;
     width: 84%;
     height: 500px;

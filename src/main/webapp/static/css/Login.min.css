@@ -246,7 +246,7 @@
 }
 
 
-.restpasswordbox,
+
 .setpasswordbox,
 .ResetSuccessful,
 .NewuserBox {
@@ -263,6 +263,19 @@
 /*// background-color: purple;*/
 
 }
+..restpasswordbox{
+    transition: all ease 0.3s;
+
+    display: block;
+    position: absolute;
+    /*// background-color: palegoldenrod;*/
+    /*// border-bottom: solid 1px gainsboro;*/
+    width: 100%;
+    height: 100%;
+    /*// background-color: purple;*/
+
+}
+
 .NewuserBox2{
     transition: all ease 0.3s;
 
@@ -636,9 +649,14 @@ i {
 
 }
 .red{
-    box-shadow: 0px 0px 3px 1px #16dad1;
+    box-shadow: 0px 0px 3px 1px pink;
     border: solid 1px #14c4bc;
-    color:black;
+    color:red;
+}
+.grenn{
+    /*box-shadow: 0px 0px 3px 1px pink;*/
+    /*border: solid 1px #14c4bc;*/
+    /*color:red;*/
 }
 
 /*//其他页*/
@@ -648,7 +666,7 @@ i {
   /*// position: relative;*/
   /*// top:20px;*/
       margin-bottom: 20px;
-
+display: block;
       width: 100%;
       height: 15%;
       position: relative;

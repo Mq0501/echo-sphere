@@ -109,6 +109,8 @@ function sendcode() {
                 email:emailnumberValue,
             },
             success:function(data){
+                prompt("已发送验证码",'white','black','black');
+
                 clearInterval(registercore);
                 sendcore.innerHTML = coretime + 's后重新发送'
                 registercore = setInterval(function () {
@@ -222,7 +224,7 @@ function sendrestcode() {
                 email:restemailValue,
             },
             success:function(data){
-                console.log(getrestcore)
+                prompt("已发送验证码",'white','black','black');
                 clearInterval(restpasswordcore);
                 getrestcore.innerHTML = coretime + 's后重新发送'
                 restpasswordcore= setInterval(function () {
@@ -649,41 +651,37 @@ let setbotton = document.querySelector('.setbotton')
 setemail.oninput = function () {
     let setemailvalue = document.querySelector('.setemail').value
     if (newpassword.test(setemailvalue)) {
-        console.log(111);
         setbotton.style.background = '#16dad1';
         //倒计时返回页面
 
         setbotton.onclick = function () {
-            setpasswordbox.style.display = 'none'
+    let set= document.querySelector(('.set'))
+            setTimeout(function (){
+                set.submit();
+            },3000)
+
+            restpasswordbox.style.display = 'none'
             ResetSuccessful.style.display = 'block'
             let time = 3;
             let setcore;
             shuzi.innerHTML = time;
-
             clearInterval(setcore);
             setcore = setInterval(() => {
                 if (time > 0) {
                     time--;
                     shuzi.innerHTML = time;
-
-
-
                 } else {
                     location.href = 'Login.html';
                 }
 
             }, 1000);
-
-
-
-
         }
 
     } else {
         setbotton.style.background = '#dcdcdc';
     }
 
-
 }
+//修改密码确定按钮
 
 
