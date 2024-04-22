@@ -39,4 +39,9 @@ public class SelectForumImpl implements SelectForumService {
     public List<ForumText> selectDraftWilhTimeLimitForum(Integer userId) {
         return forumTextMapper.selectOwnDraftWithTimeLimitForum(userId);
     }
+
+    @Override
+    public ForumText selectForumById(Integer id) {
+        return forumTextMapper.selectForumById(id);
+    }
 }

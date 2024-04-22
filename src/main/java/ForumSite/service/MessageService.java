@@ -18,7 +18,7 @@ public interface MessageService {
      * @param messageId 作品的id
      * @return 返回该作品的所有评论
      */
-    PageInfo<MessageAndComment> selectCommentMessage(Integer pageNumber,Integer messageId);
+    PageInfo<MessageAndComment> selectCommentMessage(Integer pageNumber,Integer messageId,Integer count);
 
     /**
      * 查询指定用户接收的私信
