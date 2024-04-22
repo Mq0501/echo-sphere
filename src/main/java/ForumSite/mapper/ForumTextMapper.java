@@ -43,7 +43,7 @@ public interface ForumTextMapper {
     int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);
 
     /**
-     * 将将指定id的贴子标记为草稿
+     * 将指定id的贴子标记为草稿
      * @param id 贴子的id
      * @return 影响数据库的行数
      */
@@ -70,7 +70,7 @@ public interface ForumTextMapper {
     List<ForumText> selectOwnDraftForum(@Param("userId") Integer userId);
 
     /**
-     * 通过用户的id获得该用户的所有草稿
+     * 通过用户的id获得该用户的限时发送的草稿
      * @param userId 用户的id
      * @return 用户定时贴子的集合
      */
@@ -100,7 +100,21 @@ public interface ForumTextMapper {
      *               0 表示可以发布
      *               1 表示判定违规
      *               2 表示待审核
-     * @return
+     * @return 影响数据库的行数
      */
     int updateForumIllegalStatus(@Param("id") Integer id,@Param("status")String status);
+
+    /**
+     *
+     * @param id 帖子的id
+     * @return 帖子的实体类
+     */
+    ForumText selectForumById(@Param("id") Integer id);
+
+    /**
+     * 更新贴子的点赞数、收藏量、评论量、关注量
+     * @param forumText 新的帖子的实例
+     * @return 影响数据库的行数
+     */
+    int updateForumText(ForumText forumText);
 }

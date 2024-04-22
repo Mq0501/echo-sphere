@@ -30,10 +30,10 @@ public class MessageServiceImpl implements MessageService {
     }
 
     @Override
-    public PageInfo<MessageAndComment> selectCommentMessage(Integer pageNumber,Integer messageId) {
+    public PageInfo<MessageAndComment> selectCommentMessage(Integer pageNumber,Integer messageId,Integer count) {
         //1 为评论 查评论
         //开启分页查询
-        PageHelper.startPage(pageNumber,5);
+        PageHelper.startPage(pageNumber,count);
         List<MessageAndComment> list = messageAndCommentMapper.selectMessageByReceiveId(messageId, "1");
         PageInfo<MessageAndComment> info = new PageInfo(list);
         return info;

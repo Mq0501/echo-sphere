@@ -31,29 +31,46 @@ public class ForumContorller {
     @Autowired
     SelectForumService selectForumService;
 
-    @ApiOperation("分页查询贴子")
-    @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
-    @GetMapping("/select/selectAllAllowForums")
+    @ApiOperation("无限滚动 ---- 前章")
+    @GetMapping("/select/selectAllAllowForumsFirst")
+    public String selectAllAllowForumsFirst(@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        //实现无限滚动 ---- 前章
+        PageInfo<ForumText> page = selectForumService.selectAllAllowForum(1);
+        model.addAttribute("page",page);
+        response.setStatus(200);
+        return "Invitation";
+    }
+
+    @ApiOperation("无限滚动 ---- 终章")
+    @ApiImplicitParam(value = "当前页码",name = "pageNumber")
+    @GetMapping("/select/selectAllAllowForumsLast")
     @ResponseBody
-    public PageInfo<ForumText> selectAllAllowForums(Integer pageNumber, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    public PageInfo<ForumText> selectAllAllowForumsLast(Integer pageNumber,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        PageInfo<ForumText> page = null;
         if(pageNumber != null){
-            //实现无限滚动
-            PageInfo<ForumText> page = selectForumService.selectAllAllowForum(pageNumber);
+            //实现无限滚动 ---- 前章
+            page = selectForumService.selectAllAllowForum(pageNumber);
+            response.setStatus(200);
             return page;
         }
-        response.setStatus(200);
-        return null;
+        return page;
     }
 
     @ApiOperation("分页查询作品评论")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
-            @ApiImplicitParam(value = "作品的id",name = "commentId",required = true)
+            @ApiImplicitParam(value = "作品的id",name = "commentId",required = true),
+            @ApiImplicitParam(value = "要获取评论的数量",name = "commentCount",required = true),
     })
     @PostMapping("/message/selectCommentMessage")
-    public void selectCommentMessage(Integer pageNumber,Integer commentId, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        PageInfo<MessageAndComment> page = messageService.selectCommentMessage(pageNumber,commentId);
-        model.addAttribute("commentReceiveMessage",page);
-        response.setStatus(200);
+    @ResponseBody
+    public PageInfo<MessageAndComment> selectCommentMessage(Integer pageNumber,Integer commentId,Integer commentCount, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        PageInfo<MessageAndComment> comment = null;
+        if(pageNumber != null && commentId != null && commentCount != null){
+            comment = messageService.selectCommentMessage(pageNumber,commentId,commentCount);
+            response.setStatus(200);
+            return comment;
+        }
+        return comment;
     }
 }

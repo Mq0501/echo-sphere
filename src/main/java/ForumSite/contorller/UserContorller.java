@@ -32,6 +32,7 @@ public class UserContorller {
     SelectForumService selectForumService;
     @Autowired
     SendForumService sendForum;
+    private static Map<Integer, TimerTask> managerMap = new HashMap();
 
     /**
      * 捕获 获取验证码 的请求
@@ -362,7 +363,6 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    private static Map<Integer, TimerTask> managerMap = new HashMap();
     @ApiOperation(value = "登录用户发送照片")
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
@@ -495,6 +495,20 @@ public class UserContorller {
             List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
             model.addAttribute("draftForum",draftForum);
             model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("增加贴子的点赞 或 收藏 或 评论")
+    @ApiImplicitParams(value = {
+        @ApiImplicitParam(value = "贴子id",name = "forumId"),
+        @ApiImplicitParam(value = "操作类型(0为点赞，1为收藏)",name = "type")
+    })
+    @GetMapping("/forum/userLikeForum")
+    public void userLikeForum(Integer forumId,Integer type,@ApiIgnore("response")HttpServletResponse response){
+        if(forumId != null) {
+            ForumText forum = selectForumService.selectForumById(forumId);
+            sendForum.updateForumText(forum);
         }
         response.setStatus(200);
     }

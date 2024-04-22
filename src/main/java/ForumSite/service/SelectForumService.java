@@ -33,4 +33,11 @@ public interface SelectForumService {
      * @return 回包含该用户定时发送的贴子的所有信息
      */
     List<ForumText> selectDraftWilhTimeLimitForum(Integer userId);
+
+    /**
+     * 根据id查询指定的贴子
+     * @param id 指定的id
+     * @return 贴子的实类对象
+     */
+    ForumText selectForumById(Integer id);
 }

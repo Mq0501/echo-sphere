@@ -79,4 +79,14 @@
     <update id="updateForumIllegalStatus">
         update forumText set isIllegal = #{status} where id = #{id}
     </update>
+
+    <!--ForumText selectForumById(@Param("id") Integer id);-->
+    <select id="selectForumById" resultType="ForumText">
+        select * from forumText where id = #{id}
+    </select>
+
+    <!--int updateForumText(ForumText forumText);-->
+    <update id="updateForumText">
+        update forumText set likeCount = #{likeCount},viewCount = #{viewCount},collectionCount = #{collectionCount},commentCount = #{commentCount} where id = #{id}
+    </update>
 </mapper>

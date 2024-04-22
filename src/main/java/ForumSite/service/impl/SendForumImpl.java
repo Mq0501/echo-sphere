@@ -283,4 +283,9 @@ public class SendForumImpl implements SendForumService {
     public int cancelForumIsDraf(Integer id) {
         return forumTextMapper.updataTimeAndisDraft(id,"0","0");
     }
+
+    @Override
+    public int updateForumText(ForumText forumText) {
+        return 0;
+    }
 }
