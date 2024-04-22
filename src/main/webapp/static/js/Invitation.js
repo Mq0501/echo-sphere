@@ -33,18 +33,14 @@ window.addEventListener('scroll',function (){
                 pagesize = data.pageSize;
                 pageMassageArr = data.list;
                 for(let  i = 0; i < data.size;i ++) {
-
-
-                    strs += ` <div class="InvitationBox">
-        <div class="HeadPortrait"></div>
+                    strs += ` <div class="InvitationBox" >
+        <div class="HeadPortrait" id="${pageMassageArr.pageNumber}"></div>
         <div class="InvitationText">
             <div class="SmallTriangle" onclick="Spread()"></div>
             <!-- 正文 -->
-            <div class="MainText">
-
-
+            <div class="MainText" >
                 <!-- 用户名字 -->
-                <div class="UserName">${pageMassageArr[i].textTitle}</div>
+                <div class="UserName" >${pageMassageArr[i].textTitle}</div>
                 <!-- 正文 -->
                 <div class="WriteText">
                     <div class="Textpicture"></div>
@@ -59,7 +55,6 @@ window.addEventListener('scroll',function (){
                 <div class="Fewer none" onclick="PutAway(this)">
                     <div class="FewerText">收起</div>
                     <div id="FewerIconfont" class="iconfont">&#xe8db;</div>
-
                 </div>
                 <!-- 标签,评论.... -->
                 <div class="InvitationFunctionBox">
@@ -74,14 +69,9 @@ window.addEventListener('scroll',function (){
                         <div class="CollectInvitation iconfont" onclick="Hoarding(this)">&#xe644;</div>
                         <div class="RewardInvitation">打赏</div>
                         <div id="UpvoteInvitation" class="iconfont" onclick="Like(this)">&#xec7f;</div>
-
                     </div>
-
                 </div>
                 <!-- 评论页 -->
-
-
-
             </div>
             <div class="RemarkBox none">
                 <!-- <table></table> -->
@@ -89,96 +79,14 @@ window.addEventListener('scroll',function (){
                 <div class="Remark" >
                     <div class="EnterCommentsBox">
                         <input type="text" placeholder="请输入评论" class="inputRemark">
-                        <button class="PostComments">发布</button>
+                        <button class="PostComments" onclick="PostRemark(this)" id="${pageMassageArr.id}">发布</button>
                     </div>
                     <!-- 别人的评论 -->
                     <!-- 第一条 -->
                     <div class="OtherBig">
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>&nbsp;&nbsp;&nbsp;
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>&nbsp;&nbsp;&nbsp;
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                               <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-                            </div>
-                            <div class="Reply">回复</div>
-                        </div>
-                        <div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <div class="OtherHeader"></div>
-                                <div class="OtherName">我是崔凡桂的小迷妹</div>
-                                <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-
-                            </div>
-
-                            <div class="Reply">回复</div>
-                        </div>
+                    
                     </div>
-                    <!-- 查看更多 -->
+                <!-- 查看更多 -->
                     <div class="CheckMore" onclick="MoreRemark(this)">查看更多&nbsp;&nbsp;
                         <div class="iconfont checkmore">&#xe65a;</div>
                     </div>
@@ -191,8 +99,10 @@ window.addEventListener('scroll',function (){
             </div>
         </div>
     </div>`
-                    $('.InvitationBox').append(strs)
+
                 }
+                $('.InvitationBox').append(strs)
+
             },
             error: function (data) {
                 console.log(data)
@@ -262,23 +172,35 @@ function OpenRemark(event) {
 
 }
 // 渲染评论页函数
+let Remarksize ;
+let RemarkStr;
 // function RemarkPage(event){
+//     let commentId=document.querySelector('.PostComments').id
+//     let pageNumber = document.querySelector('.HeadPortrait').id
 //     $.ajax({
 //         url:"http://localhost:8000/message/selectCommentMessage",
 //         type:'post',
 //         data:{
-//             commmentId:
-//             pageNumber:
+//             commentId:commentId,
+//             pageNumber:pageNumber,
 //         },
 //     success:function (data){
+//         RemarkStr += `<div class="OtherRemarkBox">
+//                             <div class="flexbox">
+//                                 <div class="OtherHeader" style="background-image: ${data.}"></div>&nbsp;&nbsp;&nbsp;
+//                                 <div class="OtherName">${data.}</div>&nbsp;&nbsp;&nbsp;
+//                                 <div class="OtherRemark">${data.}</div>
+//
+//                             </div>
+//
+//                             <div class="Reply">回复</div>
+//                         </div>`
 //
 //     },
 //     error:function (data){
 //         console.log(data)
 //
 //     }
-//
-//
 //     })
 //
 // }
@@ -316,9 +238,7 @@ function MoreRemark(event) {
     <div class="OtherHeader"></div>&nbsp;&nbsp;&nbsp;
     <div class="OtherName">我是崔凡桂的小迷妹</div>&nbsp;&nbsp;&nbsp;
     <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-
 </div>
-
 <div class="Reply">回复</div>
 </div>
 <div class="OtherRemarkBox">
@@ -369,7 +289,24 @@ function MoreRemark(event) {
 
 
 //发布评论
-function PostUp(event){
-    let CommentsValue = event.previousElementSibling.value
-
-}
+// function PostUp(event){
+//     let CommentsValue = event.previousElementSibling.value
+//     let receiveld= event.id
+//     $.ajax({
+//         url:"http://localhost:8080/message/sendCommentMessage",
+//         type:'post',
+//         data:{
+//             content:CommentsValue,
+//             receiveld:receiveld,
+//         },
+//         success:function (data){
+//
+//         },
+//         error:function (){
+//
+//         }
+//
+//
+//     })
+//
+// }

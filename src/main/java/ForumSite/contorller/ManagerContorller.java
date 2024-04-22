@@ -36,12 +36,13 @@ public class ManagerContorller {
     @ApiOperation("分页查询用户")
     @ApiImplicitParams(value = {@ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)})
     @GetMapping("/forumManager/selectAllUser")
-    public void selectAllUser(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String selectAllUser(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null) {
             PageInfo<User> page = managerService.selectUserPage(pageNumber);
             model.addAttribute("page",page);
         }
         response.setStatus(200);
+        return "UserManagement";
     }
 
     @ApiOperation("删除用户")

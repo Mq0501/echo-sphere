@@ -7,6 +7,8 @@ input {
     text-indent: 1em;
 }
 
+
+
 .headertav {
     display: flex;
     justify-content: center;
@@ -15,12 +17,7 @@ input {
     background-color: #304156;
 }
 
-.picture {
-    width: 100%;
-    height: 100%;
-    background-size: 100% 100%;
-    background-image: url(../img/Snipaste_2024-03-01_21-34-33.png);
-}
+
 
 .headerpicture, .frist, .system, .moniter, .tool, .internet {
     width: 17%;
@@ -139,12 +136,7 @@ li:hover {
     height: 50px;
 }
 
-.headportrait {
-    border-radius: 10px;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    background-image: url(../img/Snipaste_2024-03-03_11-09-24.png);
-}
+
 
 .icon {
     margin: auto;
@@ -251,9 +243,12 @@ tr {
     color: #409eff;
 }
 
-tbody:hover {
+tr:hover {
     transition: all 0.2s ease;
     background-color: #f5f7fa;
+}
+a{
+    display: block;
 }
 
 .addbigbox {
@@ -383,6 +378,8 @@ tbody:hover {
 }
 
 .cxbox {
+    /*margin:0 auto;*/
+    background-color: bisque;
     position: relative;
     right: 100px;
     float: right;
@@ -400,6 +397,11 @@ tbody:hover {
     color: #606266;
     font-size: 1em;
 }
+/*.FristPage{*/
+/*    width:40px;*/
+/*    text-align: center;*/
+/*}*/
+
 
 #leftcx, #rightcx {
     width: 20px;
