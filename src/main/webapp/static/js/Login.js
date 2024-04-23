@@ -99,7 +99,8 @@ function sendcode() {
     } else if (!regEmail.test(emailnumberValue)) {
         corerightemail.innerHTML = '请输入正确的邮箱'
         emailnumber.classList.add('ronblur')
-    } else if(sendcoreValue != '获取验证码'){
+    } else if(sendcore.innerHTML != '获取验证码'){
+        prompt("请勿重复发送验证码",'white','black','black');
 
     } else {
         $.ajax({
@@ -123,6 +124,7 @@ function sendcode() {
                         coretime = 60;
                     }
                 }, 1000)
+
             },
             error:function(data){
                 console.log(data)
