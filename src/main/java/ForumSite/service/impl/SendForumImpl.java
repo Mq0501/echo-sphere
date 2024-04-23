@@ -285,7 +285,18 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public int updateForumText(ForumText forumText) {
-        return 0;
+    public int updateForumText(ForumText forumText,Integer type) {
+        if(type == 0)
+            //点赞数增加一
+            forumText.setLikeCount(forumText.getLikeCount() + 1);
+        if(type == 1)
+            //评论数增加一
+            forumText.setCommentCount(forumText.getCommentCount() + 1);
+        if (type == 2)
+            //收藏数
+            forumText.setCollectionCount(forumText.getCollectionCount() + 1);
+        if (type == 3)
+            forumText.setViewCount(forumText.getViewCount() + 1);
+        return forumTextMapper.updateForumText(forumText);
     }
 }
