@@ -176,14 +176,11 @@ public class ManagerContorller {
     public String selectReportMessage(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
-            model.addAttribute("page",page);  //分页的所有信息
-            List<User> user = new ArrayList();
             for (MessageAndComment m : page.getList()) {
-                user.add(managerService.selectUserById(m.getSendId()));  //举报人id
-                user.add(managerService.selectUserById(m.getReceiveId()));  //被举报人id
+                m.setSendVatar(managerService.selectUserById(m.getSendId()).getVatar());
+                m.setReceiveVatar(managerService.selectUserById(m.getReceiveId()).getVatar());
             }
-            model.addAttribute("user",user);
-
+            model.addAttribute("page",page);  //分页的所有信息
         }
         response.setStatus(200);
         return "report";
