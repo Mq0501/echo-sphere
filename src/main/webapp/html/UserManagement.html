@@ -115,7 +115,7 @@
     </div>
     <div class="cxbox">
         <a class="cxtext">共<div id="cxtextcontent" th:text="${page.list.pages}"></div>页</a>
-        <a class="FristPage" th:if="${page.hasPreviousPage}" th:href="@{/forumManager/selectAllUser?pageNumber=1}" th:text="">首页</a>
+        <a class="FristPage" th:if="${page.hasPreviousPage}" th:href="@{/forumManager/selectAllUser?pageNumber=1}">首页</a>
         <!-- 向前翻页 -->
         <a id="leftcx" th:if="${page.hasPreviousPage}" th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${page.prePage}}">
             <svg t="1709815002856" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
@@ -126,8 +126,8 @@
             </svg>
         </a>
         <div th:each="num : ${page.navigatepageNums}">
-            <a class="style" th:if="${page.pageNum == num }" th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
-            <a class="specialstyle" th:if="${page.pageNum != num }" th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
+            <a class="specialstyle" th:if="${page.pageNum == num }"  th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
+            <a class="style" th:if="${page.pageNum != num }"  th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
 
         </div>
         <!-- 向后翻页 -->

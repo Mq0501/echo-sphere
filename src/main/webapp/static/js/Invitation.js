@@ -11,7 +11,7 @@ let Remark = document.querySelector('.Remark')
 //帖子渲染页面
 let pageMassageArr = [];
 let LockMore = false;
-let PageNumber =1;
+let PageNumber =2;
 let strs = ''
 let pagesize;
 window.addEventListener('scroll',function (){
@@ -23,16 +23,17 @@ window.addEventListener('scroll',function (){
     if (wScrollY + wInnerH >= bScrollY) {
         console.log(33333)
         $.ajax({
-            url: "http://localhost:8000/select/selectAllAllowForums",
+            url: "http://localhost:8000/select/selectAllAllowForumsLast",
             type: 'get',
             data: {
                 pageNumber: PageNumber,
             },
             success: function (data) {
+                console.log(4444)
                 PageNumber++;
-                pagesize = data.pageSize;
+                pagesize = data.pages;
                 pageMassageArr = data.list;
-                for(let  i = 0; i < data.size;i ++) {
+                for(let  i = 0; i < data.pageSize;i ++) {
                     strs += ` <div class="InvitationBox" >
         <div class="HeadPortrait" id="${pageMassageArr.pageNumber}"></div>
         <div class="InvitationText">
@@ -172,38 +173,39 @@ function OpenRemark(event) {
 
 }
 // 渲染评论页函数
-let Remarksize ;
+let Remarksize =10 ;
 let RemarkStr;
-// function RemarkPage(event){
-//     let commentId=document.querySelector('.PostComments').id
-//     let pageNumber = document.querySelector('.HeadPortrait').id
-//     $.ajax({
-//         url:"http://localhost:8000/message/selectCommentMessage",
-//         type:'post',
-//         data:{
-//             commentId:commentId,
-//             pageNumber:pageNumber,
-//         },
-//     success:function (data){
-//         RemarkStr += `<div class="OtherRemarkBox">
-//                             <div class="flexbox">
-//                                 <div class="OtherHeader" style="background-image: ${data.}"></div>&nbsp;&nbsp;&nbsp;
-//                                 <div class="OtherName">${data.}</div>&nbsp;&nbsp;&nbsp;
-//                                 <div class="OtherRemark">${data.}</div>
-//
-//                             </div>
-//
-//                             <div class="Reply">回复</div>
-//                         </div>`
-//
-//     },
-//     error:function (data){
-//         console.log(data)
-//
-//     }
-//     })
-//
-// }
+function RemarkPage(event){
+    let commentId=document.querySelector('.PostComments').id
+    let pageNumber = document.querySelector('.HeadPortrait').id
+    $.ajax({
+        url:"http://localhost:8000/message/selectCommentMessage",
+        type:'post',
+        data:{
+            commentCount:Remarksize,
+            commentId:commentId,
+            pageNumber:pageNumber,
+        },
+    success:function (data){
+        RemarkStr += `<div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <div class="OtherHeader" ></div>&nbsp;&nbsp;&nbsp;
+                                <div class="OtherName"></div>&nbsp;&nbsp;&nbsp;
+                                <div class="OtherRemark"></div>
+
+                            </div>
+
+                            <div class="Reply">回复</div>
+                        </div>`
+
+    },
+    error:function (data){
+        console.log(data)
+
+    }
+    })
+
+}
 //评论帖子
 function PostRemark(){
     let inputRemarkValue = document.querySelector('.inputRemark').value
@@ -289,24 +291,34 @@ function MoreRemark(event) {
 
 
 //发布评论
-// function PostUp(event){
-//     let CommentsValue = event.previousElementSibling.value
-//     let receiveld= event.id
-//     $.ajax({
-//         url:"http://localhost:8080/message/sendCommentMessage",
-//         type:'post',
-//         data:{
-//             content:CommentsValue,
-//             receiveld:receiveld,
-//         },
-//         success:function (data){
-//
-//         },
-//         error:function (){
-//
-//         }
-//
-//
-//     })
-//
-// }
+function PostUp(event){
+    let CommentsValue = event.previousElementSibling.value
+    let receiveld= event.id
+    $.ajax({
+        url:"http://localhost:8080/message/sendCommentMessage",
+        type:'post',
+        data:{
+            content:CommentsValue,
+            receiveld:receiveld,
+        },
+        success:function (data){
+            let Remarkstrs = `<div class="OtherRemarkBox">
+<div class="flexbox">
+    <div class="OtherHeader"></div>
+    <div class="OtherName"></div>
+    <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+
+</div>
+
+<div class="Reply">回复</div>
+</div>`
+
+        },
+        error:function (){
+
+        }
+
+
+    })
+
+}

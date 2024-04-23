@@ -6,6 +6,10 @@
 input {
     text-indent: 1em;
 }
+a{
+    text-decoration: none;
+}
+
 
 
 
@@ -378,34 +382,89 @@ a{
 }
 
 .cxbox {
-    /*margin:0 auto;*/
-    background-color: bisque;
+    margin: 0 auto;
+    background-color: palegoldenrod;
     position: relative;
-    right: 100px;
-    float: right;
-    width: 200px;
-    height: 100px;
-    display: flex;
-    align-self: center;
-    justify-content: space-around;
+
+    width: 320px;
+    height: 50px;
+
+
+}
+.specialstyle{
+    background-color: rgba(238, 236, 223, .4);
+
+    line-height: 20px;
+    text-align: center;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 1.2em;
+    width:20px;
+    height:20px;
 }
 
 .cxtext {
+    display: inline-block;
+    float: left;
     display: flex;
     justify-content: space-around;
+    background-color: #1d7dd4;
     width: 70px;
     color: #606266;
     font-size: 1em;
 }
-/*.FristPage{*/
-/*    width:40px;*/
-/*    text-align: center;*/
-/*}*/
+
+.FristPage,
+.LastPage {
+    display: inline-block;
 
 
-#leftcx, #rightcx {
+
+    width: 40px;
+    background-color: #46a6ff;
+}
+
+.FristPage {
+    position: absolute;
+    left: 80px;
+    float: left;
+
+}
+
+#rightcx {
+    position: absolute;
+    right: 45px;
+    float: left;
+}
+
+.LastPage {
+    float: right;
+
+}
+
+#leftcx,
+#rightcx {
+    background-color: #001528;
+    display: inline-block;
+
     width: 20px;
     height: 20px;
+
+}
+
+#leftcx {
+    position: absolute;
+    left: 125px;
+    float: left;
+}
+
+.pagesbox {
+    z-index: 55;
+    display: inline-block;
+    position: absolute;
+    left:153px;
+    width: 95px;
+    background-color: wheat;
 }
 
 #mathtext, #cxtextcontent {
