@@ -407,7 +407,38 @@ $(function() {
 })
 
 // 长文章   上传图片渲染html
+$(function() {
+    // input选取文件后会触发change事件
+    $('#chooseImg').on('change', function(event) {
+        console.log(event.target.files) //选取的文件对象数组
+        var name=event.target.value;
+        var fileName = name.substring(name.lastIndexOf(".")+1).toLowerCase();
+        if(fileName !="jpg" && fileName !="png"){
+            prompt("请选择jpg、png格式图片上传！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return
+        }
+        // 通过FileReader读取文件对象信息
+        var reader = new FileReader()
+        reader.onload = function(e) {
+            var img = new Image()
+            img.src = e.target.result //读取结果会转为base64数据格式
+            img.style.width = '200px'
+            document.body.appendChild(img)
+        }
+        reader.readAsDataURL(event.target.files[0])
 
+        let imageUrl = URL.createObjectURL(event.target.files[0])
+        // const imgputstyle = document.getElementsByClassName("imgputstyle")[0]
+        // imgputstyle.innerHtml = ``
+        const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[1]
+        chooseImgbtn.style.display = "none"
+        const img2 = document.getElementById("img2")
+        const photo = document.getElementsByClassName("photo")[1]
+        photo.style.display = "block"
+        img2.src = `${imageUrl}`
+    })
+})
 
 
 // 删除照片
@@ -423,4 +454,29 @@ imgDelete.onclick = function (){
     img1.src = ``
 }
 
+// 删除视频
+const videoDelete = document.getElementById("videoDelete")
+videoDelete.onclick = function (){
+    const showVideo = document.getElementById("showVideo")
+    showVideo.value = ""
+    const chooseVideobtn = document.getElementsByClassName("chooseVideobtn")[0]
+    chooseVideobtn.style.display = "flex"
+    const img1 = document.getElementById("img1")
+    const chooseVideo = document.getElementsByClassName("chooseVideo")[0]
+    chooseVideo.style.display = "none"
+    showVideo.src = ``
+}
+
+// 删除长文章中的照片
+const longImgDelete = document.getElementById("longImgDelete")
+longImgDelete.onclick = function (){
+    const chooseImg = document.getElementById("chooseImg")
+    chooseImg.value = ""
+    const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[1]
+    chooseImgbtn.style.display = "flex"
+    const img2 = document.getElementById("img2")
+    const photo = document.getElementsByClassName("photo")[1]
+    photo.style.display = "none"
+    img2.src = ``
+}
 
