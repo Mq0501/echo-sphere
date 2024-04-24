@@ -6,12 +6,6 @@
 input {
     text-indent: 1em;
 }
-a{
-    text-decoration: none;
-}
-
-
-
 
 .headertav {
     display: flex;
@@ -23,7 +17,12 @@ a{
 
 
 
-.headerpicture, .frist, .system, .moniter, .tool, .internet {
+.headerpicture,
+.frist,
+.system,
+.moniter,
+.tool,
+.internet {
     width: 17%;
     height: 60px;
     line-height: 60px;
@@ -82,7 +81,10 @@ a{
     height: 15px;
 }
 
-.navsystem, .navmoniter, .navtool, .navinternet {
+.navsystem,
+.navmoniter,
+.navtool,
+.navinternet {
     z-index: -1;
     opacity: 0;
     transition: all 0.3s ease;
@@ -133,7 +135,12 @@ li:hover {
     height: 100%;
 }
 
-.search, .gitee, .question, .zfx, .toubleT, .headportrait {
+.search,
+.gitee,
+.question,
+.zfx,
+.toubleT,
+.headportrait {
     justify-content: center;
     display: flex;
     width: 50px;
@@ -169,7 +176,11 @@ li:hover {
     text-align: center;
 }
 
-.searchbutton, .restbutton, .addbutton, #searchbutton, .restbuttona, #searchbuttonupdate {
+.searchbutton,
+.restbutton,
+.addbutton,
+#searchbutton,
+.searchbuttonupdate {
     border-radius: 10px;
     font-size: 0.9em;
     width: 100px;
@@ -188,16 +199,19 @@ li:hover {
     transition: all 0.5s ease;
 }
 
-.searchbutton, #searchbutton, #searchbuttonupdate {
+.searchbutton,
+#searchbutton,
+.searchbuttonupdate {
     background-color: #409eff;
     color: whitesmoke;
 }
 
-.restbutton, .restbuttona {
+.restbutton{
     background-color: white;
 }
 
-.searchbox, .seach {
+.searchbox,
+.seach {
     border: 1px solid #d8d7d7;
     border-radius: 10px;
     height: 40px;
@@ -237,7 +251,8 @@ tr {
     height: 50px;
 }
 
-.amend, .delect {
+.amend,
+.delect {
     cursor: pointer;
     line-height: 30px;
     margin: 10px;
@@ -247,12 +262,9 @@ tr {
     color: #409eff;
 }
 
-tr:hover {
+tbody:hover {
     transition: all 0.2s ease;
     background-color: #f5f7fa;
-}
-a{
-    display: block;
 }
 
 .addbigbox {
@@ -263,7 +275,7 @@ a{
     top: 250px;
     z-index: 999;
     width: 600px;
-    height: 400px;
+    height: 270px;
     background-color: whitesmoke;
 }
 
@@ -344,13 +356,14 @@ a{
     height: 11%;
 }
 
-#searchbutton, #searchbuttonupdate {
+#searchbutton,
+.searchbuttonupdate {
     float: left;
     position: relative;
     left: 400px;
 }
 
-.restbutton2 {
+.restbutton {
     position: relative;
     right: 20px;
     float: right;
@@ -360,17 +373,19 @@ a{
     background-color: #46a6ff;
 }
 
-#searchbuttonupdate:hover {
+.searchbuttonupdate:hover {
     background-color: #46a6ff;
 }
 
-.restbuttona:hover {
+.restbutton:hover {
     background-color: #e8f4ff;
     color: #409eff;
     transition: all 0.5s ease;
 }
 
-.tianjia, .xiugai, #alert {
+.tianjia,
+.xiugai,
+#alert {
     display: none;
     position: fixed;
     top: 0;
@@ -383,7 +398,7 @@ a{
 
 .cxbox {
     margin: 0 auto;
-    margin-top:50px;
+    background-color: palegoldenrod;
     position: relative;
     width: 320px;
     height: 50px;
@@ -399,21 +414,13 @@ a{
     width: 20px;
     height: 20px;
 }
-.style{
-    display: inline-block;
-    line-height: 15px;
-    text-align: center;
-    border-radius: 5px;
-    width: 15px;
-    height: 15px;
-}
-
 
 .cxtext {
     display: inline-block;
     float: left;
     display: flex;
     justify-content: space-around;
+    background-color: #1d7dd4;
     width: 70px;
     color: #606266;
     font-size: 1em;
@@ -423,6 +430,7 @@ a{
 .LastPage {
     display: inline-block;
     width: 40px;
+    background-color: #46a6ff;
 }
 
 .FristPage {
@@ -443,6 +451,7 @@ a{
 
 #leftcx,
 #rightcx {
+    background-color: #001528;
     display: inline-block;
     width: 20px;
     height: 20px;
@@ -458,10 +467,13 @@ a{
     z-index: 55;
     display: inline-block;
     position: absolute;
-    left: 150px;
-    width: 100px;
+    left: 153px;
+    width: 95px;
+    background-color: wheat;
 }
-#mathtext, #cxtextcontent {
+
+#mathtext,
+#cxtextcontent {
     text-align: center;
     width: 30px;
     height: 30px;
@@ -535,7 +547,8 @@ a{
     width: 100%;
 }
 
-#alert, #confirmamend {
+#alert,
+#confirmamend {
     display: none;
     position: fixed;
     top: 0;

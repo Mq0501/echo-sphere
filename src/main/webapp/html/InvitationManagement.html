@@ -15,7 +15,7 @@
     <!-- 搜索框 -->
     <div class="bigbox">
         <div class="bigsearchbox">
-            <div class="searchtext">搜索用户</div>
+            <div class="searchtext">搜索帖子</div>
             <!-- 多选项 -->
             <button name="star" id="s" onclick="getalldel()">
                 <svg t="1710488549215" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
@@ -26,7 +26,7 @@
                 </svg>
                 删除
             </button>
-            <input type="text" class="seach" placeholder=" 请输入查询的用户名称">
+            <input type="text" class="seach" placeholder=" 请输入查询的帖子标题">
 
             <button class="searchbutton" onclick="search()"><svg t="1709452212455" class="tavpicture"
                                                                  viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="16576"
@@ -73,7 +73,7 @@
 
             <!-- 一个用户信息 -->
             <tbody>
-            <tr  th:each="Invitation,status : ${page.list}" >
+            <tr  th:each="Invitation,status : ${AllowForum.list}" >
                 <td>
                     <div class="chosebox">
                         <input type="checkbox" name="chosebutton" class="chosebutton"
@@ -82,9 +82,9 @@
 
                 </td>
                 <td th:text = "${Invitation.id}"></td>
+                <td th:text = "${Invitation.kindOfForumText}"></td>
                 <td th:text = "${Invitation.textTitle}"></td>
-                <td th:text = "${Invitation.textTitle}"></td>
-                <td th:text = "${Invitation.time}"></td>
+                <td th:text = "${Invitation.putTime}"></td>
                 <td class="amendbox">
                     <div class="amend" onclick="openamend(this)" ><svg t="1709451434638"
                                                                        class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
@@ -112,10 +112,10 @@
         </table>
     </div>
     <div class="cxbox">
-        <a class="cxtext">共<div id="cxtextcontent" th:text="${page.list.pages}"></div>页</a>
-        <a class="FristPage" th:if="${page.hasPreviousPage}" th:href="@{/forumManager/selectAllUser?pageNumber=1}">首页</a>
+        <a class="cxtext">共<div id="cxtextcontent" th:text="${AllowForum.list.pages}"></div>页</a>
+        <a class="FristPage" th:if="${AllowForum.hasPreviousPage}" th:href="@{/forumManager/queryAllowForum?pageNumber=1}">首页</a>
         <!-- 向前翻页 -->
-        <a id="leftcx" th:if="${page.hasPreviousPage}" th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${page.prePage}}">
+        <a id="leftcx" th:if="${AllowForum.hasPreviousPage}" th:href="@{'/forumManager/queryAllowForum?pageNumber=' + ${AllowForum.prePage}}">
             <svg t="1709815002856" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
                  xmlns="http://www.w3.org/2000/svg" p-id="6005" width="200" height="200">
                 <path
@@ -124,14 +124,14 @@
             </svg>
         </a>
         <div class="pagesbox" >
-            <div  th:each="num : ${page.navigatepageNums}" style="display: inline-block">
-                <a class="specialstyle" th:if="${page.pageNum == num }"  th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
-                <a class="style" th:if="${page.pageNum != num }"  th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
+            <div  th:each="num : ${AllowForum.navigatepageNums}" style="display: inline-block">
+                <a class="specialstyle" th:if="${AllowForum.pageNum == num }"  th:href="@{'/forumManager/queryAllowForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                <a class="style" th:if="${AllowForum.pageNum != num }"  th:href="@{'/forumManager/queryAllowForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
 
             </div>
         </div>
         <!-- 向后翻页 -->
-        <a id="rightcx" th:if="${page.hasNextPage}" th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${page.nextPage}}">
+        <a id="rightcx" th:if="${AllowForum.hasNextPage}" th:href="@{'/forumManager/queryAllowForum?pageNumber=' + ${AllowForum.nextPage}}">
             <svg t="1709815042278" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
                  xmlns="http://www.w3.org/2000/svg" p-id="6203" width="200" height="200">
                 <path
@@ -139,7 +139,7 @@
                         fill="#8a8a8a" p-id="6204"></path>
             </svg>
         </a>
-        <a class="LastPage" th:if="${page.hasNextPage}" th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${page.list.pages}}">末页</a>
+        <a class="LastPage" th:if="${AllowForum.hasNextPage}" th:href="@{'/forumManager/queryAllowForum?pageNumber=' + ${AllowForum.list.pages}}">末页</a>
     </div>
     <!-- 添加页面 -->
     <div class="tianjia">
