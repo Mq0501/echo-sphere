@@ -71,3 +71,7 @@ function clickMove() {
     }
 }
 clickMove();
+
+function logOut(){
+
+}

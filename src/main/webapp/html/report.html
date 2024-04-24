@@ -6,6 +6,7 @@
     <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
     <link rel="stylesheet" type="text/css" href="../static/css/report.css" th:href="@{/static/css/report.css}">
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
 <style>
     @import url("../static/iconfont/iconfont.css");
@@ -20,90 +21,17 @@
             <div class="process">
                 <div class="case">
                     <span>用户举报情况</span>
-                    <div class="message">您目前一共收到了来自用户的<span>8</span>条未处理状态的举报信息</div>
+                    <div class="message">您目前一共收到了来自用户的<span th:text="${page.total}"></span>条未处理状态的举报信息</div>
                 </div>
                 <div class="handle"><span class="noHandle">未处理</span></div>
                 <!-- 未处理显示框 -->
                 <div class="messageBox" >
                     <ul>
-                        <li>
-                            <div class="number">1</div>
-                            <div class="userImg"><img src="/static/img/img6.jpg"/></div>
-                            <span>核桃蛋的博物馆</span>
-                            <div class="time">2024年4月15日16:00</div>
-                            <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="number">2</div>
-                            <div class="userImg"><img src="/static/img/img5.jpg"/></div>
-                            <span>爱摸鱼的特</span>
-                            <div class="time">2024年4月15日16:45</div>
-                            <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="number">3</div>
-                            <div class="userImg"><img src="/static/img/img4.jpg"/></div>
-                            <span>半杯柠檬水</span>
-                            <div class="time">2024年4月15日17:40</div>
-                            <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="number">4</div>
-                            <div class="userImg"><img src="/static/img/img3.jpg"/></div>
-                            <span>一格格</span>
-                            <div class="time">2024年4月15日18:02</div>
-                            <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
-                            </div>
-                        </li>
-                        <li><div class="number">5</div>
-                            <div class="userImg"><img src="/static/img/img2.jpg"/></div>
-                            <span>一格格</span>
-                            <div class="time">2024年4月16日8:02</div>
-                            <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
-                            </div>
-                        </li>
-                        <li><div class="number">6</div>
-                            <div class="userImg"><img src="/static/img/ig3.jpg"/></div>
-                            <span>一格格</span>
-                            <div class="time">2024年4月16日10:32</div>
-                            <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
-                            </div>
-                        </li>
-                        <li><div class="number">7</div>
-                            <div class="userImg"><img src="/static/img/ig4.jpg"/></div>
-                            <span>一格格</span>
-                            <div class="time">2024年4月16日12:13</div>
-                            <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
-                            </div>
-                        </li>
-                        <li><div class="number">8</div>
-                            <div class="userImg"><img src="/static/img/ig1.jpg"/></div>
-                            <span>一格格</span>
-                            <div class="time">2024年4月16日14:13</div>
+                        <li th:each="message,status: ${page.list}">
+                            <div class="number" th:text="${status.index+1}"></div>
+                            <div class="userImg"><img src="../static/img/img4.jpg"/></div>
+                            <span class="userId" th:text="${message.sendId}"></span>
+                            <div class="time" th:text="${message.time}"></div>
                             <div class="btnBox">
                                 <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
                                 <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
@@ -113,14 +41,17 @@
                     </ul>
                 </div>
                 <div class="pageQuery">
-                    <div class="pre" title="上一页"><i class="iconfont">&#xe764;</i></div>
-                    <div class="showPage"><span class="current"></span>/<span class="allPage"><span></div>
-                    <div class="next" title="下一页"><i class="iconfont">&#xe765;</i></div>
+                    <a class="pre" title="上一页" th:if="${page.hasPreviousPage}" th:href="@{'/forumManager/selectReportMessage?pageNumber=' + ${page.prePage}}"><i class="iconfont">&#xe764;</i></a>
+                    <div class="showPage">
+                        <span class="current" th:text="${page.pageNum}"></span>/<span class="allPage" th:text="${page.pages}"></span>
+                    </div>
+                    <input type="text" name="pageNumber" value="${page.pageNum}" hidden>
+                    <a class="next" title="下一页" th:if="${page.hasNextPage}" th:href="@{'/forumManager/selectReportMessage?pageNumber=' + ${page.nextPage}}"><i class="iconfont">&#xe765;</i></a>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</div>`
 <div class="modal" style="display: none;">
     <div class="modalLook">
         <span class="close">&times;</span>

@@ -42,3 +42,24 @@ function clickHandle(){
         }
     });
 }clickHandle()
+
+//拒收举报处理
+// function rejectReport(){
+//     const rejectBtn=document.querySelectorAll(".reject")
+//     rejectBtn.addEventListener('click',function(){
+//         $.ajax({
+//             type:"DELETE",
+//             url:`http://localhost:8080/forumManager/refuseReportMessage?messageId=${messageId}&pageNumber=${pageNumber}`,
+//             data:{
+//                 messageId,
+//                 pageNumber
+//             },
+//             success:function (result){
+//                 console.log(result);
+//             },
+//             error:function (error){
+//
+//             }
+//         })
+//     })
+// }rejectReport();
