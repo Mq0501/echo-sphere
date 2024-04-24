@@ -178,8 +178,12 @@ public class ManagerContorller {
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
             for (MessageAndComment m : page.getList()) {
-                m.setSendVatar(managerService.selectUserById(m.getSendId()).getVatar());
-                m.setReceiveVatar(managerService.selectUserById(m.getReceiveId()).getVatar());
+                if(managerService.selectUserById(m.getSendId()).getVatar() != null){
+                    m.setSendVatar(managerService.selectUserById(m.getSendId()).getVatar());
+                }
+                if(managerService.selectUserById(m.getReceiveId()).getVatar() != null){
+                    m.setReceiveVatar(managerService.selectUserById(m.getReceiveId()).getVatar());
+                }
             }
             model.addAttribute("page",page);  //分页的所有信息
         }
