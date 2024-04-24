@@ -22,14 +22,13 @@
     <div class="head">
         <div class="headCen">
             <div class="headLogo">
-                <a href="#">
+                <a th:href="@{/open/homePage}">
                     <img src="../static/img/logo.jpg" th:src="@{/static/img/logo.jpg}" alt="">
                     <span class="headh1">FUTURE</span>
                 </a>
-
             </div>
-            <div class="firPage headNav"><span>首页</span></div>
-            <div class="fount headNav"><span>发现</span></div>
+            <div class="firPage headNav"><a th:href="@{/open/homePage}">首页</a></div>
+            <div class="fount headNav"><a th:href="@{/open/topic}">发现</a></div>
             <div class="searchBox">
                 <form action="" class="headSearch headNav">
                     <i class="iconfont">&#xe8b9;</i>
@@ -70,12 +69,10 @@
             </div>
             <!--通知-->
             <div class="notice headNav">
-                <span><i class="iconfont">&#xe759;</i></span>
+                <a th:href="@{/open/notice}"><i class="iconfont">&#xe759;</i></a>
             </div>
             <!--私信-->
-            <div class="privateMess headNav"><i class="iconfont">&#xe602;</i></div>
-            <!--设置-->
-            <div class="headSet headNav"><i class="iconfont">&#xe72d;</i></div>
+            <div class="privateMess headNav"><a th:href="@{message}"><i class="iconfont">&#xe602;</i></a></div>
             <!-- 更多功能点击显示 -->
             <div class="headMove headNav" id="headMove">
                 <i class="iconfont">&#xe66f;</i>
@@ -98,9 +95,9 @@
         <div class="cenCenter">
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
-                <div class="cenAvatar">
+                <a class="cenAvatar" th:href="@{/open/PersonalCenter}">
                     <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="默认头像"  class="cenAvatarimg">
-                </div>
+                </a>
                 <!-- 头部功能导航栏 -->
                 <div class="publish">
                     <span class="triangle"><i class="iconfont">&#x100d5;</i></span>
@@ -283,19 +280,19 @@
             <!-- 主页右侧个人中心功能导航栏 -->
             <div class="cenPer">
                 <div class="person">
-                    <div class="perId">
+                    <a class="perId" th:href="@{/open/PersonalCenter}">
                         <h3>多多米</h3>
                         <p>duoduomi0501</p>
-                    </div>
+                    </a>
                     <div class="perFocus">
-                        <div class="concern">
+                        <a class="concern" th:href="@{/open/focusPeople}">
                             <p>关注</p>
                             <p class="focousNum">2</p>
-                        </div>
-                        <div class="fans">
+                        </a>
+                        <a class="fans" th:href="@{/open/fans}">
                             <p>粉丝</p>
                             <p class="focousNum">3</p>
-                        </div>
+                        </a>
                     </div>
                 </div>
                 <div class="perCreate">
@@ -318,13 +315,13 @@
                         </a>
                     </div>
                     <div class="draft inside">
-                        <a href="#">
+                        <a th:href="@{/open/draftBox}">
                             <i class="iconfont">&#xe726;</i>
                             <span>草稿</span>
                         </a>
                     </div>
                     <div class="perUnder inside">
-                        <a href="#">
+                        <a th:href="@{/open/PersonalCenter}">
                             <i class="iconfont">&#xe72d;</i>
                             <span>个人主页设置</span>
                         </a>
@@ -341,7 +338,7 @@
                     <div><img class="imgleft" src="../static/img/推荐3.jpg" th:src="@{/static/img/推荐3.jpg}" alt=""></div>
                     <div><img src="../static/img/推荐4.jpg" th:src="@{/static/img/推荐4.jpg}" alt=""></div>
                 </div>
-                <p class="recommendMore"><i class="iconfont">&#xe6c9;</i>更多话题</p>
+                <a class="recommendMore" th:href="@{/open/topic}"><i class="iconfont">&#xe6c9;</i>更多话题</a>
             </div>
         </div>
     </div>

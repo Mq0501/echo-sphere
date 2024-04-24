@@ -4,6 +4,11 @@
     padding: 0;
 }
 
+a{
+    text-decoration: none;
+}
+
+
 body {
     background-color: #ededef;
     position: relative;
@@ -52,6 +57,7 @@ html {
     width: 130px;
     height: 100%;
     z-index: 2;
+    text-decoration: none;
 }
 
 .cenCenter .publishOut .cenAvatar .cenAvatarimg {
@@ -148,7 +154,7 @@ html {
 }
 
 .cenCenter .publishOut .postText .edit .imgputstyle {
-    width: 100%;
+    /*width: 100%;*/
     height: 100%;
     border: dashed 1px #a4a4a4;
     display: flex;
@@ -498,11 +504,19 @@ html {
     cursor: pointer;
 }
 
-#recommend p {
+#recommend p{
     padding: 0 10px;
     font-size: 10px;
     color: #999999;
 }
+
+.recommendMore {
+    display: flex;
+    padding: 0 10px;
+    font-size: 10px;
+    color: #999999;
+}
+
 
 #recommend .recommendImg {
     padding: 10px 10px 0 10px;
