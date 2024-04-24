@@ -5,7 +5,14 @@ let allchosebutton = document.getElementById('allchosebutton')
 let chosebuttonarr = document.querySelectorAll('.chosebutton')
 let xiugai = document.querySelector('.xiugai')
 
+//过滤标签
+function removeHTMLTag(str) {
+    str = str.replace(/<\/?[^>]*>/g,''); //去除HTML tag
+    str = str.replace(/[ | ]*\n/g,'\n'); //去除行尾空白
+    str = str.replace(/\n[\s| | ]*\r/g,'\n'); //去除多余空行
 
+    return str;
+}
 
 
 
@@ -84,7 +91,7 @@ function returnsearch() {
     keywords = ''
     var body = $('body');
     var cxbox = document.querySelector('.cxbox');
-    console.log(cxbox,typeof(cxbox));
+    console.log(cxbox, typeof (cxbox));
     $('#nomessage').remove()
     norepeatadd(cx, body)
     allcousersget(offset, size, keywords);
@@ -133,16 +140,16 @@ let adds = () => {
     var fsarr = [0, 1]
     var lbarr = [1, 2, 3, 4]
     var coursename = document.getElementById('coursename').value
-    coursename=removeHTMLTag(coursename);
+    coursename = removeHTMLTag(coursename);
     var coursetime = document.getElementById('coursetime').value
-    coursetime=removeHTMLTag(coursetime);
+    coursetime = removeHTMLTag(coursetime);
 
     var classname = document.getElementById('classname').value
-    classname=removeHTMLTag(classname);
+    classname = removeHTMLTag(classname);
     var des = document.getElementById('des').value
-    des=removeHTMLTag(des);
+    des = removeHTMLTag(des);
     var classscore = document.getElementById('classscore').value
-    classscore=removeHTMLTag(classscore);
+    classscore = removeHTMLTag(classscore);
 
     var adderror = document.querySelector('.adderror')
     if (fsarr.indexOf(Number(fs)) == -1 || lbarr.indexOf(Number(lba)) == -1 || coursename == null || coursetime == null || classname == null || des == null || classscore == null) {
@@ -167,7 +174,7 @@ let adds = () => {
 
             },
             success: function (data) {
-                keywords =''
+                keywords = ''
                 allcousersget(offset, size, keywords);
             },
             error: function (data) {
@@ -238,39 +245,29 @@ function openamend(event) {
     xiugai.style.transition = 'all 2s linear';
     xiugai.style.display = 'block'
 
-    // var tr = event.parentNode.parentNode
+    var tr = event.parentNode.parentNode
     // const eventid = event.id
-    // $("#amendcoursename").attr('value', tr.cells[1].innerText)
-    // var lbs = document.getElementsByName('amendlb');
-    // switch (tr.cells[2].innerText) {
-    //     case "公开课/任选课":
-    //         lbs[0].checked = true
-    //         break;
-    //     case "公开课/必修课":
-    //         lbs[1].checked = true
-    //         break;
-    //     case "专业课/必修课":
-    //         lbs[2].checked = true
-    //         break;
-    //     case "实习":
-    //         lbs[3].checked = true
-    //         break;
-    // }
-    // var fss = document.getElementsByName('amendfs');
-    // console.log(fss);
-    // switch (tr.cells[6].innerText) {
-    //     case "考查":
-    //         fss[0].checked = true
-    //         break;
-    //     case "考试":
-    //         fss[1].checked = true
-    //         break;
+    $("#amendcoursename").attr('value', tr.cells[1].innerText)
+    var fss = document.getElementsByName('amendfs');
+    switch (tr.cells[2].innerText) {
+        case "女":
+            fss[0].checked = true
+            break;
+        case "男":
+            fss[1].checked = true
+            break;
+    }
+    var hfqk = document.getElementsByName('hfqk');
+    switch (tr.cells[3].innerText) {
+        case "合法":
+            hfqk[0].checked = true
+            break;
+        case "不合法":
+            hfqk[1].checked = true
+            break;
 
-    // }
-    // $("#amendcoursetime").attr('value', tr.cells[3].innerText)
-    // $("#amendclassname").attr('value', tr.cells[4].innerText)
-    // $("#amendclassscore").attr('value', tr.cells[5].innerText)
-    // $("#amenddes").attr('value', tr.cells[7].innerText)
+    }
+
     // const searchbuttonupdate = document.getElementById('searchbuttonupdate');
     // console.log(searchbutton);
     // searchbuttonupdate.onclick = function () {
@@ -282,7 +279,7 @@ let closeamend = () => {
     xiugai.style.display = 'none'
 }
 //删除一个人
-function del(){
+function del() {
 
 }
 //批量删除
@@ -321,31 +318,18 @@ function getalldel() {
 // 修改操作
 function amend(obj) {
 
-    var lbs = document.getElementsByName('amendlb');
-    for (var i = 0; i < lbs.length; i++) {
-        if (lbs[i].checked)
-            var lb = lbs[i].value;
-    }
     var fss = document.getElementsByName('amendfs');
     for (var i = 0; i < fss.length; i++) {
         if (fss[i].checked)
-            var fs = fss[i].value;
+            var fs = lbs[i].value;
+    }
+    var hfqk = document.getElementsByName('hfqk');
+    for (var i = 0; i < hfqk.length; i++) {
+        if (heqk[i].checked)
+            var hfqks = fss[i].value;
     }
     var coursename = document.getElementById('amendcoursename').value
-    coursename=removeHTMLTag(coursename);
-    var coursetime = document.getElementById('amendcoursetime').value
-    coursetime=removeHTMLTag(coursetime);
-
-
-    var classname = document.getElementById('amendclassname').value
-    classname=removeHTMLTag(classname);
-
-    var des = document.getElementById('amenddes').value
-    des=removeHTMLTag(des);
-
-
-    var classscore = document.getElementById('amendclassscore').value
-    classscore=removeHTMLTag(classscore);
+    coursename = removeHTMLTag(coursename);
 
     $.ajax({
         url: "http://110.40.139.172:43120/course/changeInfo",
@@ -363,11 +347,8 @@ function amend(obj) {
         },
         success: function (data) {
 
-            keywords=''
-            allcousersget(offset, size, keywords);
-            console.log(data);
             // $('#table1').remove(str)
-            alertamend('修改成功')
+            // alertamend('修改成功')
 
             // searcher();
         },
