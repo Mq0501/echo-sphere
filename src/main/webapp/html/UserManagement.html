@@ -82,9 +82,10 @@
                     </div>
 
                 </td>
-                <td th:text = "${User.id}"></td>
+                <td th:text = "${User.nickname}"></td>
                 <td th:text = "${User.gender}"></td>
-                <td th:text ="${User.isIllegal}"></td>
+                <td th:if ="${User.isIllegal}==0">不合法</td>
+                <td th:if ="${User.isIllegal}==1">合法</td>
                 <td th:text = "${User.email}"></td>
                 <td th:text = "${User.password}"></td>
                 <td class="amendbox">
@@ -125,10 +126,12 @@
                         fill="#8a8a8a" p-id="6006"></path>
             </svg>
         </a>
-        <div th:each="num : ${page.navigatepageNums}">
+        <div class="pagesbox" >
+        <div  th:each="num : ${page.navigatepageNums}" style="display: inline-block">
             <a class="specialstyle" th:if="${page.pageNum == num }"  th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
             <a class="style" th:if="${page.pageNum != num }"  th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${num}}" th:text ="${num}"></a>
 
+        </div>
         </div>
         <!-- 向后翻页 -->
         <a id="rightcx" th:if="${page.hasNextPage}" th:href="@{'/forumManager/selectAllUser?pageNumber=' + ${page.nextPage}}">

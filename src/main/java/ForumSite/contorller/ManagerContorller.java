@@ -109,10 +109,11 @@ public class ManagerContorller {
     @ApiOperation("分页查询已发布的贴子")
     @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/forumManager/queryAllowForum")
-    public void queryAllowForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String queryAllowForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"0");
         model.addAttribute("AllowForum",page);
         response.setStatus(200);
+        return "InvitationManagement";
     }
 
     @ApiOperation("分页查询待审核的贴子")

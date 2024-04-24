@@ -23,16 +23,17 @@ window.addEventListener('scroll',function (){
     if (wScrollY + wInnerH >= bScrollY) {
         console.log(33333)
         $.ajax({
-            url: "http://localhost:8000/select/selectAllAllowForumsLast?pageNumber=" + PageNumber,
+            url: "http://localhost:8080/select/selectAllAllowForumsLast?pageNumber=" + PageNumber,
             type: 'get',
             data: {
             },
             success: function (data) {
                 console.log(4444)
-                PageNumber++;
-                pagesize = data.page.pages;
-                pageMassageArr = data.page.list;
-                for(let  i = 0; i < data.page.pageSize;i ++) {
+                PageNumber+=5;
+                pagesize = data.pages;
+                pageMassageArr = data.list;
+                for(let  i = 0; i < data.pageSize;i ++) {
+debugger;
                     strs += ` <div class="InvitationBox" >
         <div class="HeadPortrait" id="${pageMassageArr.pageNumber}"></div>
         <div class="InvitationText">
@@ -101,7 +102,7 @@ window.addEventListener('scroll',function (){
     </div>`
 
                 }
-                $('.InvitationBox').append(strs)
+                $('.BigInvitationBox').append(strs)
 
             },
             error: function (data) {

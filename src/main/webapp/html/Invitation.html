@@ -26,6 +26,8 @@
                 <div class="UserName" th:text="${Invitation.kindOfForumText}"></div>
                 <!-- 正文 -->
                 <div class="WriteText">
+<!-- 图片-->
+                    <img class="InvitationPicture" align="left" hspace="4" vspace="4" th:src="@{}">
                     <div class="Textpicture" th:text="${Invitation.textTitle}"></div>
                     <div class="Article" th:text="${Invitation.text}"></div>
                 </div>

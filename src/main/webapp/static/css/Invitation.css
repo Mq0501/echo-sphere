@@ -4,8 +4,10 @@
 }
 
 .BigInvitationBox {
+display: flex;
+    flex-direction: column;
     width: 670px;
-    height: 2500px;
+    height: auto;
 }
 
 .InvitationBox {
@@ -68,12 +70,37 @@
     margin-bottom: 13px;
 }
 
-.WriteText {
-    transition: height 0.3s ease;
-    width: 100%;
-    height: 360px;
-}
+.WriteText{
 
+    height: 360px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: height 0.3s ease;
+    width:100%;
+    background-color: #75a0ba;
+}
+.InvitationPicture{
+
+    display: inline-block;
+    width:200px;
+    height:250px;
+    background-color: #81ab00;
+    background-size: 100% 100%;
+
+}
+.Textpicture{
+    display: inline-block;
+    width:290px;
+    height: 50px;
+    background-color:goldenrod;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-align: center;
+
+}
+.Article{
+    line-height:1.5em
+}
 .Unfold, .Fewer, .RemarkPack {
     cursor: pointer;
     align-items: center;
