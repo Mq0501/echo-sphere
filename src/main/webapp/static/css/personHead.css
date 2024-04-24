@@ -88,7 +88,7 @@
     z-index: 10;
 }
 
-.centerFun span {
+.centerFun a {
     display: block;
     margin-right: 10px;
     background-color: #464545;
@@ -98,14 +98,15 @@
     color: white;
     height: 22px;
     border-radius: 3px;
+    text-decoration: none;
 }
 
-.centerFun span:hover {
+.centerFun a:hover {
     background-color: #716f6f;
     cursor: pointer;
 }
 
-.centerFun span i {
+.centerFun a i {
     font-size: 13px;
     margin-right: 5px;
 }

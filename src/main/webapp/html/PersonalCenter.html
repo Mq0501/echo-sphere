@@ -61,19 +61,19 @@
     </div>
     <!-- 置顶功能 -->
     <div class="centerFun" th:fragment="centerFun">
-        <span class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</span>
+        <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
         <!-- 查看自己文章时显示 -->
         <div class="myself">
-            <span class="edit"><i class="iconfont">&#xe60b;</i></span>
-            <span class="delete"><i class="iconfont">&#xe6a0;</i></span>
+            <a class="edit"><i class="iconfont">&#xe60b;</i></a>
+            <a class="delete"><i class="iconfont">&#xe6a0;</i></a>
         </div>
         <!-- 查看别人页面时显示 -->
         <div class="others">
-            <span class="concern"><i class="iconfont">&#xe60e;</i>添加关注</span>
-            <span class="share"><i class="iconfont">&#xe62e;</i>转发</span>
-            <span class="report"><i class="iconfont">&#xe652;</i>举报</span>
-            <span class="tsan"><i class="iconfont">&#xe651;</i></span>
-            <span class="collection"><i class="iconfont">&#xe60f;</i></span>
+            <a class="concern"><i class="iconfont">&#xe60e;</i>添加关注</a>
+            <a class="share"><i class="iconfont">&#xe62e;</i>转发</a>
+            <a class="report"><i class="iconfont">&#xe652;</i>举报</a>
+            <a class="tsan"><i class="iconfont">&#xe651;</i></a>
+            <a class="collection"><i class="iconfont">&#xe60f;</i></a>
         </div>
     </div>
     <div class="center">

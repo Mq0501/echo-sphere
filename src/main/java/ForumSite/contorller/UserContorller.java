@@ -314,12 +314,13 @@ public class UserContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
     })
-    @PostMapping("/message/selectPrivateMessage")
-    public void selectPrivateMessage(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    @GetMapping("/message/selectPrivateMessage")
+    public String selectPrivateMessage(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer)session.getAttribute("userId");
         PageInfo<MessageAndComment> page = messageService.selectReceiveMessage(pageNumber,userId);
         model.addAttribute("privateMessage",page);
         response.setStatus(200);
+        return "message";
     }
 
     @ApiOperation("分页查询登录用户举报信")
@@ -478,18 +479,19 @@ public class UserContorller {
 
     @ApiOperation("查询登录用户发布的贴子")
     @GetMapping("/select/selectOwnForum")
-    public void selectOwnForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String selectOwnForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null){
             List<ForumText> list = selectForumService.selectOwnForum(userId);
             model.addAttribute("OwnForumList",list);
         }
         response.setStatus(200);
+        return "PersonalCenter";
     }
 
     @ApiOperation("查询登录用户的草稿和定时发布的贴子")
     @GetMapping("/select/selectOwnDraftForum")
-    public void selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null) {
             List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
@@ -498,6 +500,7 @@ public class UserContorller {
             model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
         }
         response.setStatus(200);
+        return "draftBox";
     }
 
     @ApiOperation("增加贴子的点赞量")
