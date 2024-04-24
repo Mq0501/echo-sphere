@@ -28,13 +28,13 @@ public class ForumText {
     private String putTime;
     @ApiModelProperty(value = "是否仅自己可见('0' 没有 '1' 有)",name = "isOnlyMe")
     private String isOnlyMe;
-    @ApiModelProperty(value = "点赞数",name = "likeCount")
+    @ApiModelProperty(value = "点赞数0",name = "likeCount")
     private int likeCount;
-    @ApiModelProperty(value = "浏览量",name = "viewCount")
+    @ApiModelProperty(value = "浏览量3",name = "viewCount")
     private int viewCount;
-    @ApiModelProperty(value = "收藏量",name = "collectionCount")
+    @ApiModelProperty(value = "收藏量2",name = "collectionCount")
     private int collectionCount;
-    @ApiModelProperty(value = "评论量",name = "commentCount")
+    @ApiModelProperty(value = "评论量1",name = "commentCount")
     private int commentCount;
     @ApiModelProperty(value = "是否没举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;

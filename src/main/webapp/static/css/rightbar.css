@@ -23,6 +23,8 @@
 }
 
 .cenPer .person .perId {
+    display: flex;
+    flex-direction: column;
     padding: 10px 20px;
     border-bottom: solid 1px #d4d4d5;
 }
@@ -60,7 +62,9 @@
     border-left: solid 1px #fff;
 }
 
-.cenPer .person .perFocus div {
+.cenPer .person .perFocus a {
+    display: flex;
+    flex-direction: column;
     width: 106px;
     height: 86px;
     background-color: #f3f3f3;

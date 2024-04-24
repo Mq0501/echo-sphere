@@ -11,10 +11,14 @@ public class MessageAndComment {
     private Integer id;
     @ApiModelProperty(value ="发私信或评论的id",name = "sendId")
     private Integer sendId;
+    @ApiModelProperty(value ="发私信或评论的用户头像",name = "sendVatar")
+    private String sendVatar;
     @ApiModelProperty(value = "私信或评论的内容",name = "context")
     private String context;
     @ApiModelProperty(value ="接收私信的用户 或 被评论的作品",name = "receiveId")
     private Integer receiveId;
+    @ApiModelProperty(value ="接收私信或评论的用户头像",name = "receiveVatar")
+    private String receiveVatar;
     @ApiModelProperty(value ="发送时间",name = "time")
     private String time;
     @ApiModelProperty(value ="标记 0 为私信 / 1 为评论 / 2 为举报信",name = "flag")
@@ -80,13 +84,31 @@ public class MessageAndComment {
         this.flag = flag;
     }
 
+    public String getSendVatar() {
+        return sendVatar;
+    }
+
+    public void setSendVatar(String sendVatar) {
+        this.sendVatar = sendVatar;
+    }
+
+    public String getReceiveVatar() {
+        return receiveVatar;
+    }
+
+    public void setReceiveVatar(String receiveVatar) {
+        this.receiveVatar = receiveVatar;
+    }
+
     @Override
     public String toString() {
         return "MessageAndComment{" +
                 "id=" + id +
                 ", sendId=" + sendId +
+                ", sendVatar='" + sendVatar + '\'' +
                 ", context='" + context + '\'' +
                 ", receiveId=" + receiveId +
+                ", receiveVatar='" + receiveVatar + '\'' +
                 ", time='" + time + '\'' +
                 ", flag='" + flag + '\'' +
                 '}';

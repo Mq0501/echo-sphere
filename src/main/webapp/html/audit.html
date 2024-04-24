@@ -151,6 +151,31 @@
         </div>
     </div>
 </div>
+<!-- 处理弹窗 -->
+<div class="modalBox">
+    <div class="modalHandle">
+        <span class="closeHandle">&times;</span>
+        <div class="toReport">
+            <div class="toReporter">To:<div class="toReportImg"><img src="/static/img/pic6.jpg"/></div><span class="reportPe">一格格</span></div>
+            <div class="back">反馈给举报者结果</div>
+            <textarea class="backLetter"></textarea>
+            <div class="butn">
+                <button class="backBtn">反馈</button>
+                <button class="backCancle">取消反馈</button>
+            </div>
+        </div>
+        <div class="toReported">
+            <div class="toReportered">To:<div class="toReportedImg"><img src="/static/img/pic4.jpg"/></div><span class="reportedPe">爱摸鱼的特</span></div>
+            <div class="feedback">反馈给被举报对象结果</div>
+            <textarea class="feedbackLetter"></textarea>
+            <div class="butn">
+                <button class="feedbackBtn">反馈</button>
+                <button class="feedbackCancle">取消反馈</button>
+            </div>
+        </div>
+        <button class="end">处理完成</button>
+    </div>
+</div>
 </body>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 <script src="../static/js/audit.js" th:src="@{/static/js/audit.js}"></script>

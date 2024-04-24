@@ -280,8 +280,9 @@ public class UserContorller {
     public void sendCommentMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer sendId = (Integer)session.getAttribute("userId");
         MessageAndComment messageAndComment = new MessageAndComment(null,sendId,content,receiveId,null,"1");
+        ForumText forum = selectForumService.selectForumById(receiveId);
         if(!messageAndComment.getContext().isEmpty()){
-            if(messageService.sendMessage(messageAndComment)!=0){
+            if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1) != 0){
                 //TODO 发送成功
             } else {
                 //TODO 发送失败
@@ -499,16 +500,15 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("增加贴子的点赞 或 收藏 或 评论")
+    @ApiOperation("增加贴子的点赞量")
     @ApiImplicitParams(value = {
         @ApiImplicitParam(value = "贴子id",name = "forumId"),
-        @ApiImplicitParam(value = "操作类型(0为点赞，1为收藏)",name = "type")
     })
     @GetMapping("/forum/userLikeForum")
-    public void userLikeForum(Integer forumId,Integer type,@ApiIgnore("response")HttpServletResponse response){
+    public void userLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForumText(forum);
+            sendForum.updateForumText(forum,0);
         }
         response.setStatus(200);
     }

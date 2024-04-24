@@ -83,5 +83,5 @@ public interface SendForumService {
      * @param forumText 新的贴子对象
      * @return 影响数据库的行数
      */
-    int updateForumText(ForumText forumText);
+    int updateForumText(ForumText forumText,Integer type);
 }

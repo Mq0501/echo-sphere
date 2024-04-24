@@ -4,6 +4,11 @@
     padding: 0;
 }
 
+a{
+    text-decoration: none;
+}
+
+
 body {
     background-color: #ededef;
     position: relative;
@@ -52,6 +57,7 @@ html {
     width: 130px;
     height: 100%;
     z-index: 2;
+    text-decoration: none;
 }
 
 .cenCenter .publishOut .cenAvatar .cenAvatarimg {
@@ -130,7 +136,6 @@ html {
 .cenCenter .publishOut .postText {
     display: none;
     position: absolute;
-    height: 440px;
     background-color: white;
     padding: 20px 30px;
 }
@@ -149,14 +154,79 @@ html {
 }
 
 .cenCenter .publishOut .postText .edit .imgputstyle {
-    width: 472px;
-    height: 300px;
+    /*width: 100%;*/
+    height: 100%;
     border: dashed 1px #a4a4a4;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
     color: #999;
+}
+
+.chooseImgbtn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 472px;
+    height: 300px;
+}
+
+.chooseVideobtn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 472px;
+    height: 300px;
+}
+
+.photo{
+    position: relative;
+    display: none;
+}
+
+#imgDelete{
+    position: absolute;
+    right: 0;
+}
+
+#videoDelete{
+    position: absolute;
+    right: 30px;
+}
+
+#longImgDelete{
+    position: absolute;
+    right: 0;
+}
+
+
+
+
+#imgDelete i{
+    color: white;
+    background-color: #868686;
+    font-size: 30px;
+}
+
+#videoDelete i{
+    color: white;
+    background-color: #868686;
+    font-size: 30px;
+}
+
+#longImgDelete i{
+    color: white;
+    background-color: #868686;
+    font-size: 30px;
+}
+
+.imgputstyle #img1{
+    width: 472px;
+    height: auto;
 }
 
 .cenCenter .publishOut .postText .edit .imgputstyle p {
@@ -170,7 +240,7 @@ html {
 
 .cenCenter .publishOut .postText .edit .imgputstyle img {
     width: 472px;
-    height: 300px;
+    height: auto;
 }
 
 .cenCenter .publishOut .postText .edit .imgputstyle .limit {
@@ -434,11 +504,19 @@ html {
     cursor: pointer;
 }
 
-#recommend p {
+#recommend p{
     padding: 0 10px;
     font-size: 10px;
     color: #999999;
 }
+
+.recommendMore {
+    display: flex;
+    padding: 0 10px;
+    font-size: 10px;
+    color: #999999;
+}
+
 
 #recommend .recommendImg {
     padding: 10px 10px 0 10px;

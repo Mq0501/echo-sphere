@@ -176,15 +176,6 @@ function judg(){
     return true
 }
 
-
-// function push(btn){
-//     btn.onclick = function() {
-//         console.log(111)
-//         var isPut =/*[[${isPut}]]*/{}
-//         console.log(isPut)
-//     }
-// }
-
 // 选中
 function selected(btn,text,trueBtn){
     btn.onclick = function () {
@@ -210,24 +201,22 @@ for(let i = 0; i < 4;i++){
 
 //  添加照片
 function addImg() {
-    const imgputstyle = document.getElementsByClassName("imgputstyle");
+    const chooseImgbtn = document.getElementsByClassName("chooseImgbtn");
     const chooseImage = document.getElementsByClassName("chooseImage")
-    imgputstyle[0].onclick = function () {
+    chooseImgbtn[0].onclick = function () {
         chooseImage[0].click()
     }
-    imgputstyle[2].onclick = function () {
+    chooseImgbtn[1].onclick = function () {
         chooseImage[1].click()
     }
 }
 
 // 添加视频
 function addVideo() {
-    const imgputstyle = document.getElementsByClassName("imgputstyle")[1]
-    imgputstyle.onclick = function () {
+    const chooseVideobtn = document.getElementsByClassName("chooseVideobtn")[0]
+    chooseVideobtn.onclick = function () {
         const chooseVideo = document.getElementById("chooseVideo")
         chooseVideo.click()
-        let imgPath = chooseVideo.value;
-        console.log(imgPath)
     }
 }
 
@@ -235,8 +224,8 @@ addImg();
 addVideo();
 
 // 定时发布
-let dateTime = document.getElementById("dateTime").value
-console.log(dateTime)
+// let dateTime = document.getElementById("dateTime").value
+// console.log(dateTime)
 
 //input date 限制选择的时间，只能选择之后的时间
 // function date() {
@@ -293,67 +282,201 @@ console.log(dateTime)
 // }
 // getNowDate()
 
-function a() {
-    //得到当前时间
-    var date_now = new Date();
-    //得到当前年份
-    var year = date_now.getFullYear();
-    //得到当前月份
-    var month = date_now.getMonth();
-    //当前的日子
-    var date = date_now.getDate();
-
-    let hour = date.getHours(); // 时
-    let minutes = date.getMinutes(); // 分
-    //判断闰年平年
-    //闰年能被4整除并且不能被100整除为闰年或者能被400整除为闰年
-    if(year%100!=0&&year%4==0||year%400==0){
-        switch(date){
-            case 29:
-                var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
-                var date = date - 28 < 10 ? "0" + (date-28) : (date-28);
-            case 30:
-                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-                var date = date - 29 < 10 ? "0" +(date - 29):(date - 29) ;
-            case 31:
-                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-                var date = date - 30 < 10 ? "0" + (date - 30) : date - 30;
-        }
-    }else{
-        switch(date){
-            case 28:
-                var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
-                var date = date - 27 < 10 ? "0" + (date-27) : (date-27);
-            case 30:
-                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-                var date = date - 29 < 10 ? "0" + (date-29) : (date-29);
-            case 31:
-                var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-                var date = date - 30 < 10 ? "0" + (date-30) : (date-30);
-        }
-    }
-    //设置input标签属性
-    $("#dateTime").attr("min", year + "-" + month + "-" + date + " " + hour + ":" + minutes);
-    $("#dateTime").attr('value', year + "-" + month + "-" + date + " " + hour + ":" + minutes);
-}
-a()
-
-
-
-
-// $('#chooseImage').on('change',  function () { //PictureUrl为input file 的id
-//     //console.log(this.files[0]);
-//     function getObjectURL(file) {
-//         var url = null;
-//         if (window.createObjcectURL != undefined) {
-//             url = window.createOjcectURL(file);
-//         } else if (window.URL != undefined) {
-//             url = window.URL.createObjectURL(file);
-//         } else if (window.webkitURL != undefined) {
-//             url = window.webkitURL.createObjectURL(file);
+// function a() {
+//     //得到当前时间
+//     var date_now = new Date();
+//     //得到当前年份
+//     var year = date_now.getFullYear();
+//     //得到当前月份
+//     var month = date_now.getMonth();
+//     //当前的日子
+//     var date = date_now.getDate();
+//
+//     let hour = date.getHours(); // 时
+//     let minutes = date.getMinutes(); // 分
+//     //判断闰年平年
+//     //闰年能被4整除并且不能被100整除为闰年或者能被400整除为闰年
+//     if(year%100!=0&&year%4==0||year%400==0){
+//         switch(date){
+//             case 29:
+//                 var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
+//                 var date = date - 28 < 10 ? "0" + (date-28) : (date-28);
+//             case 30:
+//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+//                 var date = date - 29 < 10 ? "0" +(date - 29):(date - 29) ;
+//             case 31:
+//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+//                 var date = date - 30 < 10 ? "0" + (date - 30) : date - 30;
 //         }
-//         return url;
+//     }else{
+//         switch(date){
+//             case 28:
+//                 var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
+//                 var date = date - 27 < 10 ? "0" + (date-27) : (date-27);
+//             case 30:
+//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+//                 var date = date - 29 < 10 ? "0" + (date-29) : (date-29);
+//             case 31:
+//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
+//                 var date = date - 30 < 10 ? "0" + (date-30) : (date-30);
+//         }
 //     }
-//     var objURL = getObjectURL(this.files[0]);//这里的objURL就是input file的真实路径
-//     $('.imgputstyle').html("<img src='" + objURL + "' alt='Alternate Text' width='640px' height='350px' id='target' />");
-// });
+//     //设置input标签属性
+//     $("#dateTime").attr("min", year + "-" + month + "-" + date + " " + hour + ":" + minutes);
+//     $("#dateTime").attr('value', year + "-" + month + "-" + date + " " + hour + ":" + minutes);
+// }
+// a()
+
+
+// 仅图片上传图片并渲染html
+$(function() {
+    // input选取文件后会触发change事件
+    $('#chooseImage').on('change', function(event) {
+        console.log(event.target.files) //选取的文件对象数组
+        var name=event.target.value;
+        var fileName = name.substring(name.lastIndexOf(".")+1).toLowerCase();
+        if(fileName !="jpg" && fileName !="png"){
+            prompt("请选择jpg、png格式图片上传！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return
+        }
+        // 通过FileReader读取文件对象信息
+        var reader = new FileReader()
+        reader.onload = function(e) {
+            var img = new Image()
+            img.src = e.target.result //读取结果会转为base64数据格式
+            img.style.width = '200px'
+            document.body.appendChild(img)
+        }
+        reader.readAsDataURL(event.target.files[0])
+
+        let imageUrl = URL.createObjectURL(event.target.files[0])
+        // const imgputstyle = document.getElementsByClassName("imgputstyle")[0]
+        // imgputstyle.innerHtml = ``
+        const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[0]
+        chooseImgbtn.style.display = "none"
+        const img1 = document.getElementById("img1")
+        const photo = document.getElementsByClassName("photo")[0]
+        photo.style.display = "block"
+        img1.src = `${imageUrl}`
+    })
+})
+
+// 上传视频并渲染html
+$(function() {
+    // input选取文件后会触发change事件
+    $('#chooseVideo').on('change', function(event) {
+        console.log(event.target.files) //选取的文件对象数组
+        var name=event.target.value;
+        var fileName = name.substring(name.lastIndexOf(".")+1).toLowerCase();
+        var fileSize = 0;
+        fileSize = event.target.files[0].size;
+        console.log(fileSize)
+        var size = fileSize / 1024;
+        // 判断视频格式
+        if(fileName !="mp4"){
+            prompt("请选择mp4格式视频上传！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return
+        }
+            else if(size>500000){
+            prompt("视频不得大于500M！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return   //阻止submit提交
+        }
+        // 通过FileReader读取文件对象信息
+        var reader = new FileReader()
+        reader.onload = function(e) {
+            var video = new FileReader()
+            video.src = e.target.result //读取结果会转为base64数据格式
+            // document.body.appendChild(video)
+        }
+        reader.readAsDataURL(event.target.files[0])
+        let videoUrl = URL.createObjectURL(event.target.files[0])
+        console.log(event.target.files[0])
+        // const imgputstyle = document.getElementsByClassName("imgputstyle")[0]
+        // imgputstyle.innerHtml = ``
+        const chooseVideobtn = document.getElementsByClassName("chooseVideobtn")[0]
+        chooseVideobtn.style.display = "none"
+        const showVideo = document.getElementById("showVideo")
+        const chooseVideo = document.getElementsByClassName("chooseVideo")[0]
+        chooseVideo.style.display = "block"
+        console.log(videoUrl)
+        showVideo.src = `${videoUrl}`
+    })
+})
+
+// 长文章   上传图片渲染html
+$(function() {
+    // input选取文件后会触发change事件
+    $('#chooseImg').on('change', function(event) {
+        console.log(event.target.files) //选取的文件对象数组
+        var name=event.target.value;
+        var fileName = name.substring(name.lastIndexOf(".")+1).toLowerCase();
+        if(fileName !="jpg" && fileName !="png"){
+            prompt("请选择jpg、png格式图片上传！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return
+        }
+        // 通过FileReader读取文件对象信息
+        var reader = new FileReader()
+        reader.onload = function(e) {
+            var img = new Image()
+            img.src = e.target.result //读取结果会转为base64数据格式
+            img.style.width = '200px'
+            document.body.appendChild(img)
+        }
+        reader.readAsDataURL(event.target.files[0])
+
+        let imageUrl = URL.createObjectURL(event.target.files[0])
+        // const imgputstyle = document.getElementsByClassName("imgputstyle")[0]
+        // imgputstyle.innerHtml = ``
+        const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[1]
+        chooseImgbtn.style.display = "none"
+        const img2 = document.getElementById("img2")
+        const photo = document.getElementsByClassName("photo")[1]
+        photo.style.display = "block"
+        img2.src = `${imageUrl}`
+    })
+})
+
+
+// 删除照片
+const imgDelete = document.getElementById("imgDelete")
+imgDelete.onclick = function (){
+    const chooseImage = document.getElementById("chooseImage")
+    chooseImage.value = ""
+    const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[0]
+    chooseImgbtn.style.display = "flex"
+    const img1 = document.getElementById("img1")
+    const photo = document.getElementsByClassName("photo")[0]
+    photo.style.display = "none"
+    img1.src = ``
+}
+
+// 删除视频
+const videoDelete = document.getElementById("videoDelete")
+videoDelete.onclick = function (){
+    const showVideo = document.getElementById("showVideo")
+    showVideo.value = ""
+    const chooseVideobtn = document.getElementsByClassName("chooseVideobtn")[0]
+    chooseVideobtn.style.display = "flex"
+    const img1 = document.getElementById("img1")
+    const chooseVideo = document.getElementsByClassName("chooseVideo")[0]
+    chooseVideo.style.display = "none"
+    showVideo.src = ``
+}
+
+// 删除长文章中的照片
+const longImgDelete = document.getElementById("longImgDelete")
+longImgDelete.onclick = function (){
+    const chooseImg = document.getElementById("chooseImg")
+    chooseImg.value = ""
+    const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[1]
+    chooseImgbtn.style.display = "flex"
+    const img2 = document.getElementById("img2")
+    const photo = document.getElementsByClassName("photo")[1]
+    photo.style.display = "none"
+    img2.src = ``
+}
+

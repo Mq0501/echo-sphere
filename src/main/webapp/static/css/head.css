@@ -126,9 +126,15 @@
 }
 
 .head .headCen .headNav {
-    margin-left: 40px;
+    margin-left: 60px;
     cursor: pointer;
 }
+
+.head .headNav a{
+    color: white;
+    text-decoration: none;
+}
+
 
 .head .headCen .headNav:hover {
     color: #c7c6c6;
