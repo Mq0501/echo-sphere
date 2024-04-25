@@ -20,20 +20,19 @@
             <div class="userNav" th:each="mes :${privateMessage.list}">
                 <div class="messDelete"><i class="iconfont">&#xe613;</i></div>
                 <div class="headShot">
-                    <i class="iconfont">&#xe638;</i>
-                    <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="用户头像">
+                    <img th:src="${mes.sendVatar}" alt="用户头像">
                 </div>
                 <div class="messCen">
                     <div class="messFrom">
                         <span>来自</span>
-                        <span class="user_Id" th:text="${mes.sendId}">用户名</span>
+                        <span class="user_Id" th:text="${mes.sendNickname}">用户名</span>
                     </div>
                     <div class="messText">
                         <span th:text="${mes.context}">信息内容</span>
                     </div>
                     <div class="messEnd">
                         <span class="newTime" th:text="${mes.time}">2024-04-09&nbsp;21:04</span>
-                        <a class="total" th:href="@{dialogue}">点击查看</a>
+                        <a class="total" th:href="@{/open/dialogue}">点击查看</a>
                     </div>
                 </div>
             </div>
@@ -46,7 +45,6 @@
                 <input type="text" name="pageNumber" value="${privateMessage.pageNum}" hidden>
                 <a class="next" title="下一页" th:if="${privateMessage.hasNextPage}" th:href="@{'/message/selectPrivateMessage?pageNumber=' + ${privateMessage.nextPage}}"><i class="iconfont">&#xe765;</i></a>
             </div>
-
          </div>
     </div>
     <div class="sidebar" th:replace="~{homePage :: sidebar}">
