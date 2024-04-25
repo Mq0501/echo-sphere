@@ -246,6 +246,13 @@ public class UserContorller {
         }
     }
 
+    @ApiOperation("退出登录")
+    @GetMapping("/Login/LoginOut")
+    public String LoginOut(@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
+        session.invalidate();
+        return "Login";
+    }
+
     @ApiOperation("内部跳转")
     @GetMapping("/Login/FindPasswordHTML")
     public String FindPasswordHTML( @ApiIgnore("model") Model model){
