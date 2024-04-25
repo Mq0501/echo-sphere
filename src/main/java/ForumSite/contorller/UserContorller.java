@@ -270,7 +270,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "发私信的内容",name = "content",required = true)
     })
     @PostMapping("/message/sendPersonMessage")
-    public void sendPersonMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public String sendPersonMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer sendId = (Integer)session.getAttribute("userId");
         User sendUser = managerService.selectUserById(sendId);
         User receiveUser = managerService.selectUserById(receiveId);
@@ -285,6 +285,7 @@ public class UserContorller {
             }
         }
         response.setStatus(200);
+        return "sendMessage";
     }
 
     @ApiOperation("登录用户发评论")
