@@ -6,11 +6,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UserManagement</title>
+    <link rel="stylesheet" type="text/css" href="../static/css/backStage.css" th:href="@{/static/css/backStage.css}"/>
+    <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
+    <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/UserManagement.css}">
     <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
 
 <body>
+<div th:replace="backStage :: stageHead"></div>
+<div>
+<div th:replace="backStage :: stageTop"></div>
 <div class="BigBox">
     <!-- 搜索框 -->
     <div class="bigbox">
@@ -231,7 +237,10 @@
     </div>
 
 </div>
+</div>>
 <script type="text/javascript" th:src="@{/static/js/UserManagement.js}"></script>
+<script src="../static/js/backStage.js" th:src="@{/static/js/backStage.js}"></script>
+<script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 </body>
 
 </html>

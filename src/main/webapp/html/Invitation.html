@@ -13,11 +13,11 @@
 </head>
 
 <body>
-
+<div th:fragment="Invitation">
 <div class="BigInvitationBox">
 
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}">
-        <div class="HeadPortrait" th:id="${Invitation.pageNumber}"></div>
+        <div class="HeadPortrait" ></div>
         <div class="InvitationText">
             <div class="SmallTriangle" onclick="Spread()"></div>
             <!-- 正文 -->
@@ -28,10 +28,15 @@
                 <div class="UserName" th:text="${Invitation.kindOfForumText}"></div>
                 <!-- 正文 -->
                 <div class="WriteText">
-<!-- 图片-->
-                    <img class="InvitationPicture" align="left" hspace="4" vspace="4" >
-                    <div class="Textpicture" th:text="${Invitation.textTitle}"></div>
-                    <div class="Article" th:text="${Invitation.text}"></div>
+<!-- 图片-->          <video  th:if="${Invitation.textVideoPath !=null}" th:class="InvitationPicture"  th:src="${Invitation.textVideoPath}"></video>
+                    <video  th:if="${Invitation.textVideoPath ==null}" th:class="NonePicture"  ></video>
+                    <img  th:if="${Invitation.textImgPath != null}" th:class="InvitationPicture" align="left" hspace="4" vspace="4" th:src="${Invitation.textImgPath}">
+                    <img  th:if="${Invitation.textImgPath == null}" align="left" hspace="4" vspace="4" th:class="NonePicture">
+                    <div th:if="${Invitation.textTitle==null}" class="Textpicture" ></div>
+                    <div  th:if="${Invitation.textTitle!=null}" class="Textpicture" th:text="${Invitation.textTitle}"></div>
+                    <div th:if="${Invitation.text==null}" class="Article"  ></div>
+                    <div  th:if="${Invitation.text!=null}" class="Article"  th:text="${Invitation.text}"></div>
+
                 </div>
                 <!-- 展开 -->
                 <div class="Unfold" onclick="Spread(this)">
@@ -67,7 +72,7 @@
                 <div class="Remark" >
                     <div class="EnterCommentsBox">
                         <input type="text" placeholder="请输入评论" class="inputRemark">
-                        <button class="PostComments" onclick="PostUp()" th:id="${Invitation.id}">发布</button>
+                        <button class="PostComments" onclick="PostUp()">发布</button>
                     </div>
 <!-- 别人的评论 -->
 <!--   第一条 -->
@@ -89,7 +94,7 @@
 </div>
 
 
-
+</div>
 
 
 

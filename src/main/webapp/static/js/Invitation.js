@@ -15,25 +15,22 @@ let PageNumber =2;
 let strs = ''
 let pagesize;
 window.addEventListener('scroll',function (){
-    console.log(11111)
 
     let wScrollY = window.scrollY;//当前滚动条的位置
     let wInnerH = window.innerHeight;//设备窗口的高度
     let bScrollY = document.body.scrollHeight;//滚动条总高度
     if (wScrollY + wInnerH >= bScrollY) {
-        console.log(33333)
         $.ajax({
             url: "http://localhost:8080/select/selectAllAllowForumsLast?pageNumber=" + PageNumber,
             type: 'get',
             data: {
             },
             success: function (data) {
-                console.log(4444)
                 PageNumber+=5;
                 pagesize = data.pages;
                 pageMassageArr = data.list;
                 for(let  i = 0; i < data.pageSize;i ++) {
-debugger;
+
                     strs += ` <div class="InvitationBox" >
         <div class="HeadPortrait" id="${pageMassageArr.pageNumber}"></div>
         <div class="InvitationText">
@@ -41,10 +38,11 @@ debugger;
             <!-- 正文 -->
             <div class="MainText" >
                 <!-- 用户名字 -->
-                <div class="UserName" >${pageMassageArr[i].textTitle}</div>
+                <div class="UserName" >${pageMassageArr[i].kindOfForumText}</div>
                 <!-- 正文 -->
                 <div class="WriteText">
-                    <div class="Textpicture"></div>
+                    <div class="Textpicture">${pageMassageArr[i].textTitle}</div>
+                    
                     <div class="Article">${pageMassageArr[i].text}</div>
                 </div>
                 <!-- 展开 -->
@@ -115,15 +113,19 @@ debugger;
 
 //帖子展开按钮
 function Spread(event) {
-    event.parentNode.parentNode.parentNode.style.height = "1000px";//+500
-    event.parentNode.parentNode.style.height = '1000px'
-    event.parentNode.style.height = "950px";//+500
-    event. previousElementSibling .style.height = '840px'//+480
+    event. previousElementSibling.firstChild.nextElementSibling.style.height='600px'
+    event. previousElementSibling.firstChild.nextElementSibling.style.width='100%'
+    event.parentNode.parentNode.parentNode.style.height = "auto";//+500
+    event.parentNode.parentNode.style.height = 'auto'
+    event.parentNode.style.height = "auto";//+500
+    event. previousElementSibling .style.height = 'auto'//+480
     event.classList.add('none');
     event.nextElementSibling.classList.remove('none');
 }
 //帖子收起按钮
 function PutAway(event) {
+    event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='250px'
+    event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.style.width='200px'
     event.parentNode.parentNode.parentNode.style.height = "500px";
     event.parentNode.parentNode.style.height = '500px'
     event.parentNode.style.height= "450px";
