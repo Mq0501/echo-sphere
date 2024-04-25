@@ -206,10 +206,7 @@ function RemarkPage(event){
     })
 
 }
-//评论帖子
-function PostRemark(){
-    let inputRemarkValue = document.querySelector('.inputRemark').value
-}
+
 
 
 //关闭评论页
@@ -306,7 +303,7 @@ function PostUp(event){
 <div class="flexbox">
     <div class="OtherHeader"></div>
     <div class="OtherName"></div>
-    <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+    <div class="OtherRemark"></div>
 
 </div>
 
