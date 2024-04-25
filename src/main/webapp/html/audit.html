@@ -20,33 +20,22 @@
             <table class="auditTab" id="auditChart">
                 <thead>
                 <tr id="audit_Head">
-                    <td class="pick">
-                        <input type="checkbox" name="" id="pickBtn">
-                    </td>
                     <td class="name">用户名</td>
                     <td class="time">发布时间</td>
                     <td class="content">发布内容</td>
-                    <td class="classify">分类</td>
                     <td class="operate">操作</td>
                 </tr>
                 </thead>
                 <tbody class="chartList">
-                <tr class="audit_Head">
-                    <td class="choose"><input type="checkbox" name="dx"></td>
-                    <td class="courseName">用户名</td>
-                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                <tr class="audit_Head" th:each="temp,status :${WillPutForum.list}">
+                    <td class="courseName" th:text="${userId}">用户ID</td>
+                    <td class="postTime" th:text="${putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
                     <td class="postContent">
-                        <span class="kind">文字</span>
+                        <span class="kind" th:if="${textVideoPath}">视频</span>
+                        <span class="kind" th:if="${text && not textImgPath}">文字</span>
+                        <span class="kind" th:if="${not text && textImgPath}">图片</span>
+                        <span class="kind" th:if="${text && textImgPath}">图文</span>
                         <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
-                    </td>
-                    <td class="postcategory">
-                        <span>尚未选择</span>
-                        <select class="category">
-                            <option value="">文章</option>
-                            <option value="2">问答</option>
-                            <option value="3">分享</option>
-                            <option value="4">教程</option>
-                        </select>
                     </td>
                     <td class="operate">
                         <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
@@ -54,87 +43,11 @@
                     </td>
                 </tr>
                 <tr class="audit_Head">
-                    <td class="choose"><input type="checkbox" name="dx"></td>
                     <td class="courseName">用户名1</td>
                     <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
                     <td class="postContent">
                         <span class="kind">文字</span>
                         <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
-                    </td>
-                    <td class="postcategory">
-                        <span>尚未选择</span>
-                        <select class="category">
-                            <option value="">文章</option>
-                            <option value="2">问答</option>
-                            <option value="3">分享</option>
-                            <option value="4">教程</option>
-                        </select>
-                    </td>
-                    <td class="operate">
-                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
-                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
-                    </td>
-                </tr>
-                <tr class="audit_Head">
-                    <td class="choose"><input type="checkbox" name="dx"></td>
-                    <td class="courseName">用户名2</td>
-                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
-                    <td class="postContent">
-                        <span class="kind">图片</span>
-                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
-                    </td>
-                    <td class="postcategory">
-                        <span>尚未选择</span>
-                        <select class="category">
-                            <option value="">文章</option>
-                            <option value="2">问答</option>
-                            <option value="3">分享</option>
-                            <option value="4">教程</option>
-                        </select>
-                    </td>
-                    <td class="operate">
-                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
-                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
-                    </td>
-                </tr>
-                <tr class="audit_Head">
-                    <td class="choose"><input type="checkbox" name="dx"></td>
-                    <td class="courseName">用户名34543</td>
-                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
-                    <td class="postContent">
-                        <span class="kind">长文章</span>
-                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
-                    </td>
-                    <td class="postcategory">
-                        <span>尚未选择</span>
-                        <select class="category">
-                            <option value="">文章</option>
-                            <option value="2">问答</option>
-                            <option value="3">分享</option>
-                            <option value="4">教程</option>
-                        </select>
-                    </td>
-                    <td class="operate">
-                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
-                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
-                    </td>
-                </tr>
-                <tr class="audit_Head">
-                    <td class="choose"><input type="checkbox" name="dx"></td>
-                    <td class="courseName">用户名123</td>
-                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
-                    <td class="postContent">
-                        <span class="kind">视频</span>
-                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
-                    </td>
-                    <td class="postcategory">
-                        <span>尚未选择</span>
-                        <select class="category">
-                            <option value="">文章</option>
-                            <option value="2">问答</option>
-                            <option value="3">分享</option>
-                            <option value="4">教程</option>
-                        </select>
                     </td>
                     <td class="operate">
                         <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
@@ -156,27 +69,23 @@
     <div class="modalHandle">
         <span class="closeHandle">&times;</span>
         <div class="toReport">
-            <div class="toReporter">To:<div class="toReportImg"><img src="/static/img/pic6.jpg"/></div><span class="reportPe">一格格</span></div>
-            <div class="back">反馈给举报者结果</div>
-            <textarea class="backLetter"></textarea>
-            <div class="butn">
-                <button class="backBtn">反馈</button>
-                <button class="backCancle">取消反馈</button>
+            <p class="toReporter">详情：</p>
+            <div class="post">
+                <p class="postTitle">标题</p>
+                <div class="postText">正文内容1263456498754321654321346546132165461563654346874324</div>
+                <div class="postImg"><img src="../static/img/ig2.jpg"></div>
+                <div class="postVideo">
+                    <video id="showVideo" src="" controls>
+                        <source type="video/mp4">
+                    </video>
+                </div>
+                <div class="postTag">标签</div>
             </div>
         </div>
-        <div class="toReported">
-            <div class="toReportered">To:<div class="toReportedImg"><img src="/static/img/pic4.jpg"/></div><span class="reportedPe">爱摸鱼的特</span></div>
-            <div class="feedback">反馈给被举报对象结果</div>
-            <textarea class="feedbackLetter"></textarea>
-            <div class="butn">
-                <button class="feedbackBtn">反馈</button>
-                <button class="feedbackCancle">取消反馈</button>
-            </div>
-        </div>
-        <button class="end">处理完成</button>
     </div>
 </div>
 </body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 <script src="../static/js/audit.js" th:src="@{/static/js/audit.js}"></script>
 </html>

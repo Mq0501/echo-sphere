@@ -88,6 +88,7 @@ public class UserContorller {
                     }
                     // 该用户已经登陆过 ----》 直接进入首页
                     session.setAttribute("userId",userByEmail.getId());
+                    session.setAttribute("nickname",userByEmail.getNickname());
                     session.setAttribute("email",userByEmail.getEmail());
                     return "homePage";
                 } else {
@@ -159,7 +160,7 @@ public class UserContorller {
     }
 
     /**
-     * 接收用户的 更改 或 设置 昵称和性别的请求
+     * 设置 昵称和性别的请求
      * @param nickname 昵称
      * @param sex 性别
      */
@@ -174,6 +175,7 @@ public class UserContorller {
         if(login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
             model.addAttribute("R", ResponUtil.OK);  // true
+            session.setAttribute("nickname",nickname);
             return "homePage";
         } else {
             //TODO 设置失败
@@ -226,6 +228,7 @@ public class UserContorller {
                 //账号或密码都正确
                 response.setStatus(HttpServletResponse.SC_OK);
                 session.setAttribute("userId", userMassage.getId());
+                session.setAttribute("nickname",userMassage.getNickname());
                 session.setAttribute("email", email);
                 return "homePage";
             } else {
@@ -244,6 +247,13 @@ public class UserContorller {
             login.getCSS(model,4);
             return "Login";
         }
+    }
+
+    @ApiOperation("退出登录")
+    @GetMapping("/Login/LoginOut")
+    public String LoginOut(@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
+        session.invalidate();
+        return "Login";
     }
 
     @ApiOperation("内部跳转")
@@ -310,16 +320,33 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("分页查询登录用户私信")
+    @ApiOperation("分页查询登录用户私信---查询发私信的人" +
+            "返回值为：登录用户收到的所有 由不同 用户发的私信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
     })
-    @PostMapping("/message/selectPrivateMessage")
-    public void selectPrivateMessage(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    @GetMapping("/message/selectPrivateMessage")
+    public String selectPrivateMessage(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer)session.getAttribute("userId");
-        PageInfo<MessageAndComment> page = messageService.selectReceiveMessage(pageNumber,userId);
+        PageInfo<MessageAndComment> page = messageService.selectReceiveMessageOne(pageNumber,userId);
         model.addAttribute("privateMessage",page);
         response.setStatus(200);
+        return "message";
+    }
+
+    @ApiOperation("分页查询登录用户私信---查询该用户收到 某个用户的 所有私信" +
+            "返回值为：用户发给登录用户的所有私信")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
+            @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true),
+    })
+    @GetMapping("/message/selectPrivateMessageTwo")
+    public String selectPrivateMessageTwo(Integer pageNumber,Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer)session.getAttribute("userId");
+        PageInfo<MessageAndComment> page = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
+        model.addAttribute("privateMessage",page);
+        response.setStatus(200);
+        return "message";
     }
 
     @ApiOperation("分页查询登录用户举报信")
@@ -478,18 +505,19 @@ public class UserContorller {
 
     @ApiOperation("查询登录用户发布的贴子")
     @GetMapping("/select/selectOwnForum")
-    public void selectOwnForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String selectOwnForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null){
             List<ForumText> list = selectForumService.selectOwnForum(userId);
             model.addAttribute("OwnForumList",list);
         }
         response.setStatus(200);
+        return "PersonalCenter";
     }
 
     @ApiOperation("查询登录用户的草稿和定时发布的贴子")
     @GetMapping("/select/selectOwnDraftForum")
-    public void selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null) {
             List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
@@ -498,6 +526,7 @@ public class UserContorller {
             model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
         }
         response.setStatus(200);
+        return "draftBox";
     }
 
     @ApiOperation("增加贴子的点赞量")

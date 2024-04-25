@@ -25,7 +25,15 @@ public interface MessageService {
      * @param receiveId 用户的id
      * @return 返回该用户接收的所有信息
      */
-    PageInfo<MessageAndComment> selectReceiveMessage(Integer pageNumber,Integer receiveId);
+    PageInfo<MessageAndComment> selectReceiveMessageOne(Integer pageNumber,Integer receiveId);
+
+    /**
+     * 分页查询 用户1发给用户2的所有私信
+     * @param pageNumber
+     * @param receiveId
+     * @return
+     */
+    PageInfo<MessageAndComment> selectReceiveMessageTwo(Integer pageNumber,Integer receiveId,Integer sendId);
 
     /**
      * 查询指定用户的被举报信息
@@ -48,6 +56,4 @@ public interface MessageService {
      * @return 返回影响数据库的行数
      */
     int deleteMessageById(Integer id);
-
-
 }

@@ -121,20 +121,22 @@ public class ManagerContorller {
     @ApiOperation("分页查询待审核的贴子")
     @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/forumManager/queryWillPutForum")
-    public void queryWillPutForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String queryWillPutForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"2");
         model.addAttribute("WillPutForum",page);
         System.out.println(page.getSize());
         response.setStatus(200);
+        return "audit";
     }
 
     @ApiOperation("分页查询被举报的贴子")
     @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/forumManager/queryIllegalForum")
-    public void queryIllegalForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String queryIllegalForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"1");
         model.addAttribute("IllegalForum",page);
         response.setStatus(200);
+        return "report";
     }
 
     @ApiOperation("删除贴子")
@@ -178,8 +180,12 @@ public class ManagerContorller {
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
             for (MessageAndComment m : page.getList()) {
-                m.setSendVatar(managerService.selectUserById(m.getSendId()).getVatar());
-                m.setReceiveVatar(managerService.selectUserById(m.getReceiveId()).getVatar());
+                if(managerService.selectUserById(m.getSendId()).getVatar() != null){
+                    m.setSendVatar(managerService.selectUserById(m.getSendId()).getVatar());
+                }
+                if(managerService.selectUserById(m.getReceiveId()).getVatar() != null){
+                    m.setReceiveVatar(managerService.selectUserById(m.getReceiveId()).getVatar());
+                }
             }
             model.addAttribute("page",page);  //分页的所有信息
         }

@@ -38,7 +38,7 @@ public class ForumContorller {
         PageInfo<ForumText> page = selectForumService.selectAllAllowForum(1);
         model.addAttribute("page",page);
         response.setStatus(200);
-        return "Invitation";
+        return "homePage";
     }
 
     @ApiOperation("无限滚动 ---- 终章")

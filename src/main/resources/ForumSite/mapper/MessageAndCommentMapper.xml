@@ -27,4 +27,14 @@
     <delete id="deleteMessageByID">
         delete from messageAndComment where id = #{id}
     </delete>
+
+    <!--List<MessageAndComment> selectMessageByReceiveIdNotReSendId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
+    <select id="selectMessageByReceiveIdNotReSendId" resultType="MessageAndComment">
+        select * from messageAndComment where receiveId = #{reciveId} and flag  = #{flag} group by sendId
+    </select>
+
+    <!--List<MessageAndComment> selectMessageByReceiveIdAndSendId(@Param("reciveId") Integer reciveId,@Param("sendId") Integer sendId,@Param("flag") String flag);-->
+    <select id="selectMessageByReceiveIdAndSendId" resultType="MessageAndComment">
+        select * from messageAndComment where receiveId = #{reciveId} and sendId = #{sendId} and flag = #{flag} order by time desc
+    </select>
 </mapper>

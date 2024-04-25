@@ -1,5 +1,6 @@
 package ForumSite.service.impl;
 
+import ForumSite.Util.FtpUtil;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.service.SendForumService;
@@ -22,37 +23,43 @@ public class SendForumImpl implements SendForumService {
     @Autowired
     private ForumTextMapper forumTextMapper;
     private final Timer time = new Timer();
+    private final String IP = "http://47.94.87.221";
 
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5){//获取照片的名字
+        if(!photo.isEmpty() && photo.getSize() <= 2097152){//获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
             String uuid = UUID.randomUUID().toString();
             photoName = uuid + houzuiName;
-            //获取ServletContext对象
-            ServletContext servletContext = session.getServletContext();
-            //获取当前工程下photo目录的真实路径
-            String photoPath = servletContext.getRealPath("photo");
-            //如果文件夹不存在，则创建对应的文件夹
-            File file = new File(photoPath);
-            if (!file.exists()) {
-                file.mkdir();
-            }
-            //拼接文件的最终路径
-            String finalPath = photoPath + File.separator + photoName;
 
+            /**获取服务器的上下文路径
+             //获取ServletContext对象
+             ServletContext servletContext = session.getServletContext();
+             //获取当前工程下photo目录的真实路径
+             String photoPath = servletContext.getRealPath("photo");
+             //如果文件夹不存在，则创建对应的文件夹
+             File file = new File(photoPath);
+             if (!file.exists()) {
+             file.mkdir();
+             }
+             //拼接文件的最终路径
+             String finalPath = photoPath + File.separator + photoName;
+             */
+
+            String finalPath = IP + "/img/" + photoName;
             //将图片的路径添加到图片信息中
             forumText.setTextImgPath(finalPath);
+
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime().isEmpty()){
-               forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
+                forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
                 forumText.setIsDraft("1");  //设定时间后，放入草稿箱
             }
@@ -71,11 +78,12 @@ public class SendForumImpl implements SendForumService {
                 if (forumTextMapper.sendForumPhoto(forumText) == 0) {
                     flag = false;  //上传失败
                 } else {
-                    photo.transferTo(new File(finalPath));
+                    if(!FtpUtil.uploadFile("/img",photoName,photo.getInputStream()))
+                        flag = false;
+                    /**photo.transferTo(new File(finalPath));*/
                 }
             } catch (IOException e) {
                 flag = false;  //上传失败
-                throw new RuntimeException(e);
             }
         } else
             flag = false;
@@ -85,13 +93,15 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumVideo(ForumText forumText, MultipartFile video, HttpSession session) {
         boolean flag = true;
-        if(!video.isEmpty() && video.getSize() <= 1048576 * 1024){
+        if(!video.isEmpty() && video.getSize() <= 2097152){
             //获取视频的名字
             String videoName = video.getOriginalFilename();
             //获取后缀
             String houzuiName = videoName.substring(videoName.lastIndexOf("."));
             String uuid = UUID.randomUUID().toString();
             videoName = uuid + houzuiName;
+
+            /**
             //获取ServletContext对象
             ServletContext servletContext = session.getServletContext();
             //获取当前工程下video目录的真实路径
@@ -102,13 +112,14 @@ public class SendForumImpl implements SendForumService {
                 file.mkdir();
             }
             //拼接文件的最终路径
-            String finalPath = videoPath + File.separator + videoName;
+            String finalPath = videoPath + File.separator + videoName;*/
 
+            String finalPath = IP + "/video/" + videoName;
             //将图片的路径添加到视频信息中
             forumText.setTextVideoPath(finalPath);
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime().isEmpty()){
@@ -132,7 +143,9 @@ public class SendForumImpl implements SendForumService {
                 if(forumTextMapper.sendForumVideo(forumText) == 0){
                     flag = false;  //上传失败
                 } else {
-                    video.transferTo(new File(finalPath));
+                    if(!FtpUtil.uploadFile("/video",videoName,video.getInputStream()))
+                        flag = false;
+                    /**video.transferTo(new File(finalPath));*/
                 }
             } catch (IOException e) {
                 flag = false;  //上传失败
@@ -148,7 +161,7 @@ public class SendForumImpl implements SendForumService {
     public boolean putForumText(ForumText forumText) {
         //将现在的时间添加到信息中
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
         forumText.setPutTime(now.format(formatter));
         if(forumText.getTime().isEmpty()){
             forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
@@ -174,13 +187,15 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumTextAndPhoto(ForumText forumText, MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(!photo.isEmpty()){
+        if(!photo.isEmpty() && photo.getSize() <= 2097152){
             //获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
             String uuid = UUID.randomUUID().toString();
             photoName = uuid + houzuiName;
+
+            /**
             //获取ServletContext对象
             ServletContext servletContext = session.getServletContext();
             //获取当前工程下photo目录的真实路径
@@ -191,13 +206,14 @@ public class SendForumImpl implements SendForumService {
                 file.mkdir();
             }
             //拼接文件的最终路径
-            String finalPath = photoPath + File.separator + photoName;
+            String finalPath = photoPath + File.separator + photoName;*/
 
+            String finalPath = IP + "/img/" + photoName;
             //将图片的路径添加到图片信息中
             forumText.setTextImgPath(finalPath);
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime().isEmpty()){
@@ -221,7 +237,9 @@ public class SendForumImpl implements SendForumService {
                 if(forumTextMapper.sendForumTextAndPhoto(forumText) == 0){
                     flag = false;  //上传失败
                 } else {
-                    photo.transferTo(new File(finalPath));
+                    if(!FtpUtil.uploadFile("/img",photoName,photo.getInputStream()))
+                        flag = false;
+                    /**photo.transferTo(new File(finalPath));*/
                 }
             } catch (IOException e) {
                 flag = false;  //上传失败

@@ -28,7 +28,7 @@
                     <span class="headh1">FUTURE</span>
                 </a>
             </div>
-            <div class="firPage headNav"><a th:href="@{/open/homePage}">首页</a></div>
+            <div class="firPage headNav"><a th:href="@{/select/selectAllAllowForumsFirst}">首页</a></div>
             <div class="fount headNav"><a th:href="@{/open/topic}">发现</a></div>
             <div class="searchBox">
                 <form action="" class="headSearch headNav">
@@ -73,7 +73,7 @@
                 <a th:href="@{/open/notice}"><i class="iconfont">&#xe759;</i></a>
             </div>
             <!--私信-->
-            <div class="privateMess headNav"><a th:href="@{message}"><i class="iconfont">&#xe602;</i></a></div>
+            <div class="privateMess headNav"><a th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
             <!-- 更多功能点击显示 -->
             <div class="headMove headNav" id="headMove">
                 <i class="iconfont">&#xe66f;</i>
@@ -281,7 +281,7 @@
             <!-- 主页右侧个人中心功能导航栏 -->
             <div class="cenPer">
                 <div class="person">
-                    <a class="perId" th:href="@{/open/PersonalCenter}">
+                    <a class="perId" th:href="@{/select/selectOwnForum}">
                         <h3>多多米</h3>
                         <p>duoduomi0501</p>
                     </a>
@@ -299,7 +299,7 @@
                 <div class="perCreate">
                     <div class="creatorCen">创作者中心</div>
                     <div class="essay inside">
-                        <a href="#"><i class="iconfont">&#xe61e;</i>
+                        <a th:href="@{/select/selectOwnForum}"><i class="iconfont">&#xe61e;</i>
                             <span>文章</span>
                         </a>
                     </div>
@@ -316,13 +316,13 @@
                         </a>
                     </div>
                     <div class="draft inside">
-                        <a th:href="@{/open/draftBox}">
+                        <a th:href="@{/select/selectOwnDraftForum}">
                             <i class="iconfont">&#xe726;</i>
                             <span>草稿</span>
                         </a>
                     </div>
                     <div class="perUnder inside">
-                        <a th:href="@{/open/PersonalCenter}">
+                        <a th:href="@{/select/selectOwnForum}">
                             <i class="iconfont">&#xe72d;</i>
                             <span>个人主页设置</span>
                         </a>
