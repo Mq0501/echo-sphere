@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
     <link rel="stylesheet" th:href="@{/static/css/Invitation.css}" href="../static/css/Invitation.css">
+    <link rel="stylesheet" th:href="@{/static/iconfont/iconfont.css}">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
 <style>
     @import url("../static/iconfont/iconfont.css");
@@ -74,10 +76,10 @@
             </div>
             <!--私信-->
             <div class="privateMess headNav"><a th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
-            <!-- 更多功能点击显示 -->
+            <!-- 退出登录 -->
             <div class="headMove headNav" id="headMove">
                 <a th:href="@{/Login/LoginOut}"><i class="iconfont">&#xe605;</i></a>
-                </div>
+            </div>
             </div>
         </div>
     </div>
@@ -265,9 +267,9 @@
 
             </div>
             <!-- 首页推荐帖子 -->
-            <div class="BigInvitationBox"  th:replace="Invitation :: inv">
-
-            </div>
+            <div class="post"></div>
+<!--            <div class="BigInvitationBox"  th:replace="Invitation :: Invitation">-->
+<!--            </div>-->
         </div>
         <!-- 首页右侧 -->
         <div class="cenPerOut" th:fragment="sidebar">
@@ -354,7 +356,6 @@
     var isPut =[[${isPut}]]
     if(isPut == "true"){
         prompt("发布成功，正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
-        clear()
     }
 </script>
 </html>

@@ -8,6 +8,7 @@
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" type="text/css" href="../static/css/audit.css" th:href="@{/static/css/audit.css}">
 </head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
 <div class="leftBar" th:replace="backStage :: stageHead">
 </div>
@@ -34,9 +35,9 @@
                     <td class="postContent">
                         <span class="kind" th:if="${temp.textVideoPath}">视频</span>
                         <span>1</span>
-                        <span class="kind" th:if="(${temp.text ne null}) and ${temp.textImgPat eq null}">文字</span>
+                        <span class="kind" th:if="${(temp.text) and !(temp.textImgPat)}">文字</span>
                         <span>2</span>
-                        <span class="kind" th:if="${temp.textImgPath} and ${!temp.text}">图片</span>
+                        <span class="kind" th:if="${temp.textImgPath} and ${!(temp.text)}">图片</span>
                         <span>3</span>
                         <span class="kind" th:if="${temp.text} and ${temp.textImgPath}">图文</span>
                         <span>4</span>
@@ -120,7 +121,6 @@
     </div>
 </div>
 </body>
-<script src="http://code.jquery.com/jquery-latest.js"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 <script src="../static/js/audit.js" th:src="@{/static/js/audit.js}"></script>
 </html>

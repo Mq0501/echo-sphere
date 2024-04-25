@@ -14,7 +14,7 @@
 
 <body>
 
-<div class="BigInvitationBox">
+<div class="BigInvitationBox" th:fragment="Invitation">
 
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}">
         <div class="HeadPortrait" th:id="${Invitation.pageNumber}"></div>
