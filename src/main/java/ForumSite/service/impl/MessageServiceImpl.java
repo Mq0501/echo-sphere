@@ -39,14 +39,26 @@ public class MessageServiceImpl implements MessageService {
         return info;
     }
     @Override
-    public PageInfo<MessageAndComment> selectReceiveMessage(Integer pageNumber,Integer receiveId) {
-        //0 为私信  查私信
+    public PageInfo<MessageAndComment> selectReceiveMessageOne(Integer pageNumber,Integer receiveId) {
+        //0 为私信  查私信 出查询不重复的发信人用户
         //开启分页查询
         PageHelper.startPage(pageNumber,5);
-        List<MessageAndComment> list = messageAndCommentMapper.selectMessageByReceiveId(receiveId, "0");
+        List<MessageAndComment> list = messageAndCommentMapper.selectMessageByReceiveIdNotReSendId(receiveId,"0");
         PageInfo<MessageAndComment> info = new PageInfo(list);
         return info;
     }
+
+    @Override
+    public PageInfo<MessageAndComment> selectReceiveMessageTwo(Integer pageNumber,Integer receiveId,Integer sendId) {
+        //0 为私信  查私信 出查询不重复的发信人用户
+        //开启分页查询
+        PageHelper.startPage(pageNumber,5);
+        List<MessageAndComment> list = messageAndCommentMapper.selectMessageByReceiveIdAndSendId(receiveId,sendId,"0");
+        PageInfo<MessageAndComment> info = new PageInfo(list);
+        return info;
+    }
+
+
 
     @Override
     public PageInfo<MessageAndComment> selectReportMessage(Integer pageNumber,Integer receiveId) {

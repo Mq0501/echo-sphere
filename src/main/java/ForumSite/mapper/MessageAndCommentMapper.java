@@ -31,6 +31,23 @@ public interface MessageAndCommentMapper {
     List<MessageAndComment> selectMessageByReceiveId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);
 
     /**
+     * 查询发送给用户的私信 不重复 一个人只查一次
+     * @param reciveId 接收者id
+     * @param flag 标记
+     * @return 返回不重复人的信息
+     */
+    List<MessageAndComment> selectMessageByReceiveIdNotReSendId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);
+
+    /**
+     * 查询特定发送人的私信
+     * @param reciveId 接收者id
+     * @param flag 标记
+     * @return 返回该用户 该发送用户发送的所有信息
+     */
+    List<MessageAndComment> selectMessageByReceiveIdAndSendId(@Param("reciveId") Integer reciveId,@Param("sendId") Integer sendId,@Param("flag") String flag);
+
+
+    /**
      * 查询所有举报信息
      * @return 包含举报信息的集合
      */

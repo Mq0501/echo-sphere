@@ -310,14 +310,30 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("分页查询登录用户私信")
+    @ApiOperation("分页查询登录用户私信---查询发私信的人" +
+            "返回值为：登录用户收到的所有 由不同 用户发的私信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
     })
     @GetMapping("/message/selectPrivateMessage")
     public String selectPrivateMessage(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer)session.getAttribute("userId");
-        PageInfo<MessageAndComment> page = messageService.selectReceiveMessage(pageNumber,userId);
+        PageInfo<MessageAndComment> page = messageService.selectReceiveMessageOne(pageNumber,userId);
+        model.addAttribute("privateMessage",page);
+        response.setStatus(200);
+        return "message";
+    }
+
+    @ApiOperation("分页查询登录用户私信---查询该用户收到 某个用户的 所有私信" +
+            "返回值为：用户发给登录用户的所有私信")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
+            @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true),
+    })
+    @GetMapping("/message/selectPrivateMessageTwo")
+    public String selectPrivateMessageTwo(Integer pageNumber,Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer)session.getAttribute("userId");
+        PageInfo<MessageAndComment> page = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
         model.addAttribute("privateMessage",page);
         response.setStatus(200);
         return "message";
