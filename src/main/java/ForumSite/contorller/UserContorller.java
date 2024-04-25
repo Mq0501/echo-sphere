@@ -88,6 +88,7 @@ public class UserContorller {
                     }
                     // 该用户已经登陆过 ----》 直接进入首页
                     session.setAttribute("userId",userByEmail.getId());
+                    session.setAttribute("nickname",userByEmail.getNickname());
                     session.setAttribute("email",userByEmail.getEmail());
                     return "homePage";
                 } else {
@@ -159,7 +160,7 @@ public class UserContorller {
     }
 
     /**
-     * 接收用户的 更改 或 设置 昵称和性别的请求
+     * 设置 昵称和性别的请求
      * @param nickname 昵称
      * @param sex 性别
      */
@@ -174,6 +175,7 @@ public class UserContorller {
         if(login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
             model.addAttribute("R", ResponUtil.OK);  // true
+            session.setAttribute("nickname",nickname);
             return "homePage";
         } else {
             //TODO 设置失败
@@ -226,6 +228,7 @@ public class UserContorller {
                 //账号或密码都正确
                 response.setStatus(HttpServletResponse.SC_OK);
                 session.setAttribute("userId", userMassage.getId());
+                session.setAttribute("nickname",userMassage.getNickname());
                 session.setAttribute("email", email);
                 return "homePage";
             } else {
