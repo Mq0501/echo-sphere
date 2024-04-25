@@ -2,6 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>审核分类</title>
     <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
@@ -27,21 +28,21 @@
                 </tr>
                 </thead>
                 <tbody class="chartList">
-                <tr class="audit_Head" th:each="temp,status :${WillPutForum.list}">
-                    <td class="courseName" th:text="${userId}">用户ID</td>
-                    <td class="postTime" th:text="${putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                  <tr class="audit_Head" th:each="temp,status :${WillPutForum.list}">
+                    <td class="courseName" th:text="${temp.userId}">用户ID</td>
+                    <td class="postTime" th:text="${temp.putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
                     <td class="postContent">
-                        <span class="kind" th:if="${textVideoPath}">视频</span>
-                        <span class="kind" th:if="${text && not textImgPath}">文字</span>
-                        <span class="kind" th:if="${not text && textImgPath}">图片</span>
-                        <span class="kind" th:if="${text && textImgPath}">图文</span>
+                        <span class="kind" th:if="${temp.textVideoPath}">视频</span>
+                        <span class="kind" th:if="${temp.text} and ${!temp.textImgPat}">文字</span>
+                        <span class="kind" th:if="${temp.textImgPath} and ${!temp.text}">图片</span>
+                        <span class="kind" th:if="${temp.text} and ${temp.textImgPath}">图文</span>
                         <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
                     </td>
                     <td class="operate">
                         <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
                         <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
                     </td>
-                </tr>
+                  </tr>
                 <tr class="audit_Head">
                     <td class="courseName">用户名1</td>
                     <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
@@ -56,10 +57,40 @@
                 </tr>
                 </tbody>
             </table>
-            <div class="changePage">
-                <span class="last"><i class="iconfont">&#xe764;</i></span>
-                <span class="pageNum">1/1</span>
-                <span class="next"><i class="iconfont">&#xe765;</i></span>
+<!--            <div class="changePage">-->
+<!--                <span class="last"><i class="iconfont">&#xe764;</i></span>-->
+<!--                <span class="pageNum">1/1</span>-->
+<!--                <span class="next"><i class="iconfont">&#xe765;</i></span>-->
+<!--            </div>-->
+            <div class="cxbox">
+                <a class="cxtext">共<div id="cxtextcontent" th:text="${WillPutForum.list.pages}"></div>页</a>
+                <a class="FristPage" th:if="${WillPutForum.hasPreviousPage}" th:href="@{/forumManager/queryWillPutForum?pageNumber=1}">首页</a>
+                <!-- 向前翻页 -->
+                <a id="leftcx" th:if="${WillPutForum.hasPreviousPage}" th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${WillPutForum.prePage}}">
+                    <svg t="1709815002856" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6005" width="200" height="200">
+                        <path
+                                d="M125.09866701 512l202.75199998 0L898.901333 0 696.149333 0 125.09866701 512zM898.901333 1024L696.149333 1024 125.09866701 512l202.75199998 0 571.05066601 512z"
+                                fill="#8a8a8a" p-id="6006"></path>
+                    </svg>
+                </a>
+                <div class="pagesbox" >
+                    <div  th:each="num : ${WillPutForum.navigatepageNums}" style="display: inline-block">
+                        <a class="specialstyle" th:if="${WillPutForum.pageNum == num }"  th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                        <a class="style" th:if="${WillPutForum.pageNum != num }"  th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
+
+                    </div>
+                </div>
+                <!-- 向后翻页 -->
+                <a id="rightcx" th:if="${WillPutForum.hasNextPage}" th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${WillPutForum.nextPage}}">
+                    <svg t="1709815042278" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6203" width="200" height="200">
+                        <path
+                                d="M898.90133299 512l-202.75199998 0L125.098667 1024 327.850667 1024 898.90133299 512zM125.098667 0L327.850667 0 898.90133299 512l-202.75199998 0-571.05066601-512z"
+                                fill="#8a8a8a" p-id="6204"></path>
+                    </svg>
+                </a>
+                <a class="LastPage" th:if="${WillPutForum.hasNextPage}" th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${WillPutForum.list.pages}}">末页</a>
             </div>
         </div>
     </div>

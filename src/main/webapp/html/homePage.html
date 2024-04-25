@@ -75,14 +75,7 @@
             <div class="privateMess headNav"><a th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
             <!-- 更多功能点击显示 -->
             <div class="headMove headNav" id="headMove">
-                <i class="iconfont">&#xe66f;</i>
-                <div class="moveAdd">
-                    <span></span>
-                    <div class="moveNav" id="moveNav">
-                        <a href="#"><i class="iconfont">&#xe669;</i>浏览记录</a>
-                        <a href="#"><i class="iconfont">&#xe61b;</i>意见反馈</a>
-                        <a href="#"><i class="iconfont">&#xe605;</i>退出登录</a>
-                    </div>
+                <a th:href="@{/Login/LoginOut}"><i class="iconfont">&#xe605;</i>退出登录</a>
                 </div>
             </div>
         </div>
