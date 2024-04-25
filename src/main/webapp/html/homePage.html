@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
+    <link rel="stylesheet" th:href="@{/static/css/Invitation.css}" href="../static/css/Invitation.css">
 </head>
 <style>
     @import url("../static/iconfont/iconfont.css");
@@ -271,7 +272,7 @@
 
             </div>
             <!-- 首页推荐帖子 -->
-            <div class="post">
+            <div class="BigInvitationBox"  th:replace="Invitation :: inv">
 
             </div>
         </div>
@@ -355,6 +356,7 @@
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
+<script th:src="@{/static/js/Invitation.js}" src="../static/js/Invitation.js"></script>
 <script type="text/javascript" th:inline="javascript">
     var isPut =[[${isPut}]]
     if(isPut == "true"){

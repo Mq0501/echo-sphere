@@ -13,9 +13,11 @@
 </head>
 
 <body>
+
 <div class="BigInvitationBox">
+
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}">
-        <div class="HeadPortrait"></div>
+        <div class="HeadPortrait" th:id="${Invitation.pageNumber}"></div>
         <div class="InvitationText">
             <div class="SmallTriangle" onclick="Spread()"></div>
             <!-- 正文 -->
@@ -27,7 +29,7 @@
                 <!-- 正文 -->
                 <div class="WriteText">
 <!-- 图片-->
-                    <img class="InvitationPicture" align="left" hspace="4" vspace="4" th:src="@{}">
+                    <img class="InvitationPicture" align="left" hspace="4" vspace="4" >
                     <div class="Textpicture" th:text="${Invitation.textTitle}"></div>
                     <div class="Article" th:text="${Invitation.text}"></div>
                 </div>
@@ -65,14 +67,14 @@
                 <div class="Remark" >
                     <div class="EnterCommentsBox">
                         <input type="text" placeholder="请输入评论" class="inputRemark">
-                        <button class="PostComments" onclick="PostRemark()">发布</button>
+                        <button class="PostComments" onclick="PostUp()" th:id="${Invitation.id}">发布</button>
                     </div>
 <!-- 别人的评论 -->
 <!--   第一条 -->
                     <div class="OtherBig">
                     </div>
                     <!-- 查看更多 -->
-                    <div class="CheckMore" onclick="MoreRemark(this)">查看更多&nbsp;&nbsp;
+                    <div class="CheckMore" onclick="MoreRemark(this)" >查看更多&nbsp;&nbsp;
                         <div class="iconfont checkmore">&#xe65a;</div>
                     </div>
                     <!-- 收起 -->
