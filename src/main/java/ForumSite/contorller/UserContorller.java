@@ -141,6 +141,8 @@ public class UserContorller {
             User user = new User();
             user.setEmail(email);
             user.setPassword(password);
+            //设置默认头像
+            user.setVatar("http://47.94.87.221/img/91291647-a9cc-4bee-9cf2-fd5d8051b152.jpg");
             int rows = login.addNewUser(user);
             if (rows != 0) {
                 //TODO 添加用户成功
@@ -270,7 +272,11 @@ public class UserContorller {
     @PostMapping("/message/sendPersonMessage")
     public void sendPersonMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer sendId = (Integer)session.getAttribute("userId");
-        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,content,receiveId,null,"0");
+        User sendUser = managerService.selectUserById(sendId);
+        User receiveUser = managerService.selectUserById(receiveId);
+        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
+                sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
+                null,"0");
         if(!messageAndComment.getContext().isEmpty()){
             if(messageService.sendMessage(messageAndComment)!=0){
                 //TODO 发送成功
@@ -289,7 +295,11 @@ public class UserContorller {
     @PostMapping("/message/sendCommentMessage")
     public void sendCommentMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer sendId = (Integer)session.getAttribute("userId");
-        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,content,receiveId,null,"1");
+        User sendUser = managerService.selectUserById(sendId);
+        User receiveUser = managerService.selectUserById(receiveId);
+        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
+                sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
+                null,"1");
         ForumText forum = selectForumService.selectForumById(receiveId);
         if(!messageAndComment.getContext().isEmpty()){
             if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1) != 0){
@@ -303,14 +313,18 @@ public class UserContorller {
 
     @ApiOperation("登录用户发举报")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "被举报人id",name = "REDid",required = true),
+            @ApiImplicitParam(value = "被举报人id",name = "receiveId",required = true),
             @ApiImplicitParam(value = "被举报贴子",name = "forumId",required = true),
             @ApiImplicitParam(value = "举报信息",name = "message",required = true),
     })
     @PostMapping("/message/reportForum")
-    public void reportForum(Integer REDid,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        Integer Rid = (Integer)session.getAttribute("userId");
-        MessageAndComment report = new MessageAndComment(null, Rid, message, REDid, null, "2");
+    public void reportForum(Integer receiveId,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer sendId = (Integer)session.getAttribute("userId");
+        User sendUser = managerService.selectUserById(sendId);
+        User receiveUser = managerService.selectUserById(receiveId);
+        MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
+                sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
+                receiveUser.getNickname(),null,"2");
         if(messageService.sendMessage(report) !=0 ){
             //TODO 成功
             managerService.updateStauts(forumId,"1");  //将贴子判定为违规
