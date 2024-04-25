@@ -33,9 +33,13 @@
                     <td class="postTime" th:text="${temp.putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
                     <td class="postContent">
                         <span class="kind" th:if="${temp.textVideoPath}">视频</span>
-                        <span class="kind" th:if="${temp.text} and ${!temp.textImgPat}">文字</span>
+                        <span>1</span>
+                        <span class="kind" th:if="(${temp.text ne null}) and ${temp.textImgPat eq null}">文字</span>
+                        <span>2</span>
                         <span class="kind" th:if="${temp.textImgPath} and ${!temp.text}">图片</span>
+                        <span>3</span>
                         <span class="kind" th:if="${temp.text} and ${temp.textImgPath}">图文</span>
+                        <span>4</span>
                         <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
                     </td>
                     <td class="operate">

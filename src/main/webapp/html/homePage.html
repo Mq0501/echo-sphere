@@ -75,7 +75,7 @@
             <div class="privateMess headNav"><a th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
             <!-- 更多功能点击显示 -->
             <div class="headMove headNav" id="headMove">
-                <a th:href="@{/Login/LoginOut}"><i class="iconfont">&#xe605;</i>退出登录</a>
+                <a th:href="@{/Login/LoginOut}"><i class="iconfont">&#xe605;</i></a>
                 </div>
             </div>
         </div>
@@ -352,6 +352,7 @@
     var isPut =[[${isPut}]]
     if(isPut == "true"){
         prompt("发布成功，正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+        clear()
     }
 </script>
 </html>

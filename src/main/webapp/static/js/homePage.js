@@ -499,3 +499,19 @@ longImgDelete.onclick = function (){
     img2.src = ``
 }
 
+// 点击发布清空表单数据
+function clear() {
+    const editFill = document.getElementsByClassName("editFill")
+    const bodyInput = document.getElementById("bodyInput")
+    editFill[0].value = ""
+    bodyInput.value = ""
+    const chooseImage = document.getElementById("chooseImage")
+    chooseImage.value = ""
+    const chooseVideo = document.getElementById("chooseVideo")
+    chooseVideo.value = ""
+    const textInput = document.getElementById("textInput")
+    const chooseImg = document.getElementById("chooseImg")
+    editFill[2].value = ""
+    textInput.value = ""
+    chooseImg.value = ""
+}
