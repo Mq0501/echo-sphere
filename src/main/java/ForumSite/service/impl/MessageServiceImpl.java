@@ -23,7 +23,7 @@ public class MessageServiceImpl implements MessageService {
     public int sendMessage(MessageAndComment messageAndComment) {
         //添加时间
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
         messageAndComment.setTime(now.format(formatter));
         //发信息
         return messageAndCommentMapper.sendMessage(messageAndComment);

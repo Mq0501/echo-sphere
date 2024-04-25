@@ -35,6 +35,6 @@
 
     <!--List<MessageAndComment> selectMessageByReceiveIdAndSendId(@Param("reciveId") Integer reciveId,@Param("sendId") Integer sendId,@Param("flag") String flag);-->
     <select id="selectMessageByReceiveIdAndSendId" resultType="MessageAndComment">
-        select * from messageAndComment where receiveId = #{reciveId} and sendId = #{sendId} and flag = #{flag}
+        select * from messageAndComment where receiveId = #{reciveId} and sendId = #{sendId} and flag = #{flag} order by time desc
     </select>
 </mapper>

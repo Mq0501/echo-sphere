@@ -28,7 +28,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5){//获取照片的名字
+        if(!photo.isEmpty() && photo.getSize() <= 2097152){//获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
@@ -55,7 +55,7 @@ public class SendForumImpl implements SendForumService {
 
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime().isEmpty()){
@@ -93,7 +93,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumVideo(ForumText forumText, MultipartFile video, HttpSession session) {
         boolean flag = true;
-        if(!video.isEmpty() && video.getSize() <= 1048576 * 1024){
+        if(!video.isEmpty() && video.getSize() <= 2097152){
             //获取视频的名字
             String videoName = video.getOriginalFilename();
             //获取后缀
@@ -119,7 +119,7 @@ public class SendForumImpl implements SendForumService {
             forumText.setTextVideoPath(finalPath);
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime().isEmpty()){
@@ -161,7 +161,7 @@ public class SendForumImpl implements SendForumService {
     public boolean putForumText(ForumText forumText) {
         //将现在的时间添加到信息中
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
         forumText.setPutTime(now.format(formatter));
         if(forumText.getTime().isEmpty()){
             forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
@@ -187,7 +187,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumTextAndPhoto(ForumText forumText, MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(!photo.isEmpty()){
+        if(!photo.isEmpty() && photo.getSize() <= 2097152){
             //获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
@@ -213,7 +213,7 @@ public class SendForumImpl implements SendForumService {
             forumText.setTextImgPath(finalPath);
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime().isEmpty()){
