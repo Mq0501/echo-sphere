@@ -335,10 +335,18 @@ $(function() {
         console.log(event.target.files) //选取的文件对象数组
         var name=event.target.value;
         var fileName = name.substring(name.lastIndexOf(".")+1).toLowerCase();
+        var fileSize = 0;
+        fileSize = event.target.files[0].size;
+        console.log(fileSize)
+        var size = fileSize / 1024;
         if(fileName !="jpg" && fileName !="png"){
             prompt("请选择jpg、png格式图片上传！", "#a94442", "#ebccd1", "#f2dede");
             event.target.value="";
             return
+        }else if(size>5000){
+            prompt("图片不得大于5M！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return   //阻止submit提交
         }
         // 通过FileReader读取文件对象信息
         var reader = new FileReader()
@@ -379,9 +387,10 @@ $(function() {
             event.target.value="";
             return
         }
-            else if(size>500000){
-            prompt("视频不得大于500M！", "#a94442", "#ebccd1", "#f2dede");
+            else if(size>10000){
+            prompt("视频不得大于10M！", "#a94442", "#ebccd1", "#f2dede");
             event.target.value="";
+            console.log(111)
             return   //阻止submit提交
         }
         // 通过FileReader读取文件对象信息
@@ -413,10 +422,20 @@ $(function() {
         console.log(event.target.files) //选取的文件对象数组
         var name=event.target.value;
         var fileName = name.substring(name.lastIndexOf(".")+1).toLowerCase();
+        var fileSize = 0;
+        fileSize = event.target.files[0].size;
+        console.log(fileSize)
+        var size = fileSize / 1024;
         if(fileName !="jpg" && fileName !="png"){
             prompt("请选择jpg、png格式图片上传！", "#a94442", "#ebccd1", "#f2dede");
             event.target.value="";
             return
+        }
+        else if(size>10000){
+            prompt("视频不得大于10M！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            console.log(111)
+            return   //阻止submit提交
         }
         // 通过FileReader读取文件对象信息
         var reader = new FileReader()
@@ -480,3 +499,10 @@ longImgDelete.onclick = function (){
     img2.src = ``
 }
 
+// 点击发布清空表单数据
+// const truebtn = document.getElementsByClassName("truebtn")
+// for(let i = 0; i < truebtn.length; i++){
+//     truebtn[i].onclick = function (){
+//
+//     }
+// }
