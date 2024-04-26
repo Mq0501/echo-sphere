@@ -176,7 +176,7 @@ public class UserContorller {
     @GetMapping("/Login/setUserNicknameAndSex")
     public String setUserNicknameAndSex(String nickname,String sex,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         String email = (String) session.getAttribute("email");
-        if(login.setUserMassage(nickname,sex,email) != 0){
+        if(nickname.length() <= 10 && sex.length() <= 1 && login.setUserMassage(nickname,sex,email) != 0){
             //TODO 设置用户的昵称和性别成功
             model.addAttribute("R", ResponUtil.OK);  // true
             session.setAttribute("nickname",nickname);
@@ -279,20 +279,27 @@ public class UserContorller {
     })
     @PostMapping("/message/sendPersonMessage")
     public String sendPersonMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        Integer sendId = (Integer)session.getAttribute("userId");
-        User sendUser = managerService.selectUserById(sendId);
-        User receiveUser = managerService.selectUserById(receiveId);
-        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
-                sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
-                null,"0");
-        if(!messageAndComment.getContext().isEmpty()){
-            if(messageService.sendMessage(messageAndComment)!=0){
-                //TODO 发送成功
-            } else {
-                //TODO 发送失败
+        if(content.length() <= 200){
+            Integer sendId = (Integer)session.getAttribute("userId");
+            User sendUser = managerService.selectUserById(sendId);
+            User receiveUser = managerService.selectUserById(receiveId);
+            MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
+                    sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
+                    null,"0");
+            if(!messageAndComment.getContext().isEmpty()){
+                if(messageService.sendMessage(messageAndComment)!=0){
+                    //TODO 发送成功
+                    model.addAttribute("isPut","true");  //成功
+                } else {
+                    //TODO 发送失败
+                    model.addAttribute("isPut", "false");  //失败
+                }
             }
+            response.setStatus(200);
+        } else {
+            //TODO 发送失败
+            model.addAttribute("isPut", "false");  //失败
         }
-        response.setStatus(200);
         return "sendMessage";
     }
 
@@ -304,18 +311,25 @@ public class UserContorller {
     @PostMapping("/message/sendCommentMessage")
     @ResponseBody
     public void sendCommentMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        Integer sendId = (Integer)session.getAttribute("userId");
-        User sendUser = managerService.selectUserById(sendId);
-        MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
-                sendUser.getNickname(),content,receiveId,null,null,
-                null,"1");
-        ForumText forum = selectForumService.selectForumById(receiveId);
-        if(!messageAndComment.getContext().isEmpty()){
-            if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1) != 0){
-                //TODO 发送成功
-            } else {
-                //TODO 发送失败
+        if(content.length() <= 200){
+            Integer sendId = (Integer)session.getAttribute("userId");
+            User sendUser = managerService.selectUserById(sendId);
+            MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
+                    sendUser.getNickname(),content,receiveId,null,null,
+                    null,"1");
+            ForumText forum = selectForumService.selectForumById(receiveId);
+            if(!messageAndComment.getContext().isEmpty()){
+                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true) != 0){
+                    //TODO 发送成功
+                    model.addAttribute("isPut","true");  //成功
+                } else {
+                    //TODO 发送失败
+                    model.addAttribute("isPut", "false");  //失败
+                }
             }
+        } else {
+            //TODO 发送失败
+            model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
     }
@@ -329,17 +343,24 @@ public class UserContorller {
     })
     @PostMapping("/message/reportForum")
     public void reportForum(Integer receiveId,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        Integer sendId = (Integer)session.getAttribute("userId");
-        User sendUser = managerService.selectUserById(sendId);
-        User receiveUser = managerService.selectUserById(receiveId);
-        MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
-                sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
-                receiveUser.getNickname(),null,"2");
-        if(messageService.sendMessage(report) !=0 ){
-            //TODO 成功
-            managerService.updateStauts(forumId,"1");  //将贴子判定为违规
+        if(message.length() <= 200){
+            Integer sendId = (Integer)session.getAttribute("userId");
+            User sendUser = managerService.selectUserById(sendId);
+            User receiveUser = managerService.selectUserById(receiveId);
+            MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
+                    sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
+                    receiveUser.getNickname(),null,"2");
+            if(messageService.sendMessage(report) !=0 ){
+                //TODO 成功
+                managerService.updateStauts(forumId,"1");  //将贴子判定为违规
+                model.addAttribute("isPut","true");  //成功
+            } else {
+                //TODO 失败
+                model.addAttribute("isPut", "false");  //失败
+            }
         } else {
             //TODO 失败
+            model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
     }
@@ -395,7 +416,15 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-
+    @ApiOperation("查询指定用户信息")
+    @ApiImplicitParam(value = "要查看的用户id",name = "userId")
+    @GetMapping("/personalCenter/getSpecialUserMessage")
+    public void getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        User user = managerService.selectUserById(userId);
+        model.addAttribute("specialUserMessage",user);
+        model.addAttribute("UI",String.format("%08d",user.getId()));
+        response.setStatus(200);
+    }
 
     @ApiOperation("登录用户修改信息")
     @ApiImplicitParams(value = {
@@ -405,12 +434,19 @@ public class UserContorller {
     })
     @PostMapping("/personalCenter/updatePersonMessage")
     public void updatePersonMessage(String nickname, String sex, String introduce, @ApiParam(value = "头像") MultipartFile vatar, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
-        Integer id = (Integer)session.getAttribute("userId");
-        User user = new User(null,nickname,null,null,sex,null,introduce,null);
-        if(managerService.updateUserMessage(id,user,session,vatar)!=0){
-            //成功
+        if(sex.length() <= 1 && nickname.length() <= 10 && introduce.length() <= 200){
+            Integer id = (Integer)session.getAttribute("userId");
+            User user = new User(null,nickname,null,null,sex,null,introduce,null);
+            if(managerService.updateUserMessage(id,user,session,vatar)!=0){
+                //成功
+                model.addAttribute("isPut","true");  //成功
+            } else {
+                //失败
+                model.addAttribute("isPut", "false");  //失败
+            }
         } else {
             //失败
+            model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
     }
@@ -557,11 +593,24 @@ public class UserContorller {
     @ApiImplicitParams(value = {
         @ApiImplicitParam(value = "贴子id",name = "forumId"),
     })
-    @GetMapping("/forum/userLikeForum")
-    public void userLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+    @GetMapping("/forum/addUserLikeForum")
+    public void addUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForumText(forum,0);
+            sendForum.updateForumText(forum,0,true);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("减少贴子的点赞量")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "贴子id",name = "forumId"),
+    })
+    @GetMapping("/forum/downUserLikeForum")
+    public void downUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+        if(forumId != null) {
+            ForumText forum = selectForumService.selectForumById(forumId);
+            sendForum.updateForumText(forum,0,true);
         }
         response.setStatus(200);
     }

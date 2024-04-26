@@ -15,7 +15,7 @@
     <insert id="sendForumVideo" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,textVideoPath,kindOfForumText,
         isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar) values (null,#{userId},#{textTitle},#{textVideoPath},
-        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal})
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar})
     </insert>
 
     <!--int sendForumText(ForumText forumText);-->

@@ -499,10 +499,25 @@ longImgDelete.onclick = function (){
     img2.src = ``
 }
 
-// 点击发布清空表单数据
-// const truebtn = document.getElementsByClassName("truebtn")
-// for(let i = 0; i < truebtn.length; i++){
-//     truebtn[i].onclick = function (){
-//
-//     }
-// }
+//过滤标签，空格
+function setText(val) {
+    if (val != null && val != "") {
+        let re1 = new RegExp("<.+?>|&.+?;", "g"); //匹配html标签的正则表达式，"g"是搜索匹配多个符合的内容
+        let msg = val.replace(re1, ""); //执行替换成空字符
+        msg = msg.replace(/[\r\n]/g, ""); //去掉所有的换行符
+        return msg //获文本文字内容的前100个字符
+    }
+}
+
+for (let i = 0; i < truebtn.length; i++){
+    truebtn[i].onclick = function (){
+        document.getElementsByClassName("textTitle")[0].value = setText(document.getElementsByClassName("textTitle")[0].value)
+        document.getElementById("bodyInput").value = setText(document.getElementById("bodyInput").value)
+        document.getElementsByClassName("textTag")[0].value = setText(document.getElementsByClassName("textTag")[0].value)
+        document.getElementsByClassName("longTitle")[0].value = setText(document.getElementsByClassName("longTitle")[0].value)
+        document.getElementsByClassName("longtextTab")[0].value = setText(document.getElementsByClassName("longtextTab")[0].value)
+        document.getElementById("textInput").value = setText(document.getElementById("textInput").value)
+
+    }
+}
+
