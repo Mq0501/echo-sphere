@@ -259,10 +259,10 @@ function openamend(event) {
     }
     var hfqk = document.getElementsByName('hfqk');
     switch (tr.cells[3].innerText) {
-        case "合法":
+        case "正常":
             hfqk[0].checked = true
             break;
-        case "不合法":
+        case "违规":
             hfqk[1].checked = true
             break;
 

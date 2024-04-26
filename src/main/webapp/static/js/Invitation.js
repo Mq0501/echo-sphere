@@ -10,6 +10,8 @@ let RemarkBox = document.querySelector('.RemarkBox')
 let Remark = document.querySelector('.Remark')
 //帖子渲染页面
 let pageMassageArr = [];
+let dataarr = [];
+
 let LockMore = false;
 let PageNumber =2;
 let strs = ''
@@ -26,13 +28,14 @@ window.addEventListener('scroll',function (){
             data: {
             },
             success: function (data) {
-                PageNumber+=5;
+                PageNumber++;
                 pagesize = data.pages;
+                pageNumber=data.pageNumber;
                 pageMassageArr = data.list;
                 for(let  i = 0; i < data.pageSize;i ++) {
 
                     strs += ` <div class="InvitationBox" >
-        <div class="HeadPortrait" id="${pageMassageArr.pageNumber}"></div>
+        <div class="HeadPortrait" " id="${pageNumber}"></div>
         <div class="InvitationText">
             <div class="SmallTriangle" onclick="Spread()"></div>
             <!-- 正文 -->
@@ -78,7 +81,7 @@ window.addEventListener('scroll',function (){
                 <div class="Remark" >
                     <div class="EnterCommentsBox">
                         <input type="text" placeholder="请输入评论" class="inputRemark">
-                        <button class="PostComments" onclick="PostRemark(this)" id="${pageMassageArr.id}">发布</button>
+                        <button class="PostComments" onclick="PostUp(this)" id="${pageMassageArr.id}">发布</button>
                     </div>
                     <!-- 别人的评论 -->
                     <!-- 第一条 -->
@@ -113,8 +116,11 @@ window.addEventListener('scroll',function (){
 
 //帖子展开按钮
 function Spread(event) {
-    event. previousElementSibling.firstChild.nextElementSibling.style.height='600px'
-    event. previousElementSibling.firstChild.nextElementSibling.style.width='100%'
+    if( event. previousElementSibling.firstChild.nextElementSibling.id==2){
+        event. previousElementSibling.firstChild.nextElementSibling.style.height='600px'
+        event. previousElementSibling.firstChild.nextElementSibling.style.width='100%'
+    }
+
     event.parentNode.parentNode.parentNode.style.height = "auto";//+500
     event.parentNode.parentNode.style.height = 'auto'
     event.parentNode.style.height = "auto";//+500
@@ -124,8 +130,12 @@ function Spread(event) {
 }
 //帖子收起按钮
 function PutAway(event) {
-    event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='250px'
-    event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.style.width='200px'
+    if( event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id==2){
+        event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='250px'
+        event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.style.width='200px'
+    }
+
+
     event.parentNode.parentNode.parentNode.style.height = "500px";
     event.parentNode.parentNode.style.height = '500px'
     event.parentNode.style.height= "450px";
@@ -180,6 +190,8 @@ let RemarkStr;
 function RemarkPage(event){
     let commentId=document.querySelector('.PostComments').id
     let pageNumber = document.querySelector('.HeadPortrait').id
+
+
     $.ajax({
         url:"http://localhost:8000/message/selectCommentMessage",
         type:'post',

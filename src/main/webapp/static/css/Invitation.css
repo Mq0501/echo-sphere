@@ -18,14 +18,12 @@ display: flex;
     align-items: start;
     width: 670px;
     height: 500px;
-    background-color: palevioletred;
 }
 
 .HeadPortrait {
     cursor: pointer;
     width: 9%;
     height: 60px;
-    background-color: aquamarine;
 }
 
 .InvitationText {
@@ -57,7 +55,6 @@ display: flex;
     transition: height 0.3s ease;
     margin: 0 auto;
     margin-top: 20px;
-    background-color: beige;
     position: relative;
     width: 90%;
     height: 450px;
@@ -77,7 +74,6 @@ display: flex;
     text-overflow: ellipsis;
     transition: height 0.3s ease;
     width:100%;
-    background-color: #75a0ba;
 }
 .InvitationPicture{
 
@@ -99,7 +95,7 @@ display: flex;
     display: inline-block;
     width:290px;
     height: 50px;
-    background-color:goldenrod;
+    margin: 0 auto;
     font-weight: bold;
     font-size: 1.2em;
     text-align: center;

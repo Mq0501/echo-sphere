@@ -16,8 +16,8 @@
 
 <div class="BigInvitationBox" th:fragment="Invitation">
 
-    <div class="InvitationBox" th:each="Invitation,status : ${page.list}">
-        <div class="HeadPortrait" th:id="${Invitation.pageNumber}"></div>
+    <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
+        <div class="HeadPortrait" id="1"></div>
         <div class="InvitationText">
             <div class="SmallTriangle" onclick="Spread()"></div>
             <!-- 正文 -->
@@ -28,9 +28,9 @@
                 <div class="UserName" th:text="${Invitation.kindOfForumText}"></div>
                 <!-- 正文 -->
                 <div class="WriteText">
-<!-- 图片-->
-                    <img class="InvitationPicture" align="left" hspace="4" vspace="4" >
-                    <div class="Textpicture" th:text="${Invitation.textTitle}"></div>
+                    <video th:if="${Invitation.textVideoPath != null}" th:class="'InvitationPicture'"  th:src="${Invitation.textVideoPath}" id="2" ></video>
+                    <img th:if="${Invitation.textImgPath != null}" th:class="'InvitationPicture'" align="left" hspace="4" vspace="4" th:src ="${Invitation.textImgPath}" id="2">
+                    <div th:if="${Invitation.textTitle != null}" th:class="'Textpicture'" th:text="${Invitation.textTitle}"></div>
                     <div class="Article" th:text="${Invitation.text}"></div>
                 </div>
                 <!-- 展开 -->
@@ -86,7 +86,7 @@
             </div>
         </div>
     </div>
-</div>
+</div >
 
 
 
