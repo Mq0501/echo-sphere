@@ -16,7 +16,7 @@
 
     <!-- int addUser(User user);-->
     <insert id="addUser">
-        insert into user(email,password,isIllegal) values (#{email},#{password},'0')
+        insert into user(email,password,vatar,isIllegal) values (#{email},#{password},#{vatar},'0')
     </insert>
 
     <!--int addUserMassage(@Param("nickname") String nickname,@Param("sex") String sex,@Param("email")String email);-->

@@ -167,7 +167,9 @@ public class ManagerContorller {
     @DeleteMapping("/forumManager/feedbackWillPutForum")
     public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
         Integer Mid = (Integer)session.getAttribute("userId");
-        MessageAndComment feedback = new MessageAndComment(null,Mid,content,id,null,"0");
+        User MidUser = managerService.selectUserById(Mid);
+        User idUser = managerService.selectUserById(id);
+        MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
         messageService.sendMessage(feedback);  // 发送反馈信息
         messageService.deleteMessageById(messageId); // 删除贴子
         response.setStatus(200);
@@ -204,8 +206,14 @@ public class ManagerContorller {
     @PostMapping("/forumManager/feedback")
     public String feedback(String pageNumber,Integer Rid, Integer REDid, String RC, String REDC, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
         Integer id = (Integer)session.getAttribute("userId");
-        MessageAndComment feedbackR = new MessageAndComment(null,id,RC,Rid,null,"0");
-        MessageAndComment feedbackRED = new MessageAndComment(null,id,REDC,REDid,null,"0");
+        User User = managerService.selectUserById(id);
+        User User1 = managerService.selectUserById(Rid);
+        User User2 = managerService.selectUserById(REDid);
+        MessageAndComment feedbackR = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
+                RC,Rid,User1.getVatar(),User1.getNickname(),
+                null,"0");
+        MessageAndComment feedbackRED = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
+                REDC,REDid,User2.getVatar(),User2.getNickname(),null,"0");
         messageService.sendMessage(feedbackR);
         messageService.sendMessage(feedbackRED);
         response.setStatus(200);

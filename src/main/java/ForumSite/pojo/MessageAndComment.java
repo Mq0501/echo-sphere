@@ -13,12 +13,16 @@ public class MessageAndComment {
     private Integer sendId;
     @ApiModelProperty(value ="发私信或评论的用户头像",name = "sendVatar")
     private String sendVatar;
+    @ApiModelProperty(value ="发私信或评论的用户昵称",name = "sendNickname")
+    private String sendNickname;
     @ApiModelProperty(value = "私信或评论的内容",name = "context")
     private String context;
     @ApiModelProperty(value ="接收私信的用户 或 被评论的作品",name = "receiveId")
     private Integer receiveId;
     @ApiModelProperty(value ="接收私信或评论的用户头像",name = "receiveVatar")
     private String receiveVatar;
+    @ApiModelProperty(value ="接收私信或评论的用户昵称",name = "receiveNickname")
+    private String receiveNickname;
     @ApiModelProperty(value ="发送时间",name = "time")
     private String time;
     @ApiModelProperty(value ="标记 0 为私信 / 1 为评论 / 2 为举报信",name = "flag")
@@ -27,11 +31,15 @@ public class MessageAndComment {
     public MessageAndComment() {
     }
 
-    public MessageAndComment(Integer id, Integer sendId, String context, Integer receiveId, String time, String flag) {
+    public MessageAndComment(Integer id, Integer sendId, String sendVatar, String sendNickname, String context, Integer receiveId, String receiveVatar, String receiveNickname, String time, String flag) {
         this.id = id;
         this.sendId = sendId;
+        this.sendVatar = sendVatar;
+        this.sendNickname = sendNickname;
         this.context = context;
-        this.receiveId = receiveId;
+         this.receiveId = receiveId;
+        this.receiveVatar = receiveVatar;
+        this.receiveNickname = receiveNickname;
         this.time = time;
         this.flag = flag;
     }
@@ -98,6 +106,22 @@ public class MessageAndComment {
 
     public void setReceiveVatar(String receiveVatar) {
         this.receiveVatar = receiveVatar;
+    }
+
+    public String getSendNickname() {
+        return sendNickname;
+    }
+
+    public void setSendNickname(String sendNickname) {
+        this.sendNickname = sendNickname;
+    }
+
+    public String getReceiveNickname() {
+        return receiveNickname;
+    }
+
+    public void setReceiveNickname(String receiveNickname) {
+        this.receiveNickname = receiveNickname;
     }
 
     @Override

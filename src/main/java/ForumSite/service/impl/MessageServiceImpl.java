@@ -19,6 +19,7 @@ public class MessageServiceImpl implements MessageService {
     @Autowired
     ForumTextMapper forumTextMapper;
 
+
     @Override
     public int sendMessage(MessageAndComment messageAndComment) {
         //添加时间
@@ -49,13 +50,10 @@ public class MessageServiceImpl implements MessageService {
     }
 
     @Override
-    public PageInfo<MessageAndComment> selectReceiveMessageTwo(Integer pageNumber,Integer receiveId,Integer sendId) {
+    public List<MessageAndComment> selectReceiveMessageTwo(Integer pageNumber,Integer receiveId,Integer sendId) {
         //0 为私信  查私信 出查询不重复的发信人用户
-        //开启分页查询
-        PageHelper.startPage(pageNumber,5);
         List<MessageAndComment> list = messageAndCommentMapper.selectMessageByReceiveIdAndSendId(receiveId,sendId,"0");
-        PageInfo<MessageAndComment> info = new PageInfo(list);
-        return info;
+        return list;
     }
 
 

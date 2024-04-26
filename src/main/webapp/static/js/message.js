@@ -18,7 +18,7 @@ function dataConfirm(){
     const pageQuery=document.querySelector(".pageQuery")
     // 检查数据是否为空
     if (box.innerHTML.trim() === '') {
-        box.innerHTML = '<span style="display: block; font-size: 30px; color: grey; font-weight: bold; text-align: center;">暂时没有私信</span>';
+        box.innerHTML = '<span class="Letter" style="display: block; font-size: 30px; color: grey; font-weight: bold; text-align: center;">暂时没有私信</span>';
         pageQuery.style.display = 'none';
     }
 }dataConfirm()

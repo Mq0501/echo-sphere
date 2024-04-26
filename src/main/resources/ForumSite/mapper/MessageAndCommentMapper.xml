@@ -5,7 +5,8 @@
 <mapper namespace="ForumSite.mapper.MessageAndCommentMapper">
     <!--int sendMessage(MessageAndComment messageAndComment);-->
     <insert id="sendMessage">
-        insert into messageAndComment(sendId, context, receiveId,time, flag) values(#{sendId},#{context},#{receiveId},#{time},#{flag})
+        insert into messageAndComment(sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, time, flag)
+        values(#{sendId},#{sendVatar},#{sendNickname},#{context},#{receiveId},#{receiveVatar},#{receiveNickname},#{time},#{flag})
     </insert>
 
     <!--List<MessageAndComment> selectMessageBySendId(@Param("userId") Integer userId, @Param("flag") String flag);-->
