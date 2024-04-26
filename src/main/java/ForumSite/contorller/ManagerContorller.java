@@ -86,11 +86,18 @@ public class ManagerContorller {
     })
     @PostMapping("/forumManager/updateUserMessage")
     public void updateUserMessage(Integer id, String nickname, String sex, @ApiParam(value = "头像") MultipartFile vatar, String introduce, String isIllegal, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response,@ApiIgnore("sesson") HttpSession session){
-        User user = new User(null, nickname, null, null, sex, null, introduce, isIllegal);
-        if(managerService.updateUserMessage(id,user,session,vatar)!=0){
-            //成功
+        if(nickname.length() <= 10 && sex.length() <= 1 && introduce.length() <= 200){
+            User user = new User(null, nickname, null, null, sex, null, introduce, isIllegal);
+            if(managerService.updateUserMessage(id,user,session,vatar)!=0){
+                //成功
+                model.addAttribute("isPut","true");  //成功
+            } else {
+                //失败
+                model.addAttribute("isPut", "false");  //失败
+            }
         } else {
             //失败
+            model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
     }
@@ -166,12 +173,17 @@ public class ManagerContorller {
     })
     @DeleteMapping("/forumManager/feedbackWillPutForum")
     public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
-        Integer Mid = (Integer)session.getAttribute("userId");
-        User MidUser = managerService.selectUserById(Mid);
-        User idUser = managerService.selectUserById(id);
-        MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
-        messageService.sendMessage(feedback);  // 发送反馈信息
-        messageService.deleteMessageById(messageId); // 删除贴子
+        if(content.length() <= 200){
+            Integer Mid = (Integer)session.getAttribute("userId");
+            User MidUser = managerService.selectUserById(Mid);
+            User idUser = managerService.selectUserById(id);
+            MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
+            messageService.sendMessage(feedback);  // 发送反馈信息
+            messageService.deleteMessageById(messageId); // 删除贴子
+            model.addAttribute("isPut","true");  //成功
+        } else {
+            model.addAttribute("isPut", "false");  //失败
+        }
         response.setStatus(200);
     }
 
@@ -205,18 +217,23 @@ public class ManagerContorller {
     })
     @PostMapping("/forumManager/feedback")
     public String feedback(String pageNumber,Integer Rid, Integer REDid, String RC, String REDC, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
-        Integer id = (Integer)session.getAttribute("userId");
-        User User = managerService.selectUserById(id);
-        User User1 = managerService.selectUserById(Rid);
-        User User2 = managerService.selectUserById(REDid);
-        MessageAndComment feedbackR = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
-                RC,Rid,User1.getVatar(),User1.getNickname(),
-                null,"0");
-        MessageAndComment feedbackRED = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
-                REDC,REDid,User2.getVatar(),User2.getNickname(),null,"0");
-        messageService.sendMessage(feedbackR);
-        messageService.sendMessage(feedbackRED);
-        response.setStatus(200);
+        if(RC.length() <= 200 && REDC.length() <= 200){
+            Integer id = (Integer)session.getAttribute("userId");
+            User User = managerService.selectUserById(id);
+            User User1 = managerService.selectUserById(Rid);
+            User User2 = managerService.selectUserById(REDid);
+            MessageAndComment feedbackR = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
+                    RC,Rid,User1.getVatar(),User1.getNickname(),
+                    null,"0");
+            MessageAndComment feedbackRED = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
+                    REDC,REDid,User2.getVatar(),User2.getNickname(),null,"0");
+            messageService.sendMessage(feedbackR);
+            messageService.sendMessage(feedbackRED);
+            response.setStatus(200);
+            model.addAttribute("isPut","true");  //成功
+        } else {
+            model.addAttribute("isPut","false");  //失败
+        }
         return "redirect:/forumManager/selectReportMessage?pageNumber=" + pageNumber;
     }
 
