@@ -3,6 +3,7 @@ package ForumSite.service.impl;
 import ForumSite.Util.FtpUtil;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
+import ForumSite.service.ManagerService;
 import ForumSite.service.SendForumService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -22,6 +23,8 @@ public class SendForumImpl implements SendForumService {
 
     @Autowired
     private ForumTextMapper forumTextMapper;
+    @Autowired
+    private ManagerService managerService;
     private final Timer time = new Timer();
     private final String IP = "http://47.94.87.221";
 
@@ -52,6 +55,9 @@ public class SendForumImpl implements SendForumService {
             String finalPath = IP + "/img/" + photoName;
             //将图片的路径添加到图片信息中
             forumText.setTextImgPath(finalPath);
+            //将用户头像放入图片信息中
+            forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
+
 
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
@@ -117,6 +123,8 @@ public class SendForumImpl implements SendForumService {
             String finalPath = IP + "/video/" + videoName;
             //将图片的路径添加到视频信息中
             forumText.setTextVideoPath(finalPath);
+            //将用户头像放入图片信息中
+            forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
@@ -159,6 +167,8 @@ public class SendForumImpl implements SendForumService {
 
     @Override
     public boolean putForumText(ForumText forumText) {
+        //将用户头像放入图片信息中
+        forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
         //将现在的时间添加到信息中
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
@@ -211,6 +221,8 @@ public class SendForumImpl implements SendForumService {
             String finalPath = IP + "/img/" + photoName;
             //将图片的路径添加到图片信息中
             forumText.setTextImgPath(finalPath);
+            //将用户头像放入图片信息中
+            forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");

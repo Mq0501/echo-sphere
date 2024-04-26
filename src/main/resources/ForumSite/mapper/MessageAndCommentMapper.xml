@@ -16,7 +16,7 @@
 
     <!-- List<MessageAndComment> selectMessageByReceiveId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
     <select id="selectMessageByReceiveId" resultType="MessageAndComment">
-        select * from messageAndComment where receiveId = #{reciveId} and flag = #{flag}
+        select * from messageAndComment where receiveId = #{reciveId} and flag = #{flag} order by time desc
     </select>
 
     <!--List<MessageAndComment> selectReportMessage();-->

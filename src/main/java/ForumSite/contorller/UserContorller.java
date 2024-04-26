@@ -12,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
 
@@ -300,6 +301,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "评论的内容",name = "content",required = true)
     })
     @PostMapping("/message/sendCommentMessage")
+    @ResponseBody
     public void sendCommentMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer sendId = (Integer)session.getAttribute("userId");
         User sendUser = managerService.selectUserById(sendId);

@@ -94,5 +94,5 @@ public interface ManagerService {
      * @param photo 头像文件
      * @return 图片的储存路径
      */
-    String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath);
+    String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath,Integer UserId);
 }

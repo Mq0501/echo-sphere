@@ -117,4 +117,12 @@ public interface ForumTextMapper {
      * @return 影响数据库的行数
      */
     int updateForumText(ForumText forumText);
+
+    /**
+     * 更新贴子的用户头像
+     * @param userId 用户id
+     * @param newUserVatar 新的头像
+     * @return 影响数据库的行数
+     */
+    int updataForumTextUserVatar(@Param("userId") Integer userId,@Param("newUserVatar") String newUserVatar);
 }

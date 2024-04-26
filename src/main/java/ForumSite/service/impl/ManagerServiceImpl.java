@@ -78,7 +78,7 @@ public class ManagerServiceImpl implements ManagerService {
         if(introduce != null && !introduce.isEmpty())
             user.setIntroduce(introduce);
         if(photo != null) {
-            String v = updataUserVatar(photo,session,user.getVatar());
+            String v = updataUserVatar(photo,session,user.getVatar(),user.getId());
             if(!v.isEmpty())
                 user.setVatar(v);
         }
@@ -116,7 +116,7 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath) {
+    public String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath,Integer userId) {
         if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5) { //获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
@@ -145,6 +145,7 @@ public class ManagerServiceImpl implements ManagerService {
                 if(FtpUtil.uploadFile("/vatar",photoName,photo.getInputStream())){
                     String fileName = oldPath.substring(oldPath.lastIndexOf("/") + 1);
                     FtpUtil.deleteFile("/vatar",fileName);
+                    forumTextMapper.updataForumTextUserVatar(userId,finalPath);
                 }
                 return finalPath;
             } catch (IOException e) {
