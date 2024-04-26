@@ -56,4 +56,11 @@ public interface MessageService {
      * @return 返回影响数据库的行数
      */
     int deleteMessageById(Integer id);
+
+    /**
+     * 删除指定用户的私信
+     * @param id 用户的id
+     * @return 影响数据的行数
+     */
+    int deleteMessageByUserId(Integer id,String flag);
 }

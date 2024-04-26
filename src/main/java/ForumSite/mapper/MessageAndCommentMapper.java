@@ -59,4 +59,11 @@ public interface MessageAndCommentMapper {
      * @return 影响数据库的行数
      */
     int deleteMessageByID(@Param("id")Integer id);
+
+    /**
+     * 删除指定用用户的发的所有私信
+     * @param id 用户id
+     * @return 影响数据库的行数
+     */
+    int deleteMessageByUserID(@Param("id")Integer id,@Param("flag")String flag);
 }

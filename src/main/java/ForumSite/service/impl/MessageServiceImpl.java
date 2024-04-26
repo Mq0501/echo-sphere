@@ -79,4 +79,9 @@ public class MessageServiceImpl implements MessageService {
     public int deleteMessageById(Integer id) {
         return messageAndCommentMapper.deleteMessageByID(id);
     }
+
+    @Override
+    public int deleteMessageByUserId(Integer id,String flag) {
+        return messageAndCommentMapper.deleteMessageByUserID(id,flag);
+    }
 }

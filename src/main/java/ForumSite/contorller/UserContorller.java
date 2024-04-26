@@ -90,7 +90,7 @@ public class UserContorller {
                     session.setAttribute("userId",userByEmail.getId());
                     session.setAttribute("nickname",userByEmail.getNickname());
                     session.setAttribute("email",userByEmail.getEmail());
-                    return "redirect:/Login/HomePage?pageNumber=1";
+                    return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
                 } else {
                     // 新用户 忘记密码
                     if("true".equals(isForgetPassword)){
@@ -178,7 +178,7 @@ public class UserContorller {
             //TODO 设置用户的昵称和性别成功
             model.addAttribute("R", ResponUtil.OK);  // true
             session.setAttribute("nickname",nickname);
-            return "redirect:/Login/HomePage?pageNumber=1";
+            return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
         } else {
             //TODO 设置失败
             model.addAttribute("R", ResponUtil.ERROR);  // false
@@ -232,7 +232,7 @@ public class UserContorller {
                 session.setAttribute("userId", userMassage.getId());
                 session.setAttribute("nickname",userMassage.getNickname());
                 session.setAttribute("email", email);
-                return "redirect:/Login/HomePage?pageNumber=1";
+                return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
@@ -317,6 +317,7 @@ public class UserContorller {
         }
         response.setStatus(200);
     }
+
 
     @ApiOperation("登录用户发举报")
     @ApiImplicitParams(value = {
@@ -425,7 +426,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "redirect:/Login/HomePage?pageNumber=1";
+        return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
     }
 
     @ApiOperation(value = "登录用户发送视频")
@@ -440,7 +441,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "redirect:/Login/HomePage?pageNumber=1";
+        return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
 
     }
 
@@ -456,7 +457,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "redirect:/Login/HomePage?pageNumber=1";
+        return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
     }
 
     @ApiOperation(value = "登录用户发送照片和文本")
@@ -471,7 +472,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "redirect:/Login/HomePage?pageNumber=1";
+        return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
     }
 
     @ApiOperation(value = "取消定时发送")
