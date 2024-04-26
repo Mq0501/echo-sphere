@@ -303,9 +303,8 @@ public class UserContorller {
     public void sendCommentMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer sendId = (Integer)session.getAttribute("userId");
         User sendUser = managerService.selectUserById(sendId);
-        User receiveUser = managerService.selectUserById(receiveId);
         MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
-                sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
+                sendUser.getNickname(),content,receiveId,null,null,
                 null,"1");
         ForumText forum = selectForumService.selectForumById(receiveId);
         if(!messageAndComment.getContext().isEmpty()){
