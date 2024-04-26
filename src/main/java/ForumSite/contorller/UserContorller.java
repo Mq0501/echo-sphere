@@ -1,5 +1,6 @@
 package ForumSite.contorller;
 
+import ForumSite.Util.FtpUtil;
 import ForumSite.Util.ResponUtil;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
@@ -143,7 +144,7 @@ public class UserContorller {
             user.setEmail(email);
             user.setPassword(password);
             //设置默认头像
-            user.setVatar("http://47.94.87.221/vatar/6523bfde-d624-498e-8619-9d960de18672.jpg");
+            user.setVatar("http://47.94.87.221/vatar/defaultUserVatar.png");
             int rows = login.addNewUser(user);
             if (rows != 0) {
                 //TODO 添加用户成功
