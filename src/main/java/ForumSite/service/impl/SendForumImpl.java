@@ -31,7 +31,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(!photo.isEmpty() && photo.getSize() <= 2097152){//获取照片的名字
+        if(!photo.isEmpty() && photo.getSize() <= 20971520){//获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
@@ -64,7 +64,7 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
-            if(forumText.getTime().isEmpty()){
+            if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
                 forumText.setIsDraft("1");  //设定时间后，放入草稿箱
@@ -99,7 +99,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumVideo(ForumText forumText, MultipartFile video, HttpSession session) {
         boolean flag = true;
-        if(!video.isEmpty() && video.getSize() <= 2097152){
+        if(!video.isEmpty() && video.getSize() <= 20971520){
             //获取视频的名字
             String videoName = video.getOriginalFilename();
             //获取后缀
@@ -130,7 +130,7 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
-            if(forumText.getTime().isEmpty()){
+            if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
                 forumText.setIsDraft("1");  //设定时间后，放入草稿箱
@@ -173,7 +173,7 @@ public class SendForumImpl implements SendForumService {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
         forumText.setPutTime(now.format(formatter));
-        if(forumText.getTime().isEmpty()){
+        if(forumText.getTime() == null || forumText.getTime().isEmpty()){
             forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
         } else {
             forumText.setIsDraft("1");  //设定时间后，放入草稿箱
@@ -197,7 +197,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumTextAndPhoto(ForumText forumText, MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(!photo.isEmpty() && photo.getSize() <= 2097152){
+        if(!photo.isEmpty() && photo.getSize() <= 20971520){
             //获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
@@ -228,7 +228,7 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
             forumText.setPutTime(now.format(formatter));
 
-            if(forumText.getTime().isEmpty()){
+            if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
                 forumText.setIsDraft("1");  //设定时间后，放入草稿箱
@@ -315,17 +315,26 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public int updateForumText(ForumText forumText,Integer type) {
+    public int updateForumText(ForumText forumText,Integer type,boolean isAdd) {
         if(type == 0)
-            //点赞数增加一
-            forumText.setLikeCount(forumText.getLikeCount() + 1);
+            if(isAdd)
+                //点赞数增加一
+                forumText.setLikeCount(forumText.getLikeCount() + 1);
+            else
+                //点赞数减一
+                forumText.setLikeCount(forumText.getLikeCount() - 1);
         if(type == 1)
-            //评论数增加一
-            forumText.setCommentCount(forumText.getCommentCount() + 1);
+                //评论数增加一
+                forumText.setCommentCount(forumText.getCommentCount() + 1);
         if (type == 2)
-            //收藏数
-            forumText.setCollectionCount(forumText.getCollectionCount() + 1);
+            if(isAdd)
+                //收藏数加一
+                forumText.setCollectionCount(forumText.getCollectionCount() + 1);
+            else
+                //收藏数减一
+                forumText.setCollectionCount(forumText.getCollectionCount() - 1);
         if (type == 3)
+            //点击量，观看数加一
             forumText.setViewCount(forumText.getViewCount() + 1);
         return forumTextMapper.updateForumText(forumText);
     }

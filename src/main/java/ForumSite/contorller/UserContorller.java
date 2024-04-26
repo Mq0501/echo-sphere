@@ -311,7 +311,7 @@ public class UserContorller {
                 null,"1");
         ForumText forum = selectForumService.selectForumById(receiveId);
         if(!messageAndComment.getContext().isEmpty()){
-            if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1) != 0){
+            if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true) != 0){
                 //TODO 发送成功
             } else {
                 //TODO 发送失败
@@ -395,7 +395,15 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-
+    @ApiOperation("查询指定用户信息")
+    @ApiImplicitParam(value = "要查看的用户id",name = "userId")
+    @GetMapping("/personalCenter/getSpecialUserMessage")
+    public void getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        User user = managerService.selectUserById(userId);
+        model.addAttribute("specialUserMessage",user);
+        model.addAttribute("UI",String.format("%08d",user.getId()));
+        response.setStatus(200);
+    }
 
     @ApiOperation("登录用户修改信息")
     @ApiImplicitParams(value = {
@@ -557,11 +565,24 @@ public class UserContorller {
     @ApiImplicitParams(value = {
         @ApiImplicitParam(value = "贴子id",name = "forumId"),
     })
-    @GetMapping("/forum/userLikeForum")
-    public void userLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+    @GetMapping("/forum/addUserLikeForum")
+    public void addUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForumText(forum,0);
+            sendForum.updateForumText(forum,0,true);
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("减少贴子的点赞量")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "贴子id",name = "forumId"),
+    })
+    @GetMapping("/forum/downUserLikeForum")
+    public void downUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+        if(forumId != null) {
+            ForumText forum = selectForumService.selectForumById(forumId);
+            sendForum.updateForumText(forum,0,true);
         }
         response.setStatus(200);
     }
