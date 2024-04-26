@@ -29,12 +29,13 @@
                     <ul>
                         <li th:each="message,status: ${page.list}">
                             <div class="number" th:text="${status.index+1}"></div>
-                            <div class="userImg"><img src="../static/img/img4.jpg"/></div>
-                            <span class="userId" th:text="${message.sendId}"></span>
+                            <div class="userImg"><img th:src="${message.sendVatar}"/></div>
+                            <span class="userId" th:text="${message.sendNickname}"></span>
                             <div class="time" th:text="${message.time}"></div>
                             <div class="btnBox">
                                 <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject"><i class="iconfont">&#xe66b;</i>拒收</button>
+                                <button class="reject" th:value="${message.id}"><i class="iconfont">&#xe66b;</i>拒收</button>
+                                <input type="text" name="pageNumber" class="paNum" th:value="${page.pageNum}" hidden>
                                 <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
                             </div>
                         </li>

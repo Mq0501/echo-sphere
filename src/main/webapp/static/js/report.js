@@ -44,22 +44,30 @@ function clickHandle(){
 }clickHandle()
 
 //拒收举报处理
-// function rejectReport(){
-//     const rejectBtn=document.querySelectorAll(".reject")
-//     rejectBtn.addEventListener('click',function(){
-//         $.ajax({
-//             type:"DELETE",
-//             url:`http://localhost:8080/forumManager/refuseReportMessage?messageId=${messageId}&pageNumber=${pageNumber}`,
-//             data:{
-//                 messageId,
-//                 pageNumber
-//             },
-//             success:function (result){
-//                 console.log(result);
-//             },
-//             error:function (error){
-//
-//             }
-//         })
-//     })
-// }rejectReport();
+function rejectReport() {
+    const rejectBtns = document.getElementsByClassName("reject");
+    for(let i=0;i<=rejectBtns.length;i++){
+        rejectBtns[i].onclick=function() {
+            console.log(i);
+            const messageId=rejectBtns[i].value;
+            const pageNumber = document.querySelector('input[name="pageNumber"]').value;
+            $.ajax({
+                type: "DELETE",
+                url: `http://localhost:8080/forumManager/refuseReportMessage?messageId=${messageId}&pageNumber=${pageNumber}`,
+                data: {
+                    messageId: messageId,
+                    pageNumber: pageNumber
+                },
+                success: function (result) {
+                    const listItem = rejectBtns[i].closest("li");
+                    listItem.remove();
+                },
+                error: function (error) {
+
+                }
+            });
+        }
+    }
+}
+
+rejectReport();
