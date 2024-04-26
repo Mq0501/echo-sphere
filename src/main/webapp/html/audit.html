@@ -30,36 +30,21 @@
                 </thead>
                 <tbody class="chartList">
                   <tr class="audit_Head" th:each="temp,status :${WillPutForum.list}">
-                    <td class="courseName" th:text="${temp.userId}">用户ID</td>
+                    <td class="courseName" th:text="${temp.userId}">用户名</td>
                     <td class="postTime" th:text="${temp.putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
                     <td class="postContent">
                         <span class="kind" th:if="${temp.textVideoPath}">视频</span>
-                        <span>1</span>
-                        <span class="kind" th:if="${(temp.text) and !(temp.textImgPat)}">文字</span>
-                        <span>2</span>
-                        <span class="kind" th:if="${temp.textImgPath} and ${!(temp.text)}">图片</span>
-                        <span>3</span>
+                        <span class="kind" th:if="${temp.text}" th:unless="${temp.textImgPath}">文字</span>
+                        <span class="kind" th:if="${temp.textImgPath}"  th:unless="${temp.text}">图片</span>
                         <span class="kind" th:if="${temp.text} and ${temp.textImgPath}">图文</span>
-                        <span>4</span>
-                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
+                        <button class="original" th:value="${temp.id}"><i class="iconfont">&#xe65c;</i>查看</button>
                     </td>
                     <td class="operate">
-                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
-                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
+                        <button type="button" class="revise" th:value="${temp.id}"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" th:value="${temp.userId}"><i class="iconfont">&#xe738;</i>反馈</button>
+                        <button type="button" class="postId" th:value="${temp.id}" style="display:none"></button>
                     </td>
                   </tr>
-                <tr class="audit_Head">
-                    <td class="courseName">用户名1</td>
-                    <td class="postTime">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
-                    <td class="postContent">
-                        <span class="kind">文字</span>
-                        <button class="original" value="原文"><i class="iconfont">&#xe65c;</i>查看</button>
-                    </td>
-                    <td class="operate">
-                        <button type="button" class="revise" value="通过"><i class="iconfont">&#xe666;</i>通过</button>
-                        <button type="button" class="delete" value="反馈"><i class="iconfont">&#xe738;</i>反馈</button>
-                    </td>
-                </tr>
                 </tbody>
             </table>
 <!--            <div class="changePage">-->
@@ -101,7 +86,7 @@
     </div>
 </div>
 <!-- 处理弹窗 -->
-<div class="modalBox">
+<div class="detail modalBox">
     <div class="modalHandle">
         <span class="closeHandle">&times;</span>
         <div class="toReport">
@@ -117,6 +102,21 @@
                 </div>
                 <div class="postTag">标签</div>
             </div>
+        </div>
+    </div>
+</div>
+<!--反馈弹窗-->
+<div class="feedbackOut modalBox">
+    <div class="modalHandle">
+        <span class="cancel">&times;</span>
+        <div class="toReport">
+            <p class="toReporter">反馈：</p>
+            <p class="words">还可输入<span id="wordsNum">100</span>字</p>
+            <form class="feedback">
+                <textarea name="" id="feedbackNotice" cols="" rows=""></textarea>
+                <button id="feedbackTrue">反馈</button>
+                <button type="button" id="feedbackId" style="display:none"></button>
+            </form>
         </div>
     </div>
 </div>
