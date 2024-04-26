@@ -130,4 +130,29 @@ public class FtpUtil {
         }
         return result;
     }
+
+    public static boolean deleteFile(String changedworkPlace,String fileName){
+        boolean result = false;
+        FTPClient ftp = new FTPClient();
+        try {
+            int reply;
+            ftp.connect(host,port);
+            ftp.login(username,password);
+            reply = ftp.getReplyCode();
+            if(!FTPReply.isPositiveCompletion(reply)){
+                ftp.disconnect();
+                return result;
+            }
+            if(!ftp.changeWorkingDirectory(basePath + changedworkPlace)){
+                return result;
+            }
+            //删除文件
+            if(!(ftp.dele(fileName) == 250)){
+                return result;
+            }
+        } catch (IOException e) {
+            return result;
+        }
+        return true;
+    }
 }

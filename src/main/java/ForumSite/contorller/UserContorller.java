@@ -90,7 +90,7 @@ public class UserContorller {
                     session.setAttribute("userId",userByEmail.getId());
                     session.setAttribute("nickname",userByEmail.getNickname());
                     session.setAttribute("email",userByEmail.getEmail());
-                    return "homePage";
+                    return "redirect:/Login/HomePage?pageNumber=1";
                 } else {
                     // 新用户 忘记密码
                     if("true".equals(isForgetPassword)){
@@ -142,7 +142,7 @@ public class UserContorller {
             user.setEmail(email);
             user.setPassword(password);
             //设置默认头像
-            user.setVatar("http://47.94.87.221/img/91291647-a9cc-4bee-9cf2-fd5d8051b152.jpg");
+            user.setVatar("http://47.94.87.221/vatar/6523bfde-d624-498e-8619-9d960de18672.jpg");
             int rows = login.addNewUser(user);
             if (rows != 0) {
                 //TODO 添加用户成功
@@ -178,7 +178,7 @@ public class UserContorller {
             //TODO 设置用户的昵称和性别成功
             model.addAttribute("R", ResponUtil.OK);  // true
             session.setAttribute("nickname",nickname);
-            return "homePage";
+            return "redirect:/Login/HomePage?pageNumber=1";
         } else {
             //TODO 设置失败
             model.addAttribute("R", ResponUtil.ERROR);  // false
@@ -232,7 +232,7 @@ public class UserContorller {
                 session.setAttribute("userId", userMassage.getId());
                 session.setAttribute("nickname",userMassage.getNickname());
                 session.setAttribute("email", email);
-                return "homePage";
+                return "redirect:/Login/HomePage?pageNumber=1";
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
@@ -262,6 +262,12 @@ public class UserContorller {
     @GetMapping("/Login/FindPasswordHTML")
     public String FindPasswordHTML( @ApiIgnore("model") Model model){
         return "FindPassword";
+    }
+
+    @ApiOperation("内部跳转")
+    @GetMapping("/Login/HomePage")
+    public String HomePage( @ApiIgnore("model") Model model){
+        return "homePage";
     }
 
     @ApiOperation("登录用户发私信")
@@ -358,8 +364,8 @@ public class UserContorller {
     @GetMapping("/message/selectPrivateMessageTwo")
     public String selectPrivateMessageTwo(Integer pageNumber,Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer)session.getAttribute("userId");
-        PageInfo<MessageAndComment> page = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
-        model.addAttribute("privateMessage",page);
+        List<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
+        model.addAttribute("thePersonSendMessageToMe",thePersonSendMessageToMe);
         response.setStatus(200);
         return "message";
     }
@@ -394,7 +400,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "性别",name = "sex"),
             @ApiImplicitParam(value = "自我介绍",name = "introduce"),
     })
-    @GetMapping("/personalCenter/updatePersonMessage")
+    @PostMapping("/personalCenter/updatePersonMessage")
     public void updatePersonMessage(String nickname, String sex, String introduce, @ApiParam(value = "头像") MultipartFile vatar, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
         Integer id = (Integer)session.getAttribute("userId");
         User user = new User(null,nickname,null,null,sex,null,introduce,null);
@@ -419,7 +425,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "homePage";
+        return "redirect:/Login/HomePage?pageNumber=1";
     }
 
     @ApiOperation(value = "登录用户发送视频")
@@ -434,7 +440,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "homePage";
+        return "redirect:/Login/HomePage?pageNumber=1";
 
     }
 
@@ -450,7 +456,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "homePage";
+        return "redirect:/Login/HomePage?pageNumber=1";
     }
 
     @ApiOperation(value = "登录用户发送照片和文本")
@@ -465,7 +471,7 @@ public class UserContorller {
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "homePage";
+        return "redirect:/Login/HomePage?pageNumber=1";
     }
 
     @ApiOperation(value = "取消定时发送")

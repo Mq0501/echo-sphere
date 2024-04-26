@@ -1,5 +1,6 @@
 package ForumSite.service.impl;
 
+import ForumSite.Util.FtpUtil;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.mapper.MessageAndCommentMapper;
 import ForumSite.mapper.UserMapper;
@@ -31,6 +32,7 @@ public class ManagerServiceImpl implements ManagerService {
     ForumTextMapper forumTextMapper;
     @Autowired
     MessageAndCommentMapper messageAndCommentMapper;
+    private final String IP = "http://47.94.87.221";
 
     @Override
     public PageInfo<User> selectUserPage(int pageNumber) {
@@ -121,6 +123,8 @@ public class ManagerServiceImpl implements ManagerService {
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
             String uuid = UUID.randomUUID().toString();
             photoName = uuid + houzuiName;
+
+            /**
             //获取ServletContext对象
             ServletContext servletContext = session.getServletContext();
             //获取当前工程下photo目录的真实路径
@@ -132,13 +136,15 @@ public class ManagerServiceImpl implements ManagerService {
             }
             //拼接文件的最终路径
             String finalPath = photoPath + File.separator + photoName;
+            */
+
+            String finalPath = IP + "/vatar/" + photoName;
             try {
-                photo.transferTo(new File(finalPath));
-                if(oldPath!=null) {
-                    File file1 = new File(oldPath);
-                    if (file1.exists()) {
-                        file1.delete();
-                    }
+                /**photo.transferTo(new File(finalPath));*/
+                //上传保存头像图片，并删除以前的头像
+                if(FtpUtil.uploadFile("/vatar",photoName,photo.getInputStream())){
+                    String fileName = oldPath.substring(oldPath.lastIndexOf("/") + 1);
+                    FtpUtil.deleteFile("/vatar",fileName);
                 }
                 return finalPath;
             } catch (IOException e) {
