@@ -404,6 +404,19 @@ public class UserContorller {
         List<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(userId,sendId);
         model.addAttribute("thePersonSendMessageToMe",thePersonSendMessageToMe);
         response.setStatus(200);
+        return "dialogue";
+    }
+
+    @ApiOperation("删除指定用户的所有发给我的私信")
+    @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
+    @DeleteMapping("/message/selectPrivateMessageTwo")
+    public String deletePrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null && messageService.deleteMessageByUserId(sendId,userId,"0") != 0){
+            model.addAttribute("isPut","true");  //成功
+        } else {
+            model.addAttribute("isPut", "false");  //失败
+        }
         return "message";
     }
 

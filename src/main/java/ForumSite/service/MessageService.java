@@ -57,11 +57,10 @@ public interface MessageService {
     int deleteMessageById(Integer id);
 
     /**
-     * 删除指定用户的私信
-     * @param id 用户的id
+     * 删除指定用户发给登录用户的所有的私信
      * @return 影响数据的行数
      */
-    int deleteMessageByUserId(Integer id,String flag);
+    int deleteMessageByUserId(Integer sendId,Integer receiveId,String flag);
 
     /**
      * 查询单独的信息对象

@@ -62,9 +62,9 @@
         delete from messageAndComment where id = #{id}
     </delete>
 
-    <!--int deleteMessageByUserID(@Param("id")Integer id,@Param("flag")String flag);-->
+    <!--int deleteMessageByUserID(@Param("sendId")Integer sendId,@Param("receiveId")Integer receiveId,@Param("flag")String flag);-->
     <delete id="deleteMessageByUserID">
-        delete from messageAndComment where sendId = #{id} and flag = #{flag}
+        delete from messageAndComment where sendId = #{sendId} and receiveId = #{receiveId} and flag = #{flag}
     </delete>
 
     <!--List<MessageAndComment> selectMessageByReceiveIdNotReSendId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->

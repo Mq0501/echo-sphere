@@ -65,7 +65,7 @@ public class SendForumImpl implements SendForumService {
 
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
@@ -134,7 +134,7 @@ public class SendForumImpl implements SendForumService {
             forumText.setUserNickname(user.getNickname());
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
 
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
@@ -183,7 +183,7 @@ public class SendForumImpl implements SendForumService {
             forumText.setUserNickname(user.getNickname());
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
@@ -242,7 +242,7 @@ public class SendForumImpl implements SendForumService {
                 forumText.setUserNickname(user.getNickname());
                 //将现在的时间添加到信息中
                 LocalDateTime now = LocalDateTime.now();
-                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 forumText.setPutTime(now.format(formatter));
 
                 if(forumText.getTime() == null || forumText.getTime().isEmpty()){

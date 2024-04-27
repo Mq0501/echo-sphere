@@ -24,7 +24,7 @@ public class MessageServiceImpl implements MessageService {
     public int sendMessage(MessageAndComment messageAndComment) {
         //添加时间
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
         messageAndComment.setTime(now.format(formatter));
         //发信息
         return messageAndCommentMapper.sendMessage(messageAndComment);
@@ -83,8 +83,8 @@ public class MessageServiceImpl implements MessageService {
     }
 
     @Override
-    public int deleteMessageByUserId(Integer id,String flag) {
-        return messageAndCommentMapper.deleteMessageByUserID(id,flag);
+    public int deleteMessageByUserId(Integer sendId,Integer receiveId,String flag) {
+        return messageAndCommentMapper.deleteMessageByUserID(sendId,receiveId,flag);
     }
 
     @Override
