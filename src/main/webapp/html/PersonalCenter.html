@@ -86,48 +86,34 @@
                 </li>
             </ul>
             <div class="avatar">
-                <img th:src="${currentUserMessage.vatar}" alt="头像">
+               <div><img th:src="${currentUserMessage.vatar}" alt="头像"></div>
             </div>
             <p class="personId" th:text="${currentUserMessage.nickname}">默认昵称</p>
-            <p class="motto" th:text="${currentUserMessage.nickname}">人生格言</p>
+            <p class="motto" th:text="${currentUserMessage.introduce}">人生格言</p>
         </div>
         <!-- 文章 -->
         <div class="personEssays">
-            <div class="personPost">
+            <div class="personPost" th:each="post,status : ${OwnForumList}">
                 <div class="category">
-                    <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
-                    <div class="imgPost postCate"><i class="iconfont">&#xe694;</i></div>
-                    <!-- <div class="postLike"><i class="iconfont">&#xe60d;</i>520</div> -->
+                    <div class="textPost postCate" th:if="${post.text}"><i class="iconfont">&#xe60b;</i></div>
+                    <div class="imgPost postCate" th:if="${post.textImgPath}" th:unless="${post.text}"><i class="iconfont">&#xe694;</i></div>
+                    <div class="videoPost postCate" th:if="${post.textVideoPath}"><i class="iconfont">&#xe62a;</i></div>
+                    <div class="textDelete"><i class="iconfont">&#xe6a0;</i></div>
                 </div>
                 <div class="postPart">
-                    <h3>FUTURE，从简约中领悟品质的真谛</h3>
+                    <h3 th:if="${post.textTitle}" th:text="${post.textTitle}"></h3>
                     <div>
-                        <img src="../static/img/post.png" alt="帖子">
-                        <span>有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
+                        <img th:if="${post.textImgPath}" th:src="${post.textImgPath}" alt="帖子">
+                        <span th:if="${post.text}" th:text="${post.text}">有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
                     </div>
                 </div>
-                <div class="postTime">4.6.2024</div>
-            </div>
-            <div class="personPost">
-                <div class="category">
-                    <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
-                    <div class="imgPost postCate"><i class="iconfont">&#xe694;</i></div>
-                    <!-- <div class="postLike"><i class="iconfont">&#xe60d;</i>520</div> -->
-                </div>
-                <div class="postPart">
-                    <h3>FUTURE，从简约中领悟品质的真谛</h3>
-                    <div>
-                        <img src="../static/img/post.png" alt="帖子">
-                        <span>有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
-                    </div>
-                </div>
-                <div class="postTime">4.6.2024</div>
+                <a class="postTime" th:name="${post.id}"><span th:text="${post.putTime}">4.6.2024</span></a>
             </div>
         </div>
         <!-- 版权 -->
         <div class="copyright" th:fragment="copyright">
-            <span>©</span><span class="copyId">默认昵称</span>
-            <span>Powered&nbsp;&nbsp;by</span><span class="copyApp">FUTURE</span>
+            <span>©</span><a href="#" class="copyId" th:text="${currentUserMessage.nickname}">默认昵称</a>
+            <span>Powered&nbsp;&nbsp;by</span><a th:href="@{/select/selectAllAllowForumsFirst}" class="copyApp">FUTURE</a>
         </div>
     </div>
 </div>

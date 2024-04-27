@@ -55,8 +55,6 @@ $(function() {
         reader.onload = function(e) {
             var img = new Image()
             img.src = e.target.result //读取结果会转为base64数据格式
-            img.style.width = '200px'
-            document.body.appendChild(img)
         }
         reader.readAsDataURL(event.target.files[0])
 

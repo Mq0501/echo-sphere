@@ -4,6 +4,10 @@
     padding: 0;
 }
 
+html{
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: #e8e9dc;
 }
@@ -52,11 +56,30 @@ body {
     background-color: white;
 }
 
+.textDelete{
+    display: none;
+    text-align: center;
+    margin-top: 10px;
+    color: #999;
+}
+
+.textDelete:hover{
+    color: black;
+}
+
+.textDelete i{
+    font-size: 20px;
+}
+
 .personPost {
     display: flex;
     padding: 40px 60px;
     /* 用户无法选中 */
     user-select: none;
+}
+
+.personPost :hover .textDelete{
+    display: block;
 }
 
 .personPost .category .postCate {
@@ -72,10 +95,6 @@ body {
 .personPost .category .postCate i {
     font-size: 27px;
     color: white;
-}
-
-.personPost .category .imgPost {
-    display: none;
 }
 
 .personPost .category .postLike {
@@ -106,10 +125,11 @@ body {
 
 .personPost .postPart div {
     display: flex;
+    flex-direction: column;
 }
 
 .personPost .postPart span {
-    width: 350px;
+    width: 400px;
     font-size: 14px;
 }
 

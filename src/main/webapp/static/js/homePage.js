@@ -133,33 +133,241 @@ for (let i = 0; i < choosebtn.length; i++) {
     choose(choosebtn[i], editFun[i], editTime[i], truebtn[i], selectFun[i]);
 }
 
+// 文本存为草稿
+function draftExist(){
+    const textTitle = document.getElementsByClassName("textTitle")[0].value
+    const bodyInput = document.getElementById("bodyInput").value
+    const textTag = document.getElementsByClassName("textTag")[0].value
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textTitle: textTitle,
+            text: bodyInput,
+            kindOfForumText: textTag,
+            isDraft: 1,
+        },
+        success: function (result) {
+            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+// 图片存为草稿
+function imgDraft(){
+    const chooseImage = document.getElementById("chooseImage")
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textImgPath: chooseImage,
+            isDraft: 1,
+        },
+        success: function (result) {
+            console.log(555)
+            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+// 视频存为草稿
+function videoDraft(){
+    const chooseVideo = document.getElementById("chooseVideo")
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textVideoPath: chooseVideo,
+            isDraft: 1,
+        },
+        success: function (result) {
+            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+// 长文章存为草稿
+function longDraft(){
+    const textTitle = document.getElementsByClassName("textTitle")[0].value
+    const bodyInput = document.getElementById("bodyInput").value
+    const textTag = document.getElementsByClassName("textTag")[0].value
+    const chooseImage = document.getElementById("chooseImage")
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textTitle: textTitle,
+            text: bodyInput,
+            kindOfForumText: textTag,
+            textImgPath: chooseImage,
+            isDraft: 1,
+        },
+        success: function (result) {
+            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+
+// 文本仅自己可见
+function onlyMyself(){
+    const textTitle = document.getElementsByClassName("textTitle")[0].value
+    const bodyInput = document.getElementById("bodyInput").value
+    const textTag = document.getElementsByClassName("textTag")[0].value
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textTitle: textTitle,
+            text: bodyInput,
+            kindOfForumText: textTag,
+            isOnlyMe: 1,
+        },
+        success: function (result) {
+            console.log(111)
+            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+// 图片仅自己可见
+function imgOnlyMyself(){
+    const chooseImage = document.getElementById("chooseImage")
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textImgPath: chooseImage,
+            isOnlyMe: 1,
+        },
+        success: function (result) {
+            console.log(111)
+            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+// 视频仅自己可见
+function videoOnlyMyself(){
+    const chooseVideo = document.getElementById("chooseVideo")
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textVideoPath: chooseVideo,
+            isOnlyMe: 1,
+        },
+        success: function (result) {
+            console.log(111)
+            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+// 长文章仅自己可见
+function longOnlyMyself(){
+    const textTitle = document.getElementsByClassName("textTitle")[0].value
+    const bodyInput = document.getElementById("bodyInput").value
+    const textTag = document.getElementsByClassName("textTag")[0].value
+    const chooseImage = document.getElementById("chooseImage")
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textTitle: textTitle,
+            text: bodyInput,
+            kindOfForumText: textTag,
+            textImgPath: chooseImage,
+            isOnlyMe: 1,
+        },
+        success: function (result) {
+            console.log(111)
+            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+
 // 文本发布判空
 // 文字
 function jump(){
     let bodyInput = document.getElementById("bodyInput").value
+    const truebtn = document.getElementsByClassName("truebtn")[0]
     if(bodyInput == ""){
-        console.log(111)
         prompt("请输入文章内容！！", "#a94442", "#ebccd1", "#f2dede");
         return false
-    }else{
+
+    } else if(truebtn.value == "存为草稿"){
+        console.log(111)
+        draftExist()
+        return false
+    } else if(truebtn.value == "仅自己可见"){
+        console.log(1)
+        onlyMyself()
+        return false
+    }
+    else{
         return true
     }
 }
 // 图片
 function judgment(){
     let chooseImage = document.getElementById("chooseImage").value
+    const truebtn = document.getElementsByClassName("truebtn")[1]
     if(chooseImage == ""){
         prompt("请选择照片！！", "#a94442", "#ebccd1", "#f2dede");
     return false
-    }else{
+    }else if(truebtn.value == "存为草稿"){
+        console.log(222)
+        imgDraft()
+        return false
+    } else if(truebtn.value == "仅自己可见"){
+        console.log(2)
+        imgOnlyMyself()
+        return false
+    }
+    else{
         return true
     }
 }
 // 视频
 function jumping(){
     let chooseVideo = document.getElementById("chooseVideo").value
+    const truebtn = document.getElementsByClassName("truebtn")[2]
     if(chooseVideo == ""){
         prompt("请选择视频！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
+    }else if(truebtn.value == "存为草稿"){
+        console.log(333)
+        videoDraft()
+        return false
+    } else if(truebtn.value == "仅自己可见"){
+        console.log(3)
+        videoOnlyMyself()
         return false
     }else{
         return true
@@ -169,11 +377,21 @@ function jumping(){
 function judg(){
     let chooseImg = document.getElementById("chooseImg").value
     let textInput = document.getElementById("textInput").value
+    const truebtn = document.getElementsByClassName("truebtn")[3]
     if(textInput == "" && chooseImg == ""){
         prompt("请输入文章内容或选择图片！！", "#a94442", "#ebccd1", "#f2dede");
         return false
-    }else{}
-    return true
+    }else if(truebtn.value == "存为草稿"){
+        console.log(444)
+        longDraft()
+        return false
+    } else if(truebtn.value == "仅自己可见"){
+        console.log(4)
+        longOnlyMyself()
+        return false
+    }else{
+        return true
+    }
 }
 
 // 选中
@@ -618,4 +836,5 @@ longtextTab.onfocus = function (){
 longtextTab.addEventListener('blur',function (){
     tabWords[0].style.display = "none"
 })
+
 

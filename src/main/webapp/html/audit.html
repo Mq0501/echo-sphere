@@ -18,7 +18,7 @@
   <div class="rightHead" th:replace="backStage :: stageTop"></div>
     <div class="center">
         <p class="centerTitle"><i class="iconfont">&#xe65d;</i>审核分类</p>
-        <p class="count">您共有<span class="countNum">n</span>个未处理事件</p>
+        <p class="count">您共有<span class="countNum" th:text="${WillPutForum.total}">n</span>个未处理事件</p>
         <span class="notProcessed">未处理</span>
         <div class="auditChartOut">
             <table class="auditTab" id="auditChart">
