@@ -472,7 +472,7 @@ public class UserContorller {
             model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
-        return "PersonalCenter";
+        return "redirect:/personalCenter/PCenter";
     }
 
     @ApiOperation(value = "登录用户发送图片")
