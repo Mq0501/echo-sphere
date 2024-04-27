@@ -228,6 +228,10 @@ public class UserContorller {
         if(email != null && password != null && !email.isEmpty() && !password.isEmpty()) {
             boolean isExistence = login.selectUserByEmailAndPassword(email, password);
             User userMassage = login.getUserByEmail(email);
+            if(isExistence && "空".equals(userMassage.getGender())){
+                //是管理员
+                return "backStage";
+            }
             if (isExistence) {
                 //账号或密码都正确
                 response.setStatus(HttpServletResponse.SC_OK);

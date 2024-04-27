@@ -176,13 +176,15 @@ public class ManagerContorller {
     })
     @DeleteMapping("/forumManager/feedbackWillPutForum")
     public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        Integer[] ids = new Integer[1];
+        ids[0] = id;
         if(content.length() <= 200){
             Integer Mid = (Integer)session.getAttribute("userId");
             User MidUser = managerService.selectUserById(Mid);
             User idUser = managerService.selectUserById(id);
             MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
             messageService.sendMessage(feedback);  // 发送反馈信息
-            messageService.deleteMessageById(messageId); // 删除贴子
+            managerService.deleteForum(ids);  //删除贴子
             model.addAttribute("isPut","true");  //成功
         } else {
             model.addAttribute("isPut", "false");  //失败
