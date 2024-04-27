@@ -3,6 +3,7 @@ package ForumSite.service;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
 import com.github.pagehelper.PageInfo;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -40,4 +41,11 @@ public interface SelectForumService {
      * @return 贴子的实类对象
      */
     ForumText selectForumById(Integer id);
+
+    /**
+     * 查询指定用户待审核的贴子
+     * @param userId 用户的id
+     * @return 返回待审核的所有贴子
+     */
+    List<ForumText> selectOwnWillPutForum(@Param("userId") Integer userId);
 }
