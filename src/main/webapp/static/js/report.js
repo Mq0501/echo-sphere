@@ -59,11 +59,13 @@ function rejectReport() {
                 success: function (result) {
                     const listItem = rejectBtns[i].closest("li");
                     listItem.remove();
+                    window.location.reload();
                 },
                 error: function (error) {
 
                 }
             });
+            window.location.reload();
         }
     }
 }

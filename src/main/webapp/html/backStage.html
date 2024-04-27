@@ -13,7 +13,7 @@
 <body>
 <div class="navLeft" th:fragment="stageHead">
     <ul>
-        <li><img src="../static/img/img5.jpg" th:src="@{/static/img/img5.jpg}"><span>欢迎回来！</span></li>
+        <li><img src="../static/img/img5.jpg"  th:src="${session.userVatar}"/><span>欢迎回来！</span></li>
         <li>
             <i class="iconfont">&#xe6a7;</i><span>后台首页</span>
         </li>
@@ -43,7 +43,7 @@
     <div class="navTop" th:fragment="stageTop">
         <div class="flex"><i class="iconfont">&#xe664;</i></div>
         <div class="logo"><img src="../static/img/logo.jpg" th:src="@{/static/img/logo.jpg}"/><div class="Title">Future论坛后台管理</div></div>
-        <div class="autor"><img src="../static/img/img5.jpg"/><span>admin</span></div>
+        <div class="autor"><img src="../static/img/img5.jpg" th:src="${session.userVatar}"/><span th:text="${session.nickname}">admin</span></div>
         <div class="notice" title="通知"><i class="iconfont">&#xe638;</i></div>
         <div class="jump" title="跳转至前台">
             <a th:href="@{/select/selectAllAllowForumsFirst}">
