@@ -422,7 +422,7 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("查询登录用户发布的贴子")
+    @ApiOperation("登录用户个人中心的信息")
     @GetMapping("/personalCenter/PCenter")
     public String PCenter(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
@@ -437,7 +437,7 @@ public class UserContorller {
         return "PersonalCenter";
     }
 
-    @ApiOperation("查询指定用户信息")
+    @ApiOperation("查询指定用户个人中心")
     @ApiImplicitParam(value = "要查看的用户id",name = "userId")
     @GetMapping("/personalCenter/getSpecialUserMessage")
     public void getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
@@ -472,7 +472,7 @@ public class UserContorller {
             model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
-        return "PersonalCenter";
+        return "redirect:/personalCenter/PCenter";
     }
 
     @ApiOperation(value = "登录用户发送图片")
@@ -597,8 +597,25 @@ public class UserContorller {
             List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
             model.addAttribute("draftForum",draftForum);
             model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
         }
         response.setStatus(200);
+        return "draftBox";
+    }
+
+    @ApiOperation("查询登录用户待审核贴子")
+    @GetMapping("/select/selectOwnWillForum")
+    public String selectOwnWillForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null){
+            List<ForumText> list = selectForumService.selectOwnWillPutForum(userId);
+            model.addAttribute("ownWillForum",list);
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
         return "draftBox";
     }
 
@@ -668,4 +685,11 @@ public class UserContorller {
         }
         response.setStatus(200);
     }
+
+    /**
+     * 模糊查询
+     */
+
+
+
 }

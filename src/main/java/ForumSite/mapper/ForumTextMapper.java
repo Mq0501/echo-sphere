@@ -147,4 +147,11 @@ public interface ForumTextMapper {
      * @return 返回 收藏作品的集合
      */
     List<ForumText> selectOwnCollection(@Param("userId") Integer userId);
+
+    /**
+     * 查询指定用户待审核的贴子
+     * @param userId 用户的id
+     * @return 返回待审核的所有贴子
+     */
+    List<ForumText> selectOwnWillPutForum(@Param("userId") Integer userId);
 }

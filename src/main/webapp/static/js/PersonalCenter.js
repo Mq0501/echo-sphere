@@ -14,10 +14,6 @@ information.onclick = function () {
                 reviseInform.style.display = "none"
                 prompt("信息尚未保存！", "#a94442", "#ebccd1", "#f2dede")
             }
-            if (elem.className == "save") {
-                prompt("修改成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                reviseInform.style.display = "none"
-            }
             if (elem.className == "cancel") {
                 prompt("修改失败！！", "#a94442", "#ebccd1", "#f2dede");
                 reviseInform.style.display = "none"
@@ -91,3 +87,14 @@ function residualFigure(txt, residue, max){
 const limitNum = document.getElementsByClassName("limitNum")[0]
 const introduce = document.getElementById("introduce")
 residualFigure(introduce, limitNum, 100)
+
+// 提交修改信息
+function jump(){
+    const nickname = document.getElementById("nickname").value
+    if(nickname == ""){
+        prompt("用户昵称不得为空！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
+    }else{
+        return true
+    }
+}

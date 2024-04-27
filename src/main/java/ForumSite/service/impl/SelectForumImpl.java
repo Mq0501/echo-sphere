@@ -44,4 +44,9 @@ public class SelectForumImpl implements SelectForumService {
     public ForumText selectForumById(Integer id) {
         return forumTextMapper.selectForumById(id);
     }
+
+    @Override
+    public List<ForumText> selectOwnWillPutForum(Integer userId) {
+        return forumTextMapper.selectOwnWillPutForum(userId);
+    }
 }

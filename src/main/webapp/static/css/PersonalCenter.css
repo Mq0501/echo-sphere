@@ -272,14 +272,11 @@ body {
     outline: none;
 }
 
-.reviseInform button {
+.reviseInform .save {
     margin-top: 20px;
     width: 70px;
     height: 35px;
     border: solid 1px #999;
-}
-
-.reviseInform .save {
     margin-left: 100px;
     background-color: #acd261;
 }
@@ -289,6 +286,10 @@ body {
 }
 
 .reviseInform .cancel {
+    margin-top: 20px;
+    width: 70px;
+    height: 35px;
+    border: solid 1px #999;
     background-color: #edeaea;
 }
 

@@ -153,7 +153,8 @@ public class ManagerServiceImpl implements ManagerService {
                 //上传保存头像图片，并删除以前的头像
                 if(FtpUtil.uploadFile("/vatar",photoName,photo.getInputStream())){
                     String fileName = oldPath.substring(oldPath.lastIndexOf("/") + 1);
-                    FtpUtil.deleteFile("/vatar",fileName);
+                    if(!fileName.equals("defaultUserVatar.png"))
+                        FtpUtil.deleteFile("/vatar",fileName);
                     forumTextMapper.updataForumTextUserVatar(userId,finalPath);
                 }
                 return finalPath;
