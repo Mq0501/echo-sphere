@@ -32,6 +32,8 @@ public class UserContorller {
     SelectForumService selectForumService;
     @Autowired
     SendForumService sendForum;
+    @Autowired
+    CollectionService collectionService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
 
     /**
@@ -604,6 +606,43 @@ public class UserContorller {
         if(forumId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
             sendForum.updateForumText(forum,0,true);
+        }
+        response.setStatus(200);
+    }
+    @ApiOperation("登录用户收藏贴子")
+    @ApiImplicitParam(value = "被收藏的贴子id",name = "forumId")
+    @GetMapping("/collection/addCollectionForumSite")
+    public void addCollectionForumSite(Integer forumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
+        Integer id = (Integer)session.getAttribute("userId");
+        if(forumId != null && collectionService.addCollection(id,forumId) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+        response.setStatus(200);
+    }
+
+    @ApiOperation("删除指定收藏")
+    @ApiImplicitParam(value = "收藏的id（collectionId）",name = "id")
+    @GetMapping("/collection/deleteCollectionForumSite")
+    public void deleteCollectionForumSite(Integer id,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
+        if(id != null && collectionService.deleteCollection(id) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+        response.setStatus(200);
+    }
+    @ApiOperation("查询登录用户的收藏列表")
+    @GetMapping("/collection/selectCollectionForumSite")
+    public void selectCollectionForumSite(@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null){
+            List<ForumText> collectionForumList = collectionService.selectOwnCollection(userId);
+            model.addAttribute("collectionForumList",collectionForumList);
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
         }
         response.setStatus(200);
     }

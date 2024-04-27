@@ -29,6 +29,8 @@ public class MessageAndComment {
     private String time;
     @ApiModelProperty(value ="标记 0 为私信 / 1 为评论 / 2 为举报信",name = "flag")
     private String flag;
+    @ApiModelProperty(value ="查询举报时携带的被举报的贴子",name = "forumText")
+    private ForumText forumText;
 
     public MessageAndComment() {
     }
@@ -132,6 +134,14 @@ public class MessageAndComment {
 
     public void setForumId(Integer forumId) {
         this.forumId = forumId;
+    }
+
+    public ForumText getForumText() {
+        return forumText;
+    }
+
+    public void setForumText(ForumText forumText) {
+        this.forumText = forumText;
     }
 
     @Override

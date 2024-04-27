@@ -42,6 +42,8 @@ public class ForumText {
     private int commentCount;
     @ApiModelProperty(value = "是否没举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;
+    @ApiModelProperty(value = "收藏标记",name = "collectionId")
+    private Integer collectionId;
 
     public ForumText() {
     }
@@ -210,6 +212,14 @@ public class ForumText {
         this.userNickname = userNickname;
     }
 
+    public Integer getCollectionId() {
+        return collectionId;
+    }
+
+    public void setCollectionId(Integer collectionId) {
+        this.collectionId = collectionId;
+    }
+
     @Override
     public String toString() {
         return "ForumText{" +
@@ -231,6 +241,7 @@ public class ForumText {
                 ", collectionCount=" + collectionCount +
                 ", commentCount=" + commentCount +
                 ", isIllegal='" + isIllegal + '\'' +
+                ", collectionId=" + collectionId +
                 '}';
     }
 

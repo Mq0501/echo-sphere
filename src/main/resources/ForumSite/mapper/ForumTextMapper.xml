@@ -94,4 +94,42 @@
     <update id="updataForumTextUserVatar">
         update forumText set sendUserVatar = #{newUserVatar} where userId = #{userId}
     </update>
+
+    <!--int addCollection(@Param("collectedUserId") Integer collectedUserId,@Param("collectedForumId") Integer collectedForumId);-->
+    <insert id="addCollection">
+        insert into collection(userId, forumId) values (#{collectedUserId},#{collectedForumId})
+    </insert>
+
+    <!--int deleteCollection(@Param("id") Integer id);-->
+    <delete id="deleteCollection">
+        delete from collection where id = #{id}
+    </delete>
+
+    <!--List<ForumText> selectOwnCollection(@Param("userId") Integer userId);-->
+    <resultMap id="specialForumSite" type="ForumText">
+        <id column="id" property="id"></id>
+        <result column="userId" property="userId"></result>
+        <result column="userNickname" property="userNickname"></result>
+        <result column="sendUserVatar" property="sendUserVatar"></result>
+        <result column="textTitle" property="textTitle"></result>
+        <result column="text" property="text"></result>
+        <result column="textImgPath" property="textImgPath"></result>
+        <result column="textVideoPath" property="textVideoPath"></result>
+        <result column="kindOfForumText" property="kindOfForumText"></result>
+        <result column="isDraft" property="isDraft"></result>
+        <result column="time" property="time"></result>
+        <result column="putTime" property="putTime"></result>
+        <result column="isOnlyMe" property="isOnlyMe"></result>
+        <result column="likeCount" property="likeCount"></result>
+        <result column="viewCount" property="viewCount"></result>
+        <result column="collectionCount" property="collectionCount"></result>
+        <result column="commentCount" property="commentCount"></result>
+        <result column="isIllegal" property="isIllegal"></result>
+        <result column="collectionId" property="collectionId"></result>
+    </resultMap>
+    <select id="selectOwnCollection" resultMap="specialForumSite">
+        select forumText.*,collection.id collectionId from collection
+        join forumText on forumText.id = collection.forumId
+        where collection.userId = #{userId}
+    </select>
 </mapper>
