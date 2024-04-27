@@ -8,6 +8,7 @@ let UpvoteInvitation = document.querySelector('.UpvoteInvitation')
 let InvitationText = document.querySelector('.InvitationText')
 let RemarkBox = document.querySelector('.RemarkBox')
 let Remark = document.querySelector('.Remark')
+
 //帖子渲染页面
 let pageMassageArr = [];
 let dataarr = [];
@@ -22,30 +23,57 @@ window.addEventListener('scroll',function (){
     let wInnerH = window.innerHeight;//设备窗口的高度
     let bScrollY = document.body.scrollHeight;//滚动条总高度
     if (wScrollY + wInnerH >= bScrollY) {
+
         $.ajax({
-            url: "http://localhost:8080/select/selectAllAllowForumsLast?pageNumber=" + PageNumber,
+            url: "http://localhost:8080/select/selectAllAllowForumsLast?pageNumber="+ PageNumber,
             type: 'get',
             data: {
+
             },
             success: function (data) {
+
                 PageNumber++;
                 pagesize = data.pages;
-                pageNumber=data.pageNumber;
                 pageMassageArr = data.list;
-                for(let  i = 0; i < data.pageSize;i ++) {
+
+                for(var  i = 0; i < pageMassageArr.length;i ++) {
+                    let img;
+                    let video;
+
+
+                    if(pageMassageArr[i].textImgPath){
+
+                        img ='InvitationPicture'
+                    }else{
+                        img='none'
+                    }
+                    if(pageMassageArr[i].textVideoPath ){
+                        video ='InvitationPicture'
+
+
+
+
+                    }else{
+                        video='none'
+
+                    }
+
+
+
 
                     strs += ` <div class="InvitationBox" >
-        <div class="HeadPortrait" " id="${pageNumber}"></div>
+        <img class="HeadPortrait" " id="${data.pageNumber}" src="${pageMassageArr[i].sendUserVatar}">
         <div class="InvitationText">
-            <div class="SmallTriangle" onclick="Spread()"></div>
+            <div class="SmallTriangle" ></div>
             <!-- 正文 -->
             <div class="MainText" >
                 <!-- 用户名字 -->
-                <div class="UserName" >${pageMassageArr[i].kindOfForumText}</div>
+                <div class="UserName" ></div>
                 <!-- 正文 -->
                 <div class="WriteText">
+                    <video class="${video} " src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
+                     <img class="${img} " align="left" hspace="4" vspace="4" src="${pageMassageArr[i].textImgPath}" id="3">        
                     <div class="Textpicture">${pageMassageArr[i].textTitle}</div>
-                    
                     <div class="Article">${pageMassageArr[i].text}</div>
                 </div>
                 <!-- 展开 -->
@@ -62,7 +90,7 @@ window.addEventListener('scroll',function (){
                 <div class="InvitationFunctionBox">
                     <div class="InvitationLable">
                         <div id="LableIconfont" class="iconfont">&#xeb47;</div>
-                        <div class="LableText">${pageMassageArr[i].textTitle}</div>
+                        <div class="LableText">${pageMassageArr[i].kindOfForumText}</div>
                     </div>
                     <div class="Function">
                         <div class="ReportInvitation">举报</div>
@@ -102,8 +130,13 @@ window.addEventListener('scroll',function (){
         </div>
     </div>`
 
+
                 }
                 $('.BigInvitationBox').append(strs)
+                strs='';
+
+
+
 
             },
             error: function (data) {
@@ -116,9 +149,12 @@ window.addEventListener('scroll',function (){
 
 //帖子展开按钮
 function Spread(event) {
-    if( event. previousElementSibling.firstChild.nextElementSibling.id==2){
+    if( event. previousElementSibling.firstChild.nextElementSibling.id=='2'||event. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id=='3'){
         event. previousElementSibling.firstChild.nextElementSibling.style.height='600px'
         event. previousElementSibling.firstChild.nextElementSibling.style.width='100%'
+        event. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.height='600px'
+        event. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.width='100%'
+
     }
 
     event.parentNode.parentNode.parentNode.style.height = "auto";//+500
@@ -130,10 +166,13 @@ function Spread(event) {
 }
 //帖子收起按钮
 function PutAway(event) {
-    if( event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id==2){
+    if( event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='2'){
         event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='250px'
         event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.style.width='200px'
+        event. previousElementSibling. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.height='250px'
+        event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.width='200px'
     }
+    if(event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id=='3')
 
 
     event.parentNode.parentNode.parentNode.style.height = "500px";
@@ -155,6 +194,8 @@ function Hoarding(event) {
 function Like(event) {
     if (event.style.color == 'red') {
         event.style.color = 'black'
+
+
     } else {
         event.style.color = 'red'
     }
@@ -176,41 +217,80 @@ function OpenRemark(event) {
         setTimeout(function () {
             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
         }, 110)
+        let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
+        let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+        let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
+        console.log(a,b,c,111)
+        RemarkPage(a,b,c);
 
 
-    }else{
 
-    }
+        }else{
+            setTimeout(function(){
+                event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
+                event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
+
+            },50)
+            event.parentNode.parentNode.parentNode.nextElementSibling.classList.remove('none');
+            event.parentNode.parentNode.parentNode.nextElementSibling.classList.add('block');
+            setTimeout(function () {
+                event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling+'px'
+            }, 100)
+        setTimeout(function () {
+            event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
+        }, 110)
+        let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
+let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+        let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
+        console.log(a,b,c,111)
+
+        RemarkPage(a,b,c);
+
+        }
+
+
 
 
 }
 // 渲染评论页函数
-let Remarksize =10 ;
+let Remarksize=10;
 let RemarkStr;
-function RemarkPage(event){
-    let commentId=document.querySelector('.PostComments').id
-    let pageNumber = document.querySelector('.HeadPortrait').id
+let RemarkArr =[];
+function RemarkPage(a,b,c){
+
+    let commentId=document.querySelector('.PostComments').id//b
+    let pageNumber = document.querySelector('.HeadPortrait').id//c
 
 
     $.ajax({
-        url:"http://localhost:8000/message/selectCommentMessage",
+        url:"http://localhost:8080/message/selectCommentMessage",
         type:'post',
         data:{
             commentCount:Remarksize,
-            commentId:commentId,
-            pageNumber:pageNumber,
+            commentId:b,
+            pageNumber:c,
         },
     success:function (data){
-        RemarkStr += `<div class="OtherRemarkBox">
+        RemarkStr=''
+        RemarkArr=data.list
+            for(let i = 0; i<RemarkArr.length; i ++){
+
+                RemarkStr += `<div class="OtherRemarkBox">
                             <div class="flexbox">
-                                <div class="OtherHeader" ></div>&nbsp;&nbsp;&nbsp;
-                                <div class="OtherName"></div>&nbsp;&nbsp;&nbsp;
-                                <div class="OtherRemark"></div>
+                                <img class="OtherHeader" src="${RemarkArr[i].sendVatar}">&nbsp;&nbsp;&nbsp;
+                                <div class="OtherName">${RemarkArr[i].sendNickname}</div>&nbsp;&nbsp;&nbsp;
+                                <div class="OtherRemark">${RemarkArr[i].context}</div>
 
                             </div>
 
                             <div class="Reply">回复</div>
                         </div>`
+
+            }
+
+        $(a).append(RemarkStr);
+
+
 
     },
     error:function (data){
@@ -226,6 +306,7 @@ function RemarkPage(event){
 //关闭评论页
 function Retract(event){
     console.log(event.parentNode.parentNode);
+
     event.parentNode.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
     event.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
     event.parentNode.parentNode.classList.add('none');
@@ -304,28 +385,23 @@ function MoreRemark(event) {
 //发布评论
 function PostUp(event){
     let CommentsValue = event.previousElementSibling.value
+
     let receiveld= event.id
     $.ajax({
         url:"http://localhost:8080/message/sendCommentMessage",
         type:'post',
         data:{
             content:CommentsValue,
-            receiveld:receiveld,
+            receiveId :receiveld,
         },
         success:function (data){
-            let Remarkstrs = `<div class="OtherRemarkBox">
-<div class="flexbox">
-    <div class="OtherHeader"></div>
-    <div class="OtherName"></div>
-    <div class="OtherRemark"></div>
+            console.log(CommentsValue,receiveld,2222)
 
-</div>
-
-<div class="Reply">回复</div>
-</div>`
+            prompt('发布评论成功！','#81ab00',"#6aab73",'rgba(9, 185, 113,0.7)');
 
         },
-        error:function (){
+        error:function (data){
+            console.log(data)
 
         }
 

@@ -7,19 +7,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invitation</title>
     <link rel="stylesheet" th:href="@{/static/css/Invitation.css}" href="../static/css/Invitation.css">
+    <link rel="stylesheet" th:href="@{/static/css/alert.css}" href="../static/css/alert.css">
+
     <link rel="stylesheet" th:href="@{/static/iconfont/iconfont.css}">
     <script src="http://code.jquery.com/jquery-latest.js"></script>
 
 </head>
 
 <body>
-
+<div th:replace="alert ::  waring">
+</div>
 <div class="BigInvitationBox" th:fragment="Invitation">
 
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
-        <div class="HeadPortrait" id="1"></div>
+        <img class="HeadPortrait"  th:src="${Invitation.sendUserVatar}">
         <div class="InvitationText">
-            <div class="SmallTriangle" onclick="Spread()"></div>
+            <div class="SmallTriangle" ></div>
             <!-- 正文 -->
             <div class="MainText">
 
@@ -28,8 +31,8 @@
                 <div class="UserName" th:text="${Invitation.kindOfForumText}"></div>
                 <!-- 正文 -->
                 <div class="WriteText">
-                    <video th:if="${Invitation.textVideoPath != null}" th:class="'InvitationPicture'"  th:src="${Invitation.textVideoPath}" id="2" ></video>
-                    <img th:if="${Invitation.textImgPath != null}" th:class="'InvitationPicture'" align="left" hspace="4" vspace="4" th:src ="${Invitation.textImgPath}" id="2">
+                    <video th:if="${Invitation.textVideoPath != null}" th:class="'InvitationPicture'"  th:src="${Invitation.textVideoPath}" id="2"></video>
+                    <img th:if="${Invitation.textImgPath != null}" th:class="'InvitationPicture'" align="left" hspace="4" vspace="4" th:src ="${Invitation.textImgPath}" id="3">
                     <div th:if="${Invitation.textTitle != null}" th:class="'Textpicture'" th:text="${Invitation.textTitle}"></div>
                     <div class="Article" th:text="${Invitation.text}"></div>
                 </div>
@@ -48,11 +51,11 @@
                 <div class="InvitationFunctionBox">
                     <div class="InvitationLable">
                         <div class="LableIconfont iconfont">&#xeb47;</div>
-                        <div class="LableText">时代少年</div>
+                        <div if class="LableText" th:text="${Invitation.kindOfForumText}"></div>
                     </div>
                     <div class="Function">
                         <div class="ReportInvitation">举报</div>
-                        <div class="RemarkInvitation" onclick="OpenRemark(this)">评论</div>
+                        <div class="RemarkInvitation" onclick="OpenRemark(this)" >评论</div>
                         <div class="CheckInvitation">查看全文</div>
                         <div class="CollectInvitation iconfont" onclick="Hoarding(this)">&#xe644;</div>
                         <div class="RewardInvitation">打赏</div>
@@ -66,8 +69,8 @@
                 <!-- 我发布评论 -->
                 <div class="Remark" >
                     <div class="EnterCommentsBox">
-                        <input type="text" placeholder="请输入评论" class="inputRemark">
-                        <button class="PostComments" onclick="PostUp()" th:id="${Invitation.id}">发布</button>
+                        <input type="text" placeholder="请输入评论" class="inputRemark" th:id="${page.pageNum}">
+                        <button class="PostComments" onclick="PostUp(this)" th:id="${Invitation.id}">发布</button>
                     </div>
 <!-- 别人的评论 -->
 <!--   第一条 -->
@@ -103,6 +106,8 @@
 
 
 <script th:src="@{/static/js/Invitation.js}" src="../static/js/Invitation.js"></script>
+<script th:src="@{/static/js/alert.js}" src="../static/js/alert.js"></script>
+
 </body>
 
 </html>

@@ -316,7 +316,7 @@ function getalldel() {
 }
 
 // 修改操作
-function amend(obj) {
+function amend(event) {
 
     var fss = document.getElementsByName('amendfs');
     for (var i = 0; i < fss.length; i++) {
@@ -327,30 +327,31 @@ function amend(obj) {
     for (var i = 0; i < hfqk.length; i++) {
         if (heqk[i].checked)
             var hfqks = fss[i].value;
+        if(hsqks=='正常'){
+            hfqks=0;
+
+        }else if(hsqks=='违规'){
+            hfqks=1;
+
+        }
     }
     var coursename = document.getElementById('amendcoursename').value
     coursename = removeHTMLTag(coursename);
+    let id = event.id
 
     $.ajax({
-        url: "http://110.40.139.172:43120/course/changeInfo",
+        url: "http://localhost:8080/forumManager/updateUserMessage",
         type: 'post',
-        headers: { token },
         data: {
-            id: obj,
-            courseName: coursename,
-            category: lb,
-            attentClassTime: coursetime,
-            classRoom: classname,
-            creditHour: classscore,
-            assessmentMethod: fs,
-            istructions: des,
+            id: id,
+            isllegal: hfqks,
+            nickname: coursename,
+            sex:fs,
+
         },
         success: function (data) {
+            prompt('修改成功','#6aab73','rgba(106, 171, 115,0.4)','#6aab73')
 
-            // $('#table1').remove(str)
-            // alertamend('修改成功')
-
-            // searcher();
         },
         error: function (data) {
             console.log(data)

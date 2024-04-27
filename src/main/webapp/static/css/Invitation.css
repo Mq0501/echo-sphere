@@ -5,12 +5,16 @@
 
 .BigInvitationBox {
 display: flex;
+    position: relative;
+    right:10px;
     flex-direction: column;
     width: 670px;
     height: auto;
 }
 
 .InvitationBox {
+    position: relative;
+    right:10px;
     transition: height 0.3s ease;
     margin-top: 30px;
     display: flex;
@@ -21,9 +25,13 @@ display: flex;
 }
 
 .HeadPortrait {
+    position: relative;
+    left:10px;
+    display: inline-block;
     cursor: pointer;
-    width: 9%;
-    height: 60px;
+    width: 8%;
+    height: 50px;
+    background-size: 100% 100%;
 }
 
 .InvitationText {
@@ -277,6 +285,7 @@ display: flex;
 }
 
 .OtherHeader {
+    display: inline-block;
     margin: auto 0;
     width: 40px;
     height: 40px;
