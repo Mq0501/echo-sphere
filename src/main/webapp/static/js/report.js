@@ -45,8 +45,8 @@ function clickHandle(){
 //拒收举报处理
 function rejectReport() {
     const rejectBtns = document.getElementsByClassName("reject");
-    for(let i=0;i<=rejectBtns.length;i++){
-        rejectBtns[i].onclick=function() {
+    for(let i=0;i<rejectBtns.length;i++){
+        rejectBtns[i].onclick = function() {
             const messageId=rejectBtns[i].value;
             const pageNumber = document.querySelector('input[name="pageNumber"]').value;
             $.ajax({
@@ -59,13 +59,14 @@ function rejectReport() {
                 success: function (result) {
                     const listItem = rejectBtns[i].closest("li");
                     listItem.remove();
+                    console.log(111)
                     window.location.reload();
+                    console.log(222)
                 },
                 error: function (error) {
 
                 }
-            });
-            window.location.reload();
+            })
         }
     }
 }
