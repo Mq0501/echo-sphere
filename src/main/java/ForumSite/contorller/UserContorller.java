@@ -1,5 +1,6 @@
 package ForumSite.contorller;
 
+import ForumSite.Util.Encryption;
 import ForumSite.Util.FtpUtil;
 import ForumSite.Util.ResponUtil;
 import ForumSite.pojo.ForumText;
@@ -91,6 +92,7 @@ public class UserContorller {
                     // 该用户已经登陆过 ----》 直接进入首页
                     session.setAttribute("userId",userByEmail.getId());
                     session.setAttribute("nickname",userByEmail.getNickname());
+                    session.setAttribute("userVatar",userByEmail.getVatar());
                     session.setAttribute("email",userByEmail.getEmail());
                     return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
                 } else {
@@ -142,7 +144,8 @@ public class UserContorller {
                 email.matches("^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+\\.([a-zA-Z0-9_-])+$")) {
             User user = new User();
             user.setEmail(email);
-            user.setPassword(password);
+            String newPassword = Encryption.encrypt(password,Encryption.key);
+            user.setPassword(newPassword);
             //设置默认头像
             user.setVatar("http://47.94.87.221/vatar/defaultUserVatar.png");
             int rows = login.addNewUser(user);
@@ -200,7 +203,8 @@ public class UserContorller {
     public String overwritePassword(String password,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
         String email = (String)session.getAttribute("email");
         if(email != null && password != null){
-            int i = login.updatePasswordByEmail(email, password);
+            String newPassword = Encryption.encrypt(password, Encryption.key);
+            int i = login.updatePasswordByEmail(email, newPassword);
             if(i > 0){
                 // TODO 修改成功
                 return "Login";
@@ -225,11 +229,17 @@ public class UserContorller {
     })
     @PostMapping ("/Login/loginByEmailAndPassword")
     public String loginByEmailAndPassword(String email,String password,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
-        if(email != null && password != null && !email.isEmpty() && !password.isEmpty()) {
-            boolean isExistence = login.selectUserByEmailAndPassword(email, password);
+        String newPassword = Encryption.encrypt(password,Encryption.key);
+        if(email != null && newPassword != null && !email.isEmpty() && !newPassword.isEmpty()) {
+            boolean isExistence = login.selectUserByEmailAndPassword(email, newPassword);
             User userMassage = login.getUserByEmail(email);
             if(isExistence && "空".equals(userMassage.getGender())){
                 //是管理员
+                response.setStatus(HttpServletResponse.SC_OK);
+                session.setAttribute("userId", userMassage.getId());
+                session.setAttribute("nickname",userMassage.getNickname());
+                session.setAttribute("userVatar",userMassage.getVatar());
+                session.setAttribute("email", email);
                 return "backStage";
             }
             if (isExistence) {
@@ -237,6 +247,7 @@ public class UserContorller {
                 response.setStatus(HttpServletResponse.SC_OK);
                 session.setAttribute("userId", userMassage.getId());
                 session.setAttribute("nickname",userMassage.getNickname());
+                session.setAttribute("userVatar",userMassage.getVatar());
                 session.setAttribute("email", email);
                 return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
             } else {
@@ -445,7 +456,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "自我介绍",name = "introduce"),
     })
     @PostMapping("/personalCenter/updatePersonMessage")
-    public void updatePersonMessage(String nickname, String sex, String introduce, @ApiParam(value = "头像") MultipartFile vatar, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+    public String updatePersonMessage(String nickname, String sex, String introduce, @ApiParam(value = "头像") MultipartFile vatar, @ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
         if(sex.length() <= 1 && nickname.length() <= 10 && introduce.length() <= 200){
             Integer id = (Integer)session.getAttribute("userId");
             User user = new User(null,nickname,null,null,sex,null,introduce,null);
@@ -461,6 +472,7 @@ public class UserContorller {
             model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
+        return "PersonalCenter";
     }
 
     @ApiOperation(value = "登录用户发送图片")

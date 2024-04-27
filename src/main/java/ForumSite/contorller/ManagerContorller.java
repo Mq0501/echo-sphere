@@ -150,7 +150,7 @@ public class ManagerContorller {
     }
 
     @ApiOperation("删除贴子")
-    @DeleteMapping("/forumManager/deleteForum")
+    @GetMapping("/forumManager/deleteForum")
     public void deleteForum(@ApiParam("贴子的id") Integer[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(id != null){
             model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
