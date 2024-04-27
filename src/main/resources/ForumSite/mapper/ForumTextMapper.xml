@@ -7,29 +7,29 @@
     <!--int sendForumPhoto(ForumText forumText);-->
     <insert id="sendForumPhoto" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,textImgPath,kindOfForumText,
-        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar) values (null,#{userId},#{textTitle},#{textImgPath},
-        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},'2',#{sendUserVatar})
+        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{textImgPath},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},'2',#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int sendForumVideo(ForumText forumText);-->
     <insert id="sendForumVideo" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,textVideoPath,kindOfForumText,
-        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar) values (null,#{userId},#{textTitle},#{textVideoPath},
-        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar})
+        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{textVideoPath},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int sendForumText(ForumText forumText);-->
     <insert id="sendForumText" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,text,kindOfForumText,
-        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar) values (null,#{userId},#{textTitle},#{text},
-        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar})
+        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{text},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int sendForumTextAndPhoto(ForumText forumText);-->
     <insert id="sendForumTextAndPhoto" useGeneratedKeys="true" keyProperty="id">
         insert into forumText(id,userId,textTitle,text,textImgPath,kindOfForumText,
-        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar) values (null,#{userId},#{textTitle},#{text},#{textImgPath},
-        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar})
+        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{text},#{textImgPath},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);-->
