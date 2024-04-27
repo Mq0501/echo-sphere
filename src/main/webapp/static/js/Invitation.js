@@ -182,21 +182,85 @@ function PutAway(event) {
 }
 //收藏
 function Hoarding(event) {
+    let forumId =event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
     if (event.style.color == 'yellow') {
-        event.style.color = 'black'
+        $.ajax({
+            url:"http://localhost:8080/collection/deleteCollectionForumSite",
+            type:"delete",
+            data:{
+                id:forumId,
+            },
+            success:function (data){
+                prompt('取消收藏成功','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                event.style.color = 'black'
+
+            },
+            error:function (data){
+                console.log(data)
+            }
+        })
+
     } else {
-        event.style.color = 'yellow'
+
+        $.ajax({
+            url:"http://localhost:8080/collection/addCollectionForumSite",
+            type:"get",
+            data:{
+                forumId:forumId,
+            },
+            success:function (data){
+                prompt('收藏成功！','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                event.style.color = 'yellow'
+
+            },
+            error:function (data){
+                console.log(data)
+            }
+        })
+
 
     }
 }
 //点赞
 function Like(event) {
+    let forumId =event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+
     if (event.style.color == 'red') {
-        event.style.color = 'black'
+
+        $.ajax({
+            url:"http://localhost:8080/forum/downUserLikeForum",
+            type:"get",
+            data:{
+                id:forumId,
+            },
+            success:function (data){
+                prompt('取消点赞成功','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                event.style.color = 'black'
+
+            },
+            error:function (data){
+                console.log(data)
+            }
+        })
 
 
     } else {
-        event.style.color = 'red'
+        $.ajax({
+            url:"http://localhost:8080/forum/addUserLikeForum",
+            type:"get",
+            data:{
+                id:forumId,
+            },
+            success:function (data){
+                prompt('点赞成功！','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                event.style.color = 'red'
+
+            },
+            error:function (data){
+                console.log(data)
+            }
+        })
+
     }
 }
 //打开评论页
@@ -285,7 +349,6 @@ function RemarkPage(a,b,c){
         RemarkStr=''
         RemarkArr=data.list
             for(let i = 0; i<RemarkArr.length; i ++){
-
                 RemarkStr += `<div class="OtherRemarkBox">
                             <div class="flexbox">
                                 <img class="OtherHeader" src="${RemarkArr[i].sendVatar}">&nbsp;&nbsp;&nbsp;
@@ -384,7 +447,7 @@ function MoreRemark(event) {
 
 //发布评论
 function PostUp(event){
-    let CommentsValue = event.previousElementSibling
+    let CommentsValue=event.previousElementSibling.value
 
     let receiveld= event.id
     $.ajax({
@@ -395,7 +458,8 @@ function PostUp(event){
             receiveId :receiveld,
         },
         success:function (data){
-            CommentsValue.value=''
+
+            event.previousElementSibling.value=''
             let b =event.id
             let c=event.previousElementSibling.id
             let a =event.parentNode.nextElementSibling
@@ -412,4 +476,21 @@ function PostUp(event){
 
     })
 
+}
+
+
+// 打开举报页
+let Report = document.querySelector('.xiugai')
+function openReport(event) {
+    Report.style.transition = 'all 2s linear';
+    Report.style.display = 'block'
+
+
+    }
+    //确定举报
+function ReportOnclick(){
+ let ReportMassage = document.querySelector('.searchbox').value
+    $.ajax({
+
+    })
 }

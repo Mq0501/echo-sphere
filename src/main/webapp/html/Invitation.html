@@ -8,6 +8,8 @@
     <title>Invitation</title>
     <link rel="stylesheet" th:href="@{/static/css/Invitation.css}" href="../static/css/Invitation.css">
     <link rel="stylesheet" th:href="@{/static/css/alert.css}" href="../static/css/alert.css">
+    <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/UserManagement.css}">
+
 
     <link rel="stylesheet" th:href="@{/static/iconfont/iconfont.css}">
     <script src="http://code.jquery.com/jquery-latest.js"></script>
@@ -18,6 +20,7 @@
 <div th:replace="alert ::  waring">
 </div>
 <div class="BigInvitationBox" th:fragment="Invitation">
+
 
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
         <img class="HeadPortrait"  th:src="${Invitation.sendUserVatar}">
@@ -54,7 +57,7 @@
                         <div if class="LableText" th:text="${Invitation.kindOfForumText}"></div>
                     </div>
                     <div class="Function">
-                        <div class="ReportInvitation">举报</div>
+                        <div class="ReportInvitation" onclick="openReport(this)">举报</div>
                         <div class="RemarkInvitation" onclick="OpenRemark(this)" title="">评论</div>
                         <div class="CheckInvitation">查看全文</div>
                         <div class="CollectInvitation iconfont" onclick="Hoarding(this)">&#xe644;</div>
@@ -86,6 +89,36 @@
                         <div class="iconfont pack">&#xe8db;</div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+    <!-- 举报页功能 -->
+    <div class="xiugai">
+        <div class="addbigbox">
+            <div class="Htext">
+                <div class="htext">举报帖子</div>
+                <div class="divrest" onclick="closeamend()"><svg t="1709510988230" class="tavpicture"
+                                                                 viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="18748"
+                                                                 width="200" height="200">
+                    <path
+                            d="M103.34374999 866.46875001l354.65625001-354.65625001L103.34374999 157.0625c-14.90625001-14.90625001-14.90625001-39.09375001 2e-8-54 14.90625001-14.90625001 39.09375001-14.90625001 54 0L512 457.71874999 866.75 103.0625c14.90625001-14.90625001 39.09375001-14.90625001 54 0 14.90625001 14.90625001 14.90625001 39.09375001 0 54L566 511.71874999 920.75 866.46875001c14.90625001 14.90625001 14.90625001 39.09375001 0 53.99999998-7.50000001 7.40625001-17.25 11.15625001-27 11.15625001s-19.50000001-3.75-27-11.15625001L512.09375001 565.71875001 157.34374999 920.375c-7.50000001 7.40625001-17.25 11.15625001-26.99999998 11.15625001-9.75 0-19.50000001-3.75-27-11.15625001-14.90625001-14.90625001-14.90625001-39 0-53.90625001z"
+                            fill="#707070" p-id="18749"></path>
+                </svg></div>
+            </div>
+            <div class="box">
+                <div class="ctext">举报理由</div>
+                <input type="text" placeholder="请输入举报理由" class="searchbox" id="amendcoursename">
+            </div>
+
+
+
+
+            <div class="amenderror"></div>
+            <div class="addbuttonbox">
+                <button class="searchbuttonupdate" style="width: 80px;" onclick="ReportOnclick(this)">确定</button>
+                <button class="restbuttona " style="width: 80px;" onclick="closeamend()">取消</button>
+
+
             </div>
         </div>
     </div>
