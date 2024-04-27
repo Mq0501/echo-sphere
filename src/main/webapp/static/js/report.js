@@ -1,46 +1,45 @@
-// 弹窗显示逻辑
-function clickModal(){
-    const lookButtons = document.querySelectorAll('.look');
-    const modal = document.querySelector('.modal');
-    const spanClose = document.querySelector('.close');
+// 查看弹窗显示逻辑
+function clickModal() {
+    const lookButtons = document.getElementsByClassName('look');
+    const modals = document.getElementsByClassName('modal');
+    const spanClose = document.querySelectorAll('.close');
 
-    lookButtons.forEach(function(lookBtn) {
-        lookBtn.addEventListener('click', function() {
-            modal.style.display = 'block';
+    for (let i = 0; i < lookButtons.length; i++) {
+        lookButtons[i].onclick = function () {
+            modals[i].style.display = 'block';
+        };
+
+        spanClose[i].addEventListener('click', function() {
+            modals[i].style.display = 'none';
         });
-    });
 
-    spanClose.addEventListener('click', function() {
-        modal.style.display = 'none';
-    });
-
-    window.addEventListener('click', function(event) {
-        if (event.target == modal) {
-            modal.style.display = 'none';
-        }
-    });
+        window.addEventListener('click', function(event) {
+            if (event.target == modals[i]) {
+                modals[i].style.display = 'none';
+            }
+        });
+    }
 }clickModal()
 //处理弹窗
 function clickHandle(){
-    const handleButtons = document.querySelectorAll('.handOut');
-    const modal = document.querySelector('.modalBox');
-    const spanClose = document.querySelector('.closeHandle');
+    const handleButtons = document.getElementsByClassName('handOut');
+    const modal = document.getElementsByClassName('modalBox');
+    const spanClose = document.querySelectorAll('.closeHandle');
+    for (let i = 0; i < handleButtons.length; i++){
+        handleButtons[i].onclick = function () {
+            modal[i].style.display = 'block';
+        };
 
-    handleButtons.forEach(function(handleBtn) {
-        handleBtn.addEventListener('click', function() {
-            modal.style.display = 'block';
+        spanClose[i].addEventListener('click', function() {
+            modal[i].style.display = 'none';
         });
-    });
 
-    spanClose.addEventListener('click', function() {
-        modal.style.display = 'none';
-    });
-
-    window.addEventListener('click', function(event) {
-        if (event.target == modal) {
-            modal.style.display = 'none';
-        }
-    });
+        window.addEventListener('click', function(event) {
+            if (event.target == modal[i]) {
+                modal[i].style.display = 'none';
+            }
+        });
+    }
 }clickHandle()
 
 //拒收举报处理
@@ -48,7 +47,6 @@ function rejectReport() {
     const rejectBtns = document.getElementsByClassName("reject");
     for(let i=0;i<=rejectBtns.length;i++){
         rejectBtns[i].onclick=function() {
-            console.log(i);
             const messageId=rejectBtns[i].value;
             const pageNumber = document.querySelector('input[name="pageNumber"]').value;
             $.ajax({
@@ -69,5 +67,4 @@ function rejectReport() {
         }
     }
 }
-
 rejectReport();

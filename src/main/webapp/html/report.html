@@ -38,6 +38,71 @@
                                 <input type="text" name="pageNumber" class="paNum" th:value="${page.pageNum}" hidden>
                                 <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
                             </div>
+                            <div class="modal" style="display: none">
+                                <div class="modalLook">
+                                    <span class="close">&times;</span>
+                                    <div class="rePeople">
+                                        <span class="reporter">举报用户</span>
+                                        <div class="reImg"><img th:src="${message.sendVatar}"/><span class="rename" th:text="${message.sendNickname}"></span>
+                                        </div>
+                                    </div>
+                                    <div class="reported">
+                                        <span class="reporteder">被举报对象</span>
+                                        <div class="imged"><img th:src="${message.receiveVatar}" src="/static/img/img4.jpg"/><span class="named" th:text="${message.receiveNickname}">1111</span>
+                                        </div>
+                                    </div>
+                                    <div class="reasonBox">
+                                        <span class="reason">举报原因</span>
+                                        <div class="cause" th:text="${message.context}">
+                                            <!-- 文本内容 -->
+                                        </div>
+                                        <div class="reportedPost">
+                                            <span class="posted">被举报帖子</span>
+                                            <p class="postTitle">标题</p>
+                                            <p th:text="${message.forumText.textTitle}"></p>
+                                            <div class="postDetails">
+                                                <img th:if="${message.forumText.textImgPath}" th:src="${message.forumText.textImgPath}" width="100%" height="auto"/>
+                                            </div>
+                                            <div class="video" th:if="${message.forumText.textVideoPath}">
+                                                <video id="showVideo" th:src="${message.forumText.textVideoPath}" controls>
+                                                    <source type="video/mp4">
+                                                </video>
+                                            </div>
+                                            <div class="letter" th:if="${message.forumText.text}" th:text="${message.forumText.text}">
+                                            </div>
+                                            <div class="tag">
+                                                <p class="tagTitle" th:if="${message.forumText.kindOfForumText}">标签</p>
+                                                <div class="tags"  th:text="${message.forumText.kindOfForumText}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modalBox" style="display: none;">
+                                <div class="modalHandle">
+                                    <span class="closeHandle">&times;</span>
+                                    <div class="toReport">
+                                        <div class="toReporter">To:<div class="toReportImg"><img th:src="${message.sendVatar}"/></div><span class="reportPe" th:text="${message.sendNickname}">一格格</span></div>
+                                        <div class="back">反馈给举报者结果</div>
+                                        <textarea class="backLetter"></textarea>
+                                        <div class="butn">
+                                            <button class="backBtn">反馈</button>
+                                            <button class="backCancle">取消反馈</button>
+                                        </div>
+                                    </div>
+                                    <div class="toReported">
+                                        <div class="toReportered">To:<div class="toReportedImg"><img th:src="${message.receiveVatar}" /></div><span class="reportedPe" th:text="${message.receiveNickname}">爱摸鱼的特</span></div>
+                                        <div class="feedback">反馈给被举报对象结果</div>
+                                        <textarea class="feedbackLetter"></textarea>
+                                        <div class="butn">
+                                            <button class="feedbackBtn">反馈</button>
+                                            <button class="feedbackCancle">取消反馈</button>
+                                        </div>
+                                    </div>
+                                    <button class="end">处理完成</button>
+                                </div>
+                            </div>
                         </li>
                     </ul>
                 </div>
@@ -52,54 +117,6 @@
             </div>
         </div>
     </div>
-</div>`
-<div class="modal" style="display: none;">
-    <div class="modalLook">
-        <span class="close">&times;</span>
-        <div class="rePeople">
-            <span class="reporter">举报用户</span>
-            <div class="reImg"><img src="/static/img/img3.jpg"/><span class="rename">一格格</span>
-            </div>
-        </div>
-        <div class="reported">
-            <span class="reporteder">被举报对象</span>
-            <div class="imged"><img src="/static/img/img6.jpg"/><span class="named">爱摸鱼的特</span>
-            </div>
-        </div>
-        <div class="reasonBox">
-            <span class="reason">举报原因</span>
-            <div class="cause">
-                <!-- 文本内容 -->
-                该用户2024年4月18号发布的贴子涉嫌抄袭我的帖子
-            </div>
-        </div>
-    </div>
-</div>
-<!-- 处理弹窗 -->
-<div class="modalBox" style="display: none;">
-    <div class="modalHandle">
-        <span class="closeHandle">&times;</span>
-        <div class="toReport">
-            <div class="toReporter">To:<div class="toReportImg"><img src="/static/img/pic6.jpg"/></div><span class="reportPe">一格格</span></div>
-            <div class="back">反馈给举报者结果</div>
-            <textarea class="backLetter"></textarea>
-            <div class="butn">
-                <button class="backBtn">反馈</button>
-                <button class="backCancle">取消反馈</button>
-            </div>
-        </div>
-        <div class="toReported">
-            <div class="toReportered">To:<div class="toReportedImg"><img src="/static/img/pic4.jpg"/></div><span class="reportedPe">爱摸鱼的特</span></div>
-            <div class="feedback">反馈给被举报对象结果</div>
-            <textarea class="feedbackLetter"></textarea>
-            <div class="butn">
-                <button class="feedbackBtn">反馈</button>
-                <button class="feedbackCancle">取消反馈</button>
-            </div>
-        </div>
-        <button class="end">处理完成</button>
-    </div>
-</div>
 </div>
 </body>
 <script src="../static/js/report.js"></script>
