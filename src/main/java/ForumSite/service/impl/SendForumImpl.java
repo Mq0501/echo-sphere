@@ -3,6 +3,7 @@ package ForumSite.service.impl;
 import ForumSite.Util.FtpUtil;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
+import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
 import ForumSite.service.SendForumService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,7 +57,10 @@ public class SendForumImpl implements SendForumService {
             //将图片的路径添加到图片信息中
             forumText.setTextImgPath(finalPath);
             //将用户头像放入图片信息中
-            forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
+            User user = managerService.selectUserById(forumText.getUserId());
+            forumText.setSendUserVatar(user.getVatar());
+            //将用户的昵称信息放入
+            forumText.setUserNickname(user.getNickname());
 
 
             //将现在的时间添加到信息中
@@ -124,7 +128,10 @@ public class SendForumImpl implements SendForumService {
             //将图片的路径添加到视频信息中
             forumText.setTextVideoPath(finalPath);
             //将用户头像放入图片信息中
-            forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
+            User user = managerService.selectUserById(forumText.getUserId());
+            forumText.setSendUserVatar(user.getVatar());
+            //将用户的昵称信息放入
+            forumText.setUserNickname(user.getNickname());
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
@@ -170,7 +177,10 @@ public class SendForumImpl implements SendForumService {
         int i = 0;
         if(forumText.getTextTitle().length() <= 10 && forumText.getText().length() <= 1000 && forumText.getKindOfForumText().length() <= 5){
             //将用户头像放入图片信息中
-            forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
+            User user = managerService.selectUserById(forumText.getUserId());
+            forumText.setSendUserVatar(user.getVatar());
+            //将用户的昵称信息放入
+            forumText.setUserNickname(user.getNickname());
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");
@@ -226,7 +236,10 @@ public class SendForumImpl implements SendForumService {
                 //将图片的路径添加到图片信息中
                 forumText.setTextImgPath(finalPath);
                 //将用户头像放入图片信息中
-                forumText.setSendUserVatar(managerService.selectUserById(forumText.getUserId()).getVatar());
+                User user = managerService.selectUserById(forumText.getUserId());
+                forumText.setSendUserVatar(user.getVatar());
+                //将用户的昵称信息放入
+                forumText.setUserNickname(user.getNickname());
                 //将现在的时间添加到信息中
                 LocalDateTime now = LocalDateTime.now();
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒");

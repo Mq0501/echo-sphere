@@ -455,7 +455,7 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation(value = "登录用户发送照片")
+    @ApiOperation(value = "登录用户发送图片")
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
     public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText, @ApiParam(value = "图片文件") MultipartFile photo, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
