@@ -592,6 +592,7 @@ public class UserContorller {
     @ApiImplicitParams(value = {
         @ApiImplicitParam(value = "贴子id",name = "forumId"),
     })
+    @ResponseBody
     @GetMapping("/forum/addUserLikeForum")
     public void addUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null) {
@@ -605,6 +606,7 @@ public class UserContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "贴子id",name = "forumId"),
     })
+    @ResponseBody
     @GetMapping("/forum/downUserLikeForum")
     public void downUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null) {
@@ -615,6 +617,7 @@ public class UserContorller {
     }
     @ApiOperation("登录用户收藏贴子")
     @ApiImplicitParam(value = "被收藏的贴子id",name = "forumId")
+    @ResponseBody
     @GetMapping("/collection/addCollectionForumSite")
     public void addCollectionForumSite(Integer forumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
         Integer id = (Integer)session.getAttribute("userId");
@@ -626,9 +629,10 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("删除指定收藏")
+    @ApiOperation("取消收藏")
     @ApiImplicitParam(value = "收藏的id（collectionId）",name = "id")
-    @GetMapping("/collection/deleteCollectionForumSite")
+    @ResponseBody
+    @DeleteMapping("/collection/deleteCollectionForumSite")
     public void deleteCollectionForumSite(Integer id,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
         if(id != null && collectionService.deleteCollection(id) != 0){
             model.addAttribute("isSuccess","true");
