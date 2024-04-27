@@ -78,12 +78,7 @@
             <div class="headMove headNav" id="headMove">
                 <i class="iconfont">&#xe66f;</i>
                 <div class="moveAdd">
-                    <span></span>
-                    <div class="moveNav" id="moveNav">
-                        <a href="#"><i class="iconfont">&#xe669;</i>浏览记录</a>
-                        <a href="#"><i class="iconfont">&#xe61b;</i>意见反馈</a>
-                        <a href="#"><i class="iconfont">&#xe605;</i>退出登录</a>
-                    </div>
+                    <a th:href="@{/Login/LoginOut}"><i class="iconfont">&#xe605;</i>退出登录</a>
                 </div>
             </div>
         </div>
@@ -96,7 +91,7 @@
         <div class="cenCenter">
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
-                <a class="cenAvatar" th:href="@{/open/PersonalCenter}">
+                <a class="cenAvatar" th:href="@{/personalCenter/PCenter}">
                     <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="默认头像"  class="cenAvatarimg">
                 </a>
                 <!-- 头部功能导航栏 -->
@@ -127,15 +122,18 @@
                         <div class="edit">
                             <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump(this)">
                                 <div class="editTitle">
-                                    <input type="text" class="editFill" name="textTitle" placeholder="标题（可不填）">
+                                    <input type="text" class="editFill textTitle" name="textTitle" placeholder="标题（可不填）">
+                                    <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
                                 </div>
                                 <div class="editBody">
                                     <textarea name="text" id="bodyInput" cols="" rows=""></textarea>
+                                    <span class="textWords">还可输入<span class="textNum num">1000</span>个字</span>
                                 </div>
                                 <div class="editTab">
                                     <div class="tabSearch">
-                                        <span><i class="iconfont">&#xeb47;</i></span>
-                                        <input type="text" name="kindOfForumText" class="editFill" placeholder="输入搜索标签">
+                                        <span class="icon"><i class="iconfont">&#xeb47;</i></span>
+                                        <input type="text" name="kindOfForumText" class="editFill textTag" placeholder="输入搜索标签">
+                                        <span class="tabWords">还可输入<span class="tabNum num">5</span>个字</span>
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
                                 </div>
@@ -159,14 +157,14 @@
                             </form>
                             <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post" onsubmit = "return judgment(this)">
                                 <div class="imgputstyle">
-                                        <div class="chooseImgbtn">
-                                            <p><i class="iconfont">&#xe627;</i></p>
-                                            <p>添加一张照片</p>
-                                        </div>
-                                        <div class="photo">
-                                            <img alt="上传的图片" src="" id="img1">
-                                            <span id="imgDelete"><i class="iconfont">&#xe613;</i></span>
-                                        </div>
+                                    <div class="chooseImgbtn">
+                                        <p><i class="iconfont">&#xe627;</i></p>
+                                        <p>添加一张照片</p>
+                                    </div>
+                                    <div class="photo">
+                                        <img alt="上传的图片" src="" id="img1">
+                                        <span id="imgDelete"><i class="iconfont">&#xe613;</i></span>
+                                    </div>
                                 </div>
                                 <input id="chooseImage"  class="chooseImage" type="file" name="photo" accept="image/jpeg">
                                 <div class="editbtn">
@@ -225,15 +223,18 @@
                             </form>
                             <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post" onsubmit = "return judg(this)">
                                 <div class="editTitle">
-                                    <input name="textTitle" type="text" class="editFill" placeholder="标题（可不填）">
+                                    <input name="textTitle" type="text" class="editFill longTitle" placeholder="标题（可不填）">
+                                    <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
                                 </div>
                                 <div class="editBody">
                                     <textarea name="text" id="textInput" cols="" rows=""></textarea>
+                                    <span class="textWords" id="textWords">还可输入<span class="textNum num">1000</span>个字</span>
                                 </div>
                                 <div class="editTab longTab">
                                     <div class="tabSearch">
-                                        <span><i class="iconfont">&#xeb47;</i></span>
-                                        <input name="kindOfForumText" type="text" class="editFill" placeholder="输入搜索标签">
+                                        <span class="icon"><i class="iconfont">&#xeb47;</i></span>
+                                        <input name="kindOfForumText" type="text" class="editFill longtextTab" placeholder="输入搜索标签">
+                                        <span class="tabWords">还可输入<span class="tabNum num">5</span>个字</span>
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
                                 </div>
@@ -243,8 +244,8 @@
                                         <p>添加一张照片</p>
                                     </div>
                                     <div class="photo">
-                                            <img alt="上传的图片" src="" id="img2">
-                                            <span id="longImgDelete"><i class="iconfont">&#xe613;</i></span>
+                                        <img alt="上传的图片" src="" id="img2">
+                                        <span id="longImgDelete"><i class="iconfont">&#xe613;</i></span>
                                     </div>
                                 </div>
                                 <input id="chooseImg" class="chooseImage" type="file" name="photo" accept="image/jpeg">
@@ -273,7 +274,6 @@
             </div>
             <!-- 首页推荐帖子 -->
             <div class="post"   th:replace="Invitation :: Invitation">
-
             </div>
         </div>
         <!-- 首页右侧 -->
@@ -281,7 +281,7 @@
             <!-- 主页右侧个人中心功能导航栏 -->
             <div class="cenPer">
                 <div class="person">
-                    <a class="perId" th:href="@{/select/selectOwnForum}">
+                    <a class="perId" th:href="@{/personalCenter/PCenter}">
                         <h3>多多米</h3>
                         <p>duoduomi0501</p>
                     </a>
@@ -308,13 +308,6 @@
                             <span>收藏</span>
                         </a>
                     </div>
-                    <div class="money inside">
-                        <a href="#">
-                            <i class="iconfont">&#xe655;</i>
-                            <span>钱包：充值</span>
-                            <i class="iconfont hot">&#xe8f4;</i>
-                        </a>
-                    </div>
                     <div class="draft inside">
                         <a th:href="@{/select/selectOwnDraftForum}">
                             <i class="iconfont">&#xe726;</i>
@@ -322,24 +315,12 @@
                         </a>
                     </div>
                     <div class="perUnder inside">
-                        <a th:href="@{/select/selectOwnForum}">
+                        <a th:href="@{/personalCenter/PCenter}">
                             <i class="iconfont">&#xe72d;</i>
                             <span>个人主页设置</span>
                         </a>
                     </div>
                 </div>
-            </div>
-            <!-- 主页右侧推荐话题 -->
-            <div class="recommend" id="recommend">
-                <h2>决战平安京</h2>
-                <p>123456参与</p>
-                <div class="recommendImg">
-                    <div><img class="imgleft" src="../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="推荐1"></div>
-                    <div><img src="../static/img/推荐2.png" th:src="@{/static/img/推荐2.png}" alt="" ></div>
-                    <div><img class="imgleft" src="../static/img/推荐3.jpg" th:src="@{/static/img/推荐3.jpg}" alt=""></div>
-                    <div><img src="../static/img/推荐4.jpg" th:src="@{/static/img/推荐4.jpg}" alt=""></div>
-                </div>
-                <a class="recommendMore" th:href="@{/open/topic}"><i class="iconfont">&#xe6c9;</i>更多话题</a>
             </div>
         </div>
     </div>
