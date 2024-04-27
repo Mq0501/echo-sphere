@@ -66,4 +66,11 @@ public interface MessageAndCommentMapper {
      * @return 影响数据库的行数
      */
     int deleteMessageByUserID(@Param("id")Integer id,@Param("flag")String flag);
+
+    /**
+     * 查询单个的信息对象
+     * @param id 信息id
+     * @return 返回该信息的实例
+     */
+    MessageAndComment selectMessageById(@Param("id") Integer id);
 }

@@ -5,8 +5,8 @@
 <mapper namespace="ForumSite.mapper.MessageAndCommentMapper">
     <!--int sendMessage(MessageAndComment messageAndComment);-->
     <insert id="sendMessage">
-        insert into messageAndComment(sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, time, flag)
-        values(#{sendId},#{sendVatar},#{sendNickname},#{context},#{receiveId},#{receiveVatar},#{receiveNickname},#{time},#{flag})
+        insert into messageAndComment(sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, time, flag,forumId)
+        values(#{sendId},#{sendVatar},#{sendNickname},#{context},#{receiveId},#{receiveVatar},#{receiveNickname},#{time},#{flag},#{forumId})
     </insert>
 
     <!--List<MessageAndComment> selectMessageBySendId(@Param("userId") Integer userId, @Param("flag") String flag);-->
@@ -42,5 +42,10 @@
     <!--List<MessageAndComment> selectMessageByReceiveIdAndSendId(@Param("reciveId") Integer reciveId,@Param("sendId") Integer sendId,@Param("flag") String flag);-->
     <select id="selectMessageByReceiveIdAndSendId" resultType="MessageAndComment">
         select * from messageAndComment where receiveId = #{reciveId} and sendId = #{sendId} and flag = #{flag} order by time desc
+    </select>
+
+    <!--MessageAndComment selectMessageById(@Param("id") Integer id);-->
+    <select id="selectMessageById" resultType="MessageAndComment">
+        select * from messageAndComment where id = #{id}
     </select>
 </mapper>

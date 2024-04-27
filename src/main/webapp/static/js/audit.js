@@ -10,24 +10,23 @@ function setText(val) {
 
 // 显示文章详情页
 const original = document.getElementsByClassName("original")
-const detail = document.getElementsByClassName("detail")[0]
+const detail = document.getElementsByClassName("detail")
 for(let i = 0; i < original.length; i++){
     original[i].onclick = function (){
-        detail.style.display = "block"
-
+        detail[i].style.display = "block"
+        // 隐藏文章详情页
+        const closeHandle = document.getElementsByClassName("closeHandle")
+        closeHandle[i].onclick = function (){
+            detail[i].style.display = "none"
+        }
     }
-}
-
-// 隐藏文章详情页
-const closeHandle = document.getElementsByClassName("closeHandle")[0]
-closeHandle.onclick = function (){
-    detail.style.display = "none"
 }
 
 // 显示反馈窗口
 const deletebtn = document.getElementsByClassName("delete")
 const feedbackOut = document.getElementsByClassName("feedbackOut")[0]
 const postId = document.getElementsByClassName("postId")
+const postPage = document.getElementsByClassName("postPage")
 for(let i = 0; i < original.length; i++){
     deletebtn[i].onclick = function (){
         postId[i].onclick()
@@ -39,6 +38,11 @@ for(let i = 0; i < original.length; i++){
         const feedbackId = document.getElementById("feedbackId")
         feedbackId.value = this.value
     }
+    postPage[i].onclick = function (){
+        const feedbackPage = document.getElementById("feedbackPage")
+        feedbackPage.value = this.value
+    }
+
 }
 
 // 隐藏反馈
@@ -78,7 +82,9 @@ feedbackTrue.onclick = function (){
     const feedbackNotice = setText(document.getElementById("feedbackNotice").value)
     const feedbackTrue = document.getElementById("feedbackTrue").value
     const feedbackId = document.getElementById("feedbackId").value
-    if(feedbackNotice == 0){
+    const feedbackPage = document.getElementById("feedbackPage").value
+    console.log(feedbackPage)
+    if(feedbackNotice == undefined){
         prompt("内容不得为空", "#a94442", "#ebccd1", "#f2dede");
     }else{
         $.ajax({

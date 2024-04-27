@@ -155,7 +155,7 @@ body {
     top: 30px;
     left: 10px;
     width: 260px;
-    height: 520px;
+    height: 480px;
     padding: 40px 30px;
     background-color: white;
     border: solid 1px #999;
@@ -172,8 +172,13 @@ body {
     display: flex;
 }
 
-.reviseInform .revisehead img {
-    height: 80px;
+.reviseInform .headImgOut{
+    overflow: hidden;
+    height: 90px;
+}
+
+.reviseInform .revisehead .headImg {
+    height: auto;
     width: 80px;
     margin-top: 10px;
     margin-right: 20px;
@@ -195,10 +200,18 @@ body {
     width: 100px;
     color: white;
     margin-top: 30px;
+    padding-left: 15px;
     background-image: linear-gradient(#b5b4b4, #4e4e4e);
     border: none;
     cursor: pointer;
 }
+
+.upload i{
+    color: white;
+    position: relative;
+    right: 90px;
+}
+
 
 .reviseInform .revisehead .upload #loadImg{
     display: none;

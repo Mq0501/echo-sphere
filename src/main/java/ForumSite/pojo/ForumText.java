@@ -10,6 +10,8 @@ public class ForumText {
     private Integer id;
     @ApiModelProperty(value = "发贴用户id",name = "userId")
     private Integer userId;
+    @ApiModelProperty(value = "用户昵称",name = "userId")
+    private String userNickname;
     @ApiModelProperty(value = "发贴用户头像",name = "sendUserVatar")
     private String sendUserVatar;
     @ApiModelProperty(value = "标题",name = "textTitle")
@@ -44,9 +46,10 @@ public class ForumText {
     public ForumText() {
     }
 
-    public ForumText(Integer id, Integer userId, String sendUserVatar, String textTitle, String text, String textImgPath, String textVideoPath, String kindOfForumText, String isDraft, String time, String putTime, String isOnlyMe, int likeCount, int viewCount, int collectionCount, int commentCount, String isIllegal) {
+    public ForumText(Integer id, Integer userId, String userNickname, String sendUserVatar, String textTitle, String text, String textImgPath, String textVideoPath, String kindOfForumText, String isDraft, String time, String putTime, String isOnlyMe, int likeCount, int viewCount, int collectionCount, int commentCount, String isIllegal) {
         this.id = id;
         this.userId = userId;
+        this.userNickname = userNickname;
         this.sendUserVatar = sendUserVatar;
         this.textTitle = textTitle;
         this.text = text;
@@ -199,11 +202,20 @@ public class ForumText {
         this.sendUserVatar = sendUserVatar;
     }
 
+    public String getUserNickname() {
+        return userNickname;
+    }
+
+    public void setUserNickname(String userNickname) {
+        this.userNickname = userNickname;
+    }
+
     @Override
     public String toString() {
         return "ForumText{" +
                 "id=" + id +
                 ", userId=" + userId +
+                ", userNickname='" + userNickname + '\'' +
                 ", sendUserVatar='" + sendUserVatar + '\'' +
                 ", textTitle='" + textTitle + '\'' +
                 ", text='" + text + '\'' +
