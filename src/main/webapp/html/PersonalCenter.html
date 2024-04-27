@@ -21,7 +21,7 @@
     <!-- 修改个人信息 -->
     <div class="perInformation" id="perInformation">
         <a href="#" class="information"><i class="iconfont">&#xe60c;</i>个人信息</a>
-        <form class="reviseInform" th:action="@{/personalCenter/updatePersonMessage}">
+        <form class="reviseInform" th:action="@{/personalCenter/updatePersonMessage}" enctype="multipart/form-data" method="post" onsubmit = "return jump(this)">
             <div class="revisehead">
                 <p class="reviseimg">头像</p>
                 <div class="headImgOut">
@@ -40,19 +40,19 @@
             <div class="gender">
                 <p>性别</p>
                 <div>
-                    <input type="radio" name="sex" id="man" value="男" th:checked="${currentUserMessage.gender==女}"/><label for="man">男</label>
-                    <input type="radio" name="sex" id="women" value="女" th:checked="${currentUserMessage.gender==女}"/>
+                    <input type="radio" name="sex" id="man" value="男" th:checked="${currentUserMessage.gender eq '男'}"/><label for="man">男</label>
+                    <input type="radio" name="sex" id="women" value="女" th:checked="${currentUserMessage.gender eq '女'}"/>
                     <label for="woman">女</label>
                 </div>
             </div>
             <div class="reviseIntroduce">
                 <p>介绍</p>
-                <textarea name="introduce" id="introduce" cols="" rows="" th:value="${currentUserMessage.nickname}"></textarea>
+                <textarea name="introduce" id="introduce" cols="" rows="" th:text="${currentUserMessage.introduce}"></textarea>
                 <p class="limit">你还可以输入<span class="limitNum">100</span>字</p>
             </div>
             <div class="choose">
-                <button class="cancel">取消</button>
-                <button class="save">保存</button>
+                <input class="cancel" type="button" value="取消">
+                <input class="save" type="submit" value="保存">
             </div>
         </form>
     </div>
@@ -86,10 +86,10 @@
                 </li>
             </ul>
             <div class="avatar">
-                <img src="../static/img/avatar.jpg" alt="头像">
+                <img th:src="${currentUserMessage.vatar}" alt="头像">
             </div>
-            <p class="personId">默认昵称</p>
-            <p class="motto">人生格言</p>
+            <p class="personId" th:text="${currentUserMessage.nickname}">默认昵称</p>
+            <p class="motto" th:text="${currentUserMessage.nickname}">人生格言</p>
         </div>
         <!-- 文章 -->
         <div class="personEssays">
