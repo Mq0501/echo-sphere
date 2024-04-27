@@ -154,4 +154,12 @@ public interface ForumTextMapper {
      * @return 返回待审核的所有贴子
      */
     List<ForumText> selectOwnWillPutForum(@Param("userId") Integer userId);
+
+    /**
+     * 模糊查询帖子
+     * @param kindOfForum 贴子的标签
+     * @param forumContent 贴子的内容
+     * @return 符合条件的贴子的集合
+     */
+    List<ForumText> fuzzyQueryForum(String kindOfForum,String forumContent);
 }

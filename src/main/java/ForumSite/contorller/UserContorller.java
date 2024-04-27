@@ -410,15 +410,16 @@ public class UserContorller {
 
     @ApiOperation("删除指定用户的所有发给我的私信")
     @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
-    @DeleteMapping("/message/selectPrivateMessageTwo")
-    public String deletePrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    @DeleteMapping("/message/deletePrivateMessage")
+    public String deletePrivateMessage(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null && messageService.deleteMessageByUserId(sendId,userId,"0") != 0){
             model.addAttribute("isPut","true");  //成功
         } else {
             model.addAttribute("isPut", "false");  //失败
         }
-        return "message";
+        response.setStatus(200);
+        return "redirect:/message/selectPrivateMessage";
     }
 
 
@@ -724,5 +725,10 @@ public class UserContorller {
     /**
      * 模糊查询
      */
-    //public void
+    public void selectForumSiteAndUser(String nickName,String kindOfForum,String forumContent){
+        //模糊查询用户
+        List<User> users = managerService.fuzzyQuery(nickName);
+        //模糊查询贴子
+
+    }
 }

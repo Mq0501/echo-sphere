@@ -49,4 +49,9 @@ public class SelectForumImpl implements SelectForumService {
     public List<ForumText> selectOwnWillPutForum(Integer userId) {
         return forumTextMapper.selectOwnWillPutForum(userId);
     }
+
+    @Override
+    public List<ForumText> fuzzyQueryForum(String kindOfForum, String forumContent) {
+        return null;
+    }
 }
