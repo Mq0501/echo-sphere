@@ -176,13 +176,15 @@ public class ManagerContorller {
     })
     @DeleteMapping("/forumManager/feedbackWillPutForum")
     public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        Integer[] ids = new Integer[1];
+        ids[0] = id;
         if(content.length() <= 200){
             Integer Mid = (Integer)session.getAttribute("userId");
             User MidUser = managerService.selectUserById(Mid);
             User idUser = managerService.selectUserById(id);
             MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
             messageService.sendMessage(feedback);  // 发送反馈信息
-            messageService.deleteMessageById(messageId); // 删除贴子
+            managerService.deleteForum(ids);  //删除贴子
             model.addAttribute("isPut","true");  //成功
         } else {
             model.addAttribute("isPut", "false");  //失败
@@ -196,31 +198,11 @@ public class ManagerContorller {
     public String selectReportMessage(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(pageNumber != null){
             PageInfo<MessageAndComment> page = managerService.selectReportMessage(pageNumber);
-            for (MessageAndComment m : page.getList()) {
-                if(managerService.selectUserById(m.getSendId()).getVatar() != null){
-                    m.setSendVatar(managerService.selectUserById(m.getSendId()).getVatar());
-                }
-                if(managerService.selectUserById(m.getReceiveId()).getVatar() != null){
-                    m.setReceiveVatar(managerService.selectUserById(m.getReceiveId()).getVatar());
-                }
-            }
             model.addAttribute("page",page);  //分页的所有信息
         }
         response.setStatus(200);
         return "report";
     }
-
-    @ApiOperation("查询指定id的贴子")
-    @ApiImplicitParam(value = "贴子id",name = "forumId",required = true)
-    @GetMapping("/forumManager/selectSpecialForumById")
-    public void selectSpecialForumById(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        if(forumId != null){
-            ForumText forum = selectForumService.selectForumById(forumId);
-            model.addAttribute("forum",forum);
-        }
-        response.setStatus(200);
-    }
-
 
     @ApiOperation("反馈举报")
     @ApiImplicitParams(value = {

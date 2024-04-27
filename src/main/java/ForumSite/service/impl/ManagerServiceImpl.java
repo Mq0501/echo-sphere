@@ -97,6 +97,15 @@ public class ManagerServiceImpl implements ManagerService {
 
     @Override
     public int deleteForum(Integer[] ids) {
+        for(Integer id : ids){
+            ForumText forum = forumTextMapper.selectForumById(id);
+            String textImgPath = forum.getTextImgPath();
+            String videoPath = forum.getTextVideoPath();
+            if(textImgPath != null && !textImgPath.isEmpty())
+                FtpUtil.deleteFile("/img",textImgPath.substring(textImgPath.lastIndexOf("/") + 1));
+            if(videoPath != null && !videoPath.isEmpty())
+                FtpUtil.deleteFile("/video",videoPath.substring(videoPath.lastIndexOf("/") + 1));
+        }
         return forumTextMapper.deleteForumManager(ids);
     }
 

@@ -521,3 +521,32 @@ for (let i = 0; i < truebtn.length; i++){
     }
 }
 
+// 限制字数
+function residualFigure(txt, residue, max){
+    $(txt).on("keyup",function(){
+        var content = $(txt).val().replace(/\s/g,''),//获取输入内容容器中的值
+            len = content.length,//获取输入容器中值的长度
+            residual_number = max - len;//最大输入限制的数值-获取输入容器中值的长度，得到改变剩余数字的值
+        if(residual_number < 0){
+            residual_number = 0;//防止剩余数字的值出现负数情况
+        }
+        //判断 若输入框里的内容长度大于给定限制的数值，则只保留给定限制的数值长度的内容
+        if(len > max){
+            $(txt).val(content.substring(0,max));
+        }
+        //更改剩余数字数值
+        $(residue).text(residual_number);
+    });
+}
+const editFill = document.getElementsByClassName("editFill")
+const titleNum = document.getElementsByClassName("titleNum")
+const bodyInput = document.getElementById("bodyInput")
+const textInput = document.getElementById("textInput")
+const textNum = document.getElementsByClassName("textNum")
+const tabNum = document.getElementsByClassName("tabNum")
+residualFigure(editFill[0], titleNum[0], 10)
+residualFigure(editFill[2], titleNum[1], 10)
+residualFigure(editFill[1], tabNum[0], 5)
+residualFigure(editFill[3], tabNum[1], 5)
+residualFigure(bodyInput, textNum[0], 1000)
+residualFigure(textInput, textNum[1], 1000)

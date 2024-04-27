@@ -125,4 +125,26 @@ public interface ForumTextMapper {
      * @return 影响数据库的行数
      */
     int updataForumTextUserVatar(@Param("userId") Integer userId,@Param("newUserVatar") String newUserVatar);
+
+    /**
+     * 增加收藏的SQL语句
+     * @param collectedUserId 收藏人id
+     * @param collectedForumId 被收藏贴子id
+     * @return 影响数据库的行数
+     */
+    int addCollection(@Param("collectedUserId") Integer collectedUserId,@Param("collectedForumId") Integer collectedForumId);
+
+    /**
+     * 根据收藏的id删除指定收藏贴子
+     * @param id 收藏的id
+     * @return 影响数据库的行数
+     */
+    int deleteCollection(@Param("id") Integer id);
+
+    /**
+     * 查询是定用户的收藏列表
+     * @param userId 用户id
+     * @return 返回 收藏作品的集合
+     */
+    List<ForumText> selectOwnCollection(@Param("userId") Integer userId);
 }

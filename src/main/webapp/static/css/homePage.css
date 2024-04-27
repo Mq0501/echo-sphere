@@ -289,7 +289,7 @@ html {
 .cenCenter .publishOut .postText .edit #bodyInput {
     width: 450px;
     height: 200px;
-    padding: 5px 10px;
+    padding: 15px 10px;
     border: none;
     font-size: 18px;
     border-left: solid 1px #a4a4a4;
@@ -300,8 +300,38 @@ html {
 }
 
 .cenCenter .publishOut .postText .edit .editTitle {
+    position: relative;
     border: solid 1px #a4a4a4;
     border-bottom: dashed 1px #a4a4a4;
+}
+
+.titleWords{
+    position: absolute;
+    right: 0;
+    top: 24px;
+    font-size: 12px;
+}
+
+.num{
+    color: #1d7dd4;
+}
+
+.editBody{
+    position: relative;
+}
+
+.textWords{
+    position: absolute;
+    bottom: 0;
+    right: 3px;
+    font-size: 12px;
+}
+
+.tabWords{
+    position: absolute;
+    right: 0;
+    top: 24px;
+    font-size: 12px;
 }
 
 .cenCenter .publishOut .postText .edit .editTab {
@@ -312,17 +342,18 @@ html {
     position: relative;
 }
 
-.cenCenter .publishOut .postText .edit .editTab span {
+.cenCenter .publishOut .postText .edit .editTab .icon {
     position: absolute;
     left: 5px;
     top: 5px;
 }
 
-.cenCenter .publishOut .postText .edit .editTab span i {
+.cenCenter .publishOut .postText .edit .editTab .icon i {
     font-size: 30px;
 }
 
 .cenCenter .publishOut .postText .edit .editTab .tabSearch {
+    position: relative;
     padding-left: 30px;
 }
 
