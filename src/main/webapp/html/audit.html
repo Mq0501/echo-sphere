@@ -7,9 +7,11 @@
     <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" type="text/css" href="../static/css/audit.css" th:href="@{/static/css/audit.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="leftBar" th:replace="backStage :: stageHead">
 </div>
 <div class="rightBox">
@@ -29,21 +31,41 @@
                 </tr>
                 </thead>
                 <tbody class="chartList">
-                  <tr class="audit_Head" th:each="temp,status :${WillPutForum.list}">
-                    <td class="courseName" th:text="${temp.userId}">用户名</td>
-                    <td class="postTime" th:text="${temp.putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                  <tr class="audit_Head" th:each="post,status :${WillPutForum.list}">
+                    <td class="courseName" th:text="${post.userNickname}">用户名</td>
+                    <td class="postTime" th:text="${post.putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
                     <td class="postContent">
-                        <span class="kind" th:if="${temp.textVideoPath}">视频</span>
-                        <span class="kind" th:if="${temp.text}" th:unless="${temp.textImgPath}">文字</span>
-                        <span class="kind" th:if="${temp.textImgPath}"  th:unless="${temp.text}">图片</span>
-                        <span class="kind" th:if="${temp.text} and ${temp.textImgPath}">图文</span>
-                        <button class="original" th:value="${temp.id}"><i class="iconfont">&#xe65c;</i>查看</button>
+                        <span class="kind" th:if="${post.textVideoPath}">视频</span>
+                        <span class="kind" th:if="${post.text}" th:unless="${post.textImgPath}">文字</span>
+                        <span class="kind" th:if="${post.textImgPath}"  th:unless="${post.text}">图片</span>
+                        <span class="kind" th:if="${post.text} and ${post.textImgPath}">图文</span>
+                        <button class="original" th:value="${post.id}"><i class="iconfont">&#xe65c;</i>查看</button>
                     </td>
                     <td class="operate">
-                        <button type="button" class="revise" th:value="${temp.id}"><i class="iconfont">&#xe666;</i>通过</button>
-                        <button type="button" class="delete" th:value="${temp.userId}"><i class="iconfont">&#xe738;</i>反馈</button>
-                        <button type="button" class="postId" th:value="${temp.id}" style="display:none"></button>
+                        <button type="button" class="revise" th:value="${post.id}"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" th:value="${post.userId}"><i class="iconfont">&#xe738;</i>反馈</button>
+                        <button type="button" class="postId" th:value="${post.id}" style="display:none"></button>
+                        <button type="button" class="postPage" name="pageNumber" style="display:none"></button>
                     </td>
+                      <div class="detail modalBox">
+                          <div class="modalHandle">
+                              <span class="closeHandle">&times;</span>
+                              <div class="toReport">
+                                  <p class="toReporter">详情：</p>
+                                  <div class="post">
+                                      <p class="postTitle" th:text="${post.textTitle}">标题</p>
+                                      <div class="postText" th:if="${post.text}" th:text="${post.text}">正文内容1263456498754321654321346546132165461563654346874324</div>
+                                      <div class="postImg" th:if="${post.textImgPath}"><img th:src="${post.textImgPath}"></div>
+                                      <div class="postVideo" th:if="${post.textVideoPath}">
+                                          <video id="showVideo" th:src="${post.textVideoPath}" controls>
+                                              <source type="video/mp4">
+                                          </video>
+                                      </div>
+                                      <div class="postTag" th:if="${post.kindOfForumText}" th:text="${post.kindOfForumText}">标签</div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
                   </tr>
                 </tbody>
             </table>
@@ -86,25 +108,7 @@
     </div>
 </div>
 <!-- 处理弹窗 -->
-<div class="detail modalBox">
-    <div class="modalHandle">
-        <span class="closeHandle">&times;</span>
-        <div class="toReport">
-            <p class="toReporter">详情：</p>
-            <div class="post">
-                <p class="postTitle">标题</p>
-                <div class="postText">正文内容1263456498754321654321346546132165461563654346874324</div>
-                <div class="postImg"><img src="../static/img/ig2.jpg"></div>
-                <div class="postVideo">
-                    <video id="showVideo" src="" controls>
-                        <source type="video/mp4">
-                    </video>
-                </div>
-                <div class="postTag">标签</div>
-            </div>
-        </div>
-    </div>
-</div>
+
 <!--反馈弹窗-->
 <div class="feedbackOut modalBox">
     <div class="modalHandle">
@@ -112,15 +116,19 @@
         <div class="toReport">
             <p class="toReporter">反馈：</p>
             <p class="words">还可输入<span id="wordsNum">100</span>字</p>
-            <form class="feedback">
+            <div class="feedback">
                 <textarea name="" id="feedbackNotice" cols="" rows=""></textarea>
                 <button id="feedbackTrue">反馈</button>
                 <button type="button" id="feedbackId" style="display:none"></button>
-            </form>
+                <button type="button" id="feedbackPage" style="display:none"></button>
+            </div>
         </div>
     </div>
 </div>
 </body>
+<script type="text/javascript" th:inline="javascript">
+</script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 <script src="../static/js/audit.js" th:src="@{/static/js/audit.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 </html>

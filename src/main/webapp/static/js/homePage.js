@@ -432,7 +432,7 @@ $(function() {
             return
         }
         else if(size>10000){
-            prompt("视频不得大于10M！", "#a94442", "#ebccd1", "#f2dede");
+            prompt("图片不得大于10M！", "#a94442", "#ebccd1", "#f2dede");
             event.target.value="";
             console.log(111)
             return   //阻止submit提交

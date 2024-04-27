@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../static/css/personHead.css" th:href="@{/static/css/personHead.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
@@ -23,24 +24,24 @@
         <form class="reviseInform" th:action="@{/personalCenter/updatePersonMessage}">
             <div class="revisehead">
                 <p class="reviseimg">头像</p>
-                <div>
-                    <img src="../static/img/avatar.jpg" alt="">
+                <div class="headImgOut">
+                    <img class="headImg" th:src="${user.vatar}" alt="">
                 </div>
                 <div class="upload">
                     <p>支持jpg、png格式</p>
-                    <button id="upBtn"><i class="iconfont">&#xe795;</i>修改头像</button>
+                    <input id="upBtn" type="button" value="修改头像"><i class="iconfont">&#xe795;</i>
                     <input id="loadImg" name="vatar" type="file" accept="image/jpeg,image/png" value="修改头像">
                 </div>
             </div>
             <div class="reviseName">
                 <p>名称</p>
-                <input type="text" id="nickname" name="nickname" value="duoduomi">
+                <input type="text" id="nickname" name="nickname" th:value="${user.nickname}">
             </div>
             <div class="gender">
                 <p>性别</p>
                 <div>
-                    <input type="radio" name="sex" id="man" value="man"/><label for="man">男</label>
-                    <input type="radio" name="sex" id="women" value="woman" />
+                    <input type="radio" name="sex" id="man" value="男" th:checked="${user.gender==男}"/><label for="man">男</label>
+                    <input type="radio" name="sex" id="women" value="女" th:checked="${user.gender==女}"/>
                     <label for="woman">女</label>
                 </div>
             </div>
@@ -48,10 +49,6 @@
                 <p>介绍</p>
                 <textarea name="introduce" id="introduce" cols="" rows=""></textarea>
                 <p class="limit">你还可以输入100字</p>
-            </div>
-            <div class="reviseId">
-                <p>FUTURE&nbsp;&nbsp;ID</p>
-                <input type="text" id="id">
             </div>
             <div class="choose">
                 <button class="cancel">取消</button>
@@ -135,6 +132,9 @@
     </div>
 </div>
 </body>
+<script type="text/javascript" th:inline="javascript">
+    let id = [[${session.userId}]]
+</script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/PersonalCenter.js" th:src="@{/static/js/PersonalCenter.js}"></script>
 <script type="text/javascript" src="../static/js/searchInput.js" th:src="@{/static/js/searchInput.js}"></script>

@@ -33,3 +33,39 @@ upBtn.onclick = function (){
     loadImg.click()
 }
 
+$(function() {
+    // input选取文件后会触发change事件
+    $('#loadImg').on('change', function(event) {
+        console.log(event.target.files) //选取的文件对象数组
+        var name=event.target.value;
+        var fileName = name.substring(name.lastIndexOf(".")+1).toLowerCase();
+        var fileSize = 0;
+        fileSize = event.target.files[0].size;
+        console.log(fileSize)
+        var size = fileSize / 1024;
+        if(fileName !="jpg" && fileName !="png"){
+            prompt("请选择jpg、png格式图片上传！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return
+        }
+        else if(size>10000){
+            prompt("图片不得大于10M！", "#a94442", "#ebccd1", "#f2dede");
+            event.target.value="";
+            return   //阻止submit提交
+        }
+        // 通过FileReader读取文件对象信息
+        var reader = new FileReader()
+        reader.onload = function(e) {
+            var img = new Image()
+            img.src = e.target.result //读取结果会转为base64数据格式
+            img.style.width = '200px'
+            document.body.appendChild(img)
+        }
+        reader.readAsDataURL(event.target.files[0])
+
+        let imageUrl = URL.createObjectURL(event.target.files[0])
+        const headImg = document.getElementsByClassName("headImg")[0]
+        headImg.src = `${imageUrl}`
+    })
+})
+
