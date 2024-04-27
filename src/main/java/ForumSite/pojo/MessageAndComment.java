@@ -23,6 +23,8 @@ public class MessageAndComment {
     private String receiveVatar;
     @ApiModelProperty(value ="接收私信或评论的用户昵称",name = "receiveNickname")
     private String receiveNickname;
+    @ApiModelProperty(value = "被举报的贴子id",name = "forumId")
+    private Integer forumId;
     @ApiModelProperty(value ="发送时间",name = "time")
     private String time;
     @ApiModelProperty(value ="标记 0 为私信 / 1 为评论 / 2 为举报信",name = "flag")
@@ -124,15 +126,26 @@ public class MessageAndComment {
         this.receiveNickname = receiveNickname;
     }
 
+    public Integer getForumId() {
+        return forumId;
+    }
+
+    public void setForumId(Integer forumId) {
+        this.forumId = forumId;
+    }
+
     @Override
     public String toString() {
         return "MessageAndComment{" +
                 "id=" + id +
                 ", sendId=" + sendId +
                 ", sendVatar='" + sendVatar + '\'' +
+                ", sendNickname='" + sendNickname + '\'' +
                 ", context='" + context + '\'' +
                 ", receiveId=" + receiveId +
                 ", receiveVatar='" + receiveVatar + '\'' +
+                ", receiveNickname='" + receiveNickname + '\'' +
+                ", forumId=" + forumId +
                 ", time='" + time + '\'' +
                 ", flag='" + flag + '\'' +
                 '}';
@@ -143,11 +156,11 @@ public class MessageAndComment {
         if (this == object) return true;
         if (object == null || getClass() != object.getClass()) return false;
         MessageAndComment that = (MessageAndComment) object;
-        return Objects.equals(id, that.id) && Objects.equals(sendId, that.sendId) && Objects.equals(context, that.context) && Objects.equals(receiveId, that.receiveId) && Objects.equals(time, that.time) && Objects.equals(flag, that.flag);
+        return Objects.equals(id, that.id) && Objects.equals(sendId, that.sendId) && Objects.equals(sendVatar, that.sendVatar) && Objects.equals(sendNickname, that.sendNickname) && Objects.equals(context, that.context) && Objects.equals(receiveId, that.receiveId) && Objects.equals(receiveVatar, that.receiveVatar) && Objects.equals(receiveNickname, that.receiveNickname) && Objects.equals(forumId, that.forumId) && Objects.equals(time, that.time) && Objects.equals(flag, that.flag);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, sendId, context, receiveId, time, flag);
+        return Objects.hash(id, sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, forumId, time, flag);
     }
 }

@@ -11,9 +11,7 @@ import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
 
@@ -350,6 +348,7 @@ public class UserContorller {
             MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
                     receiveUser.getNickname(),null,"2");
+            report.setForumId(forumId);
             if(messageService.sendMessage(report) !=0 ){
                 //TODO 成功
                 managerService.updateStauts(forumId,"1");  //将贴子判定为违规
@@ -406,14 +405,19 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("查询登录用户信息")
-    @GetMapping("/personalCenter/getCurrentUserMessage")
-    public void getCurrentUserMessage(@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
-        Integer userId = (Integer)session.getAttribute("userId");
-        User user = managerService.selectUserById(userId);
-        model.addAttribute("currentUserMessage",user);
-        model.addAttribute("UI",String.format("%08d",user.getId()));
+    @ApiOperation("查询登录用户发布的贴子")
+    @GetMapping("/personalCenter/PCenter")
+    public String PCenter(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null){
+            User user = managerService.selectUserById(userId);
+            List<ForumText> list = selectForumService.selectOwnForum(userId);
+            model.addAttribute("OwnForumList",list);
+            model.addAttribute("currentUserMessage",user);
+            model.addAttribute("UI",String.format("%08d",user.getId()));
+        }
         response.setStatus(200);
+        return "PersonalCenter";
     }
 
     @ApiOperation("查询指定用户信息")
@@ -563,17 +567,6 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @ApiOperation("查询登录用户发布的贴子")
-    @GetMapping("/select/selectOwnForum")
-    public String selectOwnForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
-        Integer userId = (Integer) session.getAttribute("userId");
-        if(userId != null){
-            List<ForumText> list = selectForumService.selectOwnForum(userId);
-            model.addAttribute("OwnForumList",list);
-        }
-        response.setStatus(200);
-        return "PersonalCenter";
-    }
 
     @ApiOperation("查询登录用户的草稿和定时发布的贴子")
     @GetMapping("/select/selectOwnDraftForum")

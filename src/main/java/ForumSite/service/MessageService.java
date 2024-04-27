@@ -63,4 +63,11 @@ public interface MessageService {
      * @return 影响数据的行数
      */
     int deleteMessageByUserId(Integer id,String flag);
+
+    /**
+     * 查询单独的信息对象
+     * @param id 信息id
+     * @return 返回信息的实例
+     */
+    MessageAndComment selectMessageById(Integer id);
 }

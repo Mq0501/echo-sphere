@@ -48,7 +48,7 @@ public class ForumContorller {
     public PageInfo<ForumText> selectAllAllowForumsLast(Integer pageNumber,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         PageInfo<ForumText> page = null;
         if(pageNumber != null){
-            //实现无限滚动 ---- 前章
+            //实现无限滚动 ---- 终章
             page = selectForumService.selectAllAllowForum(pageNumber);
             response.setStatus(200);
             return page;

@@ -5,6 +5,7 @@ import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
 import ForumSite.service.MessageService;
+import ForumSite.service.SelectForumService;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,6 +32,8 @@ public class ManagerContorller {
     ManagerService managerService;
     @Autowired
     MessageService messageService;
+    @Autowired
+    SelectForumService selectForumService;
 
     /**
      * 对用户的管理
@@ -206,6 +209,18 @@ public class ManagerContorller {
         response.setStatus(200);
         return "report";
     }
+
+    @ApiOperation("查询指定id的贴子")
+    @ApiImplicitParam(value = "贴子id",name = "forumId",required = true)
+    @GetMapping("/forumManager/selectSpecialForumById")
+    public void selectSpecialForumById(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(forumId != null){
+            ForumText forum = selectForumService.selectForumById(forumId);
+            model.addAttribute("forum",forum);
+        }
+        response.setStatus(200);
+    }
+
 
     @ApiOperation("反馈举报")
     @ApiImplicitParams(value = {
