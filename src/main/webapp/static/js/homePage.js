@@ -511,12 +511,31 @@ function setText(val) {
 
 for (let i = 0; i < truebtn.length; i++){
     truebtn[i].onclick = function (){
-        document.getElementsByClassName("textTitle")[0].value = setText(document.getElementsByClassName("textTitle")[0].value)
-        document.getElementById("bodyInput").value = setText(document.getElementById("bodyInput").value)
-        document.getElementsByClassName("textTag")[0].value = setText(document.getElementsByClassName("textTag")[0].value)
-        document.getElementsByClassName("longTitle")[0].value = setText(document.getElementsByClassName("longTitle")[0].value)
-        document.getElementsByClassName("longtextTab")[0].value = setText(document.getElementsByClassName("longtextTab")[0].value)
-        document.getElementById("textInput").value = setText(document.getElementById("textInput").value)
+        const textTitle = document.getElementsByClassName("textTitle")[0].value
+        if(textTitle != ""){
+            document.getElementsByClassName("textTitle")[0].value = setText(textTitle)
+        }
+        const bodyInput = document.getElementById("bodyInput").value
+        if(bodyInput != ""){
+            document.getElementById("bodyInput").value = setText(bodyInput)
+        }
+        const textTag = document.getElementsByClassName("textTag")[0].value
+        if(textTag != ""){
+            document.getElementsByClassName("textTag")[0].value = setText(textTag)
+        }
+        const longTitle =  document.getElementsByClassName("longTitle")[0].value
+        if(longTitle != ""){
+            document.getElementsByClassName("longTitle")[0].value = setText(longTitle)
+        }
+        const longtextTab = document.getElementsByClassName("longtextTab")[0].value
+        if(longtextTab != ""){
+            document.getElementsByClassName("longtextTab")[0].value = setText(longtextTab)
+        }
+        const textInput = document.getElementById("textInput").value
+        if(textInput != ""){
+            document.getElementById("textInput").value = setText(textInput)
+        }
+
 
     }
 }
@@ -550,3 +569,53 @@ residualFigure(editFill[1], tabNum[0], 5)
 residualFigure(editFill[3], tabNum[1], 5)
 residualFigure(bodyInput, textNum[0], 1000)
 residualFigure(textInput, textNum[1], 1000)
+
+// 显示字数限制
+// 文字标题
+const textTitle = document.getElementsByClassName("textTitle")[0]
+const titleWords = document.getElementsByClassName("titleWords")
+textTitle.onfocus = function (){
+    titleWords[0].style.display = "block"
+}
+textTitle.addEventListener('blur',function (){
+    titleWords[0].style.display = "none"
+})
+// 文字内容
+const textWords = document.getElementsByClassName("textWords")
+bodyInput.onfocus = function (){
+    textWords[0].style.display = "block"
+}
+bodyInput.addEventListener('blur',function (){
+    textWords[0].style.display = "none"
+})
+// 标题
+const textTag = document.getElementsByClassName("textTag")[0]
+const tabWords = document.getElementsByClassName("tabWords")
+textTag.onfocus = function (){
+    tabWords[0].style.display = "block"
+}
+textTag.addEventListener('blur',function (){
+    tabWords[0].style.display = "none"
+})
+//长文章
+const longTitle = document.getElementsByClassName("longTitle")[0]
+longTitle.onfocus = function (){
+    titleWords[1].style.display = "block"
+}
+longTitle.addEventListener('blur',function (){
+    titleWords[1].style.display = "none"
+})
+textInput.onfocus = function (){
+    textWords[1].style.display = "block"
+}
+textInput.addEventListener('blur',function (){
+    textWords[1].style.display = "none"
+})
+const longtextTab = document.getElementsByClassName("longtextTab")[0]
+longtextTab.onfocus = function (){
+    tabWords[0].style.display = "block"
+}
+longtextTab.addEventListener('blur',function (){
+    tabWords[0].style.display = "none"
+})
+

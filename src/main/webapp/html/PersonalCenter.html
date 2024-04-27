@@ -25,7 +25,7 @@
             <div class="revisehead">
                 <p class="reviseimg">头像</p>
                 <div class="headImgOut">
-                    <img class="headImg" th:src="${user.vatar}" alt="">
+                    <img class="headImg" th:src="${currentUserMessage.vatar}" alt="">
                 </div>
                 <div class="upload">
                     <p>支持jpg、png格式</p>
@@ -35,19 +35,19 @@
             </div>
             <div class="reviseName">
                 <p>名称</p>
-                <input type="text" id="nickname" name="nickname" th:value="${user.nickname}">
+                <input type="text" th:value="${currentUserMessage.nickname}" id="nickname" name="nickname">
             </div>
             <div class="gender">
                 <p>性别</p>
                 <div>
-                    <input type="radio" name="sex" id="man" value="男" th:checked="${user.gender==男}"/><label for="man">男</label>
-                    <input type="radio" name="sex" id="women" value="女" th:checked="${user.gender==女}"/>
+                    <input type="radio" name="sex" id="man" value="男" th:checked="${currentUserMessage.gender==女}"/><label for="man">男</label>
+                    <input type="radio" name="sex" id="women" value="女" th:checked="${currentUserMessage.gender==女}"/>
                     <label for="woman">女</label>
                 </div>
             </div>
             <div class="reviseIntroduce">
                 <p>介绍</p>
-                <textarea name="introduce" id="introduce" cols="" rows=""></textarea>
+                <textarea name="introduce" id="introduce" cols="" rows="" th:value="${currentUserMessage.nickname}"></textarea>
                 <p class="limit">你还可以输入<span class="limitNum">100</span>字</p>
             </div>
             <div class="choose">

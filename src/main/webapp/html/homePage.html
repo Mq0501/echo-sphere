@@ -35,7 +35,6 @@
                     <i class="iconfont">&#xe8b9;</i>
                     <input type="text" id="searchVal" placeholder="搜索用户、标签">
                     <input type="text" style="display: none;">
-                    <!-- <button type="submit" style="display: none;"></button> -->
                 </form>
                 <div class="searchResult">
                     <span class="aaa"></span>
@@ -76,10 +75,7 @@
             <div class="privateMess headNav"><a th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
             <!-- 更多功能点击显示 -->
             <div class="headMove headNav" id="headMove">
-                <i class="iconfont">&#xe66f;</i>
-                <div class="moveAdd">
-                    <a th:href="@{/Login/LoginOut}"><i class="iconfont">&#xe605;</i>退出登录</a>
-                </div>
+                    <a th:href="@{/Login/LoginOut}"><i class="iconfont">&#xe605;</i></a>
             </div>
         </div>
     </div>
@@ -122,7 +118,7 @@
                         <div class="edit">
                             <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump(this)">
                                 <div class="editTitle">
-                                    <input type="text" class="editFill textTitle" name="textTitle" placeholder="标题（可不填）">
+                                    <input type="text" class="editFill textTitle" name="textTitle" autocomplete="off" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
                                 </div>
                                 <div class="editBody">
@@ -132,7 +128,7 @@
                                 <div class="editTab">
                                     <div class="tabSearch">
                                         <span class="icon"><i class="iconfont">&#xeb47;</i></span>
-                                        <input type="text" name="kindOfForumText" class="editFill textTag" placeholder="输入搜索标签">
+                                        <input autocomplete="off" type="text" name="kindOfForumText" class="editFill textTag" placeholder="输入搜索标签">
                                         <span class="tabWords">还可输入<span class="tabNum num">5</span>个字</span>
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
@@ -223,7 +219,7 @@
                             </form>
                             <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post" onsubmit = "return judg(this)">
                                 <div class="editTitle">
-                                    <input name="textTitle" type="text" class="editFill longTitle" placeholder="标题（可不填）">
+                                    <input autocomplete="off" name="textTitle" type="text" class="editFill longTitle" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
                                 </div>
                                 <div class="editBody">
@@ -233,7 +229,7 @@
                                 <div class="editTab longTab">
                                     <div class="tabSearch">
                                         <span class="icon"><i class="iconfont">&#xeb47;</i></span>
-                                        <input name="kindOfForumText" type="text" class="editFill longtextTab" placeholder="输入搜索标签">
+                                        <input autocomplete="off" name="kindOfForumText" type="text" class="editFill longtextTab" placeholder="输入搜索标签">
                                         <span class="tabWords">还可输入<span class="tabNum num">5</span>个字</span>
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
@@ -339,7 +335,7 @@
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
 <script th:src="@{/static/js/Invitation.js}" src="../static/js/Invitation.js"></script>
 <script type="text/javascript" th:inline="javascript">
-    var isPut =[[${isPut}]]
+    let isPut =[[${isPut}]]
     if(isPut == "true"){
         prompt("发布成功，正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
     }

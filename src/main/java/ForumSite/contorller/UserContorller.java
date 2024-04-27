@@ -427,6 +427,8 @@ public class UserContorller {
     @GetMapping("/personalCenter/getSpecialUserMessage")
     public void getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
         User user = managerService.selectUserById(userId);
+        List<ForumText> list = selectForumService.selectOwnForum(userId);
+        model.addAttribute("OwnForumList",list);
         model.addAttribute("specialUserMessage",user);
         model.addAttribute("UI",String.format("%08d",user.getId()));
         response.setStatus(200);

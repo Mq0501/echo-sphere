@@ -43,6 +43,10 @@ function clickMove() {
 
         const firstChildSpan = document.querySelector('.navLeft ul li:first-child span');
         firstChildSpan.style.display = 'block';
+        const navA = document.getElementsByClassName('navA')
+        for(let i = 0; i < navA.length; i++){
+            navA[i].style.flexDirection = "row"
+        }
     }
 
     function clearStyles() {
@@ -68,6 +72,10 @@ function clickMove() {
 
         const firstChildSpan = document.querySelector('.navLeft ul li:first-child span');
         firstChildSpan.style.display = '';
+        const navA = document.getElementsByClassName('navA')
+        for(let i = 0; i < navA.length; i++){
+            navA[i].style.flexDirection = "column"
+        }
     }
 }
 clickMove();

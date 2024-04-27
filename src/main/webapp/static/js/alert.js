@@ -16,7 +16,7 @@ function prompt(part, color, borColor, bacColor) {
         if (time == 0) {
             clearInterval(timimg);
             waring.style.opacity = "0";
-            waring.style.top = "-50px";
+            waring.style.top = "-100px";
         }
     }, 30)
 }

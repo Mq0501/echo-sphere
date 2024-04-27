@@ -306,6 +306,7 @@ html {
 }
 
 .titleWords{
+    display: none;
     position: absolute;
     right: 0;
     top: 24px;
@@ -321,6 +322,7 @@ html {
 }
 
 .textWords{
+    display: none;
     position: absolute;
     bottom: 0;
     right: 3px;
@@ -328,6 +330,7 @@ html {
 }
 
 .tabWords{
+    display: none;
     position: absolute;
     right: 0;
     top: 24px;
