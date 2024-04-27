@@ -50,7 +50,7 @@ public class MessageServiceImpl implements MessageService {
     }
 
     @Override
-    public List<MessageAndComment> selectReceiveMessageTwo(Integer pageNumber,Integer receiveId,Integer sendId) {
+    public List<MessageAndComment> selectReceiveMessageTwo(Integer receiveId,Integer sendId) {
         //0 为私信  查私信 出查询不重复的发信人用户
         List<MessageAndComment> list = messageAndCommentMapper.selectMessageByReceiveIdAndSendId(receiveId,sendId,"0");
         return list;

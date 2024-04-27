@@ -29,11 +29,10 @@ public interface MessageService {
 
     /**
      * 分页查询 用户1发给用户2的所有私信
-     * @param pageNumber
      * @param receiveId
      * @return
      */
-    List<MessageAndComment> selectReceiveMessageTwo(Integer pageNumber,Integer receiveId,Integer sendId);
+    List<MessageAndComment> selectReceiveMessageTwo(Integer receiveId,Integer sendId);
 
     /**
      * 查询指定用户的被举报信息

@@ -397,18 +397,17 @@ public class UserContorller {
 
     @ApiOperation("分页查询登录用户私信---查询该用户收到 某个用户的 所有私信" +
             "返回值为：用户发给登录用户的所有私信")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
-            @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true),
-    })
+    @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
     @GetMapping("/message/selectPrivateMessageTwo")
-    public String selectPrivateMessageTwo(Integer pageNumber,Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public String selectPrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer)session.getAttribute("userId");
-        List<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
+        List<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(userId,sendId);
         model.addAttribute("thePersonSendMessageToMe",thePersonSendMessageToMe);
         response.setStatus(200);
         return "message";
     }
+
+
 
     @ApiOperation("分页查询登录用户举报信")
     @ApiImplicitParams(value = {
@@ -689,7 +688,5 @@ public class UserContorller {
     /**
      * 模糊查询
      */
-
-
-
+    //public void
 }
