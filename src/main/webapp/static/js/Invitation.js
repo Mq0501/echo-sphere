@@ -39,23 +39,23 @@ window.addEventListener('scroll',function (){
                 for(var  i = 0; i < pageMassageArr.length;i ++) {
                     let img;
                     let video;
+                    let conent;
+
+                    if(pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath ){
+                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
+                                         <img  class='InvitationPicture' align="left" hspace="4" vspace="4" src ="${pageMassageArr[i].textImgPath}" id="3">`
 
 
-                    if(pageMassageArr[i].textImgPath){
-
-                        img ='InvitationPicture'
-                    }else{
-                        img='none'
-                    }
-                    if(pageMassageArr[i].textVideoPath ){
-                        video ='InvitationPicture'
+                    }else if(pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
+                        conent=` 
+                                         <img  class='InvitationPicture' align="left" hspace="4" vspace="4" src ="${pageMassageArr[i].textImgPath}" id="3">`
 
 
-
-
-                    }else{
-                        video='none'
-
+                    }else if(!pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath){
+                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
+                                         `
+                    }else if(!pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
+                        conent=``
                     }
 
 
@@ -71,20 +71,20 @@ window.addEventListener('scroll',function (){
                 <div class="UserName" ></div>
                 <!-- 正文 -->
                 <div class="WriteText">
-                    <video class="${video} " src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
-                     <img class="${img} " align="left" hspace="4" vspace="4" src="${pageMassageArr[i].textImgPath}" id="3">        
+                   ${conent}
+                           
                     <div class="Textpicture">${pageMassageArr[i].textTitle}</div>
                     <div class="Article">${pageMassageArr[i].text}</div>
                 </div>
                 <!-- 展开 -->
                 <div class="Unfold" onclick="Spread(this)">
                     <div class="UnfoldText">展开</div>
-                    <div id="UnfoldIconfont" class="iconfont">&#xe8db;</div>
+                    <div class="UnfoldIconfont iconfont">&#xe8db;</div>
                 </div>
                 <!-- 收起 -->
                 <div class="Fewer none" onclick="PutAway(this)">
                     <div class="FewerText">收起</div>
-                    <div id="FewerIconfont" class="iconfont">&#xe8db;</div>
+                    <div class="FewerIconfont iconfont">&#xe8db;</div>
                 </div>
                 <!-- 标签,评论.... -->
                 <div class="InvitationFunctionBox">
@@ -98,18 +98,18 @@ window.addEventListener('scroll',function (){
                         <div class="CheckInvitation">查看全文</div>
                         <div class="CollectInvitation iconfont" onclick="Hoarding(this)">&#xe644;</div>
                         <div class="RewardInvitation">打赏</div>
-                        <div id="UpvoteInvitation" class="iconfont" onclick="Like(this)">&#xec7f;</div>
+                        <div class="UpvoteInvitation iconfont" onclick="Like(this)">&#xec7f;</div>
                     </div>
                 </div>
                 <!-- 评论页 -->
             </div>
             <div class="RemarkBox none">
-                <!-- <table></table> -->
+                
                 <!-- 我发布评论 -->
                 <div class="Remark" >
                     <div class="EnterCommentsBox">
-                        <input type="text" placeholder="请输入评论" class="inputRemark">
-                        <button class="PostComments" onclick="PostUp(this)" id="${pageMassageArr.id}">发布</button>
+                        <input type="text" placeholder="请输入评论" class="inputRemark" id="${data.pageNum}">
+                        <button class="PostComments" onclick="PostUp(this)" id="${pageMassageArr[i].id}">发布</button>
                     </div>
                     <!-- 别人的评论 -->
                     <!-- 第一条 -->
@@ -149,11 +149,10 @@ window.addEventListener('scroll',function (){
 
 //帖子展开按钮
 function Spread(event) {
-    if( event. previousElementSibling.firstChild.nextElementSibling.id=='2'||event. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id=='3'){
+    if( event.previousElementSibling.firstChild.nextElementSibling.id=='2'|| event. previousElementSibling.firstChild.nextElementSibling.id=='3'){
         event. previousElementSibling.firstChild.nextElementSibling.style.height='600px'
         event. previousElementSibling.firstChild.nextElementSibling.style.width='100%'
-        event. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.height='600px'
-        event. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.width='100%'
+
 
     }
 
@@ -166,13 +165,12 @@ function Spread(event) {
 }
 //帖子收起按钮
 function PutAway(event) {
-    if( event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='2'){
+    if( event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='2'||event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='3'){
         event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='250px'
         event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.style.width='200px'
-        event. previousElementSibling. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.height='250px'
-        event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.nextElementSibling.style.width='200px'
+
     }
-    if(event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id=='3')
+
 
 
     event.parentNode.parentNode.parentNode.style.height = "500px";
@@ -188,6 +186,7 @@ function Hoarding(event) {
         event.style.color = 'black'
     } else {
         event.style.color = 'yellow'
+
     }
 }
 //点赞
@@ -202,17 +201,19 @@ function Like(event) {
 }
 //打开评论页
 function OpenRemark(event) {
-    if( event.parentNode.parentNode.parentNode.nextElementSibling.style.height == 0 || event.parentNode.parentNode.parentNode.nextElementSibling.style.height == "0px"){
+    event.parentNode.parentNode.parentNode.nextElementSibling.classList.remove('none');
+    event.parentNode.parentNode.parentNode.nextElementSibling.classList.add('block');
+    if( event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight==0 || event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight == "0px"){
+
         setTimeout(function(){
             event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
             event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
 
         },50)
 
-        event.parentNode.parentNode.parentNode.nextElementSibling.classList.remove('none');
-        event.parentNode.parentNode.parentNode.nextElementSibling.classList.add('block');
+
         setTimeout(function () {
-            event.parentNode.parentNode.parentNode.nextElementSibling.style.height = '600px'
+            event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
         }, 100)
         setTimeout(function () {
             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
@@ -220,8 +221,14 @@ function OpenRemark(event) {
         let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
         let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
         let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
-        console.log(a,b,c,111)
-        RemarkPage(a,b,c);
+        if(event.title==''){
+        event.title='1'
+        RemarkPage(a,b,1);
+
+}
+
+
+
 
 
 
@@ -231,10 +238,9 @@ function OpenRemark(event) {
                 event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
 
             },50)
-            event.parentNode.parentNode.parentNode.nextElementSibling.classList.remove('none');
-            event.parentNode.parentNode.parentNode.nextElementSibling.classList.add('block');
+
             setTimeout(function () {
-                event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling+'px'
+                event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
             }, 100)
         setTimeout(function () {
             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
@@ -242,9 +248,14 @@ function OpenRemark(event) {
         let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
 let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
         let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
-        console.log(a,b,c,111)
 
-        RemarkPage(a,b,c);
+        if(event.title==''){
+            event.title='1'
+            RemarkPage(a,b,1);
+
+        }
+
+
 
         }
 
@@ -260,7 +271,7 @@ function RemarkPage(a,b,c){
 
     let commentId=document.querySelector('.PostComments').id//b
     let pageNumber = document.querySelector('.HeadPortrait').id//c
-
+    console.log(a,b,c)
 
     $.ajax({
         url:"http://localhost:8080/message/selectCommentMessage",
@@ -320,6 +331,8 @@ function Retract(event){
 
 }
 //查看更多评论
+let moreremark =3;
+
 function MoreRemark(event) {
     event.parentNode.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.parentNode.clientHeight+200+'px'
     let NewBoxHeight = event.parentNode.parentNode.clientHeight;
@@ -327,64 +340,51 @@ function MoreRemark(event) {
     event.parentNode.parentNode.style.height = NewBoxHeight + 200 + 'px'
     event.parentNode.style.height = NewRemarkHeight + 200+ 'px'
     event.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.clientHeight+200+'px'
-    let a =`<div class="OtherRemarkBox">
-<div class="flexbox">
-    <div class="OtherHeader"></div>&nbsp;&nbsp;&nbsp;
-    <div class="OtherName">我是崔凡桂的小迷妹</div>&nbsp;&nbsp;&nbsp;
-    <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-</div>
-<div class="Reply">回复</div>
-</div>
-<div class="OtherRemarkBox">
-<div class="flexbox">
-    <div class="OtherHeader"></div>
-    <div class="OtherName">我是崔凡桂的小迷妹</div>
-    <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+        let page = event.previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id
+        let id = event.previousElementSibling.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+    let moreremarkstr=''
+    let MoreRemarkArr=[]
 
-</div>
+    $.ajax({
+        url:"http://localhost:8080/message/selectCommentMessage",
+        type:"post",
+        data:{
+            commentCount:5,
+            commentId:id,
+            pageNumber:moreremark,
+        },
+        success:function (data){
+            moreremarkstr=''
+            moreremark ++;
+            MoreRemarkArr=data.list
+            for(let i = 0; i < MoreRemarkArr.length;i ++){
+                moreremarkstr += `<div class="OtherRemarkBox">
+                            <div class="flexbox">
+                                <img class="OtherHeader" src="${MoreRemarkArr[i].sendVatar}">&nbsp;&nbsp;&nbsp;
+                                <div class="OtherName">${MoreRemarkArr[i].sendNickname}</div>&nbsp;&nbsp;&nbsp;
+                                <div class="OtherRemark">${MoreRemarkArr[i].context}</div>
 
-<div class="Reply">回复</div>
-</div>
-<div class="OtherRemarkBox">
-<div class="flexbox">
-    <div class="OtherHeader"></div>
-    <div class="OtherName">我是崔凡桂的小迷妹</div>
-    <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+                            </div>
 
-</div>
+                            <div class="Reply">回复</div>
+                        </div>`
+            }
+            let bigRemark = event.previousElementSibling
+            $(bigRemark).append(moreremarkstr);
+        },
+        error:function (data){
+            console.log(data)
+        }
 
-<div class="Reply">回复</div>
-</div>
-<div class="OtherRemarkBox">
-<div class="flexbox">
-    <div class="OtherHeader"></div>
-    <div class="OtherName">我是崔凡桂的小迷妹</div>
-    <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
+    })
 
-</div>
-
-<div class="Reply">回复</div>
-</div>
-
-<div class="OtherRemarkBox">
-<div class="flexbox">
-    <div class="OtherHeader"></div>
-    <div class="OtherName">我是崔凡桂的小迷妹</div>
-    <div class="OtherRemark">啊啊啊啊，好帅！！！！！</div>
-
-</div>
-
-<div class="Reply">回复</div>
-</div>`
-    let OtherBig = event.previousElementSibling;
-    $(OtherBig).append(a);
 
 }
 
 
 //发布评论
 function PostUp(event){
-    let CommentsValue = event.previousElementSibling.value
+    let CommentsValue = event.previousElementSibling
 
     let receiveld= event.id
     $.ajax({
@@ -395,8 +395,12 @@ function PostUp(event){
             receiveId :receiveld,
         },
         success:function (data){
-            console.log(CommentsValue,receiveld,2222)
-
+            CommentsValue.value=''
+            let b =event.id
+            let c=event.previousElementSibling.id
+            let a =event.parentNode.nextElementSibling
+            a.innerHTML=''
+            RemarkPage(a,b,1)
             prompt('发布评论成功！','#81ab00',"#6aab73",'rgba(9, 185, 113,0.7)');
 
         },
