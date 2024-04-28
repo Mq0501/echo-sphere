@@ -52,6 +52,6 @@ public class SelectForumImpl implements SelectForumService {
 
     @Override
     public List<ForumText> fuzzyQueryForum(String kindOfForum, String forumContent) {
-        return null;
+        return forumTextMapper.fuzzyQueryForum(kindOfForum,forumContent);
     }
 }

@@ -142,4 +142,9 @@
     <select id="fuzzyQueryForum" resultType="ForumText">
         select * from forumText where kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%"
     </select>
+
+    <!--int upadteUserVatar(@Param("userId") Integer userId,@Param("newVatar") String newVatar,@Param("nickname")String nickname);-->
+    <update id="upadteUserVatar">
+        update forumtext set sendUserVatar = #{newVatar},userNickname = #{nickname} where userId = #{userId}
+    </update>
 </mapper>

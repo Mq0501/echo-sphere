@@ -162,4 +162,12 @@ public interface ForumTextMapper {
      * @return 符合条件的贴子的集合
      */
     List<ForumText> fuzzyQueryForum(String kindOfForum,String forumContent);
+
+    /**
+     * 修改用户的信息
+     * @param userId 用户id
+     * @param newVatar 新的头像
+     * @return 影像数据库的行数
+     */
+    int upadteUserVatar(@Param("userId") Integer userId,@Param("newVatar") String newVatar,@Param("nickname")String nickname);
 }

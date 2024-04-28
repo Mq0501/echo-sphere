@@ -81,4 +81,15 @@
     <select id="selectMessageById" resultType="MessageAndComment">
         select * from messageAndComment where id = #{id}
     </select>
+
+    <!--int updataSnedVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);-->
+    <update id="updataSnedVatar">
+        update messageAndComment set sendVatar = #{vatar},sendNickname = #{nickname} where sendId = #{userId}
+    </update>
+
+    <!--int updataReceiveVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);-->
+    <update id="updataReceiveVatar">
+        update messageAndComment set receiveVatar = #{vatar},receiveNickname = #{nickname} where receiveId = #{userId}
+    </update>
+
 </mapper>

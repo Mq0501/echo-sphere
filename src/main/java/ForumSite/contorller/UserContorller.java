@@ -726,10 +726,13 @@ public class UserContorller {
     /**
      * 模糊查询
      */
-    public void selectForumSiteAndUser(String nickName,String kindOfForum,String forumContent){
+    public void selectForumSiteAndUser(String nickName,String kindOfForum,String forumContent,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         //模糊查询用户
         List<User> users = managerService.fuzzyQuery(nickName);
         //模糊查询贴子
-
+        List<ForumText> forumList = selectForumService.fuzzyQueryForum(kindOfForum, forumContent);
+        model.addAttribute("users",users);
+        model.addAttribute("forumList",forumList);
+        response.setStatus(200);
     }
 }
