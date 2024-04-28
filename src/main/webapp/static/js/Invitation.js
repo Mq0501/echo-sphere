@@ -150,7 +150,7 @@ window.addEventListener('scroll',function (){
 //帖子展开按钮
 function Spread(event) {
     if( event.previousElementSibling.firstChild.nextElementSibling.id=='2'|| event. previousElementSibling.firstChild.nextElementSibling.id=='3'){
-        event. previousElementSibling.firstChild.nextElementSibling.style.height='600px'
+        event. previousElementSibling.firstChild.nextElementSibling.style.height='auto'
         event. previousElementSibling.firstChild.nextElementSibling.style.width='100%'
 
 
@@ -166,7 +166,7 @@ function Spread(event) {
 //帖子收起按钮
 function PutAway(event) {
     if( event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='2'||event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='3'){
-        event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='250px'
+        event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='auto'
         event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.style.width='200px'
 
     }
@@ -191,7 +191,7 @@ function Hoarding(event) {
                 id:forumId,
             },
             success:function (data){
-                prompt('取消收藏成功','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                prompt('取消收藏成功',"#507a49", "#cfdcc3", "#e2efda");
                 event.style.color = 'black'
 
             },
@@ -209,7 +209,7 @@ function Hoarding(event) {
                 forumId:forumId,
             },
             success:function (data){
-                prompt('收藏成功！','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                prompt('收藏成功！',"#507a49", "#cfdcc3", "#e2efda");
                 event.style.color = 'yellow'
 
             },
@@ -234,7 +234,7 @@ function Like(event) {
                 id:forumId,
             },
             success:function (data){
-                prompt('取消点赞成功','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                prompt('取消点赞成功',"#507a49", "#cfdcc3", "#e2efda");
                 event.style.color = 'black'
 
             },
@@ -252,7 +252,7 @@ function Like(event) {
                 id:forumId,
             },
             success:function (data){
-                prompt('点赞成功！','#fafafa',"#6aab73",'rgba(9, 185, 113,0.7)');
+                prompt('点赞成功！',"#507a49", "#cfdcc3", "#e2efda");
                 event.style.color = 'red'
 
             },
@@ -465,7 +465,7 @@ function PostUp(event){
             let a =event.parentNode.nextElementSibling
             a.innerHTML=''
             RemarkPage(a,b,1)
-            prompt('发布评论成功！','#81ab00',"#6aab73",'rgba(9, 185, 113,0.7)');
+            prompt('发布评论成功！',"#507a49", "#cfdcc3", "#e2efda");
 
         },
         error:function (data){

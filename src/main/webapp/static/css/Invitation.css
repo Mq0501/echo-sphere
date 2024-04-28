@@ -84,16 +84,14 @@ display: flex;
     width:100%;
 }
 .InvitationPicture{
-
     display: inline-block;
     width:200px;
-    height:250px;
+    height:auto;
     background-color: #81ab00;
     background-size: 100% 100%;
 
 }
 .NonePicture{
-
     display: inline-block;
     background-color: #81ab00;
     background-size: 100% 100%;

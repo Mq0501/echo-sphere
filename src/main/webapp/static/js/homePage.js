@@ -49,40 +49,40 @@ function start(fun){
 }
 
 // 取消
-const editFunNav = document.getElementsByClassName("editFunNav")
-function collapse(btn,trueBtn,fun) {
-    btn.onclick = function () {
-        const postText = document.getElementsByClassName("postText")[0]
-        const publish = document.getElementsByClassName("publish")[0]
-        const mask = document.getElementsByClassName("mask")[0]
-        const publishOut = document.getElementsByClassName("publishOut")[0]
-        const pubAll = document.getElementsByClassName("pubAll")[0]
-        const cenAvatarimg = document.getElementsByClassName("cenAvatarimg")[0]
-        postText.style.display = "none"
-        publish.style.height = "126px"
-        cenAvatarimg.style.height = "126px"
-        cenAvatarimg.style.width = "130px"
-        pubAll.style.opacity = "1"
-        setTimeout(function () {
-            mask.style.opacity = "0"
-        }, 400)
-        setTimeout(function () {
-            mask.style.display = "none"
-            publishOut.style.zIndex = ""
-        }, 500)
-        for (let i = 0; i < editFunNav.length; i++) {
-            icon = editFunNav[i].getElementsByClassName("iconfont")[0]
-            icon.className = "iconfont";
-        }
-        trueBtn.value = "发布"
-        start(fun)
-    }
-}
-const editFun = document.getElementsByClassName("editFun")
 const liftedbtn = document.getElementsByClassName("liftedbtn")
+const editFunNav = document.getElementsByClassName("editFunNav")
+function collapse(btn, trueBtn, fun) {
+        btn.onclick = function () {
+            const postText = document.getElementsByClassName("postText")[0]
+            const publish = document.getElementsByClassName("publish")[0]
+            const mask = document.getElementsByClassName("mask")[0]
+            const publishOut = document.getElementsByClassName("publishOut")[0]
+            const pubAll = document.getElementsByClassName("pubAll")[0]
+            const cenAvatarimg = document.getElementsByClassName("cenAvatarimg")[0]
+            postText.style.display = "none"
+            publish.style.height = "126px"
+            cenAvatarimg.style.height = "126px"
+            cenAvatarimg.style.width = "130px"
+            pubAll.style.opacity = "1"
+            setTimeout(function () {
+                mask.style.opacity = "0"
+            }, 400)
+            setTimeout(function () {
+                mask.style.display = "none"
+                publishOut.style.zIndex = ""
+            }, 500)
+            for (let i = 0; i < editFunNav.length; i++) {
+                icon = editFunNav[i].getElementsByClassName("iconfont")[0]
+                icon.className = "iconfont";
+            }
+            trueBtn.value = "发布"
+            start(fun)
+        }
+    }
+const editFun = document.getElementsByClassName("editFun")
 const truebtn = document.getElementsByClassName("truebtn")
 for (let i = 0; i < liftedbtn.length; i++) {
-    collapse(liftedbtn[i],truebtn[i],editFun[i])
+    collapse(liftedbtn[i], truebtn[i], editFun[i])
     start(editFun[i])
 }
 
@@ -125,7 +125,6 @@ function choose(btn, funbtn, time, trueBtn, selectbtn) {
         }
     }
 }
-
 const choosebtn = document.getElementsByClassName("choosebtn")
 const editTime = document.getElementsByClassName("editTime")
 const selectFun = document.getElementsByClassName("selectFun")
@@ -133,11 +132,13 @@ for (let i = 0; i < choosebtn.length; i++) {
     choose(choosebtn[i], editFun[i], editTime[i], truebtn[i], selectFun[i]);
 }
 
-// 文本存为草稿
-function draftExist(){
+// 文章存为草稿
+function Draft(){
     const textTitle = document.getElementsByClassName("textTitle")[0].value
     const bodyInput = document.getElementById("bodyInput").value
     const textTag = document.getElementsByClassName("textTag")[0].value
+    const chooseImage = document.getElementById("chooseImage").value
+    const chooseVideo = document.getElementById("chooseVideo").value
     $.ajax({
         url: `http://localhost:8080/option/sendForumText`,
         type: "POST",
@@ -145,73 +146,12 @@ function draftExist(){
             textTitle: textTitle,
             text: bodyInput,
             kindOfForumText: textTag,
-            isDraft: 1,
-        },
-        success: function (result) {
-            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
-}
-// 图片存为草稿
-function imgDraft(){
-    const chooseImage = document.getElementById("chooseImage")
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
             textImgPath: chooseImage,
-            isDraft: 1,
-        },
-        success: function (result) {
-            console.log(555)
-            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
-}
-// 视频存为草稿
-function videoDraft(){
-    const chooseVideo = document.getElementById("chooseVideo")
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
             textVideoPath: chooseVideo,
             isDraft: 1,
         },
         success: function (result) {
-            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
-}
-// 长文章存为草稿
-function longDraft(){
-    const textTitle = document.getElementsByClassName("textTitle")[0].value
-    const bodyInput = document.getElementById("bodyInput").value
-    const textTag = document.getElementsByClassName("textTag")[0].value
-    const chooseImage = document.getElementById("chooseImage")
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
-            textTitle: textTitle,
-            text: bodyInput,
-            kindOfForumText: textTag,
-            textImgPath: chooseImage,
-            isDraft: 1,
-        },
-        success: function (result) {
+            console.log(222)
             prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
             // window.location.reload();
         },
@@ -226,6 +166,8 @@ function onlyMyself(){
     const textTitle = document.getElementsByClassName("textTitle")[0].value
     const bodyInput = document.getElementById("bodyInput").value
     const textTag = document.getElementsByClassName("textTag")[0].value
+    const chooseImage = document.getElementById("chooseImage").value
+    const chooseVideo = document.getElementById("chooseVideo").value
     $.ajax({
         url: `http://localhost:8080/option/sendForumText`,
         type: "POST",
@@ -233,72 +175,8 @@ function onlyMyself(){
             textTitle: textTitle,
             text: bodyInput,
             kindOfForumText: textTag,
-            isOnlyMe: 1,
-        },
-        success: function (result) {
-            console.log(111)
-            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
-}
-// 图片仅自己可见
-function imgOnlyMyself(){
-    const chooseImage = document.getElementById("chooseImage")
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
             textImgPath: chooseImage,
-            isOnlyMe: 1,
-        },
-        success: function (result) {
-            console.log(111)
-            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
-}
-// 视频仅自己可见
-function videoOnlyMyself(){
-    const chooseVideo = document.getElementById("chooseVideo")
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
             textVideoPath: chooseVideo,
-            isOnlyMe: 1,
-        },
-        success: function (result) {
-            console.log(111)
-            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
-}
-// 长文章仅自己可见
-function longOnlyMyself(){
-    const textTitle = document.getElementsByClassName("textTitle")[0].value
-    const bodyInput = document.getElementById("bodyInput").value
-    const textTag = document.getElementsByClassName("textTag")[0].value
-    const chooseImage = document.getElementById("chooseImage")
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
-            textTitle: textTitle,
-            text: bodyInput,
-            kindOfForumText: textTag,
-            textImgPath: chooseImage,
             isOnlyMe: 1,
         },
         success: function (result) {
@@ -322,12 +200,12 @@ function jump(){
         return false
 
     } else if(truebtn.value == "存为草稿"){
-        console.log(111)
-        draftExist()
+        Draft()
+        liftedbtn[0].onclick()
         return false
     } else if(truebtn.value == "仅自己可见"){
-        console.log(1)
         onlyMyself()
+        liftedbtn[0].onclick()
         return false
     }
     else{
@@ -342,12 +220,12 @@ function judgment(){
         prompt("请选择照片！！", "#a94442", "#ebccd1", "#f2dede");
     return false
     }else if(truebtn.value == "存为草稿"){
-        console.log(222)
-        imgDraft()
+        Draft()
+        liftedbtn[1].onclick()
         return false
     } else if(truebtn.value == "仅自己可见"){
-        console.log(2)
-        imgOnlyMyself()
+        onlyMyself()
+        liftedbtn[1].onclick()
         return false
     }
     else{
@@ -362,12 +240,12 @@ function jumping(){
         prompt("请选择视频！！", "#a94442", "#ebccd1", "#f2dede");
         return false
     }else if(truebtn.value == "存为草稿"){
-        console.log(333)
-        videoDraft()
+        Draft()
+        liftedbtn[2].onclick()
         return false
     } else if(truebtn.value == "仅自己可见"){
-        console.log(3)
-        videoOnlyMyself()
+        onlyMyself()
+        liftedbtn[2].onclick()
         return false
     }else{
         return true
@@ -382,12 +260,12 @@ function judg(){
         prompt("请输入文章内容或选择图片！！", "#a94442", "#ebccd1", "#f2dede");
         return false
     }else if(truebtn.value == "存为草稿"){
-        console.log(444)
-        longDraft()
+        Draft()
+        liftedbtn[3].onclick()
         return false
     } else if(truebtn.value == "仅自己可见"){
-        console.log(4)
-        longOnlyMyself()
+        onlyMyself()
+        liftedbtn[3].onclick()
         return false
     }else{
         return true
@@ -571,8 +449,6 @@ $(function() {
         reader.onload = function(e) {
             var img = new Image()
             img.src = e.target.result //读取结果会转为base64数据格式
-            img.style.width = '200px'
-            document.body.appendChild(img)
         }
         reader.readAsDataURL(event.target.files[0])
 
@@ -660,8 +536,6 @@ $(function() {
         reader.onload = function(e) {
             var img = new Image()
             img.src = e.target.result //读取结果会转为base64数据格式
-            img.style.width = '200px'
-            document.body.appendChild(img)
         }
         reader.readAsDataURL(event.target.files[0])
 
@@ -837,4 +711,35 @@ longtextTab.addEventListener('blur',function (){
     tabWords[0].style.display = "none"
 })
 
+// 防抖
+function debounce(fn, delay = 3000) {
+    let timer = null;
+    // 这里返回的函数是每次用户实际调用的防抖函数
+    return function(...args) {
+        console.log(222)
+        // 如果已经设定过定时器了就清空上一次的定时器
+        if(timer) {
+            clearTimeout(timer);
+        }
+        // 开始一个新的定时器，延迟执行用户传入的方法，这里必须是箭头函数，要让this指向fn的调用者
+        timer = setTimeout(() => {
+            fn.apply(this, args);
+        }, delay)
+    }
+}
 
+for(let i = 0; i < truebtn.length; i++){
+    function jump1() {
+        truebtn[0].addEventListener('click',debounce(jump, 2000))
+    }
+    function jump2() {
+        truebtn[1].addEventListener('click', debounce(judgment, 5000))
+    }
+
+    function jump3(){
+        truebtn[2].addEventListener('click', debounce(jumping, 10000))
+    }
+
+    function jump4(){
+        truebtn[3].addEventListener('click', debounce(judg, 5000))
+    }}
