@@ -557,7 +557,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "要删除的贴子id",name = "forumId"),
             @ApiImplicitParam(value = "要返回的HTML页面名称",name = "HTMLname"),
     })
-    @DeleteMapping("/option/sendForumTextAndPhoto")
+    @PostMapping("/option/deleteForumSite")
     public String deleteForumSite(Integer forumId,String HTMLname,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer[] ids = new Integer[1];
         ids[0] = forumId;
