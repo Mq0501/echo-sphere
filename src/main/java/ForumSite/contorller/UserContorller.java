@@ -557,20 +557,25 @@ public class UserContorller {
             @ApiImplicitParam(value = "要删除的贴子id",name = "forumId"),
             @ApiImplicitParam(value = "要返回的HTML页面名称",name = "HTMLname"),
     })
-    @DeleteMapping("/option/sendForumTextAndPhoto")
+    @PostMapping("/option/deleteForumSite")
     public String deleteForumSite(Integer forumId,String HTMLname,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        Integer[] ids = new Integer[1];
-        ids[0] = forumId;
-        if(managerService.deleteForum(ids) != 0){
-            model.addAttribute("isPut","true");  //成功
-        } else{
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null){
+            Integer[] ids = new Integer[1];
+            ids[0] = forumId;
+            if(managerService.deleteForum(ids) != 0){
+                model.addAttribute("isPut","true");  //成功
+            } else{
+                model.addAttribute("isPut", "false");  //失败
+            }
+        } else {
             model.addAttribute("isPut", "false");  //失败
         }
         response.setStatus(200);
         if(HTMLname.equals("draftBox")){
             return "redirect:/select/selectOwnDraftForum";
         } else {
-            return "redirect:redirect:/personalCenter/PCenter";
+            return "redirect:/personalCenter/PCenter";
         }
     }
 
