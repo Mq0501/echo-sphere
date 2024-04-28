@@ -100,9 +100,9 @@
         insert into collection(userId, forumId) values (#{collectedUserId},#{collectedForumId})
     </insert>
 
-    <!--int deleteCollection(@Param("id") Integer id);-->
+    <!--int deleteCollection(@Param("id") Integer id,@Param("userId")Integer userId);-->
     <delete id="deleteCollection">
-        delete from collection where id = #{id}
+        delete from collection where forumId = #{id} and userId = #{userId}
     </delete>
 
     <!--List<ForumText> selectOwnCollection(@Param("userId") Integer userId);-->

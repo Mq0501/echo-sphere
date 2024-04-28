@@ -661,7 +661,7 @@ public class UserContorller {
     })
     @ResponseBody
     @GetMapping("/forum/addUserLikeForum")
-    public void addUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+    public void addUserLikeForum(@RequestParam("id")Integer forumId,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
             sendForum.updateForumText(forum,0,true);
@@ -675,10 +675,10 @@ public class UserContorller {
     })
     @ResponseBody
     @GetMapping("/forum/downUserLikeForum")
-    public void downUserLikeForum(Integer forumId,@ApiIgnore("response")HttpServletResponse response){
+    public void downUserLikeForum(@RequestParam("id")Integer forumId,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForumText(forum,0,true);
+            sendForum.updateForumText(forum,0,false);
         }
         response.setStatus(200);
     }
@@ -686,7 +686,7 @@ public class UserContorller {
     @ApiImplicitParam(value = "被收藏的贴子id",name = "forumId")
     @ResponseBody
     @GetMapping("/collection/addCollectionForumSite")
-    public void addCollectionForumSite(Integer forumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
+    public void addCollectionForumSite(@RequestParam("forumId")Integer forumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
         Integer id = (Integer)session.getAttribute("userId");
         if(forumId != null && collectionService.addCollection(id,forumId) != 0){
             model.addAttribute("isSuccess","true");
@@ -699,9 +699,10 @@ public class UserContorller {
     @ApiOperation("取消收藏")
     @ApiImplicitParam(value = "收藏的id（collectionId）",name = "id")
     @ResponseBody
-    @DeleteMapping("/collection/deleteCollectionForumSite")
+    @PostMapping("/collection/deleteCollectionForumSite")
     public void deleteCollectionForumSite(Integer id,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
-        if(id != null && collectionService.deleteCollection(id) != 0){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(id != null && collectionService.deleteCollection(id,userId) != 0){
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");

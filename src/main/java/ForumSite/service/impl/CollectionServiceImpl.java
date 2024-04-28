@@ -18,8 +18,8 @@ public class CollectionServiceImpl implements CollectionService {
     }
 
     @Override
-    public int deleteCollection(Integer id) {
-        return forumTextMapper.deleteCollection(id);
+    public int deleteCollection(Integer id,Integer userId) {
+        return forumTextMapper.deleteCollection(id,userId);
     }
 
     @Override

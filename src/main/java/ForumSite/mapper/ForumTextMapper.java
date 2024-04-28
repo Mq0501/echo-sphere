@@ -139,7 +139,7 @@ public interface ForumTextMapper {
      * @param id 收藏的id
      * @return 影响数据库的行数
      */
-    int deleteCollection(@Param("id") Integer id);
+    int deleteCollection(@Param("id") Integer id,@Param("userId")Integer userId);
 
     /**
      * 查询是定用户的收藏列表

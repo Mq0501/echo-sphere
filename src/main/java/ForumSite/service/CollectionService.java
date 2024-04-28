@@ -21,7 +21,7 @@ public interface CollectionService {
      * @param id 收藏的id
      * @return 影响数据库的行数
      */
-    int deleteCollection(Integer id);
+    int deleteCollection(Integer id,Integer userId);
 
     /**
      * 查询指定用户的收藏列表

@@ -186,7 +186,7 @@ function Hoarding(event) {
     if (event.style.color == 'yellow') {
         $.ajax({
             url:"http://localhost:8080/collection/deleteCollectionForumSite",
-            type:"delete",
+            type:"post",
             data:{
                 id:forumId,
             },
