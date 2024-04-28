@@ -138,8 +138,18 @@
         select * from forumText where isIllegal = '2' and isDraft = '0' and time = '0' and isOnlyMe = '0' and id = #{userId}
     </select>
 
-    <!--List<ForumText> fuzzyQueryForum(String kindOfForum,String forumContent);-->
+    <!--List<ForumText> fuzzyQueryForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent);-->
     <select id="fuzzyQueryForum" resultType="ForumText">
         select * from forumText where kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%"
+    </select>
+
+    <!--int upadteUserVatar(@Param("userId") Integer userId,@Param("newVatar") String newVatar,@Param("nickname")String nickname);-->
+    <update id="upadteUserVatar">
+        update forumtext set sendUserVatar = #{newVatar},userNickname = #{nickname} where userId = #{userId}
+    </update>
+
+    <!--List<ForumText> fuzzyQueryOwnForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent,@Param("userId")Integer userId);-->
+    <select id="fuzzyQueryOwnForum" resultType="ForumText">
+        select * from forumText where (kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%") and userId = #{userId}
     </select>
 </mapper>

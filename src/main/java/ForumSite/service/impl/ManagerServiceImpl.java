@@ -71,14 +71,15 @@ public class ManagerServiceImpl implements ManagerService {
         String sex = userMessage.getGender();
         String introduce = userMessage.getIntroduce();
         String isIllegal = userMessage.getIsIllegal();
-        if(nickname != null && !nickname.isEmpty())
+        if(nickname != null && !nickname.isEmpty()){
             user.setNickname(nickname);
+        }
         if(sex != null && !sex.isEmpty())
             user.setGender(sex);
         if(introduce != null && !introduce.isEmpty())
             user.setIntroduce(introduce);
         if(photo != null) {
-            String v = updataUserVatar(photo,session,user.getVatar(),user.getId());
+            String v = updataUserVatar(photo,session,user.getVatar(),user.getId(),user.getNickname());
             if(!v.isEmpty())
                 user.setVatar(v);
         }
@@ -99,12 +100,14 @@ public class ManagerServiceImpl implements ManagerService {
     public int deleteForum(Integer[] ids) {
         for(Integer id : ids){
             ForumText forum = forumTextMapper.selectForumById(id);
-            String textImgPath = forum.getTextImgPath();
-            String videoPath = forum.getTextVideoPath();
-            if(textImgPath != null && !textImgPath.isEmpty())
-                FtpUtil.deleteFile("/img",textImgPath.substring(textImgPath.lastIndexOf("/") + 1));
-            if(videoPath != null && !videoPath.isEmpty())
-                FtpUtil.deleteFile("/video",videoPath.substring(videoPath.lastIndexOf("/") + 1));
+            if(forum !=null){
+                String textImgPath = forum.getTextImgPath();
+                String videoPath = forum.getTextVideoPath();
+                if(textImgPath != null && !textImgPath.isEmpty())
+                    FtpUtil.deleteFile("/img",textImgPath.substring(textImgPath.lastIndexOf("/") + 1));
+                if(videoPath != null && !videoPath.isEmpty())
+                    FtpUtil.deleteFile("/video",videoPath.substring(videoPath.lastIndexOf("/") + 1));
+            }
         }
         return forumTextMapper.deleteForumManager(ids);
     }
@@ -125,7 +128,7 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath,Integer userId) {
+    public String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath,Integer userId,String nickname) {
         if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5) { //获取照片的名字
             String photoName = photo.getOriginalFilename();
             //获取后缀
@@ -148,14 +151,18 @@ public class ManagerServiceImpl implements ManagerService {
             */
 
             String finalPath = IP + "/vatar/" + photoName;
+
             try {
                 /**photo.transferTo(new File(finalPath));*/
                 //上传保存头像图片，并删除以前的头像
                 if(FtpUtil.uploadFile("/vatar",photoName,photo.getInputStream())){
                     String fileName = oldPath.substring(oldPath.lastIndexOf("/") + 1);
-                    if(!fileName.equals("defaultUserVatar.png"))
+                    if(!fileName.equals("defaultUserVatar.png"))  //保留默认头像
                         FtpUtil.deleteFile("/vatar",fileName);
                     forumTextMapper.updataForumTextUserVatar(userId,finalPath);
+                    forumTextMapper.upadteUserVatar(userId,finalPath,nickname);
+                    messageAndCommentMapper.updataSnedVatar(userId,finalPath,nickname);
+                    messageAndCommentMapper.updataReceiveVatar(userId,finalPath,nickname);
                 }
                 return finalPath;
             } catch (IOException e) {

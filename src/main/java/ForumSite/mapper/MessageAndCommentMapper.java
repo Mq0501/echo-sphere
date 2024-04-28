@@ -62,7 +62,6 @@ public interface MessageAndCommentMapper {
 
     /**
      * 删除指定用用户的发的所有私信
-     * @param id 用户id
      * @return 影响数据库的行数
      */
     int deleteMessageByUserID(@Param("sendId")Integer sendId,@Param("receiveId")Integer receiveId,@Param("flag")String flag);
@@ -73,4 +72,19 @@ public interface MessageAndCommentMapper {
      * @return 返回该信息的实例
      */
     MessageAndComment selectMessageById(@Param("id") Integer id);
+
+    /**
+     * 修改信息中的用户头象
+     * @param userId 用户id
+     * @return 影响数据库中的行数
+     */
+    int updataSnedVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);
+
+    /**
+     * 修改信息中的接收者头像
+     * @param userId 用户id
+     * @param vatar 头像
+     * @return 影响数据库的行数
+     */
+    int updataReceiveVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);
 }
