@@ -237,20 +237,20 @@ public class UserContorller {
             User userMassage = login.getUserByEmail(email);
             if(isExistence && "空".equals(userMassage.getGender())){
                 //是管理员
-                response.setStatus(HttpServletResponse.SC_OK);
                 session.setAttribute("userId", userMassage.getId());
                 session.setAttribute("nickname",userMassage.getNickname());
                 session.setAttribute("userVatar",userMassage.getVatar());
                 session.setAttribute("email", email);
+                response.setStatus(HttpServletResponse.SC_OK);
                 return "backStage";
             }
             if (isExistence) {
                 //账号或密码都正确
-                response.setStatus(HttpServletResponse.SC_OK);
                 session.setAttribute("userId", userMassage.getId());
                 session.setAttribute("nickname",userMassage.getNickname());
                 session.setAttribute("userVatar",userMassage.getVatar());
                 session.setAttribute("email", email);
+                response.setStatus(HttpServletResponse.SC_OK);
                 return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
             } else {
                 //账号或密码错误
@@ -273,7 +273,10 @@ public class UserContorller {
     @ApiOperation("退出登录")
     @GetMapping("/Login/LoginOut")
     public String LoginOut(@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
-        session.invalidate();
+        session.removeAttribute("userId");
+        session.removeAttribute("nickname");
+        session.removeAttribute("userVatar");
+        session.removeAttribute("email");
         return "Login";
     }
 

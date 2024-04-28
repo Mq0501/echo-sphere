@@ -9,15 +9,15 @@ import javax.servlet.http.HttpSession;
 public class FormSiteInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-//        HttpSession session = request.getSession();
-//        Integer userId = (Integer) session.getAttribute("userId");
-//        String nickname = (String) session.getAttribute("nickname");
-//        String userVatar = (String) session.getAttribute("userVatar");
-//        if(userId != null && nickname != null && userVatar != null){
-//            return true;
-//        } else {
-//            return false;
-//        }
-        return true;
+        HttpSession session = request.getSession();
+        Integer userId = (Integer) session.getAttribute("userId");
+        String nickname = (String) session.getAttribute("nickname");
+        String userVatar = (String) session.getAttribute("userVatar");
+        if(userId != null && nickname != null && userVatar != null){
+            return true;
+        } else {
+            response.sendRedirect("/Login/LoginOut");
+            return false;
+        }
     }
 }

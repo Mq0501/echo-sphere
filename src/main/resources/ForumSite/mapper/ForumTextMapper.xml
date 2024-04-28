@@ -152,4 +152,9 @@
     <select id="fuzzyQueryOwnForum" resultType="ForumText">
         select * from forumText where (kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%") and userId = #{userId}
     </select>
+
+    <!--Map<String, Object> selectIsAlreadyCollection(@Param("userId") Integer userId, @Param("forumId") Integer forumId);-->
+    <select id="selectIsAlreadyCollection" resultType="map">
+        select * from collection where userId = #{userId} and forumId = #{forumId}
+    </select>
 </mapper>
