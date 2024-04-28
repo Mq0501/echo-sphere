@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
 <body>
 <div class="head" th:replace="~{homePage :: header}">
@@ -18,7 +19,7 @@
             <p class="messageHead"><span class="useId" th:text="${session.nickname}"></span>的私信</p>
             <div class="box">
             <div class="userNav" th:each="mes :${privateMessage.list}">
-                <div class="messDelete"><i class="iconfont">&#xe613;</i></div>
+                <button class="messDelete" th:value="${mes.sendId}"><i class="iconfont">&#xe613;</i></button>
                 <div class="headShot">
                     <img th:src="${mes.sendVatar}" alt="用户头像">
                 </div>
@@ -32,7 +33,7 @@
                     </div>
                     <div class="messEnd">
                         <span class="newTime" th:text="${mes.time}">2024-04-09&nbsp;21:04</span>
-                        <a class="total" th:href="@{/open/dialogue}">点击查看</a>
+                        <a class="total" th:href="@{'/message/selectPrivateMessageTwo?sendId='+${mes.sendId}}">点击查看</a>
                     </div>
                 </div>
             </div>
@@ -42,7 +43,7 @@
                 <div class="showPage">
                     <span class="current" th:text="${privateMessage.pageNum}"></span>/<span class="allPage" th:text="${privateMessage.pages}"></span>
                 </div>
-                <input type="text" name="pageNumber" value="${privateMessage.pageNum}" hidden>
+                <input type="text" name="pageNumber" th:value="${privateMessage.pageNum}" hidden>
                 <a class="next" title="下一页" th:if="${privateMessage.hasNextPage}" th:href="@{'/message/selectPrivateMessage?pageNumber=' + ${privateMessage.nextPage}}"><i class="iconfont">&#xe765;</i></a>
             </div>
          </div>
