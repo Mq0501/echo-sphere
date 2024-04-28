@@ -62,8 +62,8 @@ window.addEventListener('scroll',function (){
 
 
                     strs += ` <div class="InvitationBox" >
-        <img class="HeadPortrait" " id="${data.pageNumber}" src="${pageMassageArr[i].sendUserVatar}">
-        <div class="InvitationText">
+        <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
+        <div class="InvitationText" id='${pageMassageArr[i].userId}'>
             <div class="SmallTriangle" ></div>
             <!-- 正文 -->
             <div class="MainText" >
@@ -478,7 +478,13 @@ function PostUp(event){
 
 }
 
+//关闭举报页
+function guanbiReport(event) {
+    Report.style.transition = 'all 2s linear';
+    Report.style.display = 'none'
 
+
+}
 // 打开举报页
 let Report = document.querySelector('.xiugai')
 function openReport(event) {
@@ -488,9 +494,30 @@ function openReport(event) {
 
     }
     //确定举报
-function ReportOnclick(){
- let ReportMassage = document.querySelector('.searchbox').value
+                            function ReportOnclick(event){
+ let ReportMassage = document.querySelector('.searchbox').innerHTML
+let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.id
+                                console.log(event.parentNode.parentNode.parentNode)
+                                let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+
     $.ajax({
+        url:"http://localhost:8080//message/reportForum",
+        type:"post",
+        data:{
+            forumId:forumId,
+            message:ReportMassage,
+            receiveId:receiveld,
+        },
+        success:function (data){
+            Report.style.transition = 'all 2s linear';
+            Report.style.display = 'none'
+
+            prompt('举报帖子成功！','#81ab00',"#6aab73",'rgba(9, 185, 113,0.7)');
+        },
+        error:function(data){
+            console.log(data)
+        }
+
 
     })
 }

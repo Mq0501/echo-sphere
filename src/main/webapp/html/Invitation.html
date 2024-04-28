@@ -23,8 +23,8 @@
 
 
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
-        <img class="HeadPortrait"  th:src="${Invitation.sendUserVatar}">
-        <div class="InvitationText">
+        <img class="HeadPortrait"  th:src="${Invitation.sendUserVatar}" th:id="${Invitation.id}">
+        <div class="InvitationText" th:id="${Invitation.userId}">
             <div class="SmallTriangle" ></div>
             <!-- 正文 -->
             <div class="MainText">
@@ -97,7 +97,7 @@
         <div class="addbigbox">
             <div class="Htext">
                 <div class="htext">举报帖子</div>
-                <div class="divrest" onclick="closeamend()"><svg t="1709510988230" class="tavpicture"
+                <div class="divrest" onclick="guanbiReport()"><svg t="1709510988230" class="tavpicture"
                                                                  viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="18748"
                                                                  width="200" height="200">
                     <path
@@ -107,7 +107,7 @@
             </div>
             <div class="box">
                 <div class="ctext">举报理由</div>
-                <input type="text" placeholder="请输入举报理由" class="searchbox" id="amendcoursename">
+                <textarea  class="searchbox" id="amendcoursename"></textarea>
             </div>
 
 
@@ -115,8 +115,9 @@
 
             <div class="amenderror"></div>
             <div class="addbuttonbox">
-                <button class="searchbuttonupdate" style="width: 80px;" onclick="ReportOnclick(this)">确定</button>
-                <button class="restbuttona " style="width: 80px;" onclick="closeamend()">取消</button>
+                <button class="restbuttona " style="width: 80px;" onclick="guanbiReport()">取消</button>
+                <button class="searchbuttonupdate" style="width: 80px;"  onclick="ReportOnclick(this)">确定</button>
+
 
 
             </div>

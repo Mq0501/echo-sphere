@@ -215,18 +215,10 @@ li:hover {
 }
 
 
-.seach {
+.seach ,.searchbox{
     border: 1px solid #d8d7d7;
     border-radius: 10px;
     height: 40px;
-    font-size: 0.9em;
-    outline: none;
-    width: 300px;
-}
-.searchbox{
-    border: 1px solid #d8d7d7;
-    border-radius: 10px;
-    height: 200px;
     font-size: 0.9em;
     outline: none;
     width: 300px;
