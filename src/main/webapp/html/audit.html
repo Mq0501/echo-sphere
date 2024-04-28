@@ -69,11 +69,6 @@
                   </tr>
                 </tbody>
             </table>
-<!--            <div class="changePage">-->
-<!--                <span class="last"><i class="iconfont">&#xe764;</i></span>-->
-<!--                <span class="pageNum">1/1</span>-->
-<!--                <span class="next"><i class="iconfont">&#xe765;</i></span>-->
-<!--            </div>-->
             <div class="cxbox">
                 <a class="cxtext">共<div id="cxtextcontent" th:text="${WillPutForum.list.pages}"></div>页</a>
                 <a class="FristPage" th:if="${WillPutForum.hasPreviousPage}" th:href="@{/forumManager/queryWillPutForum?pageNumber=1}">首页</a>
