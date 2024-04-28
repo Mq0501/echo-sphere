@@ -20,8 +20,6 @@
 <div th:replace="alert ::  waring">
 </div>
 <div class="BigInvitationBox" th:fragment="Invitation">
-
-
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
         <img class="HeadPortrait"  th:src="${Invitation.sendUserVatar}">
         <div class="InvitationText">
@@ -29,12 +27,11 @@
             <!-- 正文 -->
             <div class="MainText">
 
-
                 <!-- 用户名字 -->
                 <div class="UserName" th:text="${Invitation.kindOfForumText}"></div>
                 <!-- 正文 -->
                 <div class="WriteText">
-                    <video th:if="${Invitation.textVideoPath != null}" th:class="${Invitation.textVideoPath != null ? 'InvitationPicture' : 'none'}" th:src="${Invitation.textVideoPath}" id="2"></video>
+                    <video th:if="${Invitation.textVideoPath != null}" th:class="${Invitation.textVideoPath != null ? 'InvitationPicture' : 'none'}" th:src="${Invitation.textVideoPath}" id="2" controls></video>
                     <img th:if="${Invitation.textImgPath != null}" th:class="'InvitationPicture'" align="left" hspace="4" vspace="4" th:src ="${Invitation.textImgPath}" id="3">
                     <div th:if="${Invitation.textTitle != null}" th:class="'Textpicture'" th:text="${Invitation.textTitle}"></div>
                     <div class="Article" th:text="${Invitation.text}"></div>
