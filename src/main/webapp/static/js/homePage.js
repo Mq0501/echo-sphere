@@ -145,7 +145,7 @@ function publish(){
     const textTitle = document.getElementsByClassName("textTitle")[0].value
     const bodyInput = document.getElementById("bodyInput").value
     const textTag = document.getElementsByClassName("textTag")[0].value
-    const chooseImage = document.getElementById("chooseImage").value
+    const chooseImage = document.getElementById("img1").src
     const chooseVideo = document.getElementById("chooseVideo").value
     console.log(chooseImage)
     if(bodyInput != 0 && chooseImage == 0){
@@ -226,6 +226,7 @@ function Draft(){
     const textTag = document.getElementsByClassName("textTag")[0].value
     const chooseImage = document.getElementById("chooseImage").value
     const chooseVideo = document.getElementById("chooseVideo").value
+
     console.log(bodyInput)
     console.log(chooseImage)
     if(bodyInput != 0 && chooseImage == 0){
@@ -710,6 +711,7 @@ $(function() {
         chooseVideo.style.display = "block"
         console.log(videoUrl)
         showVideo.src = `${videoUrl}`
+
     })
 })
 

@@ -7,11 +7,13 @@
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
 
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <!-- 首页导航栏 -->
 <div class="head" th:replace="~{homePage :: header}">
 </div>
@@ -34,6 +36,7 @@
                     <video id="video" th:if="${draft.textVideoPath}" th:src="${draft.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
+                    <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
                     <div class="draftBtn">
                         <button class="draftPublish" th:value="${draft.id}">发布</button>
                         <button class="draftDelete" th:value="${draft.id}">删除</button>
@@ -51,6 +54,8 @@
 
 </div>
 </body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>
 <script type="text/javascript" src="../static/js/draftBox.js" th:src="@{/static/js/draftBox.js}"></script>

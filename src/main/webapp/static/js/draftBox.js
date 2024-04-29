@@ -14,22 +14,54 @@ draftHead.onclick = function (e){
 }
 
 //发布草稿箱中的文章
-const draftPublish = document.getElementsByClassName("draftPublish")[0]
-draftPublish.onclick = function (){
-    let draftId = draftPublish.value
-    $.ajax({
-        url: `http://localhost:8080/option/putOwnDraft`,
-        type: "POST",
-        data: {
-            forumId : draftId,
-        },
-        success: function (result) {
-            prompt("文章正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
-            valueNone();
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
+const draftPublish = document.getElementsByClassName("draftPublish")
+for(let i = 0; i < draftPublish.length; i++){
+    draftPublish[i].onclick = function (){
+        let draftId = draftPublish[i].value
+        $.ajax({
+            url: `http://localhost:8080/option/putOwnDraft`,
+            type: "GET",
+            data: {
+                forumId : draftId,
+            },
+            success: function (result) {
+                prompt("发布成功，文章正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+                time()
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
+
+// 删除草稿箱中的帖子
+const draftDelete = document.getElementsByClassName("draftDelete")
+for (let i = 0; i < draftDelete.length; i++) {
+    draftDelete[i].onclick = function (){
+        let draftId = draftPublish[i].value
+        $.ajax({
+            url: `http://localhost:8080/option/deleteForumSite`,
+            type: "POST",
+            data: {
+                forumId: draftId,
+                HTMLname: 'draftBox',
+            },
+            success: function (result) {
+                prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                time()
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+
+}
+
+// 刷新页面
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
 }
