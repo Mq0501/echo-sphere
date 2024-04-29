@@ -32,7 +32,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
-        if(!photo.isEmpty() && photo.getSize() <= 20971520){//获取照片的名字
+        if(!photo.isEmpty() && photo.getSize() <= 20971520){//获取照片的名字  <= 20MB
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
