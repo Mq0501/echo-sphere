@@ -120,7 +120,7 @@ function delone(event){
             prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
 
             // p.remove()
-            location.reload();
+            location.herf='/forumManager/queryAllowForum?pageNumber=' + page
         },
         error:function (data){
             console.log(data)
@@ -139,6 +139,7 @@ function getalldel() {
             }
         }
     }
+    let page =
     $.ajax({
         url:'http://localhost:8080/forumManager/deleteForum',
         type:'get',
@@ -156,7 +157,8 @@ function getalldel() {
 
                 }
             }
-            location.reload();
+            location.herf='/forumManager/queryAllowForum?pageNumber=' + page
+
 
 
         },

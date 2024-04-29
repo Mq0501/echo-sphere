@@ -83,20 +83,20 @@
             <!-- 一个用户信息 -->
             <tbody>
             <tr  th:each="Invitation,status : ${AllowForum.list}" >
-                <td>
+                <td th:id="${Invitation.pageNumber}">
                     <div class="chosebox">
                         <input type="checkbox" name="chosebutton" class="chosebutton"
                                onclick="onchosebutton(this); onerestchose(this)">
                     </div>
 
                 </td>
-                <td th:id = "${Invitation.id}" th:text="${status.index}"></td>
+                <td th:id = "${Invitation.id}" th:text="${status.index} + 1"></td>
                 <td th:text = "${Invitation.kindOfForumText}"></td>
                 <td th:text = "${Invitation.textTitle}"></td>
                 <td th:text = "${Invitation.putTime}"></td>
                 <td class="amendbox">
 
-                    <div class="delect" onclick="delone(this)" ><svg t="1709451478771" class="tavpicture"
+                    <div class="delect" onclick="delone(this)"  th:id="${Invitation.pageNumber}"><svg t="1709451478771" class="tavpicture"
                                                              viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
                                                              p-id="15535" width="200" height="200">
                         <path

@@ -193,8 +193,8 @@
                 </div>
 
                 <div class="amenderror"></div>
-                <div class="addbuttonbox">
-                    <button class="searchbuttonupdate" style="width: 80px;" onclick="amend(this)" th:id="${page.list.id}>确定</button>
+                <div class="addbuttonbox" th:id ="${page.list.pageNumber}">
+                    <button class="searchbuttonupdate" style="width: 80px;" onclick="amend(this)" th:id="${page.list.id}">确定</button>
                     <button class="restbuttona searchbuttonupdate" style="width: 80px;" onclick="closeamend()">取消</button>
 
 

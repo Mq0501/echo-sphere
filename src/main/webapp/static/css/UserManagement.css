@@ -400,7 +400,6 @@ tbody:hover {
 
 .cxbox {
     margin: 0 auto;
-    background-color: palegoldenrod;
     position: relative;
     width: 320px;
     height: 50px;
@@ -422,7 +421,6 @@ tbody:hover {
     float: left;
     display: flex;
     justify-content: space-around;
-    background-color: #1d7dd4;
     width: 70px;
     color: #606266;
     font-size: 1em;
@@ -432,7 +430,6 @@ tbody:hover {
 .LastPage {
     display: inline-block;
     width: 40px;
-    background-color: #46a6ff;
 }
 
 .FristPage {
@@ -453,7 +450,6 @@ tbody:hover {
 
 #leftcx,
 #rightcx {
-    background-color: #001528;
     display: inline-block;
     width: 20px;
     height: 20px;
@@ -471,7 +467,6 @@ tbody:hover {
     position: absolute;
     left: 153px;
     width: 95px;
-    background-color: wheat;
 }
 
 #mathtext,

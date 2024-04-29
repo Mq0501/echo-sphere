@@ -13,46 +13,6 @@ function removeHTMLTag(str) {
 
     return str;
 }
-
-
-
-
-
-//批量删除
-function getalldel() {
-    let chosebuttonarr = document.querySelectorAll('.chosebutton')
-    //   var messagearr=[];
-    var checknutton = [];
-    var rest = [];
-    console.log(111);
-    // confirmamends("确认删除所选的嘛？")
-    for (var i = 0; i < chosebuttonarr.length; i++) {
-        if (chosebuttonarr[i].checked == true) {
-            checknutton.push(i);
-        }
-    }
-    for (var i = 0; i < checknutton.length; i++) {
-        rest.push(messagearr[checknutton[i]].id);
-    }
-    var a = rest.join(',')
-    $.ajax({
-        url: `http://110.40.139.172:43120/course/del?ids=${rest}`,
-        type: 'delete',
-        headers: { token },
-        success: function (data) {
-            console.log(data);
-            keywords = ''
-            allcousersget(offset, size, keywords)
-        },
-        error: function (data) {
-            // console.log(data);
-        }
-    })
-}
-
-
-
-
 //查询功能
 function search() {
     var seach = document.querySelector('.seach').value
@@ -106,100 +66,8 @@ function replacement() {
 
 }
 
-// 打开添加页面
-function openadd() {
-    tianjia.style.transition = 'all 2s linear';
-    tianjia.style.display = 'block';
-}
-//关闭添加页面
-function closeadd() {
-    var tianjia = document.querySelector('.tianjia')
-    tianjia.style.display = 'none'
 
 
-}
-//添加功能
-let adds = () => {
-    let LB = $('input:radio[name="lb"]:checked').get(0).nextSibling
-    let lbtext = LB.nodeValue.trim() //漏点类型
-    let FS = $('input:radio[name="fs"]:checked').get(0).nextSibling
-    let fstext = FS.nodeValue.trim() //漏点类型
-    var lbs = document.getElementsByName('lb');
-    for (var i = 0; i < lbs.length; i++) {
-        if (lbs[i].checked) var lba = lbs[i].value;
-
-    }
-    console.log(lba);
-
-    var fss = document.getElementsByName('fs');
-    for (var i = 0; i < fss.length; i++) {
-        if (fss[i].checked) var fs = fss[i].value;
-    }
-
-
-    var fsarr = [0, 1]
-    var lbarr = [1, 2, 3, 4]
-    var coursename = document.getElementById('coursename').value
-    coursename = removeHTMLTag(coursename);
-    var coursetime = document.getElementById('coursetime').value
-    coursetime = removeHTMLTag(coursetime);
-
-    var classname = document.getElementById('classname').value
-    classname = removeHTMLTag(classname);
-    var des = document.getElementById('des').value
-    des = removeHTMLTag(des);
-    var classscore = document.getElementById('classscore').value
-    classscore = removeHTMLTag(classscore);
-
-    var adderror = document.querySelector('.adderror')
-    if (fsarr.indexOf(Number(fs)) == -1 || lbarr.indexOf(Number(lba)) == -1 || coursename == null || coursetime == null || classname == null || des == null || classscore == null) {
-
-        alertamend('请填写完整信息')
-        console.log(fsarr.indexOf(Number(fs)) == -1, lbarr.indexOf(Number(lba)) == -1, coursename == null, coursetime == null, classname == null, des == null, classscore == null)
-    } else {
-        console.log(adderror)
-
-        $.ajax({
-            url: "http://110.40.139.172:43120/course/add",
-            type: 'post',
-            headers: { token },
-            data: {
-                courseName: coursename,
-                category: lba,
-                attentClassTime: coursetime,
-                classRoom: classname,
-                creditHour: classscore,
-                assessmentMethod: fs,
-                istructions: des,
-
-            },
-            success: function (data) {
-                keywords = ''
-                allcousersget(offset, size, keywords);
-            },
-            error: function (data) {
-
-            }
-        })
-    }
-}
-//添加后清空添加框
-function emptyaddinput() {
-    $("input").val("");
-    var fss = document.getElementsByName('fs');
-    for (var i = 0; i < fss.length; i++) {
-        if (fss[i].checked == true) {
-            fss[i].checked = false
-        }
-    }
-    var lbs = document.getElementsByName('lb');
-    for (var i = 0; i < lbs.length; i++) {
-        if (lbs[i].checked == true) {
-            lbs[i].checked = false
-        }
-
-    }
-}
 
 
 
@@ -268,11 +136,7 @@ function openamend(event) {
 
     }
 
-    // const searchbuttonupdate = document.getElementById('searchbuttonupdate');
-    // console.log(searchbutton);
-    // searchbuttonupdate.onclick = function () {
-    //     amend(eventid);
-    // }
+
 }
 //关闭修改页面
 let closeamend = () => {
@@ -284,40 +148,11 @@ function del() {
 }
 //批量删除
 function getalldel() {
-    let chosebuttonarr = document.querySelectorAll('.chosebutton')
-    var checknutton = [];
-    var rest = [];
-    console.log(111);
-    for (var i = 0; i < chosebuttonarr.length; i++) {
-        if (chosebuttonarr[i].checked == true) {
-            checknutton.push(i);
-        }
-    }
-    for (var i = 0; i < checknutton.length; i++) {
-        rest.push(messagearr[checknutton[i]].id);
-    }
-    var a = rest.join(',')
-    $.ajax({
-        url: `http://110.40.139.172:43120/course/del?ids=${rest}`,
-        type: 'delete',
-        headers: { token },
-        success: function (data) {
-            console.log(data);
-            keywords = ''
-            allcousersget(offset, size, keywords)
-
-        },
-        error: function (data) {
-            // console.log(data)
-
-        }
-    })
 
 }
 
 // 修改操作
 function amend(event) {
-
     var fss = document.getElementsByName('amendfs');
     for (var i = 0; i < fss.length; i++) {
         if (fss[i].checked)
@@ -351,7 +186,11 @@ function amend(event) {
 
         },
         success: function (data) {
+            let page = event.parentNode.id;
+
             prompt('修改成功','#6aab73','rgba(106, 171, 115,0.4)','#6aab73')
+            location.herf='/forumManager/selectAllUser?pageNumber=' +page;
+
 
         },
         error: function (data) {
