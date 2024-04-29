@@ -739,6 +739,9 @@ public class UserContorller {
     @ApiImplicitParam(value = "搜索框的内容",name = "content")
     @PostMapping("/select/selectForumSiteAndUser")
     public void selectForumSiteAndUser(String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        if(content == null){
+            content = "??@%^%??@$??!@#%$##^$@%#";  //直接搜索，啥也查不出来
+        }
         //模糊查询用户
         List<User> users = managerService.fuzzyQuery(content);
         //模糊查询贴子

@@ -8,6 +8,7 @@ import ForumSite.service.MessageService;
 import ForumSite.service.SelectForumService;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
+import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -150,7 +151,7 @@ public class ManagerContorller {
     }
 
     @ApiOperation("删除贴子")
-    @GetMapping("/forumManager/deleteForum")
+    @DeleteMapping("/forumManager/deleteForum")
     public void deleteForum(@ApiParam("贴子的id") Integer[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(id != null){
             model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
@@ -249,5 +250,18 @@ public class ManagerContorller {
             //拒收失败
             return "redirect:/forumManager/selectReportMessage?pageNumber=" + pageNumber;
         }
+    }
+
+    @ApiOperation("模糊查询查询贴子（按标签）")
+    @ApiImplicitParam(value = "搜索框的内容",name = "content")
+    @PostMapping("/forumManager/fuzzySelectForum")
+    public void fuzzySelectForum(String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        if(content == null){
+            content = "??@%^%??@$??!@#%$##^$@%#";  //直接搜索，啥也查不出来
+        }
+        //模糊查询贴子  内容随意
+        List<ForumText> forumList = selectForumService.fuzzyQueryForum(content,"??@%^%??@$??!@#%$##^$@%#");
+        model.addAttribute("forumList",forumList);
+        response.setStatus(200);
     }
 }

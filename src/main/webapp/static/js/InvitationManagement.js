@@ -111,7 +111,7 @@ function delone(event){
     let page = event.id
     $.ajax({
         url:'http://localhost:8080/forumManager/deleteForum',
-        type:'get',
+        type:'delete',
         data:{
            id:idonearr,
 
@@ -142,7 +142,7 @@ function getalldel() {
     let page =
     $.ajax({
         url:'http://localhost:8080/forumManager/deleteForum',
-        type:'get',
+        type:'delete',
         data:{
             id:arr,
 
