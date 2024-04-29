@@ -24,8 +24,21 @@
                 <div class="headright">审核中心</div>
             </div>
             <div class="draftPost">
-                没有草稿
-                <!-- <div class="post"></div> -->
+                <p th:unless="${draftForum}">没有草稿</p>
+                <div class="draftText" th:if="${draftForum}" th:each="draft,status :${draftForum}">
+                    <p class="draftTitle" th:text="${draft.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${draft.textImgPath}" th:src="${draft.textImgPath}">
+                        <span class="text" th:if="${draft.text}" th:text="${draft.text}"></span>
+                    </div>
+                    <video id="video" th:if="${draft.textVideoPath}" th:src="${draft.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <div class="draftBtn">
+                        <button class="draftPublish" th:value="${draft.id}">发布</button>
+                        <button class="draftDelete" th:value="${draft.id}">删除</button>
+                    </div>
+                </div>
             </div>
             <div class="auditCenter">
                 没有审核中文章

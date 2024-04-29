@@ -12,3 +12,24 @@ draftHead.onclick = function (e){
         headright.style.color = "yellowgreen"
     }
 }
+
+//发布草稿箱中的文章
+const draftPublish = document.getElementsByClassName("draftPublish")[0]
+draftPublish.onclick = function (){
+    let draftId = draftPublish.value
+    $.ajax({
+        url: `http://localhost:8080/option/putOwnDraft`,
+        type: "POST",
+        data: {
+            forumId : draftId,
+        },
+        success: function (result) {
+            prompt("文章正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+            valueNone();
+            // window.location.reload();
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}

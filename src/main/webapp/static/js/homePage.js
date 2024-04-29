@@ -1,10 +1,4 @@
-﻿// 退出登录
-const signOut = document.getElementsByClassName("signOut")[0]
-signOut.onclick = function (){
-    window.location.replace("/Login/LoginOut");
-}
-
-// 发布文章样式变化
+﻿// 发布文章样式变化
 let maskTime
 let publishTime
 let pushTime
@@ -153,27 +147,78 @@ function publish(){
     const textTag = document.getElementsByClassName("textTag")[0].value
     const chooseImage = document.getElementById("chooseImage").value
     const chooseVideo = document.getElementById("chooseVideo").value
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
-            textTitle: textTitle,
-            text: bodyInput,
-            kindOfForumText: textTag,
-            textImgPath: chooseImage,
-            textVideoPath: chooseVideo,
-        },
-        success: function (result) {
-            prompt("文章正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
-            valueNone()
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
+    console.log(chooseImage)
+    if(bodyInput != 0 && chooseImage == 0){
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumText`,
+            type: "POST",
+            data: {
+                textTitle: textTitle,
+                text: bodyInput,
+                kindOfForumText: textTag,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    } else if(bodyInput != 0 && chooseImage != 0){
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumTextAndPhoto`,
+            type: "POST",
+            data: {
+                textTitle: textTitle,
+                text: bodyInput,
+                kindOfForumText: textTag,
+                textImgPath: chooseImage,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    } else if(bodyInput == 0 && chooseImage != 0){
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumPhoto`,
+            type: "POST",
+            data: {
+                textImgPath: chooseImage,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }else if(chooseVideo != 0){
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumVideo`,
+            type: "POST",
+            data: {
+                textVideoPath: chooseVideo,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
 }
-
-
 // 文章存为草稿
 function Draft(){
     const textTitle = document.getElementsByClassName("textTitle")[0].value
@@ -181,26 +226,89 @@ function Draft(){
     const textTag = document.getElementsByClassName("textTag")[0].value
     const chooseImage = document.getElementById("chooseImage").value
     const chooseVideo = document.getElementById("chooseVideo").value
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
-            textTitle: textTitle,
-            text: bodyInput,
-            kindOfForumText: textTag,
-            textImgPath: chooseImage,
-            textVideoPath: chooseVideo,
-            isDraft: 1,
-        },
-        success: function (result) {
-            prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-            valueNone();
-            // window.location.reload();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
+    console.log(bodyInput)
+    console.log(chooseImage)
+    if(bodyInput != 0 && chooseImage == 0){
+        console.log(111)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumText`,
+            type: "POST",
+            data: {
+                textTitle: textTitle,
+                text: bodyInput,
+                kindOfForumText: textTag,
+                isDraft: 1,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+    if(bodyInput != 0 && chooseImage != 0){
+        console.log(444)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumTextAndPhoto`,
+            type: "POST",
+            data: {
+                textTitle: textTitle,
+                text: bodyInput,
+                kindOfForumText: textTag,
+                textImgPath: chooseImage,
+                isDraft: 1,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+    if(bodyInput == 0 && chooseImage != 0){
+        console.log(222)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumPhoto`,
+            type: "POST",
+            data: {
+                textImgPath: chooseImage,
+                isDraft: 1,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+    if(chooseVideo != 0){
+        console.log(333)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumVideo`,
+            type: "POST",
+            data: {
+                textVideoPath: chooseVideo,
+                isDraft: 1,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
 }
 
 // 文本仅自己可见
@@ -210,25 +318,87 @@ function onlyMyself(){
     const textTag = document.getElementsByClassName("textTag")[0].value
     const chooseImage = document.getElementById("chooseImage").value
     const chooseVideo = document.getElementById("chooseVideo").value
-    $.ajax({
-        url: `http://localhost:8080/option/sendForumText`,
-        type: "POST",
-        data: {
-            textTitle: textTitle,
-            text: bodyInput,
-            kindOfForumText: textTag,
-            textImgPath: chooseImage,
-            textVideoPath: chooseVideo,
-            isOnlyMe: 1,
-        },
-        success: function (result) {
-            prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
-            valueNone();
-        },
-        error: function (error) {
-            console.log(error);
-        },
-    })
+    if(bodyInput != 0 && chooseImage == 0){
+        console.log(555)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumText`,
+            type: "POST",
+            data: {
+                textTitle: textTitle,
+                text: bodyInput,
+                kindOfForumText: textTag,
+                isOnlyMe: 1,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+    if(bodyInput != 0 && chooseImage != 0){
+        console.log(666)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumTextAndPhoto`,
+            type: "POST",
+            data: {
+                textTitle: textTitle,
+                text: bodyInput,
+                kindOfForumText: textTag,
+                textImgPath: chooseImage,
+                isOnlyMe: 1,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+    if(bodyInput == 0 && chooseImage != 0){
+        console.log(777)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumPhoto`,
+            type: "POST",
+            data: {
+                textImgPath: chooseImage,
+                isOnlyMe: 1,
+            },
+            success: function (result) {
+                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+    if(chooseVideo != 0){
+        console.log(888)
+        $.ajax({
+            url: `http://localhost:8080/option/sendForumVideo`,
+            type: "POST",
+            data: {
+                textVideoPath: chooseVideo,
+                isOnlyMe: 1,
+            },
+            success: function (result) {
+                prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                valueNone();
+                // window.location.reload();
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
 }
 
 // 文本发布判空
@@ -293,10 +463,11 @@ function judg(){
     const truebtn = document.getElementsByClassName("truebtn")[3]
     if(textInput == "" && chooseImg == ""){
         prompt("请输入文章内容或选择图片！！", "#a94442", "#ebccd1", "#f2dede");
-    }else if(truebtn.value == "存为草稿"){
+    }
+    if(truebtn.value == "存为草稿") {
         Draft()
         liftedbtn[3].onclick()
-    } else if(truebtn.value == "仅自己可见"){
+    }else if(truebtn.value == "仅自己可见"){
         onlyMyself()
         liftedbtn[3].onclick()
     }else{
