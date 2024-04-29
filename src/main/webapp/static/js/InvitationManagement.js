@@ -129,7 +129,7 @@ function delone(event){
 
 }
 //批量删除
-function getalldel() {
+function getalldel(event) {
     let arr =[]
     let arrcheckarr = document.getElementsByName('chosebutton')
     for(let i = 0; i < arrcheckarr.length; i ++){
@@ -139,7 +139,7 @@ function getalldel() {
             }
         }
     }
-    let page =
+    let page =event.previousElementSibling.id
     $.ajax({
         url:'http://localhost:8080/forumManager/deleteForum',
         type:'delete',

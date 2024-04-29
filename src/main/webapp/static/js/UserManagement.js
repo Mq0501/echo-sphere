@@ -15,34 +15,7 @@ function removeHTMLTag(str) {
 }
 //查询功能
 function search() {
-    var seach = document.querySelector('.seach').value
-    keywords = seach;
-    $.ajax({
-        url: "http://110.40.139.172:43120/course/getAllcourse",
-        type: 'get',
-        headers: {
-            token
-        },
-        data: {
-            offset: offset,
-            size: size,
-            keywords: keywords,
-        },
-        success: function (data) {
-            if (data.userInfo.length != 0) {
-                allcousersget(offset, size, keywords)
-            } else {
-                var body = $('body');
-
-                $("tbody").remove();
-                $(".cxbox").remove();
-                var p = `<div id='nomessage'>暂无数据</div>`
-                norepeatadd(p, body)
-            }
-
-        }
-    })
-
+ 
 
 }
 
