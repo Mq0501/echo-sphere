@@ -172,4 +172,15 @@ public class ManagerServiceImpl implements ManagerService {
             return "";
         }
     }
+
+    @Override
+    public Integer[] getIntegetArrays(String str) {
+        String[] tempId = str.split("&");
+        Integer[] ids = new Integer[tempId.length];
+        for (int i = 0; i < tempId.length; i++) {
+            String[] tt = tempId[i].split("=");
+            ids[i] = Integer.parseInt(tt[1]);
+        }
+        return ids;
+    }
 }
