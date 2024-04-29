@@ -1,15 +1,21 @@
 let draftHead = document.getElementsByClassName("draftHead")[0];
 draftHead.onclick = function (e){
-    let headleft = document.getElementsByClassName("headleft")[0];
-    let headright = document.getElementsByClassName("headright")[0];
+    const headleft = document.getElementsByClassName("headleft")[0];
+    const headright = document.getElementsByClassName("headright")[0];
+    const draftPost = document.getElementsByClassName("draftPost")[0]
+    const auditCenter = document.getElementsByClassName("auditCenter")[0]
     let elem = e.target;
     if(headleft.contains(elem)){
         headleft.style.color = "yellowgreen"
         headright.style.color = "#999"
+        draftPost.style.display = "flex"
+        auditCenter.style.display = "none"
     }
     if(headright.contains(elem)){
         headleft.style.color = "#999"
         headright.style.color = "yellowgreen"
+        auditCenter.style.display = "flex"
+        draftPost.style.display = "none"
     }
 }
 

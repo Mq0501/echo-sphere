@@ -1,0 +1,101 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ededef;
+}
+
+.center {
+    width: 910px;
+    height: 100%;
+    margin: 0 auto;
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+}
+.collectText{
+    background-color: white;
+    padding: 30px 40px;
+    margin-bottom: 20px;
+}
+
+
+.collect.collectHead {
+    display: flex;
+    height: 50px;
+    width: 651px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: white;
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.draft .draftHead .headleft {
+    text-align: center;
+    margin-top: 5px;
+    color: yellowgreen;
+    font-size: 20px;
+}
+
+.collect .collectPost {
+    width: 651px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #999;
+}
+
+.collectTitle{
+    font-size: 18px;
+}
+
+.textBody{
+    width: 571px;
+    height: 100%;
+}
+
+.textBody .textImg{
+    width: 250px;
+    height: auto;
+    margin-right: 21px;
+}
+
+.textBody .text{
+    width: 300px;
+    font-size: 16px;
+}
+
+.video{
+    width: 300px;
+    height: auto;
+}
+
+.collectTag{
+    margin-top: 20px;
+    font-size: 15px;
+}
+
+.collectBtn{
+    position: relative;
+    left: 490px;
+    margin-top: 10px;
+}
+
+
+.collectBtn button{
+    border: none;
+    background: none;
+    margin-right: 20px;
+    font-size: 12px;
+    color: #999;
+}
+
+.collectBtn button:hover{
+    color: #565454;
+}

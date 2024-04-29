@@ -58,6 +58,17 @@ body {
     font-size: 30px;
     color: #999;
 }
+
+.auditCenter{
+    width: 651px;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #999;
+}
 .draftTitle{
     font-size: 18px;
 }
@@ -78,23 +89,14 @@ body {
     font-size: 16px;
 }
 
-#video{
+.video{
     width: 300px;
     height: auto;
 }
 
-
-.draft .auditCenter {
-    width: 591px;
-    height: 100px;
-    background-color: white;
-    padding: 30px 40px;
-    display: flex;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    font-size: 30px;
-    color: #999;
+.draftTag{
+    margin-top: 20px;
+    font-size: 15px;
 }
 
 .draftBtn{

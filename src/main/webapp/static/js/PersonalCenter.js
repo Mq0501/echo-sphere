@@ -112,6 +112,7 @@ for(let i = 0; i < textDelete.length; i++){
             },
             success: function (result) {
                 prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                time()
             },
             error: function (error) {
                 console.log(error);

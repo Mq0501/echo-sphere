@@ -33,7 +33,7 @@
                         <img class="textImg" th:if="${draft.textImgPath}" th:src="${draft.textImgPath}">
                         <span class="text" th:if="${draft.text}" th:text="${draft.text}"></span>
                     </div>
-                    <video id="video" th:if="${draft.textVideoPath}" th:src="${draft.textVideoPath}" controls>
+                    <video id="draftVideo" class="video" th:if="${draft.textVideoPath}" th:src="${draft.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
                     <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
@@ -44,7 +44,18 @@
                 </div>
             </div>
             <div class="auditCenter">
-                没有审核中文章
+                <p th:unless="${ownWillForum}">没有审核中文章</p>
+                <div class="draftText" th:if="${ownWillForum}" th:each="audit,status :${ownWillForum}">
+                    <p class="draftTitle" th:text="${audit.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${audit.textImgPath}" th:src="${audit.textImgPath}">
+                        <span class="text" th:if="${audit.text}" th:text="${audit.text}"></span>
+                    </div>
+                    <video id="auditVideo" class="video" th:if="${audit.textVideoPath}" th:src="${audit.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <p class="draftTag" th:if="${audit.kindOfForumText}" th:text="${audit.kindOfForumText}"></p>
+                </div>
             </div>
         </div>
     </div>
