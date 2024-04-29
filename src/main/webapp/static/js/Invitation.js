@@ -296,32 +296,32 @@ function OpenRemark(event) {
 
 
 
-        }else{
-            setTimeout(function(){
-                event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
-                event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
+        }else {
+//             setTimeout(function(){
+//                 event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
+//                 event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
+//
+//             },50)
+//
+//             setTimeout(function () {
+//                 event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
+//             }, 100)
+//         setTimeout(function () {
+//             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
+//         }, 110)
+//         let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
+// let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+//         let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
+//
+//         if(event.title==''){
+//             event.title='1'
+//             RemarkPage(a,b,1);
 
-            },50)
-
-            setTimeout(function () {
-                event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
-            }, 100)
-        setTimeout(function () {
-            event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
-        }, 110)
-        let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
-let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-        let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
-
-        if(event.title==''){
-            event.title='1'
-            RemarkPage(a,b,1);
-
-        }
+        // }
 
 
+    }
 
-        }
 
 
 

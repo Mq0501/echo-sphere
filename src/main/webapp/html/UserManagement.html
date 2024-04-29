@@ -95,8 +95,8 @@
                     </td>
                     <td th:text="${User.nickname}">33</td>
                     <td th:text="${User.gender}">女</td>
-                    <td th:if="${User.isIllegal}==0">违规</td>
-                    <td th:if="${User.isIllegal}==1">正常</td>
+                    <td th:if="${User.isIllegal}==0">正常</td>
+                    <td th:if="${User.isIllegal}==1">违规</td>
                     <td th:text="${User.email}">454</td>
                     <td th:text="${User.password}">5645</td>
                     <td class="amendbox">
@@ -194,7 +194,7 @@
 
                 <div class="amenderror"></div>
                 <div class="addbuttonbox">
-                    <button class="searchbuttonupdate" style="width: 80px;" onclick="amend(this)">确定</button>
+                    <button class="searchbuttonupdate" style="width: 80px;" onclick="amend(this)" th:id="${page.list.id}>确定</button>
                     <button class="restbuttona searchbuttonupdate" style="width: 80px;" onclick="closeamend()">取消</button>
 
 

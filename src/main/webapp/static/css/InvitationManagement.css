@@ -368,11 +368,7 @@ tbody:hover {
     left: 400px;
 }
 
-.restbutton {
-    position: relative;
-    right: 20px;
-    float: right;
-}
+
 
 #searchbutton:hover {
     background-color: #46a6ff;

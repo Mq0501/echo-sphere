@@ -6,10 +6,6 @@
 input {
     text-indent: 1em;
 }
-.Bigbox{
-
-}
-
 
 .headertav {
     display: flex;
@@ -182,10 +178,10 @@ li:hover {
 
 .searchbutton,
 .restbutton,
-.restbuttona,
 .addbutton,
 #searchbutton,
-.searchbuttonupdate {
+#restbutton,
+#searchbuttonupdate {
     border-radius: 10px;
     font-size: 0.9em;
     width: 100px;
@@ -206,17 +202,17 @@ li:hover {
 
 .searchbutton,
 #searchbutton,
-.restbuttona,
-.searchbuttonupdate {
+#searchbuttonupdate {
     background-color: #409eff;
     color: whitesmoke;
 }
 
-.restbutton{
+.restbutton,
+#restbutton {
     background-color: white;
 }
 
-
+.searchbox,
 .seach {
     border: 1px solid #d8d7d7;
     border-radius: 10px;
@@ -225,18 +221,6 @@ li:hover {
     outline: none;
     width: 300px;
 }
-.searchbox{
-    text-indent: 1em;
-    font-size: 1em;
-
-    border: 1px solid #d8d7d7;
-    border-radius: 10px;
-    height: 130px;
-    font-size: 0.9em;
-    outline: none;
-    width: 500px;
-}
-
 
 .addbutton {
     border: 1px solid #43b6e4;
@@ -325,7 +309,7 @@ tbody:hover {
     line-height: 40px;
     display: flex;
     justify-content: space-around;
-    width: 580px;
+    width: 400px;
     height: 66px;
 }
 
@@ -375,18 +359,15 @@ tbody:hover {
 }
 
 #searchbutton,
-.searchbuttonupdate {
-
+#searchbuttonupdate {
     float: left;
     position: relative;
-    top:80px;
     left: 400px;
 }
 
-.restbutton ,.restbuttona{
+#restbutton {
     position: relative;
     right: 20px;
-    top:80px;
     float: right;
 }
 
@@ -394,14 +375,11 @@ tbody:hover {
     background-color: #46a6ff;
 }
 
-.searchbuttonupdate:hover {
-    background-color: #46a6ff;
-}
-.restbuttona:hover {
+#searchbuttonupdate:hover {
     background-color: #46a6ff;
 }
 
-.restbutton:hover {
+#restbutton:hover {
     background-color: #e8f4ff;
     color: #409eff;
     transition: all 0.5s ease;
@@ -422,7 +400,7 @@ tbody:hover {
 
 .cxbox {
     margin: 0 auto;
-    margin-top: 40px;
+    background-color: palegoldenrod;
     position: relative;
     width: 320px;
     height: 50px;
@@ -444,6 +422,7 @@ tbody:hover {
     float: left;
     display: flex;
     justify-content: space-around;
+    background-color: #1d7dd4;
     width: 70px;
     color: #606266;
     font-size: 1em;
@@ -453,6 +432,7 @@ tbody:hover {
 .LastPage {
     display: inline-block;
     width: 40px;
+    background-color: #46a6ff;
 }
 
 .FristPage {
@@ -473,6 +453,7 @@ tbody:hover {
 
 #leftcx,
 #rightcx {
+    background-color: #001528;
     display: inline-block;
     width: 20px;
     height: 20px;
@@ -490,6 +471,7 @@ tbody:hover {
     position: absolute;
     left: 153px;
     width: 95px;
+    background-color: wheat;
 }
 
 #mathtext,

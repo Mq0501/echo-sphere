@@ -325,14 +325,15 @@ function amend(event) {
     }
     var hfqk = document.getElementsByName('hfqk');
     for (var i = 0; i < hfqk.length; i++) {
-        if (heqk[i].checked)
+        if (heqk[i].checked) {
             var hfqks = fss[i].value;
-        if(hsqks=='正常'){
-            hfqks=0;
+            if (hsqks == '正常') {
+                hfqks = 0;
 
-        }else if(hsqks=='违规'){
-            hfqks=1;
+            } else if (hsqks == '违规') {
+                hfqks = 1;
 
+            }
         }
     }
     var coursename = document.getElementById('amendcoursename').value
