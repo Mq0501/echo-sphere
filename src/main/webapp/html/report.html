@@ -6,12 +6,14 @@
     <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
     <link rel="stylesheet" type="text/css" href="../static/css/report.css" th:href="@{/static/css/report.css}">
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
-    <script src="http://code.jquery.com/jquery-latest.js"></script>
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
+    <style>
+        @import url("../static/iconfont/iconfont.css");
+    </style>
 </head>
-<style>
-    @import url("../static/iconfont/iconfont.css");
-</style>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="head" th:replace="~{backStage :: stageHead}"></div>
 <div class="right">
     <div class="top"  th:replace="~{backStage :: stageTop}"></div>
@@ -85,22 +87,22 @@
                                     <div class="toReport">
                                         <div class="toReporter">To:<div class="toReportImg"><img th:src="${message.sendVatar}"/></div><span class="reportPe" th:text="${message.sendNickname}">一格格</span></div>
                                         <div class="back">反馈给举报者结果</div>
-                                        <textarea class="backLetter"></textarea>
+                                        <textarea class="backLetter" id="back"></textarea>
                                         <div class="butn">
-                                            <button class="backBtn">反馈</button>
+                                            <button class="backBtn" th:value="${message.sendId}">反馈</button>
                                             <button class="backCancle">取消反馈</button>
                                         </div>
                                     </div>
                                     <div class="toReported">
                                         <div class="toReportered">To:<div class="toReportedImg"><img th:src="${message.receiveVatar}" /></div><span class="reportedPe" th:text="${message.receiveNickname}">爱摸鱼的特</span></div>
                                         <div class="feedback">反馈给被举报对象结果</div>
-                                        <textarea class="feedbackLetter"></textarea>
+                                        <textarea class="feedbackLetter" id="feedBack"></textarea>
                                         <div class="butn">
-                                            <button class="feedbackBtn">反馈</button>
+                                            <button class="feedbackBtn"  th:value="${message.receiveId}">反馈</button>
                                             <button class="feedbackCancle">取消反馈</button>
                                         </div>
                                     </div>
-                                    <button class="end">处理完成</button>
+                                    <button class="end" th:value="${message.id}">处理完成</button>
                                 </div>
                             </div>
                         </li>
@@ -120,5 +122,6 @@
 </div>
 </body>
 <script src="../static/js/report.js"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 </html>

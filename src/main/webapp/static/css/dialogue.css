@@ -134,3 +134,13 @@
 a{
     text-decoration: none;
 }
+.more{
+    width: 100px;
+    height: 20px;
+    color: gray;
+    text-align: center;
+    font-size: 13px;
+    padding-top: 25px;
+    margin: 0 auto;
+    cursor: pointer;
+}

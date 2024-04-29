@@ -1,4 +1,4 @@
-// 查看弹窗显示逻辑
+﻿// 查看弹窗显示逻辑
 function clickModal() {
     const lookButtons = document.getElementsByClassName('look');
     const modals = document.getElementsByClassName('modal');
@@ -11,11 +11,13 @@ function clickModal() {
 
         spanClose[i].addEventListener('click', function() {
             modals[i].style.display = 'none';
+
         });
 
         window.addEventListener('click', function(event) {
             if (event.target == modals[i]) {
                 modals[i].style.display = 'none';
+
             }
         });
     }
@@ -24,23 +26,90 @@ function clickModal() {
 function clickHandle(){
     const handleButtons = document.getElementsByClassName('handOut');
     const modal = document.getElementsByClassName('modalBox');
+    const toReport=document.getElementsByClassName("toReport")
+    const toReported=document.getElementsByClassName('toReported')
     const spanClose = document.querySelectorAll('.closeHandle');
     for (let i = 0; i < handleButtons.length; i++){
         handleButtons[i].onclick = function () {
             modal[i].style.display = 'block';
+
         };
 
         spanClose[i].addEventListener('click', function() {
             modal[i].style.display = 'none';
+            toReport[i].style.display='block'
+            toReported[i].style.display='block'
         });
 
         window.addEventListener('click', function(event) {
             if (event.target == modal[i]) {
                 modal[i].style.display = 'none';
+                toReport[i].style.display='block'
+                toReported[i].style.display='block'
             }
         });
     }
 }clickHandle()
+
+function backResult(){
+    const backLetter = document.getElementById('back');
+    const feedBackLetter = document.getElementById('feedBack');
+    const backBtns=document.getElementsByClassName('backBtn')
+    const feedbackBtns=document.getElementsByClassName('feedbackBtn')
+    for(let i=0;i<backBtns.length;i++){
+        backBtns[i].onclick = function (){
+            const reportId=backBtns[i].getAttribute('value');
+            const backLetterValue=backLetter.value
+            console.log(789)
+            // 进行标签过滤
+            const content = backLetterValue.replace(/<[^>]*>?/gm, '');
+            if(!checkEmpty(content)){
+                $.ajax({
+                    type:"POST",
+                    url:`http://localhost:8080/message/sendPersonMessage`,
+                    data:{
+                        content:content,
+                        receiveId:reportId
+                    },
+                    success:function(){
+                        prompt("反馈成功","#07cd66","#07cd66","white")
+                    },
+                    error:function(){
+                        prompt("反馈失败","red","red","white")
+                    }
+                })
+            }
+
+        }
+    }
+    for(let i=0;i<feedbackBtns.length;i++){
+        feedbackBtns[i].onclick = function (){
+            const reportedId=feedbackBtns[i].getAttribute('value');
+            const feedBackLetterValue=feedBackLetter.value
+            // 进行标签过滤
+            const content = feedBackLetterValue.replace(/<[^>]*>?/gm, '');
+           if(!checkEmpty(content)){
+               $.ajax({
+                   type:"POST",
+                   url:`http://localhost:8080/message/sendPersonMessage`,
+                   data:{
+                       content:content,
+                       receiveId:reportedId
+                   },
+                   success:function(){
+                       prompt("反馈成功","#07cd66","#07cd66","white")
+                   },
+                   error:function(){
+                       prompt("反馈失败","red","red","white")
+                   }
+               })
+            }
+
+        }
+    }
+
+
+}backResult()
 
 //拒收举报处理
 function rejectReport() {
@@ -50,8 +119,8 @@ function rejectReport() {
             const messageId=rejectBtns[i].value;
             const pageNumber = document.querySelector('input[name="pageNumber"]').value;
             $.ajax({
-                type: "DELETE",
-                url: `http://localhost:8080/forumManager/refuseReportMessage?messageId=${messageId}&pageNumber=${pageNumber}`,
+                type:"POST",
+                url: `http://localhost:8080/forumManager/refuseReportMessage`,
                 data: {
                     messageId: messageId,
                     pageNumber: pageNumber
@@ -59,9 +128,9 @@ function rejectReport() {
                 success: function (result) {
                     const listItem = rejectBtns[i].closest("li");
                     listItem.remove();
-                    console.log(111)
+                    // window.location.reload();
+                    prompt("拒收完成","red","red","white")
                     window.location.reload();
-                    console.log(222)
                 },
                 error: function (error) {
 
@@ -71,3 +140,59 @@ function rejectReport() {
     }
 }
 rejectReport();
+//取消反馈
+function cancleBack(){
+    const backCancle=document.getElementsByClassName(" backCancle")
+    const feedbackCancle=document.getElementsByClassName(" feedbackCancle")
+    const toReport=document.getElementsByClassName("toReport")
+    const toReported=document.getElementsByClassName('toReported')
+    for(let i=0;i<backCancle.length;i++){
+        backCancle[i].onclick = function(){
+            toReport[i].style.display='none'
+        }
+    }
+    for(let i=0;i<feedbackCancle.length;i++){
+        feedbackCancle[i].onclick = function(){
+            toReported[i].style.display='none'
+        }
+    }
+
+}cancleBack()
+
+function checkEmpty(text) {
+    if (!text.trim()) {
+        // 如果文本为空，弹出提示框并返回true
+        prompt("内容不能为空","red","red","white")
+        return true;
+    }
+    return false;
+}
+
+//处理完成
+function handleEnd(){
+    const end = document.getElementsByClassName("end");
+    for(let i=0;i<end.length;i++){
+        end[i].onclick = function() {
+            const messageId=end[i].value;
+            const pageNumber = document.querySelector('input[name="pageNumber"]').value;
+            $.ajax({
+                type:"POST",
+                url: `http://localhost:8080/forumManager/refuseReportMessage`,
+                data: {
+                    messageId: messageId,
+                    pageNumber: pageNumber
+                },
+                success: function (result) {
+                    const listItem = end[i].closest("li");
+                    listItem.remove();
+                    prompt("处理完成","#348dff","#348dff","white")
+                    window.location.reload();
+                },
+                error: function (error) {
+                    prompt("处理失败","red","red","white")
+                }
+            })
+
+        }
+    }
+}handleEnd()

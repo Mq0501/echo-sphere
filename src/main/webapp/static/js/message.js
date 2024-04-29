@@ -7,13 +7,13 @@ function deleteMessage(){
             const sendId = deleteBtn[i].value;
             console.log(sendId)
             $.ajax({
-                type:"DELETE",
+                type:"POST",
                 url:`http://localhost:8080/message/deletePrivateMessage`,
                 data:{
                     sendId:sendId
                 },
                 success:function (){
-                    console.log(111)
+                    window.location.reload();
                 },
                 error:function(){
 

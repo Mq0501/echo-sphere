@@ -8,9 +8,11 @@
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
-    <script src="http://code.jquery.com/jquery-latest.js"></script>
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="head" th:replace="~{homePage :: header}">
 </div>
 <!-- 单个私信 -->
@@ -25,23 +27,13 @@
                     <p class="limit">你还可以输入200字</p>
                     <textarea name="" id="dialogBox" cols="20" rows="10"></textarea>
                     <button class="talksPush" th:value="${thePersonSendMessageToMe[0].sendId}">发送</button>
+                    <input type="text" class="sessionId" th:value="${thePersonSendMessageToMe[0].receiveId}" hidden/>
                 </form>
                 <!-- <span class="space"></span> -->
                 <div>
                     <img th:src="${session.userVatar}" alt="">
                 </div>
             </div>
-<!--            &lt;!&ndash; 右边，自己发送的对话 &ndash;&gt;-->
-<!--            <div class="myTalks aTalks">-->
-<!--                <div class="mytalksPart talksPart">-->
-<!--                    <div class="TalksText">嗨</div>-->
-<!--                    <div class="TalksTime">2024-04-09&nbsp;22:11</div>-->
-<!--                </div>-->
-<!--                <div class="myAvatar">-->
-<!--                    <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">-->
-<!--                </div>-->
-<!--            </div>-->
-            <!-- 左边，别人发来的对话 -->
             <div class="hisTalks aTalks">
                 <div class="hisAvatar">
                     <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="">
@@ -51,6 +43,7 @@
                     <div class="TalksTime">2024-04-09&nbsp;22:11</div>
                 </div>
             </div>
+            <div class="more" th:value="${page.pageNum}" >点击查看更多</div>
         </div>
     </div>
 </div>
@@ -60,6 +53,7 @@
 </div>
 </body>
 <script type="text/javascript" src="../static/js/dialogue.js" th:src="@{/static/js/dialogue.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>
 </html>
