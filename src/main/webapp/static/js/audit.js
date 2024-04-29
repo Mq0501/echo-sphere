@@ -89,7 +89,7 @@ feedbackTrue.onclick = function (){
     }else{
         $.ajax({
             url: "http://localhost:8080/forumManager/feedbackWillPutForum",
-            type: "DELETE",
+            type: "post",
             data: {
                 content: feedbackNotice,
                 id: feedbackTrue,

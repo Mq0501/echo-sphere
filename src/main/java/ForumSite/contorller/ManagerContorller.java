@@ -148,10 +148,11 @@ public class ManagerContorller {
     }
 
     @ApiOperation("删除贴子")
-    @DeleteMapping("/forumManager/deleteForum")
-    public void deleteForum(@ApiParam("贴子的id") Integer[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    @ApiImplicitParam(value = "贴子的id",name = "id")
+    @PostMapping("/forumManager/deleteForum")
+    public void deleteForum(String[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(id != null){
-            model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
+            //model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
         }
         response.setStatus(200);
     }
@@ -170,18 +171,21 @@ public class ManagerContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "反馈用户id",name = "id",required = true),
             @ApiImplicitParam(value = "反馈内容",name = "content",required = true),
+            @ApiImplicitParam(value = "审核贴子id",name = "messageId",required = true),
     })
-    @DeleteMapping("/forumManager/feedbackWillPutForum")
+    @PostMapping("/forumManager/feedbackWillPutForum")
     public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
         Integer[] ids = new Integer[1];
-        ids[0] = id;
+        ids[0] = messageId;
         if(content.length() <= 200){
             Integer Mid = (Integer)session.getAttribute("userId");
             User MidUser = managerService.selectUserById(Mid);
             User idUser = managerService.selectUserById(id);
+
             MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
             messageService.sendMessage(feedback);  // 发送反馈信息
             managerService.deleteForum(ids);  //删除贴子
+
             model.addAttribute("isPut","true");  //成功
         } else {
             model.addAttribute("isPut", "false");  //失败
