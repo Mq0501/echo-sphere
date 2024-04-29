@@ -723,7 +723,7 @@ public class UserContorller {
     }
     @ApiOperation("查询登录用户的收藏列表")
     @GetMapping("/collection/selectCollectionForumSite")
-    public void selectCollectionForumSite(@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
+    public String selectCollectionForumSite(@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null){
             List<ForumText> collectionForumList = collectionService.selectOwnCollection(userId);
@@ -733,22 +733,26 @@ public class UserContorller {
             model.addAttribute("isSuccess","false");
         }
         response.setStatus(200);
+        return "collection";
     }
 
     /**
      * 模糊查询
      */
     @ApiOperation("主页查询发布的贴子")
-    @ApiImplicitParam(value = "搜索框的内容",name = "content")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "搜索框的内容",name = "content"),
+            @ApiImplicitParam(value = "页码",name = "pageNumber")
+    })
     @PostMapping("/select/selectForumSiteAndUser")
-    public void selectForumSiteAndUser(String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public void selectForumSiteAndUser(Integer pageNumber,String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         if(content == null){
             content = "??@%^%??@$??!@#%$##^$@%#";  //直接搜索，啥也查不出来
         }
         //模糊查询用户
         List<User> users = managerService.fuzzyQuery(content);
         //模糊查询贴子
-        List<ForumText> forumList = selectForumService.fuzzyQueryForum(content, content);
+        PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(pageNumber,content, content);
         model.addAttribute("users",users);
         model.addAttribute("forumList",forumList);
         response.setStatus(200);

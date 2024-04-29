@@ -251,13 +251,14 @@ public class ManagerContorller {
     @ApiOperation("模糊查询查询贴子（按标签）")
     @ApiImplicitParam(value = "搜索框的内容",name = "content")
     @PostMapping("/forumManager/fuzzySelectForum")
-    public void fuzzySelectForum(String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    @ResponseBody
+    public PageInfo<ForumText> fuzzySelectForum(Integer pageNumber,String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         if(content == null){
             content = "??@%^%??@$??!@#%$##^$@%#";  //直接搜索，啥也查不出来
         }
         //模糊查询贴子  内容随意
-        List<ForumText> forumList = selectForumService.fuzzyQueryForum(content,"??@%^%??@$??!@#%$##^$@%#");
-        model.addAttribute("forumList",forumList);
+        PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(pageNumber,content,"??@%^%??@$??!@#%$##^$@%#");
         response.setStatus(200);
+        return forumList;
     }
 }

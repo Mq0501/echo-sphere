@@ -51,8 +51,11 @@ public class SelectForumImpl implements SelectForumService {
     }
 
     @Override
-    public List<ForumText> fuzzyQueryForum(String kindOfForum, String forumContent) {
-        return forumTextMapper.fuzzyQueryForum(kindOfForum,forumContent);
+    public PageInfo<ForumText> fuzzyQueryForum(Integer pageNumber,String kindOfForum, String forumContent) {
+        PageHelper.startPage(pageNumber,5); //每页显示 5 条贴子信息
+        List<ForumText> list = forumTextMapper.fuzzyQueryForum(kindOfForum, forumContent);
+        PageInfo<ForumText> page = new PageInfo(list);
+        return page;
     }
 
     @Override
