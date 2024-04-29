@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class CollectionServiceImpl implements CollectionService {
@@ -14,7 +15,11 @@ public class CollectionServiceImpl implements CollectionService {
     ForumTextMapper forumTextMapper;
     @Override
     public int addCollection(Integer collectUserId, Integer collectedForumId) {
-        return forumTextMapper.addCollection(collectUserId,collectedForumId);
+        Map<String, Object> map = forumTextMapper.selectIsAlreadyCollection(collectUserId, collectedForumId);
+        if(map == null || map.isEmpty()){
+            return forumTextMapper.addCollection(collectUserId,collectedForumId);
+        }
+        return 0;
     }
 
     @Override

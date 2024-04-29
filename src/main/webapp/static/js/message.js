@@ -1,11 +1,28 @@
 ﻿//用户私信框的删除事件
-// function deleteMessage(){
-//     //获取用户私信框和删除按钮
-//     const deleteBtn=document.querySelectorAll("messDelete");
-//     deleteBtn.addEventListener('click',function(){
-//
-//     })
-// }deleteMessage()
+function deleteMessage(){
+    //获取用户私信框和删除按钮
+    const deleteBtn=document.getElementsByClassName("messDelete");
+    for(let i=0;i<deleteBtn.length;i++){
+        deleteBtn[i].onclick = function(){
+            const sendId = deleteBtn[i].value;
+            console.log(sendId)
+            $.ajax({
+                type:"DELETE",
+                url:`http://localhost:8080/message/deletePrivateMessage`,
+                data:{
+                    sendId:sendId
+                },
+                success:function (){
+                    console.log(111)
+                },
+                error:function(){
+
+                }
+            })
+        }
+    }
+
+}deleteMessage()
 
 //点击查看每个用户发来的私信
 function checkMessage(){

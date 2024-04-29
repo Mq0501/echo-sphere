@@ -4,6 +4,8 @@ import ForumSite.pojo.ForumText;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 public interface ForumTextMapper {
     /**
@@ -147,6 +149,8 @@ public interface ForumTextMapper {
      * @return 返回 收藏作品的集合
      */
     List<ForumText> selectOwnCollection(@Param("userId") Integer userId);
+
+    Map<String, Object> selectIsAlreadyCollection(@Param("userId") Integer userId, @Param("forumId") Integer forumId);
 
     /**
      * 查询指定用户待审核的贴子

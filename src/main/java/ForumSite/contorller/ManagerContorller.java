@@ -240,7 +240,7 @@ public class ManagerContorller {
             @ApiImplicitParam(value = "当前页页码",name = "pageNumber",required = true),
     })
 
-    @DeleteMapping("/forumManager/refuseReportMessage")
+    @PostMapping("/forumManager/refuseReportMessage")
     public String refuseReportMessage(Integer messageId,String pageNumber,@ApiIgnore("response") HttpServletResponse response){
         if(messageService.deleteMessageById(messageId) != 0){
             // 拒收成功

@@ -146,3 +146,8 @@ a{
 .box .Letter{
     margin: 20px auto;
 }
+.messDelete{
+    border: 0;
+    outline: none;
+    background-color: white;
+}

@@ -1,4 +1,10 @@
-﻿// 发布文章样式变化
+﻿// 退出登录
+const signOut = document.getElementsByClassName("signOut")[0]
+signOut.onclick = function (){
+    window.location.replace("/Login/LoginOut");
+}
+
+// 发布文章样式变化
 let maskTime
 let publishTime
 let pushTime
@@ -132,6 +138,42 @@ for (let i = 0; i < choosebtn.length; i++) {
     choose(choosebtn[i], editFun[i], editTime[i], truebtn[i], selectFun[i]);
 }
 
+// 文章普通发布
+function valueNone(){
+    document.getElementsByClassName("textTitle")[0].value = "";
+    document.getElementById("bodyInput").value = ""
+    document.getElementsByClassName("textTag")[0].value = ""
+    document.getElementById("chooseImage").value = ""
+    document.getElementById("chooseVideo").value = ""
+    resdual()
+}
+function publish(){
+    const textTitle = document.getElementsByClassName("textTitle")[0].value
+    const bodyInput = document.getElementById("bodyInput").value
+    const textTag = document.getElementsByClassName("textTag")[0].value
+    const chooseImage = document.getElementById("chooseImage").value
+    const chooseVideo = document.getElementById("chooseVideo").value
+    $.ajax({
+        url: `http://localhost:8080/option/sendForumText`,
+        type: "POST",
+        data: {
+            textTitle: textTitle,
+            text: bodyInput,
+            kindOfForumText: textTag,
+            textImgPath: chooseImage,
+            textVideoPath: chooseVideo,
+        },
+        success: function (result) {
+            prompt("文章正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+            valueNone()
+        },
+        error: function (error) {
+            console.log(error);
+        },
+    })
+}
+
+
 // 文章存为草稿
 function Draft(){
     const textTitle = document.getElementsByClassName("textTitle")[0].value
@@ -151,8 +193,8 @@ function Draft(){
             isDraft: 1,
         },
         success: function (result) {
-            console.log(222)
             prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
+            valueNone();
             // window.location.reload();
         },
         error: function (error) {
@@ -180,9 +222,8 @@ function onlyMyself(){
             isOnlyMe: 1,
         },
         success: function (result) {
-            console.log(111)
             prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
-            // window.location.reload();
+            valueNone();
         },
         error: function (error) {
             console.log(error);
@@ -197,19 +238,16 @@ function jump(){
     const truebtn = document.getElementsByClassName("truebtn")[0]
     if(bodyInput == ""){
         prompt("请输入文章内容！！", "#a94442", "#ebccd1", "#f2dede");
-        return false
-
     } else if(truebtn.value == "存为草稿"){
         Draft()
         liftedbtn[0].onclick()
-        return false
     } else if(truebtn.value == "仅自己可见"){
         onlyMyself()
         liftedbtn[0].onclick()
-        return false
     }
     else{
-        return true
+        publish()
+        liftedbtn[0].onclick()
     }
 }
 // 图片
@@ -222,14 +260,13 @@ function judgment(){
     }else if(truebtn.value == "存为草稿"){
         Draft()
         liftedbtn[1].onclick()
-        return false
     } else if(truebtn.value == "仅自己可见"){
         onlyMyself()
         liftedbtn[1].onclick()
-        return false
     }
     else{
-        return true
+        publish()
+        liftedbtn[1].onclick()
     }
 }
 // 视频
@@ -238,17 +275,15 @@ function jumping(){
     const truebtn = document.getElementsByClassName("truebtn")[2]
     if(chooseVideo == ""){
         prompt("请选择视频！！", "#a94442", "#ebccd1", "#f2dede");
-        return false
     }else if(truebtn.value == "存为草稿"){
         Draft()
         liftedbtn[2].onclick()
-        return false
     } else if(truebtn.value == "仅自己可见"){
         onlyMyself()
         liftedbtn[2].onclick()
-        return false
     }else{
-        return true
+        publish()
+        liftedbtn[2].onclick()
     }
 }
 // 长文章
@@ -258,17 +293,15 @@ function judg(){
     const truebtn = document.getElementsByClassName("truebtn")[3]
     if(textInput == "" && chooseImg == ""){
         prompt("请输入文章内容或选择图片！！", "#a94442", "#ebccd1", "#f2dede");
-        return false
     }else if(truebtn.value == "存为草稿"){
         Draft()
         liftedbtn[3].onclick()
-        return false
     } else if(truebtn.value == "仅自己可见"){
         onlyMyself()
         liftedbtn[3].onclick()
-        return false
     }else{
-        return true
+        publish()
+        liftedbtn[3].onclick()
     }
 }
 
@@ -649,18 +682,21 @@ function residualFigure(txt, residue, max){
         $(residue).text(residual_number);
     });
 }
-const editFill = document.getElementsByClassName("editFill")
-const titleNum = document.getElementsByClassName("titleNum")
-const bodyInput = document.getElementById("bodyInput")
-const textInput = document.getElementById("textInput")
-const textNum = document.getElementsByClassName("textNum")
-const tabNum = document.getElementsByClassName("tabNum")
-residualFigure(editFill[0], titleNum[0], 10)
-residualFigure(editFill[2], titleNum[1], 10)
-residualFigure(editFill[1], tabNum[0], 5)
-residualFigure(editFill[3], tabNum[1], 5)
-residualFigure(bodyInput, textNum[0], 1000)
-residualFigure(textInput, textNum[1], 1000)
+function resdual(){
+    const editFill = document.getElementsByClassName("editFill")
+    const titleNum = document.getElementsByClassName("titleNum")
+    const bodyInput = document.getElementById("bodyInput")
+    const textInput = document.getElementById("textInput")
+    const textNum = document.getElementsByClassName("textNum")
+    const tabNum = document.getElementsByClassName("tabNum")
+    residualFigure(editFill[0], titleNum[0], 10)
+    residualFigure(editFill[2], titleNum[1], 10)
+    residualFigure(editFill[1], tabNum[0], 5)
+    residualFigure(editFill[3], tabNum[1], 5)
+    residualFigure(bodyInput, textNum[0], 1000)
+    residualFigure(textInput, textNum[1], 1000)
+}
+resdual()
 
 // 显示字数限制
 // 文字标题
@@ -716,7 +752,6 @@ function debounce(fn, delay = 3000) {
     let timer = null;
     // 这里返回的函数是每次用户实际调用的防抖函数
     return function(...args) {
-        console.log(222)
         // 如果已经设定过定时器了就清空上一次的定时器
         if(timer) {
             clearTimeout(timer);
@@ -728,18 +763,8 @@ function debounce(fn, delay = 3000) {
     }
 }
 
-for(let i = 0; i < truebtn.length; i++){
-    function jump1() {
-        truebtn[0].addEventListener('click',debounce(jump, 2000))
-    }
-    function jump2() {
-        truebtn[1].addEventListener('click', debounce(judgment, 5000))
-    }
+truebtn[0].addEventListener('click',debounce(jump, 300))
+truebtn[1].addEventListener('click', debounce(judgment, 300))
+truebtn[2].addEventListener('click', debounce(jumping, 300))
+truebtn[3].addEventListener('click', debounce(judg, 300))
 
-    function jump3(){
-        truebtn[2].addEventListener('click', debounce(jumping, 10000))
-    }
-
-    function jump4(){
-        truebtn[3].addEventListener('click', debounce(judg, 5000))
-    }}
