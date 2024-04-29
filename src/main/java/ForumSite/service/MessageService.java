@@ -32,7 +32,7 @@ public interface MessageService {
      * @param receiveId
      * @return
      */
-    List<MessageAndComment> selectReceiveMessageTwo(Integer receiveId,Integer sendId);
+    PageInfo<MessageAndComment> selectReceiveMessageTwo(Integer pageNumber,Integer receiveId,Integer sendId);
 
     /**
      * 查询指定用户的被举报信息
