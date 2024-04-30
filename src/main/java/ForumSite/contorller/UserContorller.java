@@ -403,20 +403,18 @@ public class UserContorller {
 
     @ApiOperation("分页查询登录用户私信---查询该用户收到 某个用户的 所有私信" +
             "返回值为：用户发给登录用户的所有私信")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true),
-            @ApiImplicitParam(value = "页码",name = "pageNumber",required = true),
-    })
-    @ResponseBody
+    @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
     @GetMapping("/message/selectPrivateMessageTwo")
-    public PageInfo<MessageAndComment> selectPrivateMessageTwo(Integer sendId,Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        if(pageNumber != null){
+    public String selectPrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        if(sendId != null){
             Integer userId = (Integer)session.getAttribute("userId");
-            PageInfo<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
+            PageInfo<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(1,userId,sendId);
+            List<MessageAndComment> Message = thePersonSendMessageToMe.getList();
+            model.addAttribute("Message",Message);
             response.setStatus(200);
-            return thePersonSendMessageToMe;
+            return "dialogue";
         } else {
-            return null;
+            return "redirect:/message/selectPrivateMessage?pageNumber=1";
         }
     }
 
@@ -791,5 +789,17 @@ public class UserContorller {
         List<ForumText> ownForums = selectForumService.selectOwnForum(userId);
         model.addAttribute("ownForums",ownForums);
         response.setStatus(200);
+    }
+
+    @PostMapping("/send/intoSendMessage")
+    public String intoSendMessage(Integer id,@ApiIgnore("model") Model modle){
+        User user = managerService.selectUserById(id);
+        if(user != null){
+            modle.addAttribute("userMessage",user);
+            return "sendMessage";
+        } else {
+            return "redirect:/personalCenter/getSpecialUserMessage?userId=" + id;
+        }
+
     }
 }
