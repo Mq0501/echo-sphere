@@ -3,17 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <title>收藏</title>
-    <link rel="stylesheet" href="../static/css/notice.css" th:href="@{/static/css/collection.css}">
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/collection.css" th:href="@{/static/css/collection.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="head" th:replace="~{homePage :: header}">
 </div>
 <!-- 通知 -->
 <div class="center">
-    <!-- 草稿箱 -->
     <div class="collectOut">
         <div class="collect">
             <div class="collectHead">
@@ -43,7 +44,9 @@
     <div class="return" th:include="~{homePage :: return}"></div>
 </div>
 </body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>
-<script type="text/javascript" src="../static/js/notice.js" th:src="@{/static/js/fans.js}"></script>
+<script type="text/javascript" src="../static/js/collection.js" th:src="@{/static/js/collection.js}"></script>
 </html>

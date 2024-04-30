@@ -1,0 +1,74 @@
+.pickOut {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    /* display: flex; */
+    justify-content: center;
+    display: none;
+}
+
+.pickOut .pickCen {
+    position: absolute;
+    top: 0;
+    z-index: 99;
+    transition: all 0.5s ease;
+    font-size: 25px;
+    opacity: 0;
+    height: 200px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    background-color: white;
+}
+
+.pickOut .pickCen h4 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.pickOut .pickCen .pickPart {
+    display: flex;
+}
+
+.pickOut .pickCen .pickPart i {
+    color: red;
+    font-size: 30px;
+}
+
+.pickOut .pickCen button {
+    margin-top: 10px;
+    height: 40px;
+    width: 70px;
+}
+
+.pickOut .pickCen .pickSure {
+    border: none;
+    background-color: #334154;
+}
+
+.pickOut .pickCen .pickSure:hover {
+    background-color: #f7bbbb;
+}
+
+.pickOut .pickCen .pickSure:active {
+    background-color: #ad7674;
+}
+
+.pickOut .pickCen .pickLifted {
+    border: none;
+    background-color: #ece8e8;
+}
+
+.pickOut .pickCen .pickLifted:hover {
+    background-color: #b6b4b4;
+}
+
+.pickOut .pickCen .pickLifted:active {
+    background-color: #918f8f;
+}

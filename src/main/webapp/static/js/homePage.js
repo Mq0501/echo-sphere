@@ -141,266 +141,6 @@ function valueNone(){
     document.getElementById("chooseVideo").value = ""
     resdual()
 }
-function publish(){
-    const textTitle = document.getElementsByClassName("textTitle")[0].value
-    const bodyInput = document.getElementById("bodyInput").value
-    const textTag = document.getElementsByClassName("textTag")[0].value
-    const chooseImage = document.getElementById("img1").src
-    const chooseVideo = document.getElementById("chooseVideo").value
-    console.log(chooseImage)
-    if(bodyInput != 0 && chooseImage == 0){
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumText`,
-            type: "POST",
-            data: {
-                textTitle: textTitle,
-                text: bodyInput,
-                kindOfForumText: textTag,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    } else if(bodyInput != 0 && chooseImage != 0){
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumTextAndPhoto`,
-            type: "POST",
-            data: {
-                textTitle: textTitle,
-                text: bodyInput,
-                kindOfForumText: textTag,
-                textImgPath: chooseImage,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    } else if(bodyInput == 0 && chooseImage != 0){
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumPhoto`,
-            type: "POST",
-            data: {
-                textImgPath: chooseImage,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }else if(chooseVideo != 0){
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumVideo`,
-            type: "POST",
-            data: {
-                textVideoPath: chooseVideo,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-}
-// 文章存为草稿
-function Draft(){
-    const textTitle = document.getElementsByClassName("textTitle")[0].value
-    const bodyInput = document.getElementById("bodyInput").value
-    const textTag = document.getElementsByClassName("textTag")[0].value
-    const chooseImage = document.getElementById("chooseImage").value
-    const chooseVideo = document.getElementById("chooseVideo").value
-
-    console.log(bodyInput)
-    console.log(chooseImage)
-    if(bodyInput != 0 && chooseImage == 0){
-        console.log(111)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumText`,
-            type: "POST",
-            data: {
-                textTitle: textTitle,
-                text: bodyInput,
-                kindOfForumText: textTag,
-                isDraft: 1,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-    if(bodyInput != 0 && chooseImage != 0){
-        console.log(444)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumTextAndPhoto`,
-            type: "POST",
-            data: {
-                textTitle: textTitle,
-                text: bodyInput,
-                kindOfForumText: textTag,
-                textImgPath: chooseImage,
-                isDraft: 1,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-    if(bodyInput == 0 && chooseImage != 0){
-        console.log(222)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumPhoto`,
-            type: "POST",
-            data: {
-                textImgPath: chooseImage,
-                isDraft: 1,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-    if(chooseVideo != 0){
-        console.log(333)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumVideo`,
-            type: "POST",
-            data: {
-                textVideoPath: chooseVideo,
-                isDraft: 1,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-}
-
-// 文本仅自己可见
-function onlyMyself(){
-    const textTitle = document.getElementsByClassName("textTitle")[0].value
-    const bodyInput = document.getElementById("bodyInput").value
-    const textTag = document.getElementsByClassName("textTag")[0].value
-    const chooseImage = document.getElementById("chooseImage").value
-    const chooseVideo = document.getElementById("chooseVideo").value
-    if(bodyInput != 0 && chooseImage == 0){
-        console.log(555)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumText`,
-            type: "POST",
-            data: {
-                textTitle: textTitle,
-                text: bodyInput,
-                kindOfForumText: textTag,
-                isOnlyMe: 1,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-    if(bodyInput != 0 && chooseImage != 0){
-        console.log(666)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumTextAndPhoto`,
-            type: "POST",
-            data: {
-                textTitle: textTitle,
-                text: bodyInput,
-                kindOfForumText: textTag,
-                textImgPath: chooseImage,
-                isOnlyMe: 1,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-    if(bodyInput == 0 && chooseImage != 0){
-        console.log(777)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumPhoto`,
-            type: "POST",
-            data: {
-                textImgPath: chooseImage,
-                isOnlyMe: 1,
-            },
-            success: function (result) {
-                prompt("文章已存入草稿箱中！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-    if(chooseVideo != 0){
-        console.log(888)
-        $.ajax({
-            url: `http://localhost:8080/option/sendForumVideo`,
-            type: "POST",
-            data: {
-                textVideoPath: chooseVideo,
-                isOnlyMe: 1,
-            },
-            success: function (result) {
-                prompt("文章发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                valueNone();
-                // window.location.reload();
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-}
 
 // 文本发布判空
 // 文字
@@ -409,35 +149,45 @@ function jump(){
     const truebtn = document.getElementsByClassName("truebtn")[0]
     if(bodyInput == ""){
         prompt("请输入文章内容！！", "#a94442", "#ebccd1", "#f2dede");
+        editText.onsubmit = "return false"
     } else if(truebtn.value == "存为草稿"){
-        Draft()
-        liftedbtn[0].onclick()
+        document.getElementsByClassName("isOnlyMe")[0].value = "0"
+        document.getElementsByClassName("isDraft")[0].value = "1"
+        editText.onsubmit = "return true"
     } else if(truebtn.value == "仅自己可见"){
-        onlyMyself()
-        liftedbtn[0].onclick()
+        document.getElementsByClassName("isOnlyMe")[0].value = "1"
+        document.getElementsByClassName("isDraft")[0].value = "0"
+        editText.onsubmit = "return true"
     }
     else{
-        publish()
-        liftedbtn[0].onclick()
+        document.getElementsByClassName("isOnlyMe")[0].value = "0"
+        document.getElementsByClassName("isDraft")[0].value = "0"
+        editText.onsubmit = "return true"
     }
 }
 // 图片
 function judgment(){
     let chooseImage = document.getElementById("chooseImage").value
     const truebtn = document.getElementsByClassName("truebtn")[1]
+    console.log(truebtn)
     if(chooseImage == ""){
         prompt("请选择照片！！", "#a94442", "#ebccd1", "#f2dede");
-    return false
+        postImg.onsubmit = "return false"
     }else if(truebtn.value == "存为草稿"){
-        Draft()
-        liftedbtn[1].onclick()
+        console.log(111)
+        document.getElementsByClassName("isOnlyMe")[1].value = "0"
+        document.getElementsByClassName("isDraft")[1].value = "1"
+        postImg.onsubmit = "return true"
+        document.getElementsByClassName("truebtn")[1].value = "存为草稿"
     } else if(truebtn.value == "仅自己可见"){
-        onlyMyself()
-        liftedbtn[1].onclick()
+        document.getElementsByClassName("isOnlyMe")[1].value = "1"
+        document.getElementsByClassName("isDraft")[1].value = "0"
+        postImg.onsubmit = "return true"
     }
     else{
-        publish()
-        liftedbtn[1].onclick()
+        document.getElementsByClassName("isOnlyMe")[1].value = "0"
+        document.getElementsByClassName("isDraft")[1].value = "0"
+        postImg.onsubmit = "return true"
     }
 }
 // 视频
@@ -446,15 +196,19 @@ function jumping(){
     const truebtn = document.getElementsByClassName("truebtn")[2]
     if(chooseVideo == ""){
         prompt("请选择视频！！", "#a94442", "#ebccd1", "#f2dede");
+        postVideo.onsubmit = "return false"
     }else if(truebtn.value == "存为草稿"){
-        Draft()
-        liftedbtn[2].onclick()
+        document.getElementsByClassName("isOnlyMe")[2].value = "0"
+        document.getElementsByClassName("isDraft")[2].value = "1"
+        postVideo.onsubmit = "return true"
     } else if(truebtn.value == "仅自己可见"){
-        onlyMyself()
-        liftedbtn[2].onclick()
+        document.getElementsByClassName("isOnlyMe")[2].value = "1"
+        document.getElementsByClassName("isDraft")[2].value = "0"
+        postVideo.onsubmit = "return true"
     }else{
-        publish()
-        liftedbtn[2].onclick()
+        document.getElementsByClassName("isOnlyMe")[2].value = "0"
+        document.getElementsByClassName("isDraft")[2].value = "0"
+        postVideo.onsubmit = "return true"
     }
 }
 // 长文章
@@ -462,18 +216,32 @@ function judg(){
     let chooseImg = document.getElementById("chooseImg").value
     let textInput = document.getElementById("textInput").value
     const truebtn = document.getElementsByClassName("truebtn")[3]
+    console.log(truebtn)
     if(textInput == "" && chooseImg == ""){
         prompt("请输入文章内容或选择图片！！", "#a94442", "#ebccd1", "#f2dede");
-    }
-    if(truebtn.value == "存为草稿") {
-        Draft()
-        liftedbtn[3].onclick()
+        longText.onsubmit = "return false"
+    }else if(truebtn.value == "存为草稿") {
+        document.getElementsByClassName("isOnlyMe")[3].value = "0"
+        document.getElementsByClassName("isDraft")[3].value = "1"
+        longText.onsubmit = "return true"
+        truebtn.onclick()
     }else if(truebtn.value == "仅自己可见"){
-        onlyMyself()
-        liftedbtn[3].onclick()
-    }else{
-        publish()
-        liftedbtn[3].onclick()
+        document.getElementsByClassName("isOnlyMe")[3].value = "1"
+        document.getElementsByClassName("isDraft")[3].value = "0"
+        longText.onsubmit = "return true"
+        truebtn.onclick()
+    }else if(truebtn.value == "定时发布"){
+        document.getElementsByClassName("isOnlyMe")[3].value = "0"
+        document.getElementsByClassName("isDraft")[3].value = "0"
+        document.getElementsByClassName("putTime")[0].value = "1"
+        longText.onsubmit = "return true"
+        truebtn.onclick()
+    }
+    else{
+        document.getElementsByClassName("isOnlyMe")[3].value = "0"
+        document.getElementsByClassName("isDraft")[3].value = "0"
+        longText.onsubmit = "return true"
+        truebtn.onclick()
     }
 }
 
@@ -523,111 +291,6 @@ function addVideo() {
 
 addImg();
 addVideo();
-
-// 定时发布
-// let dateTime = document.getElementById("dateTime").value
-// console.log(dateTime)
-
-//input date 限制选择的时间，只能选择之后的时间
-// function date() {
-//     //得到明天时间
-//     const t = new Date(new Date().getTime() + 86400000);
-//     //得到当前年份
-//     let year = t.getFullYear();
-//     //得到当前月份
-//     //注：
-//     //  1：js中获取Date中的month时，会比当前月份少一个月，所以这里需要先加一
-//     //  2: 判断当前月份是否小于10，如果小于，那么就在月份的前面加一个 '0' ， 如果大于，就显示当前月份
-//     let month = t.getMonth() + 1 < 10 ? "0" + (t.getMonth() + 1) : (t.getMonth() + 1);
-//
-//     // 明天多少号
-//
-//     const torr = t.getDate() < 10 ? "0" + t.getDate() : t.getDate();
-//
-//     //设置input标签的min属性 从明天选择之后的日期，max最大，只能选择之前的日期
-//     dateTime.attr("min", year + "-" + month + "-" + torr);
-// }
-// date()
-
-// 格式化日对象
-// function getNowDate() {
-//     let date = new Date();
-//     let sign2 = ":";
-//     let year = date.getFullYear() // 年
-//     let month = date.getMonth() + 1; // 月
-//     let day = date.getDate(); // 日
-//     let hour = date.getHours(); // 时
-//     let minutes = date.getMinutes(); // 分
-//     let seconds = date.getSeconds() //秒
-//     let weekArr = ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期天'];
-//     let week = weekArr[date.getDay()];
-//     // 给一位数的数据前面加 “0”
-//     if (month >= 1 && month <= 9) {
-//         month = "0" + month;
-//     }
-//     if (day >= 0 && day <= 9) {
-//         day = "0" + day;
-//     }
-//     if (hour >= 0 && hour <= 9) {
-//         hour = "0" + hour;
-//     }
-//     if (minutes >= 0 && minutes <= 9) {
-//         minutes = "0" + minutes;
-//     }
-//     if (seconds >= 0 && seconds <= 9) {
-//         seconds = "0" + seconds;
-//     }
-//     let dateTimer =  year + "-" + month + "-" + day + " " + hour + sign2 + minutes + sign2 + seconds
-//     dateTime.min = `${dateTimer}`
-//     console.log(dateTime.min)
-// }
-// getNowDate()
-
-// function a() {
-//     //得到当前时间
-//     var date_now = new Date();
-//     //得到当前年份
-//     var year = date_now.getFullYear();
-//     //得到当前月份
-//     var month = date_now.getMonth();
-//     //当前的日子
-//     var date = date_now.getDate();
-//
-//     let hour = date.getHours(); // 时
-//     let minutes = date.getMinutes(); // 分
-//     //判断闰年平年
-//     //闰年能被4整除并且不能被100整除为闰年或者能被400整除为闰年
-//     if(year%100!=0&&year%4==0||year%400==0){
-//         switch(date){
-//             case 29:
-//                 var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
-//                 var date = date - 28 < 10 ? "0" + (date-28) : (date-28);
-//             case 30:
-//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-//                 var date = date - 29 < 10 ? "0" +(date - 29):(date - 29) ;
-//             case 31:
-//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-//                 var date = date - 30 < 10 ? "0" + (date - 30) : date - 30;
-//         }
-//     }else{
-//         switch(date){
-//             case 28:
-//                 var month = month + 1 < 10 ? "0" + (month + 1) : (month + 1);
-//                 var date = date - 27 < 10 ? "0" + (date-27) : (date-27);
-//             case 30:
-//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-//                 var date = date - 29 < 10 ? "0" + (date-29) : (date-29);
-//             case 31:
-//                 var month = month + 2 < 10 ? "0" + (month + 2) : (month + 2);
-//                 var date = date - 30 < 10 ? "0" + (date-30) : (date-30);
-//         }
-//     }
-//     //设置input标签属性
-//     $("#dateTime").attr("min", year + "-" + month + "-" + date + " " + hour + ":" + minutes);
-//     $("#dateTime").attr('value', year + "-" + month + "-" + date + " " + hour + ":" + minutes);
-// }
-// a()
-
 
 // 仅图片上传图片并渲染html
 $(function() {
@@ -940,4 +603,3 @@ truebtn[0].addEventListener('click',debounce(jump, 300))
 truebtn[1].addEventListener('click', debounce(judgment, 300))
 truebtn[2].addEventListener('click', debounce(jumping, 300))
 truebtn[3].addEventListener('click', debounce(judg, 300))
-

@@ -41,7 +41,7 @@ window.addEventListener('scroll',function (){
                     let conent;
 
                     if(pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath ){
-                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
+                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2" controls> </video>
                                          <img  class='InvitationPicture' align="left" hspace="4" vspace="4" src ="${pageMassageArr[i].textImgPath}" id="3">`
 
 
@@ -51,7 +51,7 @@ window.addEventListener('scroll',function (){
 
 
                     }else if(!pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath){
-                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
+                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2" controls> </video>
                                          `
                     }else if(!pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
                         conent=``
@@ -61,8 +61,12 @@ window.addEventListener('scroll',function (){
 
 
                     strs += ` <div class="InvitationBox" >
-        <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
-        <div class="InvitationText" id='${pageMassageArr[i].userId}'>
+        <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">
+            <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
+            <input type="text" value="${pageMassageArr[i].userId}" name="userId" style="display: none">
+            <input type="submit" class="putId" style="display: none">
+        </form>
+            <div class="InvitationText" id='${pageMassageArr[i].userId}'>
             <div class="SmallTriangle" ></div>
             <!-- 正文 -->
             <div class="MainText" >
@@ -493,12 +497,12 @@ function openReport(event) {
 
     }
     //确定举报
-                            function ReportOnclick(event){
- let ReportMassage = document.querySelector('.searchbox').innerHTML
+function ReportOnclick(event){
+ let ReportMassage = document.querySelector('.searchbox').value
 let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.id
-                                console.log(event.parentNode.parentNode.parentNode)
-                                let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-
+    console.log(event.parentNode.parentNode.parentNode)
+    let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+    console.log(ReportMassage)
     $.ajax({
         url:"http://localhost:8080//message/reportForum",
         type:"post",
@@ -508,6 +512,8 @@ let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.first
             receiveId:receiveld,
         },
         success:function (data){
+            let mas =document.querySelector('.searchbox')
+            mas.value=''
             Report.style.transition = 'all 2s linear';
             Report.style.display = 'none'
 
@@ -519,4 +525,13 @@ let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.first
 
 
     })
+}
+
+// 点击头像跳转个人中心
+let HeadPortrait = document.getElementsByClassName("HeadPortrait")
+let putId = document.getElementsByClassName("putId")
+for(let i = 0; i < HeadPortrait.length; i++){
+    HeadPortrait[i].onclick = function (){
+        putId[i].click()
+    }
 }

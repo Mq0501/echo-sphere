@@ -22,8 +22,9 @@ body {
 }
 
 
-.collect.collectHead {
+.collect .collectHead {
     display: flex;
+    justify-content: center;
     height: 50px;
     width: 651px;
     padding-top: 10px;
@@ -33,11 +34,10 @@ body {
     margin-bottom: 30px;
 }
 
-.draft .draftHead .headleft {
-    text-align: center;
+.collect .collectHead .headleft {
     margin-top: 5px;
-    color: yellowgreen;
-    font-size: 20px;
+    color: #999;
+    font-size: 33px;
 }
 
 .collect .collectPost {
@@ -52,7 +52,9 @@ body {
 }
 
 .collectTitle{
-    font-size: 18px;
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: black;
 }
 
 .textBody{
@@ -61,14 +63,14 @@ body {
 }
 
 .textBody .textImg{
+    display: inline-block;
     width: 250px;
     height: auto;
-    margin-right: 21px;
 }
 
 .textBody .text{
-    width: 300px;
     font-size: 16px;
+    line-height: 1.5em;
 }
 
 .video{

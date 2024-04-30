@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/static/css/comfire.css}" >
+
+    <link rel="stylesheet" href="./css/iconfont/iconfont.css"  th:href="@{/static/css/iconfont.css}">
+</head>
+<body>
+<div th:fragment="comfire">
+<div class="pickOut">
+    <div class="pickCen">
+        <h4>提示</h4>
+        <div class="pickPart">
+            <span><i class="iconfont">&#xe6e3;</i></span>
+            <div class="pickText"></div>
+        </div>
+        <div class="pickBtn">
+            <button class="pickSure pickbtn">确定</button>
+            <button class="pickLifted pickbtn">取消</button>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+<script type="text/javascript"  th:src="@{/static/js/comfire.js}"></script>
+</html>
