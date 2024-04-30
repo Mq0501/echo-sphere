@@ -20,6 +20,7 @@ import springfox.documentation.annotations.ApiIgnore;
 import javax.mail.Session;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import java.io.IOException;
 import java.util.*;
 
 @Api(tags = "用户",description = " ")
@@ -762,11 +763,11 @@ public class UserContorller {
         return map;
     }
 
-    @ApiOperation("个人中心查询自己的贴子")
+    @ApiOperation("模糊查询自己发的贴子")
     @ApiImplicitParam(value = "搜索框的内容",name = "content")
-    @PostMapping("/select/selectOwnForums")
+    @PostMapping("/select/fuzzyQueryOwnForums")
     @ResponseBody
-    public List<ForumText> selectOwnForums(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public List<ForumText> fuzzyQueryOwnForums(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         //模糊查询贴子
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null){
@@ -775,5 +776,13 @@ public class UserContorller {
         }
         response.setStatus(200);
         return null;
+    }
+    @ApiOperation("自己发的贴子")
+    @PostMapping("/select/selectOwnForums")
+    public void selectOwnForums(@ApiIgnore("response") HttpServletResponse response,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<ForumText> ownForums = selectForumService.selectOwnForum(userId);
+        model.addAttribute("ownForums",ownForums);
+        response.setStatus(200);
     }
 }
