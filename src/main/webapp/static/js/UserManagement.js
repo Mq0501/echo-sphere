@@ -28,7 +28,7 @@ function searchUser() {
             nickName:nickName,
         },
         success:function (data){
-            seachUserarr = data.fuzzyUserList
+            seachUserarr = data.list
             for(let i =0; i <seachUserarr.length;i ++){
                 a ++
                 Userstrs  +=`<tr  >
