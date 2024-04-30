@@ -155,7 +155,7 @@
     display: flex;
     width: 900px;
     height: 400px;
-    padding: 30px 0;
+    padding: 30px 20px;
     background-color: white;
     color: black;
     transition: all ease 0.5s;
@@ -257,4 +257,23 @@
     width: 20px;
     background-color: white;
     z-index: 1;
+}
+
+.resultImg{
+    height: auto;
+    width: 100px;
+}
+
+.resultText{
+    font-size: 14px;
+}
+
+.putTime{
+    position: relative;
+    left: 270px;
+    font-size: 12px;
+}
+
+.peopleInform{
+    margin-bottom: 20px;
 }
