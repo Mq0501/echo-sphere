@@ -22,15 +22,22 @@ function search(event) {
        type:'post',
        data:{
            content:content,
-           pageNumber:pageNumber,
+           pageNumber:1,
        },
        success:function (data){
 
+
            seacgArr= data.list
-           console.log(seacgArr)
-           for(let i =0; i <seacgArr.length;i ++){
-               sta++
-               seachstrs +=`  <tr  >
+           if(seacgArr.length==0){
+               let cxbox =document.querySelector('.cxbox')
+               cxbox.innerHTML=''
+               tbody.className='InvNone'
+               tbody.innerHTML='暂无数据'
+           }else{
+               console.log(seacgArr)
+               for(let i =0; i <seacgArr.length;i ++){
+                   sta++
+                   seachstrs +=`  <tr  >
                 <td >
                     <div class="chosebox">
                         <input type="checkbox" name="chosebutton" class="chosebutton"
@@ -55,9 +62,12 @@ function search(event) {
                 </td>
             </tr>`
 
-           }
-           $('.tbody').append(seachstrs)
+               }
+               $('.tbody').append(seachstrs)
 
+
+
+           }
 
 
        },
@@ -70,13 +80,7 @@ function search(event) {
 
 //查询返回
 function returnsearch() {
-    keywords = ''
-    var body = $('body');
-    var cxbox = document.querySelector('.cxbox');
-    console.log(cxbox,typeof(cxbox));
-    $('#nomessage').remove()
-    norepeatadd(cx, body)
-    allcousersget(offset, size, keywords);
+  location.reload()
 }
 
 
@@ -135,81 +139,89 @@ function onchosebutton(event) {
 //删除一个人
 function delone(event){
 
-    // confirm('确定要删除吗？')
-    // if(confirm('确定要删除吗？') == true){
-        let idonearr =[1];
-        let p = event.parentNode.parentNode
-        idonearr[0] =event.parentNode.previousElementSibling.previousElementSibling.previousElementSibling.previousElementSibling.id
-        let page = event.id
-        $.ajax({
-            url:'http://localhost:8080/forumManager/deleteForum',
-            type:'delete',
-            data:{
-                id:idonearr,
+    confirm('确认删除吗？')
+        .then(() =>{
+            let idonearr =[1];
+            let p = event.parentNode.parentNode
+            idonearr[0] =event.parentNode.previousElementSibling.previousElementSibling.previousElementSibling.previousElementSibling.id
+            let page = event.id
+            $.ajax({
+                url:'http://localhost:8080/forumManager/deleteForum',
+                type:'delete',
+                data:{
+                    id:idonearr,
 
-            },
-            success:function (data){
+                },
+                success:function (data){
 
-                console.log(idonearr)
-                console.log(page)
-                prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
+                    console.log(idonearr)
+                    console.log(page)
+                    prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
+                    let timerInvitation=setTimeout(function (){
+                        location.href='http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
+                        clearInterval(timerInvitation)
 
-                // p.remove()
-                // location.href='http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
-            },
-            error:function (data){
-                console.log(data)
-            }
-        })
-    // }else{
-    //
-    // }
+                    },1500)
+
+
+
+                },
+                error:function (data){
+                    console.log(data)
+                }
+            })
+
+    })
+        .catch(function (){})
+
+
 
 
 }
 //批量删除
 function getalldel(event) {
-    let k =0;
-    let arr =[]
-    let arrcheckarr = document.getElementsByName('chosebutton')
-    for(let i = 0; i < arrcheckarr.length; i ++){
-        if(arrcheckarr[i].checked== true){
-let j =k;
+    confirm("确认删除吗？").then(() =>{
+        let k =0;
+        let arr =[]
+        let arrcheckarr = document.getElementsByName('chosebutton')
+        for(let i = 0; i < arrcheckarr.length; i ++){
+            if(arrcheckarr[i].checked== true){
+                let j =k;
                 arr[j] = arrcheckarr[i].parentNode.parentNode.nextElementSibling.id
                 k ++
 
+            }
         }
-    }
-    let page =event.previousElementSibling.id
-    $.ajax({
-        url:'http://localhost:8080/forumManager/deleteForum',
-        type:'delete',
-        data:{
-            id:arr,
+        let page =event.previousElementSibling.id
+        $.ajax({
+            url:'http://localhost:8080/forumManager/deleteForum',
+            type:'delete',
+            data:{
+                id:arr,
 
-        },
-        success:function (data){
-            console.log(arr)
+            },
+            success:function (data){
 
-            prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
-            // for(let i = 0; i < arrcheckarr.length; i ++){
-            //     if(arrcheckarr[i].checked== true){
-            //        let p = arrcheckarr[i].parentNode.parentNode.parentNode
-            //         // p.remove()
-            //
-            //     }
-            // }
+                console.log(arr)
 
+                prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
+                let timerInvitation=setTimeout(function (){
+                    location.href='http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
+                    clearInterval(timerInvitation)
 
-            location.href='http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
+                },1500)
 
 
 
-        },
-        error:function (data){
-            console.log(data)
-        }
+            },
+            error:function (data){
+                console.log(data)
+            }
+        })
+
     })
+        .catch(function (){})
+
 
 }
 

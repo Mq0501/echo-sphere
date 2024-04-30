@@ -590,3 +590,10 @@ tr:hover {
 #s:hover {
     background-color: rgba(245, 92, 114, 0.1);
 }
+.InvNone{
+    width:700px;
+    height:400px;
+    text-align: center;
+    font-size: 3em;
+    line-height: 400px;
+}

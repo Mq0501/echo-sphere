@@ -11,6 +11,8 @@
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/UserManagement.css}">
     <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/alert.css}">
+    <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/comfire.css}">
+
 
     <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
@@ -24,6 +26,8 @@
 <div th:replace="backStage :: stageHead"></div>
 <div>
 <div th:replace="backStage :: stageTop"></div>
+    <div th:replace="comfire :: comfire"></div>
+
 <div class="BigBox">
         <!-- 搜索框 -->
         <div class="bigbox">
@@ -41,7 +45,7 @@
                 </button>
                 <input type="text" class="seach" placeholder=" 请输入查询的用户名称">
 
-                <button class="searchbutton" onclick="searchUser()"><svg t="1709452212455" class="tavpicture"
+                <button class="searchbutton" onclick="searchUser(this)"><svg t="1709452212455" class="tavpicture"
                                                                      viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="16576"
                                                                      width="200" height="200">
                     <path
@@ -68,7 +72,7 @@
 
             </div>
             <table id="table1" cellpadding="5" cellspacing="0" width="100%">
-                <thead>
+                <thead class="thead">
                 <tr bgcolor="#f8f8f9" class="thead">
                     <td>
 
@@ -96,7 +100,7 @@
 
                     </td>
                     <td th:text="${User.nickname}">33</td>
-                    <td th:text="${User.gender}">女</td>
+                    <td th:text="${User.gender}"></td>
                     <td th:if="${User.isIllegal}==0">正常</td>
                     <td th:if="${User.isIllegal}==1">违规</td>
                     <td th:text="${User.email}">454</td>
@@ -207,6 +211,8 @@
 </div>
 <script type="text/javascript"  th:src="@{/static/js/UserManagement.js}"></script>
 <script type="text/javascript"  th:src="@{/static/js/alert.js}"></script>
+<script type="text/javascript"  th:src="@{/static/js/comfire.js}"></script>
+
 
 <script src="../static/js/backStage.js" th:src="@{/static/js/backStage.js}"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>

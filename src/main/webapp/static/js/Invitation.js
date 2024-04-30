@@ -95,7 +95,7 @@ window.addEventListener('scroll',function (){
                         <div class="LableText">${pageMassageArr[i].kindOfForumText}</div>
                     </div>
                     <div class="Function">
-                        <div class="ReportInvitation">举报</div>
+                        <div class="ReportInvitation"  onclick="openReport(this)" >举报</div>
                         <div class="RemarkInvitation" onclick="OpenRemark(this)">评论</div>
                         <div class="CheckInvitation">查看全文</div>
                         <div class="CollectInvitation iconfont" onclick="Hoarding(this)">&#xe644;</div>
@@ -495,7 +495,7 @@ function openReport(event) {
     //确定举报
 function ReportOnclick(event){
  let ReportMassage = document.querySelector('.searchbox').value
-let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.id
+    let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
     console.log(event.parentNode.parentNode.parentNode)
     let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
     console.log(ReportMassage)

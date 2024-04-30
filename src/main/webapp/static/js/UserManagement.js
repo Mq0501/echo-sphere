@@ -26,12 +26,21 @@ function searchUser() {
         type:'get',
         data:{
             nickName:nickName,
+            pageNumber:1,
         },
         success:function (data){
             seachUserarr = data.list
-            for(let i =0; i <seachUserarr.length;i ++){
-                a ++
-                Userstrs  +=`<tr  >
+            console.log(data.list)
+            if(seachUserarr.length==0){
+                let cxbox = document.querySelector('.cxbox')
+                cxbox.innerHTML=''
+                let Userstrs = `<tr class="InvNone">暂无数据</tr>`
+               $('.tbody').append(Userstrs)
+
+            }else{
+                for(let i =0; i <seachUserarr.length;i ++){
+                    a ++
+                    Userstrs  +=`<tr  >
                     <td>
                         <div class="chosebox" id="${seachUserarr[i].id}">
                             <input type="checkbox" name="chosebutton" class="chosebutton"
@@ -62,8 +71,10 @@ function searchUser() {
 
                     </td>
                 </tr>`
+                }
+                $('.tbody').append(Userstrs)
             }
-            $('.tbody').append(Userstrs)
+
 
         },
         error:function (data){
@@ -76,13 +87,7 @@ function searchUser() {
 
 //查询返回
 function returnsearchUser() {
-    keywords = ''
-    var body = $('body');
-    var cxbox = document.querySelector('.cxbox');
-    console.log(cxbox, typeof (cxbox));
-    $('#nomessage').remove()
-    norepeatadd(cx, body)
-    allcousersget(offset, size, keywords);
+   location.reload()
 }
 
 
@@ -174,83 +179,82 @@ let closeamend = () => {
 }
 //删除一个人
 function delonei(event) {
-    let idonearr =[1];
-    let p = event.parentNode.parentNode
-    idonearr[0] =event.previousElementSibling.id
-    let page = event.id
-    $.ajax({
-        url:'http://localhost:8080/forumManager/deleteUser',
-        type:'delete',
-        data:{
-            id:idonearr,
+    confirm('确认删除吗？').then(() =>{
+        let idonearr =[1];
+        let p = event.parentNode.parentNode
+        idonearr[0] =event.previousElementSibling.id
+        let page = event.id
+        $.ajax({
+            url:'http://localhost:8080/forumManager/deleteUser',
+            type:'delete',
+            data:{
+                id:idonearr,
 
-        },
-        success:function (data){
-            console.log(idonearr)
+            },
+            success:function (data){
+                console.log(idonearr)
+                prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
+                let timerInvitation=setTimeout(function (){
+                    // console.log(11111)
+                    location.href='http://localhost:8080/forumManager/selectAllUser?pageNumber=' + page
+                    clearInterval(timerInvitation)
 
-            prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
+                },1500)
+            },
+            error:function (data){
+                console.log(data)
+            }
+        })
 
-            // p.remove()
-            let timerInvitation=setTimeout(function (){
-                // console.log(11111)
-                location.href='http://localhost:8080/forumManager/selectAllUser?pageNumber=' + page
-
-            },1500)
-            clearInterval(timerInvitation)
-        },
-        error:function (data){
-            console.log(data)
-        }
     })
+        .catch(function (){
+
+        })
 
 }
 //批量删除
 function getalldelUser(event) {
-    let k =0;
-    let arr =[]
-    let arrcheckarr = document.getElementsByName('chosebutton')
-    for(let i = 0; i < arrcheckarr.length; i ++){
-        if(arrcheckarr[i].checked== true){
-            let j =k;
-            arr[j] = arrcheckarr[i].parentNode.id
-            k ++
+    confirm("确认删除吗？").then(() =>{
+        let k =0;
+        let arr =[]
+        let arrcheckarr = document.getElementsByName('chosebutton')
+        for(let i = 0; i < arrcheckarr.length; i ++){
+            if(arrcheckarr[i].checked== true){
+                let j =k;
+                arr[j] = arrcheckarr[i].parentNode.id
+                k ++
 
+            }
         }
-    }
-    let page =event.previousElementSibling.id
-    console.log(page)
+        let page =event.previousElementSibling.id
+        console.log(page)
 
-    $.ajax({
-        url:'http://localhost:8080/forumManager/deleteUser',
-        type:'delete',
-        data:{
-            id:arr,
+        $.ajax({
+            url:'http://localhost:8080/forumManager/deleteUser',
+            type:'delete',
+            data:{
+                id:arr,
 
-        },
-        success:function (data){
-            console.log(arr)
-            prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
-            // for(let i = 0; i < arrcheckarr.length; i ++){
-            //     if(arrcheckarr[i].checked== true){
-            //         let p = arrcheckarr[i].parentNode.parentNode.parentNode
-            //         // p.remove()
-            //
-            //     }
-            // }
-            let timerInvitation=setTimeout(function (){
-                // console.log(11111)
-                location.href='http://localhost:8080/forumManager/selectAllUser?pageNumber=' + page
+            },
+            success:function (data){
+                console.log(arr)
+                prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
+                let timerInvitation=setTimeout(function (){
+                    // console.log(11111)
+                    location.href='http://localhost:8080/forumManager/selectAllUser?pageNumber=' +page;
+                    clearInterval(timerInvitation)
 
-            },1500)
-            clearInterval(timerInvitation)
+                },1500)
 
 
+            },
+            error:function (data){
+                console.log(data)
+            }
+        })
 
-        },
-        error:function (data){
-            console.log(data)
-        }
     })
+        .catch(function (){})
 
 }
 
@@ -290,9 +294,17 @@ function amend(event) {
         success: function (data) {
             let page = event.parentNode.id;
             xiugai.style.display = 'none'
+            console.log(page)
+            prompt("修改成功！","#507a49", "#cfdcc3", "#e2efda");
 
-            prompt('修改成功','#6aab73','rgba(106, 171, 115,0.4)','#6aab73')
-            location.herf='/forumManager/selectAllUser?pageNumber=' +page;
+            let timerInvitation=setTimeout(function (){
+                // console.log(11111)
+                location.href='http://localhost:8080/forumManager/selectAllUser?pageNumber=' +page;
+                clearInterval(timerInvitation)
+
+            },1500)
+
+
 
 
         },
