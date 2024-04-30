@@ -15,14 +15,15 @@
     @import url("../static/iconfont/iconfont.css");
 </style>
 <script type="text/javascript" th:inline="javascript">
-    let userId = [[${session.userId}]]
-    if(userId == null){
+    let id = [[${session.userId}]]
+    if(id == null){
         window.location.replace("/Login/LoginOut");
     }
 </script>
 
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
+<input class="userId" th:value="${currentUserMessage.id}" style="display:none">
 <div class="centerOut">
     <!-- 修改个人信息 -->
     <div class="perInformation" id="perInformation">
@@ -65,11 +66,6 @@
     <!-- 置顶功能 -->
     <div class="centerFun" th:fragment="centerFun">
         <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
-        <!-- 查看自己文章时显示 -->
-        <div class="myself">
-            <a class="edit"><i class="iconfont">&#xe60b;</i></a>
-            <a class="delete"><i class="iconfont">&#xe6a0;</i></a>
-        </div>
         <!-- 查看别人页面时显示 -->
         <div class="others">
             <a class="concern"><i class="iconfont">&#xe60e;</i>添加关注</a>
@@ -128,9 +124,6 @@
     </div>
 </div>
 </body>
-<script type="text/javascript" th:inline="javascript">
-    let id = [[${session.userId}]]
-</script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/PersonalCenter.js" th:src="@{/static/js/PersonalCenter.js}"></script>
 <script type="text/javascript" src="../static/js/searchInput.js" th:src="@{/static/js/searchInput.js}"></script>

@@ -464,13 +464,14 @@ public class UserContorller {
     @ApiOperation("查询指定用户个人中心")
     @ApiImplicitParam(value = "要查看的用户id",name = "userId")
     @GetMapping("/personalCenter/getSpecialUserMessage")
-    public void getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+    public String getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
         User user = managerService.selectUserById(userId);
         List<ForumText> list = selectForumService.selectOwnForum(userId);
         model.addAttribute("OwnForumList",list);
-        model.addAttribute("specialUserMessage",user);
+        model.addAttribute("currentUserMessage",user);
         model.addAttribute("UI",String.format("%08d",user.getId()));
         response.setStatus(200);
+        return "PersonalCenter";
     }
 
     @ApiOperation("登录用户修改信息")
