@@ -407,15 +407,17 @@ public class UserContorller {
             @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true),
             @ApiImplicitParam(value = "页码",name = "pageNumber",required = true),
     })
+    @ResponseBody
     @GetMapping("/message/selectPrivateMessageTwo")
-    public String selectPrivateMessageTwo(Integer sendId,Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public PageInfo<MessageAndComment> selectPrivateMessageTwo(Integer sendId,Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(pageNumber != null){
             Integer userId = (Integer)session.getAttribute("userId");
             PageInfo<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
-            model.addAttribute("thePersonSendMessageToMe",thePersonSendMessageToMe);
+            response.setStatus(200);
+            return thePersonSendMessageToMe;
+        } else {
+            return null;
         }
-        response.setStatus(200);
-        return "dialogue";
     }
 
     @ApiOperation("删除指定用户的所有发给我的私信")
@@ -466,12 +468,16 @@ public class UserContorller {
     @GetMapping("/personalCenter/getSpecialUserMessage")
     public String getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
         User user = managerService.selectUserById(userId);
-        List<ForumText> list = selectForumService.selectOwnForum(userId);
-        model.addAttribute("OwnForumList",list);
-        model.addAttribute("currentUserMessage",user);
-        model.addAttribute("UI",String.format("%08d",user.getId()));
-        response.setStatus(200);
-        return "PersonalCenter";
+        if(user != null){
+            List<ForumText> list = selectForumService.selectOwnForum(userId);
+            model.addAttribute("OwnForumList",list);
+            model.addAttribute("currentUserMessage",user);
+            model.addAttribute("UI",String.format("%08d",user.getId()));
+            response.setStatus(200);
+            return "PersonalCenter";
+        } else {
+            return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
+        }
     }
 
     @ApiOperation("登录用户修改信息")
@@ -754,7 +760,7 @@ public class UserContorller {
         //创建map集合
         Map<String,Object> map = new HashMap<>();
         //模糊查询用户
-        List<User> users = managerService.fuzzyQuery(content);
+        List<User> users = managerService.fuzzyQuery(1,content).getList();
         //模糊查询贴子
         PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(1,content, content);
         List<ForumText> list = forumList.getList();

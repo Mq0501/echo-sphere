@@ -54,7 +54,7 @@
 
     <!--List<User> fuzzySelect(@Param("nickName") String nickName);-->
     <select id="fuzzySelect" resultType="User">
-        select * from user where nickname like "%"#{nickName}"%";
+        select * from user where nickname like "%"#{nickName}"%"
     </select>
 
     <!--int updateUserMassage(User userMassage);-->

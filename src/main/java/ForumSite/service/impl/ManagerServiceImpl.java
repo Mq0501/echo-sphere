@@ -21,6 +21,7 @@ import java.io.FilePermission;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
 
@@ -60,8 +61,11 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
-    public List<User> fuzzyQuery(String nickName) {
-        return userMapper.fuzzySelect(nickName);
+    public PageInfo<User> fuzzyQuery(Integer pageNumber,String nickName) {
+        PageHelper.startPage(pageNumber,5);
+        List<User> users = userMapper.fuzzySelect(nickName);
+        PageInfo<User> page = new PageInfo<>(users);
+        return page;
     }
 
     @Override

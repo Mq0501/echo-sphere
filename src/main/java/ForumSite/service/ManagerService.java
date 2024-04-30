@@ -46,7 +46,7 @@ public interface ManagerService {
      * @param nickName 昵称
      * @return 所有符合条件的用户集合
      */
-    List<User> fuzzyQuery(String nickName);
+    PageInfo<User> fuzzyQuery(Integer pageNumber,String nickName);
 
     /**
      * 修改用户的信息

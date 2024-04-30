@@ -49,10 +49,12 @@ public class ManagerContorller {
     }
 
     @ApiOperation("删除用户")
+    @ApiImplicitParam(value = "用户id",name = "userId")
     @DeleteMapping("/forumManager/deleteUser")
-    public void deleteUser(@ApiParam("用户id") Integer[] userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public void deleteUser(@RequestBody String userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer[] user = managerService.getIntegetArrays(userId);
         if(userId != null){
-            model.addAttribute("isSuccess",managerService.deleteUser(userId) != 0);
+            model.addAttribute("isSuccess",managerService.deleteUser(user) != 0);
         }
         response.setStatus(200);
     }
@@ -86,10 +88,11 @@ public class ManagerContorller {
             @ApiImplicitParam(value = "是否合法(0合法/1不合法)",name = "isIllegal")
     })
     @PostMapping("/forumManager/updateUserMessage")
-    public void updateUserMessage(Integer id, String nickname, String sex, @ApiParam(value = "头像") MultipartFile vatar, String introduce, String isIllegal, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response,@ApiIgnore("sesson") HttpSession session){
-        if(nickname.length() <= 10 && sex.length() <= 1 && introduce.length() <= 200){
-            User user = new User(null, nickname, null, null, sex, null, introduce, isIllegal);
-            if(managerService.updateUserMessage(id,user,session,vatar)!=0){
+    public void updateUserMessage(Integer id, String nickname, String sex, String isllegal, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response,@ApiIgnore("sesson") HttpSession session){
+        String sex1 = "1".equals(sex) ? "男" : "女";
+        if(nickname.length() <= 10 && sex.length() <= 1){
+            User user = new User(null, nickname, null, null, sex1, null, "", isllegal);
+            if(managerService.updateUserMessage(id,user,session,null)!=0){
                 //成功
                 model.addAttribute("isPut","true");  //成功
             } else {
@@ -104,13 +107,20 @@ public class ManagerContorller {
     }
 
     @ApiOperation("模糊查询用户")
-    @ApiImplicitParams(value = {@ApiImplicitParam(value = "用户昵称",name = "nickName",required = true)})
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "用户昵称",name = "nickName",required = true),
+            @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true),
+    })
     @GetMapping("/forumManager/fuzzyQuery")
-    public void fuzzyQuery(String nickName,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        if(nickName != null && !nickName.isEmpty()){
-            model.addAttribute("fuzzyUserList",managerService.fuzzyQuery(nickName));
+    @ResponseBody
+    public PageInfo<User> fuzzyQuery(String nickName, Integer pageNumber, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        if(nickName != null && !nickName.isEmpty() && pageNumber != null){
+            response.setStatus(200);
+            return managerService.fuzzyQuery(pageNumber,nickName);
+        } else {
+            response.setStatus(200);
+            return null;
         }
-        response.setStatus(200);
     }
 
     /**
