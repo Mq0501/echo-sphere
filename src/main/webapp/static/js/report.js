@@ -60,7 +60,6 @@ function backResult(){
         backBtns[i].onclick = function (){
             const reportId=backBtns[i].getAttribute('value');
             const backLetterValue=backLetter.value
-            console.log(789)
             // 进行标签过滤
             const content = backLetterValue.replace(/<[^>]*>?/gm, '');
             if(!checkEmpty(content)){

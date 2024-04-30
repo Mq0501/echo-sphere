@@ -4,16 +4,20 @@
   <meta charset="UTF-8">
   <title>发私信</title>
   <link rel="stylesheet" href="../static/css/sendMessage.css" >
+  <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="sendMess">
-  <div class="target">给<span>用户</span>发私信</div>
+  <div class="target">给<span th:text="${session.nicknamw}">用户</span>发私信</div>
   <form class="sendTalks">
-    <p class="limit">你还可以输入500字</p>
-    <textarea name="" id="dialogBox" cols="" rows=""></textarea>
+    <p class="limit">你还可以输入200字</p>
+    <textarea name="" id="dialogBox" cols="20" rows="10"></textarea>
     <button class="talksPush">发送</button>
     <button class="talksClose">取消</button>
   </form>
 </div>
+<script src="../static/js/sendMessage.js"></script>
 </body>
 </html>
