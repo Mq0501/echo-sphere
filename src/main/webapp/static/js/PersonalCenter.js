@@ -1,4 +1,7 @@
+const userId = document.getElementsByClassName("userId")[0].value
+
 //修改个人信息弹窗
+const perInformation = document.getElementById("perInformation")
 let information = document.getElementsByClassName("information")[0];
 information.onclick = function () {
     let reviseInform = document.getElementsByClassName("reviseInform")[0]
@@ -119,5 +122,8 @@ for(let i = 0; i < textDelete.length; i++){
             },
         })
     }
+    if(id != userId){
+        perInformation.style.display = "none"
+        textDelete[i].display = "none"
+    }
 }
-

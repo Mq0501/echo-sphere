@@ -62,8 +62,12 @@ window.addEventListener('scroll',function (){
 
 
                     strs += ` <div class="InvitationBox" >
-        <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
-        <div class="InvitationText" id='${pageMassageArr[i].userId}'>
+        <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">
+            <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
+            <input type="text" value="${pageMassageArr[i].userId}" name="userId" style="display: none">
+            <input type="submit" class="putId" style="display: none">
+        </form>
+            <div class="InvitationText" id='${pageMassageArr[i].userId}'>
             <div class="SmallTriangle" ></div>
             <!-- 正文 -->
             <div class="MainText" >
@@ -522,4 +526,13 @@ let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.first
 
 
     })
+}
+
+// 点击头像跳转个人中心
+let HeadPortrait = document.getElementsByClassName("HeadPortrait")
+let putId = document.getElementsByClassName("putId")
+for(let i = 0; i < HeadPortrait.length; i++){
+    HeadPortrait[i].onclick = function (){
+        putId[i].click()
+    }
 }

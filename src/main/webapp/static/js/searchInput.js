@@ -22,7 +22,7 @@ searchText.onclick = function () {
             let content = personSearch.value
             const personEssays = document.getElementsByClassName("personEssays")[0]
             $.ajax({
-                url: `http://localhost:8080/select/selectOwnForums`,
+                url: `http://localhost:8080/select/fuzzyQueryOwnForums`,
                 type: "POST",
                 data: {
                     content: content,
@@ -104,3 +104,4 @@ searchText.onclick = function () {
         }
     }
 }
+
