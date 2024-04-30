@@ -72,6 +72,8 @@ function backResult(){
                     },
                     success:function(){
                         prompt("反馈成功","#07cd66","#07cd66","white")
+                        const  letter=document.getElementsByClassName('backLetter')
+                        letter.innerHtml='';
                     },
                     error:function(){
                         prompt("反馈失败","red","red","white")
@@ -127,9 +129,8 @@ function rejectReport() {
                 success: function (result) {
                     const listItem = rejectBtns[i].closest("li");
                     listItem.remove();
-                    // window.location.reload();
                     prompt("拒收完成","red","red","white")
-                    window.location.reload();
+                    time()
                 },
                 error: function (error) {
 
@@ -185,7 +186,7 @@ function handleEnd(){
                     const listItem = end[i].closest("li");
                     listItem.remove();
                     prompt("处理完成","#348dff","#348dff","white")
-                    window.location.reload();
+                    time()
                 },
                 error: function (error) {
                     prompt("处理失败","red","red","white")
@@ -217,3 +218,31 @@ function handleReportMessages() {
 
 // 调用封装的函数
 handleReportMessages();
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
+}
+function prompt(part, color, borColor, bacColor) {
+    let waring = document.getElementsByClassName("waring")[0];
+    let alert = document.getElementsByClassName("alert")[0];
+    waring.style.display='block';
+    let timer;
+    let time = 50;
+    timer = setInterval(function () {
+        time--;
+        let waring = document.getElementsByClassName("waring")[0];
+        let alert = document.getElementsByClassName("alert")[0];
+        alert.innerHTML = part;
+        alert.style.color = color;
+        alert.style.borderColor = borColor;
+        alert.style.backgroundColor = bacColor;
+        waring.style.opacity = "1";
+        waring.style.top = "5%";
+        if (time == 0) {
+            clearInterval(timer);
+            waring.style.opacity = "0";
+            waring.style.top = "0";
+        }
+    }, 20)
+}

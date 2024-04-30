@@ -10,12 +10,12 @@
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="sendMess">
-  <div class="target">给<span th:text="${session.nicknamw}">用户</span>发私信</div>
+  <div class="target">给<span th:text="${userMessage.nickname}">用户</span>发私信</div>
   <form class="sendTalks">
     <p class="limit">你还可以输入200字</p>
     <textarea name="" id="dialogBox" cols="20" rows="10"></textarea>
-    <button class="talksPush">发送</button>
-    <button class="talksClose">取消</button>
+    <button class="talksPush" th:value="${userMessage.id}" type="button">发送</button>
+    <a class="talksClose" th:href="@{/select/selectAllAllowForumsFirst?pageNumber=1}">取消</a>
   </form>
 </div>
 <script src="../static/js/sendMessage.js"></script>

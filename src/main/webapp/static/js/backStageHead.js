@@ -81,5 +81,13 @@ function clickMove() {
 clickMove();
 
 function logOut(){
-
-}
+    // 退出登录
+    const logOut = document.getElementsByClassName("logOut")[0]
+    logOut.onclick = function (){
+        window.location.replace("/Login/LoginOut");
+        $.ajax({
+            url: `http://localhost:8080/Login/LoginOut`,
+            type: "GET",
+        })
+    }
+}logOut()

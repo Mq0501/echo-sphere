@@ -29,6 +29,8 @@ function Message(){
 
         // 获取按钮的value值
         const receiveId = talksPush.getAttribute('value');
+        console.log(receiveId)
+        console.log(content)
         if(!checkEmpty(content)){
             $.ajax({
                 type:"POST",
@@ -39,6 +41,7 @@ function Message(){
                 },
                 success:function(){
                     prompt("发送成功","#07cd66","#07cd66","white")
+                    window.location.reload();
                 },
                 error:function(){
 
@@ -57,4 +60,27 @@ function checkEmpty(text) {
         return true;
     }
     return false;
+}
+function prompt(part, color, borColor, bacColor) {
+    let waring = document.getElementsByClassName("waring")[0];
+    let alert = document.getElementsByClassName("alert")[0];
+    waring.style.display='block';
+    let timer;
+    let time = 50;
+    timer = setInterval(function () {
+        time--;
+        let waring = document.getElementsByClassName("waring")[0];
+        let alert = document.getElementsByClassName("alert")[0];
+        alert.innerHTML = part;
+        alert.style.color = color;
+        alert.style.borderColor = borColor;
+        alert.style.backgroundColor = bacColor;
+        waring.style.opacity = "1";
+        waring.style.top = "5%";
+        if (time == 0) {
+            clearInterval(timer);
+            waring.style.opacity = "0";
+            waring.style.top = "0";
+        }
+    }, 20)
 }

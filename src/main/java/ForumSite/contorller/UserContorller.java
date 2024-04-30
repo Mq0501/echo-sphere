@@ -791,14 +791,14 @@ public class UserContorller {
         response.setStatus(200);
     }
 
-    @PostMapping("/send/intoSendMessage")
+    @GetMapping("/send/intoSendMessage")
     public String intoSendMessage(Integer id,@ApiIgnore("model") Model modle){
         User user = managerService.selectUserById(id);
         if(user != null){
             modle.addAttribute("userMessage",user);
             return "sendMessage";
         } else {
-            return "redirect:/personalCenter/getSpecialUserMessage?userId=" + id;
+            return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
         }
 
     }
