@@ -140,6 +140,12 @@
                                     </div>
                                     <div class="outcome">暂无相关标签</div>
                                 </div>
+                                <div class="releaseType" style="display: none">
+                                    <!--草稿-->
+                                    <input class="isDraft" name="isDraft" value="0">
+                                    <!--仅自己可见-->
+                                    <input class="isOnlyMe" name="isOnlyMe" value="0">
+                                </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
                                     <div class="selectFun">
@@ -170,6 +176,12 @@
                                     </div>
                                 </div>
                                 <input id="chooseImage"  class="chooseImage" type="file" name="photo" accept="image/jpeg">
+                                <div class="releaseType" style="display: none">
+                                    <!--草稿-->
+                                    <input class="isDraft" name="isDraft" value="0">
+                                    <!--仅自己可见-->
+                                    <input class="isOnlyMe" name="isOnlyMe" value="0">
+                                </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
                                     <div class="selectFun">
@@ -204,8 +216,13 @@
                                         <span id="videoDelete"><i class="iconfont">&#xe613;</i></span>
                                     </div>
                                 </div>
-
                                 <input type="file" accept="video/*" name="video" id="chooseVideo" />
+                                <div class="releaseType" style="display: none">
+                                    <!--草稿-->
+                                    <input class="isDraft" name="isDraft" value="0">
+                                    <!--仅自己可见-->
+                                    <input class="isOnlyMe" name="isOnlyMe" value="0">
+                                </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
                                     <div class="selectFun">
@@ -252,6 +269,14 @@
                                     </div>
                                 </div>
                                 <input id="chooseImg" class="chooseImage" type="file" name="photo" accept="image/jpeg">
+                                <div class="releaseType" style="display: none">
+                                    <!--草稿-->
+                                    <input class="isDraft" name="isDraft" value="0">
+                                    <!--仅自己可见-->
+                                    <input class="isOnlyMe" name="isOnlyMe" value="0">
+                                    <!--定时发布-->
+                                    <input class="putTime" name="putTime" value="0">
+                                </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
                                     <div class="selectFun">
@@ -262,7 +287,7 @@
                                             </div>
                                             <div class="editFunNav editTime">
                                                 <p><i class="iconfont">&#xe630;</i>定时发布</p>
-                                                <input name="time" type="datetime-local" class="dateTime" />
+                                                <input name="time" type="datetime-local" class="dateTime"/>
                                             </div>
                                             <div class="editFunNav draft"><i class="iconfont">&#xe630;</i>保存为草稿</div>
                                             <div class="editFunNav onlyme"><i class="iconfont">&#xe630;</i>仅自己可见</div>
@@ -336,6 +361,9 @@
 <div class="mask">&nbsp;</div>
 </body>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" th:inline="javascript">
+    let isPut = [[${isPut}]]
+</script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>

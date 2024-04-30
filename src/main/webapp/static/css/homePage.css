@@ -27,7 +27,6 @@ html {
     height: 100%;
     overflow: hidden;
     margin: 64px auto 0;
-    background-color: aqua;
     position: relative;
 }
 
@@ -39,7 +38,6 @@ html {
 .cenCenter {
     width: 662px;
     height: 100%;
-    background-color: antiquewhite;
     float: left;
     overflow: hidden;
 }
