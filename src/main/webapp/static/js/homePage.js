@@ -154,15 +154,18 @@ function jump(){
         document.getElementsByClassName("isOnlyMe")[0].value = "0"
         document.getElementsByClassName("isDraft")[0].value = "1"
         editText.onsubmit = "return true"
+        truebtn.click()
     } else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[0].value = "1"
         document.getElementsByClassName("isDraft")[0].value = "0"
         editText.onsubmit = "return true"
+        truebtn.click()
     }
     else{
         document.getElementsByClassName("isOnlyMe")[0].value = "0"
         document.getElementsByClassName("isDraft")[0].value = "0"
         editText.onsubmit = "return true"
+        truebtn.click()
     }
 }
 // 图片
@@ -178,16 +181,18 @@ function judgment(){
         document.getElementsByClassName("isOnlyMe")[1].value = "0"
         document.getElementsByClassName("isDraft")[1].value = "1"
         postImg.onsubmit = "return true"
-        document.getElementsByClassName("truebtn")[1].value = "存为草稿"
+        truebtn.click()
     } else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[1].value = "1"
         document.getElementsByClassName("isDraft")[1].value = "0"
         postImg.onsubmit = "return true"
+        truebtn.click()
     }
     else{
         document.getElementsByClassName("isOnlyMe")[1].value = "0"
         document.getElementsByClassName("isDraft")[1].value = "0"
         postImg.onsubmit = "return true"
+        truebtn.click()
     }
 }
 // 视频
@@ -197,18 +202,22 @@ function jumping(){
     if(chooseVideo == ""){
         prompt("请选择视频！！", "#a94442", "#ebccd1", "#f2dede");
         postVideo.onsubmit = "return false"
+        truebtn.click()
     }else if(truebtn.value == "存为草稿"){
         document.getElementsByClassName("isOnlyMe")[2].value = "0"
         document.getElementsByClassName("isDraft")[2].value = "1"
         postVideo.onsubmit = "return true"
+        truebtn.click()
     } else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[2].value = "1"
         document.getElementsByClassName("isDraft")[2].value = "0"
         postVideo.onsubmit = "return true"
+        truebtn.click()
     }else{
         document.getElementsByClassName("isOnlyMe")[2].value = "0"
         document.getElementsByClassName("isDraft")[2].value = "0"
         postVideo.onsubmit = "return true"
+        truebtn.click()
     }
 }
 // 长文章
@@ -224,24 +233,23 @@ function judg(){
         document.getElementsByClassName("isOnlyMe")[3].value = "0"
         document.getElementsByClassName("isDraft")[3].value = "1"
         longText.onsubmit = "return true"
-        truebtn.onclick()
+        truebtn.click()
     }else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[3].value = "1"
         document.getElementsByClassName("isDraft")[3].value = "0"
         longText.onsubmit = "return true"
-        truebtn.onclick()
+        truebtn.click()
     }else if(truebtn.value == "定时发布"){
         document.getElementsByClassName("isOnlyMe")[3].value = "0"
         document.getElementsByClassName("isDraft")[3].value = "0"
-        document.getElementsByClassName("putTime")[0].value = "1"
         longText.onsubmit = "return true"
-        truebtn.onclick()
+        truebtn.click()
     }
     else{
         document.getElementsByClassName("isOnlyMe")[3].value = "0"
         document.getElementsByClassName("isDraft")[3].value = "0"
         longText.onsubmit = "return true"
-        truebtn.onclick()
+        truebtn.click()
     }
 }
 

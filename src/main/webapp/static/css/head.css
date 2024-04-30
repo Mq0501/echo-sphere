@@ -159,9 +159,9 @@
     background-color: white;
     color: black;
     transition: all ease 0.5s;
-    overflow: hidden;
     width: 0;
     display: none;
+    overflow-Y:scroll;
 }
 
 .searchResult .resultH1 {
@@ -213,7 +213,7 @@
 }
 
 .searchResult .relatedPeople {
-    width: 270px;
+    width: 400px;
     background-color: white;
     border-right: solid 1px #e4e2e2;
 }
@@ -239,7 +239,7 @@
 }
 
 .searchResult .relatedArt {
-    width: 350px;
+    width: 400px;
     background-color: white;
 }
 

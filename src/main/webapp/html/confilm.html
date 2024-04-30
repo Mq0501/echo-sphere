@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
+</head>
+<body>
+    <div class="pickOut" th:fragment="confilm">
+        <div class="pickCen">
+            <h4>提示</h4>
+            <div class="pickPart">
+                <span><i class="iconfont">&#xe6e3;</i></span>
+                <div class="pickText"></div>
+            </div>
+            <div class="pickBtn">
+                <button class="pickSure pickbtn">确定</button>
+                <button class="pickLifted pickbtn">取消</button>
+            </div>
+        </div>
+    </div>
+    <button class="btn">点我</button>
+</body>
+<script type="text/javascript" src="../static/js/confilm.js"></script>
+</html>

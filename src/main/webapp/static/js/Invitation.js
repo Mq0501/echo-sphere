@@ -527,7 +527,6 @@ let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.first
 function personalCenter(){
     let HeadPortrait = document.getElementsByClassName("HeadPortrait")
     let putId = document.getElementsByClassName("putId")
-    console.log(HeadPortrait)
     const id = document.getElementsByClassName("id")
     for(let i = 0; i < HeadPortrait.length; i++){
         HeadPortrait[i].onclick = function (){
