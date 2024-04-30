@@ -53,14 +53,15 @@ html {
 .cenCenter .publishOut .cenAvatar {
     position: absolute;
     width: 130px;
-    height: 100%;
+    height: 126px;
+    overflow: hidden;
     z-index: 2;
     text-decoration: none;
 }
 
 .cenCenter .publishOut .cenAvatar .cenAvatarimg {
     width: 130px;
-    height: 126px;
+    height: auto;
     transition: all ease 0.5s;
 }
 

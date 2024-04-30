@@ -57,7 +57,7 @@ body {
 }
 
 .textDelete{
-    display: none;
+    display: block;
     text-align: center;
     margin-top: 10px;
     color: #999;
@@ -76,10 +76,6 @@ body {
     padding: 40px 60px;
     /* 用户无法选中 */
     user-select: none;
-}
-
-.personPost :hover .textDelete{
-    display: block;
 }
 
 .personPost .category .postCate {

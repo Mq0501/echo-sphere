@@ -30,7 +30,7 @@
     <div class="head">
         <div class="headCen">
             <div class="headLogo">
-                <a th:href="@{/select/selectAllAllowForumsFirst}">
+                <a th:href="@{/select/selectAllAllowForumsFirs}">
                     <img src="../static/img/logo.jpg" th:src="@{/static/img/logo.jpg}" alt="">
                     <span class="headh1">FUTURE</span>
                 </a>
@@ -95,7 +95,7 @@
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
                 <a class="cenAvatar" th:href="@{/personalCenter/PCenter}">
-                    <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="默认头像"  class="cenAvatarimg">
+                    <img src="../static/img/avatar.jpg" th:src="${session.userVatar}" alt="默认头像"  class="cenAvatarimg">
                 </a>
                 <!-- 头部功能导航栏 -->
                 <div class="publish">
@@ -274,8 +274,6 @@
                                     <input class="isDraft" name="isDraft" value="0">
                                     <!--仅自己可见-->
                                     <input class="isOnlyMe" name="isOnlyMe" value="0">
-                                    <!--定时发布-->
-                                    <input class="putTime" name="putTime" value="0">
                                 </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
@@ -310,8 +308,7 @@
             <div class="cenPer">
                 <div class="person">
                     <a class="perId" th:href="@{/personalCenter/PCenter}">
-                        <h3>多多米</h3>
-                        <p>duoduomi0501</p>
+                        <h3 th:text="${session.nickname}">多多米</h3>
                     </a>
                     <div class="perFocus">
                         <a class="concern" th:href="@{/open/focusPeople}">

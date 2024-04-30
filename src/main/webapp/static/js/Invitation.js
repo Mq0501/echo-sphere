@@ -23,7 +23,6 @@ window.addEventListener('scroll',function (){
     let wInnerH = window.innerHeight;//设备窗口的高度
     let bScrollY = document.body.scrollHeight;//滚动条总高度
     if (wScrollY + wInnerH >= bScrollY) {
-
         $.ajax({
             url: "http://localhost:8080/select/selectAllAllowForumsLast?pageNumber="+ PageNumber,
             type: 'get',
@@ -61,9 +60,9 @@ window.addEventListener('scroll',function (){
 
 
                     strs += ` <div class="InvitationBox" >
-        <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">
+        <form class="UserCenter" action="/personalCenter/getSpecialUserMessage" enctype="multipart/form-data" method="GET" onsubmit = "return true">
             <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
-            <input type="text" value="${pageMassageArr[i].userId}" name="userId" style="display: none">
+            <input type="text" class="id" value="${pageMassageArr[i].userId}" name="userId" style="display: none">
             <input type="submit" class="putId" style="display: none">
         </form>
             <div class="InvitationText" id='${pageMassageArr[i].userId}'>
@@ -137,10 +136,7 @@ window.addEventListener('scroll',function (){
                 }
                 $('.BigInvitationBox').append(strs)
                 strs='';
-
-
-
-
+                personalCenter()
             },
             error: function (data) {
                 console.log(data)
@@ -528,10 +524,15 @@ let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.first
 }
 
 // 点击头像跳转个人中心
-let HeadPortrait = document.getElementsByClassName("HeadPortrait")
-let putId = document.getElementsByClassName("putId")
-for(let i = 0; i < HeadPortrait.length; i++){
-    HeadPortrait[i].onclick = function (){
-        putId[i].click()
+function personalCenter(){
+    let HeadPortrait = document.getElementsByClassName("HeadPortrait")
+    let putId = document.getElementsByClassName("putId")
+    console.log(HeadPortrait)
+    const id = document.getElementsByClassName("id")
+    for(let i = 0; i < HeadPortrait.length; i++){
+        HeadPortrait[i].onclick = function (){
+            putId[i].click()
+        }
     }
 }
+personalCenter()

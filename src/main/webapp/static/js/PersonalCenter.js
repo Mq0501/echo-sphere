@@ -127,3 +127,9 @@ for(let i = 0; i < textDelete.length; i++){
         textDelete[i].display = "none"
     }
 }
+
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
+}
