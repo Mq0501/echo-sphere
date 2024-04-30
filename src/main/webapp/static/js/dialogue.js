@@ -1,27 +1,4 @@
-﻿//渲染用户的所有私信
-function allMessage(){
-    const talksPush = document.querySelector('.talksPush');
-    const sendId=talksPush.getAttribute('value');
-    const more=document.querySelector(".more")
-    let pageNumber=more.value
-    let messageArr=[];
-    console.log(sendId)
-    $.ajax({
-        type:"GET",
-        url:'http://localhost:8080/message/selectPrivateMessageTwo',
-        data:{
-            pageNumber:pageNumber,
-            sendId:sendId
-        },
-        success:function (data){
-            pageNumber++;
-            console.log(data.list)
-        },
-        error:function(){
-
-        }
-    })
-}
+﻿
 document.addEventListener('DOMContentLoaded', function() {
     const dialogBox = document.getElementById('dialogBox');
     const limitElement = document.querySelector('.limit');
@@ -84,4 +61,27 @@ function time(){
     setTimeout(function (){
         window.location.reload();
     },1000)
+}
+function prompt(part, color, borColor, bacColor) {
+    let waring = document.getElementsByClassName("waring")[0];
+    let alert = document.getElementsByClassName("alert")[0];
+    waring.style.display='block';
+    let timer;
+    let time = 50;
+    timer = setInterval(function () {
+        time--;
+        let waring = document.getElementsByClassName("waring")[0];
+        let alert = document.getElementsByClassName("alert")[0];
+        alert.innerHTML = part;
+        alert.style.color = color;
+        alert.style.borderColor = borColor;
+        alert.style.backgroundColor = bacColor;
+        waring.style.opacity = "1";
+        waring.style.top = "5%";
+        if (time == 0) {
+            clearInterval(timer);
+            waring.style.opacity = "0";
+            waring.style.top = "0";
+        }
+    }, 20)
 }

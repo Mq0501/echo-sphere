@@ -72,8 +72,7 @@ function backResult(){
                     },
                     success:function(){
                         prompt("反馈成功","#07cd66","#07cd66","white")
-                        const  letter=document.getElementsByClassName('backLetter')
-                        letter.innerHtml='';
+
                     },
                     error:function(){
                         prompt("反馈失败","red","red","white")
@@ -117,25 +116,29 @@ function rejectReport() {
     const rejectBtns = document.getElementsByClassName("reject");
     for(let i=0;i<rejectBtns.length;i++){
         rejectBtns[i].onclick = function() {
-            const messageId=rejectBtns[i].value;
-            const pageNumber = document.querySelector('input[name="pageNumber"]').value;
-            $.ajax({
-                type:"POST",
-                url: `http://localhost:8080/forumManager/refuseReportMessage`,
-                data: {
-                    messageId: messageId,
-                    pageNumber: pageNumber
-                },
-                success: function (result) {
-                    const listItem = rejectBtns[i].closest("li");
-                    listItem.remove();
-                    prompt("拒收完成","red","red","white")
-                    time()
-                },
-                error: function (error) {
+            confirm("确定拒收这条举报吗？").then(() => {
+                const messageId=rejectBtns[i].value;
+                const pageNumber = document.querySelector('input[name="pageNumber"]').value;
+                $.ajax({
+                    type:"POST",
+                    url: `http://localhost:8080/forumManager/refuseReportMessage`,
+                    data: {
+                        messageId: messageId,
+                        pageNumber: pageNumber
+                    },
+                    success: function (result) {
+                        const listItem = rejectBtns[i].closest("li");
+                        listItem.remove();
+                        prompt("拒收完成","red","red","white")
+                        time()
+                    },
+                    error: function (error) {
 
-                }
+                    }
+                })
             })
+                .catch(function () {})
+
         }
     }
 }
@@ -245,4 +248,40 @@ function prompt(part, color, borColor, bacColor) {
             waring.style.top = "0";
         }
     }, 20)
+}
+function confirm(part) {
+    let pickOut = document.getElementsByClassName("pickOut")[0];
+    let pickCen = document.getElementsByClassName("pickCen")[0];
+    pickOut.style.display = "flex";
+    let pickText = document.getElementsByClassName("pickText")[0];
+    pickText.innerHTML = part;
+    let timer = setInterval(function () {
+        pickCen.style.opacity = "1";
+        pickCen.style.top = "50px";
+    }, 50)
+    let p = new Promise((resolve, reject) => {
+        let pickbtn = document.getElementsByClassName("pickbtn");
+        pickbtn[0].onclick = function () {
+            resolve();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+        pickbtn[1].onclick = function () {
+            reject();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+    });
+    return p;
+}
+let btn = document.getElementsByClassName("btn")[0];
+btn.onclick = function(){
+    confirm("请选择?").then(() => {
+        console.log(true)
+    })
+        .catch(function () {})
 }
