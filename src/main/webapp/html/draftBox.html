@@ -7,11 +7,13 @@
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
 
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
 <!-- 首页导航栏 -->
 <div class="head" th:replace="~{homePage :: header}">
 </div>
@@ -24,11 +26,36 @@
                 <div class="headright">审核中心</div>
             </div>
             <div class="draftPost">
-                没有草稿
-                <!-- <div class="post"></div> -->
+                <p th:unless="${draftForum}">没有草稿</p>
+                <div class="draftText" th:if="${draftForum}" th:each="draft,status :${draftForum}">
+                    <p class="draftTitle" th:text="${draft.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${draft.textImgPath}" th:src="${draft.textImgPath}">
+                        <span class="text" th:if="${draft.text}" th:text="${draft.text}"></span>
+                    </div>
+                    <video id="draftVideo" class="video" th:if="${draft.textVideoPath}" th:src="${draft.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
+                    <div class="draftBtn">
+                        <button class="draftPublish" th:value="${draft.id}">发布</button>
+                        <button class="draftDelete" th:value="${draft.id}">删除</button>
+                    </div>
+                </div>
             </div>
             <div class="auditCenter">
-                没有审核中文章
+                <p th:unless="${ownWillForum}">没有审核中文章</p>
+                <div class="draftText" th:if="${ownWillForum}" th:each="audit,status :${ownWillForum}">
+                    <p class="draftTitle" th:text="${audit.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${audit.textImgPath}" th:src="${audit.textImgPath}">
+                        <span class="text" th:if="${audit.text}" th:text="${audit.text}"></span>
+                    </div>
+                    <video id="auditVideo" class="video" th:if="${audit.textVideoPath}" th:src="${audit.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <p class="draftTag" th:if="${audit.kindOfForumText}" th:text="${audit.kindOfForumText}"></p>
+                </div>
             </div>
         </div>
     </div>
@@ -38,6 +65,8 @@
 
 </div>
 </body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>
 <script type="text/javascript" src="../static/js/draftBox.js" th:src="@{/static/js/draftBox.js}"></script>

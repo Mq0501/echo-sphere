@@ -95,4 +95,11 @@ public interface ManagerService {
      * @return 图片的储存路径
      */
     String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath,Integer UserId,String nickname);
+
+    /**
+     * 为前端的数据专门解析数据的方法
+     * @param str 数据字符串
+     * @return 返回int的数组
+     */
+    Integer[] getIntegetArrays(String str);
 }

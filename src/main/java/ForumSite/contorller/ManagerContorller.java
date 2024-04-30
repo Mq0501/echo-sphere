@@ -12,10 +12,7 @@ import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
 
@@ -151,12 +148,13 @@ public class ManagerContorller {
     }
 
     @ApiOperation("删除贴子")
+    @ApiImplicitParam(value = "贴子的id",name = "id")
     @DeleteMapping("/forumManager/deleteForum")
-    public void deleteForum(@ApiParam("贴子的id") Integer[] id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    public void deleteForum(@RequestBody String id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(id != null){
-            model.addAttribute("isSuccess",managerService.deleteForum(id) != 0);
+            model.addAttribute("isSuccess",managerService.deleteForum(managerService.getIntegetArrays(id)) != 0);
+            response.setStatus(200);
         }
-        response.setStatus(200);
     }
 
     @ApiOperation("审核通过贴子")
@@ -173,19 +171,21 @@ public class ManagerContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "反馈用户id",name = "id",required = true),
             @ApiImplicitParam(value = "反馈内容",name = "content",required = true),
-            @ApiImplicitParam(value = "贴子id",name = "messageId",required = true),
+            @ApiImplicitParam(value = "审核贴子id",name = "messageId",required = true),
     })
-    @DeleteMapping("/forumManager/feedbackWillPutForum")
+    @PostMapping("/forumManager/feedbackWillPutForum")
     public void feedbackWillPutForum(Integer messageId,Integer id,String content,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session, @ApiIgnore("response") HttpServletResponse response){
         Integer[] ids = new Integer[1];
-        ids[0] = id;
+        ids[0] = messageId;
         if(content.length() <= 200){
             Integer Mid = (Integer)session.getAttribute("userId");
             User MidUser = managerService.selectUserById(Mid);
             User idUser = managerService.selectUserById(id);
+
             MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
             messageService.sendMessage(feedback);  // 发送反馈信息
             managerService.deleteForum(ids);  //删除贴子
+
             model.addAttribute("isPut","true");  //成功
         } else {
             model.addAttribute("isPut", "false");  //失败
@@ -255,13 +255,14 @@ public class ManagerContorller {
     @ApiOperation("模糊查询查询贴子（按标签）")
     @ApiImplicitParam(value = "搜索框的内容",name = "content")
     @PostMapping("/forumManager/fuzzySelectForum")
-    public void fuzzySelectForum(String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    @ResponseBody
+    public PageInfo<ForumText> fuzzySelectForum(Integer pageNumber,String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         if(content == null){
             content = "??@%^%??@$??!@#%$##^$@%#";  //直接搜索，啥也查不出来
         }
         //模糊查询贴子  内容随意
-        List<ForumText> forumList = selectForumService.fuzzyQueryForum(content,"??@%^%??@$??!@#%$##^$@%#");
-        model.addAttribute("forumList",forumList);
+        PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(pageNumber,content,"??@%^%??@$??!@#%$##^$@%#");
         response.setStatus(200);
+        return forumList;
     }
 }

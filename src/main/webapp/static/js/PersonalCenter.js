@@ -96,3 +96,28 @@ function jump(){
         return true
     }
 }
+
+// 删除帖子
+const textDelete = document.getElementsByClassName("textDelete")
+const deleteId = document.getElementsByClassName("deleteId")
+for(let i = 0; i < textDelete.length; i++){
+    textDelete[i].onclick = function (){
+        let forumId = deleteId[i].value
+        $.ajax({
+            url: `http://localhost:8080/option/deleteForumSite`,
+            type: "POST",
+            data: {
+                HTMLname: 'PersonalCenter',
+                forumId: forumId,
+            },
+            success: function (result) {
+                prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                time()
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
+

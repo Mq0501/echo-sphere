@@ -55,7 +55,7 @@ public interface SelectForumService {
      * @param forumContent 贴子的内容
      * @return 符合条件的贴子的集合
      */
-    List<ForumText> fuzzyQueryForum(String kindOfForum,String forumContent);
+    PageInfo<ForumText> fuzzyQueryForum(Integer pageNumber,String kindOfForum,String forumContent);
 
     /**
      * 模糊查询帖子

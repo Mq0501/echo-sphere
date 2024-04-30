@@ -25,31 +25,22 @@ for(let i = 0; i < original.length; i++){
 // 显示反馈窗口
 const deletebtn = document.getElementsByClassName("delete")
 const feedbackOut = document.getElementsByClassName("feedbackOut")[0]
-const postId = document.getElementsByClassName("postId")
-const postPage = document.getElementsByClassName("postPage")
 for(let i = 0; i < original.length; i++){
     deletebtn[i].onclick = function (){
-        postId[i].onclick()
-        const feedbackTrue = document.getElementById("feedbackTrue")
-        feedbackTrue.value = this.value
         feedbackOut.style.display = "block"
-    }
-    postId[i].onclick = function (){
-        const feedbackId = document.getElementById("feedbackId")
-        feedbackId.value = this.value
-    }
-    postPage[i].onclick = function (){
-        const feedbackPage = document.getElementById("feedbackPage")
-        feedbackPage.value = this.value
     }
 
 }
 
 // 隐藏反馈
-const cancel = document.getElementsByClassName("cancel")[0]
-cancel.onclick = function (){
-    feedbackOut.style.display = "none"
+const cancel = document.getElementsByClassName("cancel")
+for(let i = 0; i < cancel.length; i++){
+    cancel[i].onclick = function (){
+        feedbackOut.style.display = "none"
+    }
 }
+
+
 
 //  通过帖子审核
 const revise = document.getElementsByClassName("revise")
@@ -63,8 +54,8 @@ for(let i = 0; i < revise.length; i++){
                 id: userId,
             },
             success: function (result) {
-                console.log(result)
-                window.location.reload();
+                prompt("已通过审核！！", "#507a49", "#cfdcc3", "#e2efda");
+                time()
             },
             error: function (error) {
                 console.log(error);
@@ -82,14 +73,12 @@ feedbackTrue.onclick = function (){
     const feedbackNotice = setText(document.getElementById("feedbackNotice").value)
     const feedbackTrue = document.getElementById("feedbackTrue").value
     const feedbackId = document.getElementById("feedbackId").value
-    const feedbackPage = document.getElementById("feedbackPage").value
-    console.log(feedbackPage)
     if(feedbackNotice == undefined){
         prompt("内容不得为空", "#a94442", "#ebccd1", "#f2dede");
     }else{
         $.ajax({
             url: "http://localhost:8080/forumManager/feedbackWillPutForum",
-            type: "DELETE",
+            type: "POST",
             data: {
                 content: feedbackNotice,
                 id: feedbackTrue,
@@ -97,7 +86,7 @@ feedbackTrue.onclick = function (){
             },
             success: function (result) {
                 prompt("反馈成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                console.log(result)
+                time()
             },
             error: function (error) {
                 console.log(error);
@@ -127,3 +116,9 @@ function residualFigure(txt, residue, max){
 const feedbackNotice = document.getElementById("feedbackNotice")
 const wordsNum = document.getElementById("wordsNum")
 residualFigure(feedbackNotice, wordsNum, 100)
+
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
+}

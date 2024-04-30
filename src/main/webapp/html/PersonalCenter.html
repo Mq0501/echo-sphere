@@ -105,6 +105,7 @@
                     <div class="imgPost postCate" th:if="${post.textImgPath}" th:unless="${post.text}"><i class="iconfont">&#xe694;</i></div>
                     <div class="videoPost postCate" th:if="${post.textVideoPath}"><i class="iconfont">&#xe62a;</i></div>
                     <div class="textDelete"><i class="iconfont">&#xe6a0;</i></div>
+                    <button class="deleteId" th:value="${post.id}" style="display: none"></button>
                 </div>
                 <div class="postPart">
                     <h3 th:if="${post.textTitle}" th:text="${post.textTitle}"></h3>
@@ -116,7 +117,7 @@
                         <span th:if="${post.text}" th:text="${post.text}">有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
                     </div>
                 </div>
-                <a class="postTime" th:name="${post.id}"><span th:text="${post.putTime}">4.6.2024</span></a>
+                <a class="postTime"><span th:text="${post.putTime}">4.6.2024</span></a>
             </div>
         </div>
         <!-- 版权 -->

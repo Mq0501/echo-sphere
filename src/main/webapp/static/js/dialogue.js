@@ -1,6 +1,26 @@
 ﻿//渲染用户的所有私信
 // function allMessage(){
+//     const talksPush = document.querySelector('.talksPush');
+//     const sendId=talksPush.getAttribute('value');
+//     const more=document.querySelector(".more")
+//     let pageNumber=more.value
+//     let messageArr=[];
+//     console.log(sendId)
+//     $.ajax({
+//         type:"GET",
+//         url:'http://localhost:8080/message/selectPrivateMessageTwo',
+//         data:{
+//             pageNumber:pageNumber,
+//             sendId:sendId
+//         },
+//         success:function (result){
+//             pageNumber++;
+//             console.log(pageNumber)
+//         },
+//         error:function(){
 //
+//         }
+//     })
 // }
 document.addEventListener('DOMContentLoaded', function() {
     const dialogBox = document.getElementById('dialogBox');
@@ -33,22 +53,33 @@ function sendMessage(){
 
         // 获取按钮的value值
         const receiveId = talksPush.getAttribute('value');
-        console.log(content)
-        console.log(receiveId)
-        $.ajax({
-            type:"POST",
-            url:`http://localhost:8080/message/sendPersonMessage`,
-            data:{
-                content:content,
-                receiveId:receiveId
-            },
-            success:function(){
-                console.log(111)
-            },
-            error:function(){
+        if(!checkEmpty(content)){
+            $.ajax({
+                type:"POST",
+                url:`http://localhost:8080/message/sendPersonMessage`,
+                data:{
+                    content:content,
+                    receiveId:receiveId
+                },
+                success:function(){
+                    prompt("发送成功","#07cd66","#07cd66","white")
+                },
+                error:function(){
 
-            }
-        })
+                }
+            })
+        }
+
+
     });
 
 }sendMessage()
+
+function checkEmpty(text) {
+    if (!text.trim()) {
+        // 如果文本为空，弹出提示框并返回true
+        prompt("内容不能为空","red","red","white")
+        return true;
+    }
+    return false;
+}

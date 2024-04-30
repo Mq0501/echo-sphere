@@ -129,7 +129,7 @@ public class ManagerServiceImpl implements ManagerService {
 
     @Override
     public String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath,Integer userId,String nickname) {
-        if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5) { //获取照片的名字
+        if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5) { //获取照片的名字 大小小于 5Mb
             String photoName = photo.getOriginalFilename();
             //获取后缀
             String houzuiName = photoName.substring(photoName.lastIndexOf("."));
@@ -171,5 +171,16 @@ public class ManagerServiceImpl implements ManagerService {
         } else {
             return "";
         }
+    }
+
+    @Override
+    public Integer[] getIntegetArrays(String str) {
+        String[] tempId = str.split("&");
+        Integer[] ids = new Integer[tempId.length];
+        for (int i = 0; i < tempId.length; i++) {
+            String[] tt = tempId[i].split("=");
+            ids[i] = Integer.parseInt(tt[1]);
+        }
+        return ids;
     }
 }

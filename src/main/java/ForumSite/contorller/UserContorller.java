@@ -20,6 +20,7 @@ import springfox.documentation.annotations.ApiIgnore;
 import javax.mail.Session;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import java.io.IOException;
 import java.util.*;
 
 @Api(tags = "用户",description = " ")
@@ -402,12 +403,17 @@ public class UserContorller {
 
     @ApiOperation("分页查询登录用户私信---查询该用户收到 某个用户的 所有私信" +
             "返回值为：用户发给登录用户的所有私信")
-    @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true),
+            @ApiImplicitParam(value = "页码",name = "pageNumber",required = true),
+    })
     @GetMapping("/message/selectPrivateMessageTwo")
-    public String selectPrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        Integer userId = (Integer)session.getAttribute("userId");
-        List<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(userId,sendId);
-        model.addAttribute("thePersonSendMessageToMe",thePersonSendMessageToMe);
+    public String selectPrivateMessageTwo(Integer sendId,Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        if(pageNumber != null){
+            Integer userId = (Integer)session.getAttribute("userId");
+            PageInfo<MessageAndComment> thePersonSendMessageToMe = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
+            model.addAttribute("thePersonSendMessageToMe",thePersonSendMessageToMe);
+        }
         response.setStatus(200);
         return "dialogue";
     }
@@ -720,7 +726,7 @@ public class UserContorller {
     }
     @ApiOperation("查询登录用户的收藏列表")
     @GetMapping("/collection/selectCollectionForumSite")
-    public void selectCollectionForumSite(@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
+    public String selectCollectionForumSite(@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null){
             List<ForumText> collectionForumList = collectionService.selectOwnCollection(userId);
@@ -730,6 +736,7 @@ public class UserContorller {
             model.addAttribute("isSuccess","false");
         }
         response.setStatus(200);
+        return "collection";
     }
 
     /**
@@ -738,29 +745,44 @@ public class UserContorller {
     @ApiOperation("主页查询发布的贴子")
     @ApiImplicitParam(value = "搜索框的内容",name = "content")
     @PostMapping("/select/selectForumSiteAndUser")
-    public void selectForumSiteAndUser(String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    @ResponseBody
+    public Map<String,Object> selectForumSiteAndUser(String content,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         if(content == null){
             content = "??@%^%??@$??!@#%$##^$@%#";  //直接搜索，啥也查不出来
         }
+        //创建map集合
+        Map<String,Object> map = new HashMap<>();
         //模糊查询用户
         List<User> users = managerService.fuzzyQuery(content);
         //模糊查询贴子
-        List<ForumText> forumList = selectForumService.fuzzyQueryForum(content, content);
-        model.addAttribute("users",users);
-        model.addAttribute("forumList",forumList);
+        PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(1,content, content);
+        List<ForumText> list = forumList.getList();
+        map.put("users",users);
+        map.put("forums",list);
         response.setStatus(200);
+        return map;
     }
 
-    @ApiOperation("个人中心查询自己的贴子")
+    @ApiOperation("模糊查询自己发的贴子")
     @ApiImplicitParam(value = "搜索框的内容",name = "content")
-    @PostMapping("/select/selectOwnForums")
-    public void selectOwnForums(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    @PostMapping("/select/fuzzyQueryOwnForums")
+    @ResponseBody
+    public List<ForumText> fuzzyQueryOwnForums(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         //模糊查询贴子
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null){
              List<ForumText> forumList = selectForumService.fuzzyQueryOwnForum(content, content, userId);
-            model.addAttribute("forumList",forumList);
+             return forumList;
         }
+        response.setStatus(200);
+        return null;
+    }
+    @ApiOperation("自己发的贴子")
+    @PostMapping("/select/selectOwnForums")
+    public void selectOwnForums(@ApiIgnore("response") HttpServletResponse response,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<ForumText> ownForums = selectForumService.selectOwnForum(userId);
+        model.addAttribute("ownForums",ownForums);
         response.setStatus(200);
     }
 }

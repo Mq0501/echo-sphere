@@ -45,7 +45,6 @@
                         <button type="button" class="revise" th:value="${post.id}"><i class="iconfont">&#xe666;</i>通过</button>
                         <button type="button" class="delete" th:value="${post.userId}"><i class="iconfont">&#xe738;</i>反馈</button>
                         <button type="button" class="postId" th:value="${post.id}" style="display:none"></button>
-                        <button type="button" class="postPage" name="pageNumber" style="display:none"></button>
                     </td>
                       <div class="detail modalBox">
                           <div class="modalHandle">
@@ -62,6 +61,21 @@
                                           </video>
                                       </div>
                                       <div class="postTag" th:if="${post.kindOfForumText}" th:text="${post.kindOfForumText}">标签</div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      <!--反馈弹窗-->
+                      <div class="feedbackOut modalBox">
+                          <div class="modalHandle">
+                              <span class="cancel">&times;</span>
+                              <div class="toReport">
+                                  <p class="toReporter">反馈：</p>
+                                  <p class="words">还可输入<span id="wordsNum">100</span>字</p>
+                                  <div class="feedback">
+                                      <textarea name="" id="feedbackNotice" cols="" rows=""></textarea>
+                                      <button id="feedbackTrue" th:value="${post.userId}">反馈</button>
+                                      <button type="button" id="feedbackId" style="display:none" th:value="${post.id}"></button>
                                   </div>
                               </div>
                           </div>
@@ -104,22 +118,6 @@
 </div>
 <!-- 处理弹窗 -->
 
-<!--反馈弹窗-->
-<div class="feedbackOut modalBox">
-    <div class="modalHandle">
-        <span class="cancel">&times;</span>
-        <div class="toReport">
-            <p class="toReporter">反馈：</p>
-            <p class="words">还可输入<span id="wordsNum">100</span>字</p>
-            <div class="feedback">
-                <textarea name="" id="feedbackNotice" cols="" rows=""></textarea>
-                <button id="feedbackTrue">反馈</button>
-                <button type="button" id="feedbackId" style="display:none"></button>
-                <button type="button" id="feedbackPage" style="display:none"></button>
-            </div>
-        </div>
-    </div>
-</div>
 </body>
 <script type="text/javascript" th:inline="javascript">
 </script>
