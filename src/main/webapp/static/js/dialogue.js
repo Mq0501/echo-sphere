@@ -1,27 +1,27 @@
 ﻿//渲染用户的所有私信
-// function allMessage(){
-//     const talksPush = document.querySelector('.talksPush');
-//     const sendId=talksPush.getAttribute('value');
-//     const more=document.querySelector(".more")
-//     let pageNumber=more.value
-//     let messageArr=[];
-//     console.log(sendId)
-//     $.ajax({
-//         type:"GET",
-//         url:'http://localhost:8080/message/selectPrivateMessageTwo',
-//         data:{
-//             pageNumber:pageNumber,
-//             sendId:sendId
-//         },
-//         success:function (result){
-//             pageNumber++;
-//             console.log(pageNumber)
-//         },
-//         error:function(){
-//
-//         }
-//     })
-// }
+function allMessage(){
+    const talksPush = document.querySelector('.talksPush');
+    const sendId=talksPush.getAttribute('value');
+    const more=document.querySelector(".more")
+    let pageNumber=more.value
+    let messageArr=[];
+    console.log(sendId)
+    $.ajax({
+        type:"GET",
+        url:'http://localhost:8080/message/selectPrivateMessageTwo',
+        data:{
+            pageNumber:pageNumber,
+            sendId:sendId
+        },
+        success:function (data){
+            pageNumber++;
+            console.log(data.list)
+        },
+        error:function(){
+
+        }
+    })
+}
 document.addEventListener('DOMContentLoaded', function() {
     const dialogBox = document.getElementById('dialogBox');
     const limitElement = document.querySelector('.limit');
@@ -79,4 +79,9 @@ function checkEmpty(text) {
         return true;
     }
     return false;
+}
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
 }
