@@ -3,18 +3,15 @@ function letterLimit(){
     document.addEventListener('DOMContentLoaded', function() {
         const dialogBox = document.getElementById('dialogBox');
         const limitElement = document.querySelector('.limit');
-
         dialogBox.addEventListener('input', function() {
             const maxLength = 200;
             const currentLength = dialogBox.value.length;
-            const remaining = maxLength - currentLength;
-            limitElement.textContent = "你还可以输入"+remaining+"字";
-
-
-            // 当剩余字数为0时，禁止输入，但允许删除已有文字
+            let remaining = maxLength - currentLength;
             if (remaining < 0) {
+                remaining = 0;
                 dialogBox.value = dialogBox.value.slice(0, maxLength);
             }
+            limitElement.textContent = "你还可以输入" + remaining + "字";
         });
     });
 }letterLimit()

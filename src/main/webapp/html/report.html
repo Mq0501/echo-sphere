@@ -23,7 +23,7 @@
             <div class="process">
                 <div class="case">
                     <span>用户举报情况</span>
-                    <div class="message">您目前一共收到了来自用户的<span th:text="${page.total}"></span>条未处理状态的举报信息</div>
+                    <div class="message">您目前一共收到了来自用户的<span th:text="${page.total}" th:value="${page.total}" class="totalMess"></span>条未处理状态的举报信息</div>
                 </div>
                 <div class="handle"><span class="noHandle">未处理</span></div>
                 <!-- 未处理显示框 -->
@@ -60,7 +60,7 @@
                                         </div>
                                         <div class="reportedPost">
                                             <span class="posted">被举报帖子</span>
-                                            <p class="postTitle">标题</p>
+                                            <p class="postTitle" th:if="${message.forumText.textTitle}">标题</p>
                                             <p th:text="${message.forumText.textTitle}"></p>
                                             <div class="postDetails">
                                                 <img th:if="${message.forumText.textImgPath}" th:src="${message.forumText.textImgPath}" width="100%" height="auto"/>
@@ -87,7 +87,7 @@
                                     <div class="toReport">
                                         <div class="toReporter">To:<div class="toReportImg"><img th:src="${message.sendVatar}"/></div><span class="reportPe" th:text="${message.sendNickname}">一格格</span></div>
                                         <div class="back">反馈给举报者结果</div>
-                                        <textarea class="backLetter" id="back"></textarea>
+                                        <textarea class="backLetter" id="back"  maxlength="200" οnchange="this.value=this.value.substring(0, 200)" οnkeydοwn="this.value=this.value.substring(0, 200)" οnkeyup="this.value=this.value.substring(0, 200)" ></textarea>
                                         <div class="butn">
                                             <button class="backBtn" th:value="${message.sendId}">反馈</button>
                                             <button class="backCancle">取消反馈</button>
@@ -96,7 +96,7 @@
                                     <div class="toReported">
                                         <div class="toReportered">To:<div class="toReportedImg"><img th:src="${message.receiveVatar}" /></div><span class="reportedPe" th:text="${message.receiveNickname}">爱摸鱼的特</span></div>
                                         <div class="feedback">反馈给被举报对象结果</div>
-                                        <textarea class="feedbackLetter" id="feedBack"></textarea>
+                                        <textarea class="feedbackLetter" id="feedBack"  maxlength="200" οnchange="this.value=this.value.substring(0, 200)" οnkeydοwn="this.value=this.value.substring(0, 200)" οnkeyup="this.value=this.value.substring(0, 200)" ></textarea>
                                         <div class="butn">
                                             <button class="feedbackBtn"  th:value="${message.receiveId}">反馈</button>
                                             <button class="feedbackCancle">取消反馈</button>
@@ -108,7 +108,7 @@
                         </li>
                     </ul>
                 </div>
-                <div class="pageQuery">
+                <div class="pageQuery" th:if="${page.total} ne 0">
                     <a class="pre" title="上一页" th:if="${page.hasPreviousPage}" th:href="@{'/forumManager/selectReportMessage?pageNumber=' + ${page.prePage}}"><i class="iconfont">&#xe764;</i></a>
                     <div class="showPage">
                         <span class="current" th:text="${page.pageNum}"></span>/<span class="allPage" th:text="${page.pages}"></span>

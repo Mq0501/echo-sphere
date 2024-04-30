@@ -195,3 +195,25 @@ function handleEnd(){
         }
     }
 }handleEnd()
+
+// 封装函数，实现目标功能
+function handleReportMessages() {
+    const unhandledReports = document.getElementsByClassName('totalMess')[0].innerText;
+    const total = parseInt(unhandledReports);
+    console.log(total);
+
+    if (total === 0) {
+        const messageBox = document.querySelector('.messageBox');
+        messageBox.innerHTML = "暂无未处理举报消息";
+        messageBox.style.color = "grey";
+        messageBox.style.fontSize = "30px";
+        messageBox.style.fontWeight = "bold";
+        messageBox.style.textAlign = "center";
+        messageBox.style.display = "flex";
+        messageBox.style.justifyContent = "center";
+        messageBox.style.alignItems = "center"; // 垂直居中
+    }
+}
+
+// 调用封装的函数
+handleReportMessages();

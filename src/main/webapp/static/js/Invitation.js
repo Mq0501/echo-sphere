@@ -35,7 +35,6 @@ window.addEventListener('scroll',function (){
                 PageNumber++;
                 pagesize = data.pages;
                 pageMassageArr = data.list;
-
                 for(var  i = 0; i < pageMassageArr.length;i ++) {
                     let img;
                     let video;
