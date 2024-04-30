@@ -42,7 +42,7 @@ window.addEventListener('scroll',function (){
                     let conent;
 
                     if(pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath ){
-                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
+                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2" controls> </video>
                                          <img  class='InvitationPicture' align="left" hspace="4" vspace="4" src ="${pageMassageArr[i].textImgPath}" id="3">`
 
 
@@ -52,7 +52,7 @@ window.addEventListener('scroll',function (){
 
 
                     }else if(!pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath){
-                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2"> </video>
+                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2" controls> </video>
                                          `
                     }else if(!pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
                         conent=``
@@ -494,12 +494,12 @@ function openReport(event) {
 
     }
     //确定举报
-                            function ReportOnclick(event){
- let ReportMassage = document.querySelector('.searchbox').innerHTML
+function ReportOnclick(event){
+ let ReportMassage = document.querySelector('.searchbox').value
 let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.id
-                                console.log(event.parentNode.parentNode.parentNode)
-                                let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-
+    console.log(event.parentNode.parentNode.parentNode)
+    let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+    console.log(ReportMassage)
     $.ajax({
         url:"http://localhost:8080//message/reportForum",
         type:"post",
@@ -509,6 +509,8 @@ let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.first
             receiveId:receiveld,
         },
         success:function (data){
+            let mas =document.querySelector('.searchbox')
+            mas.value=''
             Report.style.transition = 'all 2s linear';
             Report.style.display = 'none'
 

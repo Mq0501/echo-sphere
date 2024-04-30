@@ -181,7 +181,8 @@ li:hover {
 .addbutton,
 #searchbutton,
 #restbutton,
-#searchbuttonupdate {
+.searchbuttonupdate ,
+.restbuttona{
     border-radius: 10px;
     font-size: 0.9em;
     width: 100px;
@@ -202,7 +203,8 @@ li:hover {
 
 .searchbutton,
 #searchbutton,
-#searchbuttonupdate {
+.searchbuttonupdate ,
+.restbuttona{
     background-color: #409eff;
     color: whitesmoke;
 }
@@ -264,7 +266,7 @@ tr {
     color: #409eff;
 }
 
-tbody:hover {
+tr:hover {
     transition: all 0.2s ease;
     background-color: #f5f7fa;
 }
@@ -359,7 +361,8 @@ tbody:hover {
 }
 
 #searchbutton,
-#searchbuttonupdate {
+.searchbuttonupdate,
+.restbuttona{
     float: left;
     position: relative;
     left: 400px;
@@ -375,7 +378,10 @@ tbody:hover {
     background-color: #46a6ff;
 }
 
-#searchbuttonupdate:hover {
+.searchbuttonupdate:hover {
+    background-color: #46a6ff;
+}
+.restbuttona:hover {
     background-color: #46a6ff;
 }
 

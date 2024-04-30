@@ -267,7 +267,7 @@ tr {
     color: #409eff;
 }
 
-tbody:hover {
+tr:hover {
     transition: all 0.2s ease;
     background-color: #f5f7fa;
 }
