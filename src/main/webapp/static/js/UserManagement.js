@@ -16,7 +16,9 @@ function removeHTMLTag(str) {
 //查询功能
 let seachUserarr = []
 let a =1
-function search() {
+function searchUser() {
+    let tbody = document.querySelector('.tbody')
+    tbody.innerHTML=''
     let Userstrs=''
     let nickName= document.querySelector('.seach').value
     $.ajax({
@@ -73,7 +75,7 @@ function search() {
 }
 
 //查询返回
-function returnsearch() {
+function returnsearchUser() {
     keywords = ''
     var body = $('body');
     var cxbox = document.querySelector('.cxbox');
@@ -86,7 +88,7 @@ function returnsearch() {
 
 
 //按钮重置功能
-function replacement() {
+function replacementUser() {
     var seach = document.querySelector('.seach')
     seach.value = " "
 
@@ -135,7 +137,9 @@ function onchosebutton(event) {
 
 
 //打开修改页面
+let amendid ;
 function openamend(event) {
+     amendid = event.id
     xiugai.style.transition = 'all 2s linear';
     xiugai.style.display = 'block'
 
@@ -187,7 +191,12 @@ function delonei(event) {
             prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
 
             // p.remove()
-            location.herf='/forumManager/selectAllUser?pageNumber=' + page
+            let timerInvitation=setTimeout(function (){
+                // console.log(11111)
+                location.href='http://localhost:8080/forumManager/selectAllUser?pageNumber=' + page
+
+            },1500)
+            clearInterval(timerInvitation)
         },
         error:function (data){
             console.log(data)
@@ -196,7 +205,7 @@ function delonei(event) {
 
 }
 //批量删除
-function getalldel(event) {
+function getalldelUser(event) {
     let k =0;
     let arr =[]
     let arrcheckarr = document.getElementsByName('chosebutton')
@@ -208,7 +217,9 @@ function getalldel(event) {
 
         }
     }
-    let page =event.parentNode.id
+    let page =event.previousElementSibling.id
+    console.log(page)
+
     $.ajax({
         url:'http://localhost:8080/forumManager/deleteUser',
         type:'delete',
@@ -226,7 +237,12 @@ function getalldel(event) {
             //
             //     }
             // }
-            location.herf='/forumManager/selectAllUser?pageNumber=' + page
+            let timerInvitation=setTimeout(function (){
+                // console.log(11111)
+                location.href='http://localhost:8080/forumManager/selectAllUser?pageNumber=' + page
+
+            },1500)
+            clearInterval(timerInvitation)
 
 
 
@@ -243,16 +259,16 @@ function amend(event) {
     var fss = document.getElementsByName('amendfs');
     for (var i = 0; i < fss.length; i++) {
         if (fss[i].checked)
-            var fs = lbs[i].value;
+            var fs = fss[i].value;
     }
     var hfqk = document.getElementsByName('hfqk');
     for (var i = 0; i < hfqk.length; i++) {
-        if (heqk[i].checked) {
-            var hfqks = fss[i].value;
-            if (hsqks == '正常') {
+        if (hfqk[i].checked) {
+            var hfqks = hfqk[i].value;
+            if (hfqks == '正常') {
                 hfqks = 0;
 
-            } else if (hsqks == '违规') {
+            } else if (hfqks == '违规') {
                 hfqks = 1;
 
             }
@@ -260,13 +276,12 @@ function amend(event) {
     }
     var coursename = document.getElementById('amendcoursename').value
     coursename = removeHTMLTag(coursename);
-    let id = event.id
-
+    console.log(amendid,hfqks,coursename,fs)
     $.ajax({
         url: "http://localhost:8080/forumManager/updateUserMessage",
         type: 'post',
         data: {
-            id: id,
+            id: amendid,
             isllegal: hfqks,
             nickname: coursename,
             sex:fs,
@@ -274,6 +289,7 @@ function amend(event) {
         },
         success: function (data) {
             let page = event.parentNode.id;
+            xiugai.style.display = 'none'
 
             prompt('修改成功','#6aab73','rgba(106, 171, 115,0.4)','#6aab73')
             location.herf='/forumManager/selectAllUser?pageNumber=' +page;

@@ -10,6 +10,8 @@
     <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/UserManagement.css}">
+    <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/alert.css}">
+
     <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
 
@@ -28,7 +30,7 @@
             <div class="bigsearchbox">
                 <div class="searchtext" th:id="${page.pageNum}">搜索用户</div>
                 <!-- 多选项 -->
-                <button name="star" id="s" onclick="getalldel(this)">
+                <button name="star" id="s" onclick="getalldelUser(this)">
                     <svg t="1710488549215" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
                          xmlns="http://www.w3.org/2000/svg" p-id="2568" id="mx_n_1710488549216" width="200" height="200">
                         <path
@@ -39,14 +41,14 @@
                 </button>
                 <input type="text" class="seach" placeholder=" 请输入查询的用户名称">
 
-                <button class="searchbutton" onclick="search()"><svg t="1709452212455" class="tavpicture"
+                <button class="searchbutton" onclick="searchUser()"><svg t="1709452212455" class="tavpicture"
                                                                      viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="16576"
                                                                      width="200" height="200">
                     <path
                             d="M812.137931 406.068966C812.137931 181.803269 630.334658 0 406.068966 0 181.803273 0 0 181.803269 0 406.068966 0 630.334662 181.803273 812.137931 406.068966 812.137931 630.334658 812.137931 812.137931 630.334662 812.137931 406.068966ZM70.62069 406.068966C70.62069 220.805999 220.806003 70.62069 406.068966 70.62069 591.331928 70.62069 741.517241 220.805999 741.517241 406.068966 741.517241 591.331932 591.331928 741.517241 406.068966 741.517241 220.806003 741.517241 70.62069 591.331932 70.62069 406.068966ZM963.201748 1013.13812C976.991303 1026.927667 999.348577 1026.927667 1013.138114 1013.13812 1026.927669 999.348572 1026.927669 976.991299 1013.138114 963.201751L713.519916 663.583539C699.730361 649.793993 677.373087 649.793993 663.583532 663.583539 649.793995 677.373087 649.793995 699.730361 663.583532 713.519909L963.201748 1013.13812Z"
                             fill="#ffffff" p-id="16577"></path>
                 </svg>&nbsp;&nbsp;&nbsp;搜索</button>
-                <button class="searchbutton" onclick="returnsearch()"><svg t="1709641805622" class="tavpicture"
+                <button class="searchbutton" onclick="returnsearchUser()"><svg t="1709641805622" class="tavpicture"
                                                                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="19943"
                                                                            width="200" height="200">
                     <path
@@ -54,7 +56,7 @@
                             p-id="19944" fill="#ffffff"></path>
                 </svg>&nbsp;&nbsp;&nbsp;搜索返回</button>
 
-                <button class="restbutton" onclick="replacement()"><svg t="1709452261539" class="tavpicture"
+                <button class="restbutton" onclick="replacementUser()"><svg t="1709452261539" class="tavpicture"
                                                                         viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="17659"
                                                                         width="200" height="200">
                     <path
@@ -117,6 +119,7 @@
 
                     </td>
                 </tr>
+
                 </tbody>
                 <!-- 动态添加用户信息 -->
 
@@ -203,6 +206,8 @@
     </div>
 </div>
 <script type="text/javascript"  th:src="@{/static/js/UserManagement.js}"></script>
+<script type="text/javascript"  th:src="@{/static/js/alert.js}"></script>
+
 <script src="../static/js/backStage.js" th:src="@{/static/js/backStage.js}"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 </body>

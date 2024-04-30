@@ -9,18 +9,24 @@ let xiugai = document.querySelector('.xiugai')
 //查询功能
 let seacgArr = []
 
-function search() {
+function search(event) {
+    let tbody = document.querySelector('.tbody')
+    tbody.innerHTML=''
     let seachstrs =''
     let sta =0;
     let content=document.querySelector('.seach').value
+    let pageNumber=event.id
+    console.log(pageNumber,content)
    $.ajax({
        url:"http://localhost:8080/forumManager/fuzzySelectForum",
        type:'post',
        data:{
            content:content,
+           pageNumber:pageNumber,
        },
        success:function (data){
-           seacgArr= data.forumList
+
+           seacgArr= data.list
            console.log(seacgArr)
            for(let i =0; i <seacgArr.length;i ++){
                sta++
@@ -33,12 +39,12 @@ function search() {
 
                 </td>
                 <td id = "${seacgArr[i].id}" >${sta}</td>
-                <td >${seacgArr[i].kindOfForumText}"</td>
-                <td >${seacgArr[i].textTitle}"</td>
-                <td >${seacgArr[i].putTime}"</td>
+                <td >${seacgArr[i].kindOfForumText}</td>
+                <td >${seacgArr[i].textTitle}</td>
+                <td >${seacgArr[i].putTime}</td>
                 <td class="amendbox">
 
-                    <div class="delect" onclick="delone(this)"  id=""><svg t="1709451478771" class="tavpicture"
+                    <div class="delect" onclick="delone(this)"  id="${data.pageNum}"><svg t="1709451478771" class="tavpicture"
                                                              viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"
                                                              p-id="15535" width="200" height="200">
                         <path
@@ -129,8 +135,8 @@ function onchosebutton(event) {
 //删除一个人
 function delone(event){
 
-    confirm('确定要删除吗？')
-    if(confirm('确定要删除吗？') == true){
+    // confirm('确定要删除吗？')
+    // if(confirm('确定要删除吗？') == true){
         let idonearr =[1];
         let p = event.parentNode.parentNode
         idonearr[0] =event.parentNode.previousElementSibling.previousElementSibling.previousElementSibling.previousElementSibling.id
@@ -143,20 +149,21 @@ function delone(event){
 
             },
             success:function (data){
-                console.log(idonearr)
 
+                console.log(idonearr)
+                console.log(page)
                 prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
 
                 // p.remove()
-                location.herf='/forumManager/queryAllowForum?pageNumber=' + page
+                // location.href='http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
             },
             error:function (data){
                 console.log(data)
             }
         })
-    }else{
-
-    }
+    // }else{
+    //
+    // }
 
 
 }
@@ -185,14 +192,16 @@ let j =k;
             console.log(arr)
 
             prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
-            for(let i = 0; i < arrcheckarr.length; i ++){
-                if(arrcheckarr[i].checked== true){
-                   let p = arrcheckarr[i].parentNode.parentNode.parentNode
-                    // p.remove()
+            // for(let i = 0; i < arrcheckarr.length; i ++){
+            //     if(arrcheckarr[i].checked== true){
+            //        let p = arrcheckarr[i].parentNode.parentNode.parentNode
+            //         // p.remove()
+            //
+            //     }
+            // }
 
-                }
-            }
-            location.herf='/forumManager/queryAllowForum?pageNumber=' + page
+
+            location.href='http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
 
 
 
