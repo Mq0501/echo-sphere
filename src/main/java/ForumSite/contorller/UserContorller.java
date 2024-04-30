@@ -310,6 +310,7 @@ public class UserContorller {
             if(!messageAndComment.getContext().isEmpty()){
                 if(messageService.sendMessage(messageAndComment)!=0){
                     //TODO 发送成功
+                    model.addAttribute("userMessage",receiveUser);
                     model.addAttribute("isPut","true");  //成功
                 } else {
                     //TODO 发送失败
