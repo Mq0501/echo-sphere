@@ -105,3 +105,8 @@ searchText.onclick = function () {
     }
 }
 
+// if(id == userId){
+//     document.getElementsByClassName("sendMessage")[0].href = "@{/message/selectPrivateMessage?pageNumber=1}"
+// }else{
+//     document.getElementsByClassName("sendMessage")[0].href = "@{/message/sendPersonMessage}"
+// }
