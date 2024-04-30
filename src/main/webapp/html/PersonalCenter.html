@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="../static/css/PersonalCenter.css" th:href="@{/static/css/PersonalCenter.css}">
     <link rel="stylesheet" href="../static/css/personHead.css" th:href="@{/static/css/personHead.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
 </head>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <style>
@@ -23,6 +24,7 @@
 
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <input class="userId" th:value="${currentUserMessage.id}" style="display:none">
 <div class="centerOut">
     <!-- 修改个人信息 -->

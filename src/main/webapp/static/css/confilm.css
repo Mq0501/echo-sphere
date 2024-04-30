@@ -8,10 +8,11 @@
     /* display: flex; */
     justify-content: center;
     display: none;
+    z-index: 99;
 }
 
 .pickOut .pickCen {
-    position: absolute;
+    position: fixed;
     top: 0;
     z-index: 99;
     transition: all 0.5s ease;

@@ -1,5 +1,34 @@
 const userId = document.getElementsByClassName("userId")[0].value
 
+function confirm(part) {
+    let pickOut = document.getElementsByClassName("pickOut")[0];
+    let pickCen = document.getElementsByClassName("pickCen")[0];
+    pickOut.style.display = "flex";
+    let pickText = document.getElementsByClassName("pickText")[0];
+    pickText.innerHTML = part;
+    let timer = setInterval(function () {
+        pickCen.style.opacity = "1";
+        pickCen.style.top = "50px";
+    }, 50)
+    let p = new Promise((resolve, reject) => {
+        let pickbtn = document.getElementsByClassName("pickbtn");
+        pickbtn[0].onclick = function () {
+            resolve();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+        pickbtn[1].onclick = function () {
+            reject();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+    });
+    return p;
+}
 //修改个人信息弹窗
 const perInformation = document.getElementById("perInformation")
 let information = document.getElementsByClassName("information")[0];
@@ -104,27 +133,33 @@ function jump(){
 const textDelete = document.getElementsByClassName("textDelete")
 const deleteId = document.getElementsByClassName("deleteId")
 for(let i = 0; i < textDelete.length; i++){
-    textDelete[i].onclick = function (){
-        let forumId = deleteId[i].value
-        $.ajax({
-            url: `http://localhost:8080/option/deleteForumSite`,
-            type: "POST",
-            data: {
-                HTMLname: 'PersonalCenter',
-                forumId: forumId,
-            },
-            success: function (result) {
-                prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
-            },
-            error: function (error) {
-                console.log(error);
-            },
+    textDelete[i].onclick = function(){
+        confirm("确认删除该帖子?").then(() => {
+            let forumId = deleteId[i].value
+            $.ajax({
+                url: `http://localhost:8080/option/deleteForumSite`,
+                type: "POST",
+                data: {
+                    HTMLname: 'PersonalCenter',
+                    forumId: forumId,
+                },
+                success: function (result) {
+                    prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
         })
+            .catch(function () {})
     }
     if(id != userId){
         perInformation.style.display = "none"
-        textDelete[i].display = "none"
+        for(let i = 0; i < textDelete.length; i++){
+            console.log(textDelete[i])
+            textDelete[i].style.display = "none"
+        }
     }
 }
 
