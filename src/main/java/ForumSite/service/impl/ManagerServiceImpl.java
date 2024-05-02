@@ -167,6 +167,7 @@ public class ManagerServiceImpl implements ManagerService {
                     forumTextMapper.upadteUserVatar(userId,finalPath,nickname);
                     messageAndCommentMapper.updataSnedVatar(userId,finalPath,nickname);
                     messageAndCommentMapper.updataReceiveVatar(userId,finalPath,nickname);
+                    session.setAttribute("userVatar",finalPath);
                 }
                 return finalPath;
             } catch (IOException e) {

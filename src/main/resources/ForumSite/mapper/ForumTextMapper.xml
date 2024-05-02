@@ -135,7 +135,7 @@
 
     <!--List<ForumText> selectOwnWillPutForum(@Param("userId") Integer userId);-->
     <select id="selectOwnWillPutForum" resultType="ForumText">
-        select * from forumText where isIllegal = '2' and isDraft = '0' and time = '0' and isOnlyMe = '0' and id = #{userId}
+        select * from forumText where isIllegal = '2' and isDraft = '0' and time = '0' and isOnlyMe = '0' and userId = #{userId}
     </select>
 
     <!--List<ForumText> fuzzyQueryForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent);-->
