@@ -68,6 +68,11 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
 
+            //将多余的信息赋值为“”
+            forumText.setTextTitle("");
+            forumText.setText("");
+            forumText.setKindOfForumText("");
+
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
@@ -137,6 +142,11 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
 
+            //将多余的信息赋值为“”
+            forumText.setTextTitle("");
+            forumText.setText("");
+            forumText.setKindOfForumText("");
+
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
@@ -185,6 +195,15 @@ public class SendForumImpl implements SendForumService {
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
+
+            //将多余的信息赋值为“”
+            if(forumText.getTextTitle() == null)
+                forumText.setTextTitle("");
+            if(forumText.getText() == null)
+                forumText.setText("");
+            if(forumText.getKindOfForumText() == null)
+                forumText.setKindOfForumText("");
+
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
@@ -244,6 +263,14 @@ public class SendForumImpl implements SendForumService {
                 LocalDateTime now = LocalDateTime.now();
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 forumText.setPutTime(now.format(formatter));
+
+                //将多余的信息赋值为“”
+                if(forumText.getTextTitle() == null)
+                    forumText.setTextTitle("");
+                if(forumText.getText() == null)
+                    forumText.setText("");
+                if(forumText.getKindOfForumText() == null)
+                    forumText.setKindOfForumText("");
 
                 if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                     forumText.setTime("0");  //如果时间为空，就设为审核后直接发布

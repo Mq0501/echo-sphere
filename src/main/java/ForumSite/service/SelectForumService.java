@@ -64,4 +64,11 @@ public interface SelectForumService {
      * @return 符合条件的贴子的集合
      */
     List<ForumText> fuzzyQueryOwnForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent,@Param("userId")Integer userId);
+
+    /**
+     * 查询仅自己可见的贴子
+     * @param userId 登录用户的id
+     * @return 返回仅自己可见的贴子集合
+     */
+    List<ForumText> selectOnyMe(Integer userId);
 }

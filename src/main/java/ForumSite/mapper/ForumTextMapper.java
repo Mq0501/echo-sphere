@@ -182,4 +182,11 @@ public interface ForumTextMapper {
      * @return 影像数据库的行数
      */
     int upadteUserVatar(@Param("userId") Integer userId,@Param("newVatar") String newVatar,@Param("nickname")String nickname);
+
+    /**
+     * 查询仅自己可见的贴子
+     * @param id 登录用户的id
+     * @return  返回仅自己可见的贴子集合
+     */
+    List<ForumText> selectOnlyMeForum(@Param("id") Integer id);
 }

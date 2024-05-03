@@ -236,7 +236,7 @@ public class UserContorller {
         if(email != null && newPassword != null && !email.isEmpty() && !newPassword.isEmpty()) {
             boolean isExistence = login.selectUserByEmailAndPassword(email, newPassword);
             User userMassage = login.getUserByEmail(email);
-            if(isExistence && "空".equals(userMassage.getGender())){
+            if(isExistence && "admin@admin.com".equals(userMassage.getEmail())){
                 //是管理员
                 session.setAttribute("userId", userMassage.getId());
                 session.setAttribute("nickname",userMassage.getNickname());
@@ -454,6 +454,8 @@ public class UserContorller {
         if(userId != null){
             User user = managerService.selectUserById(userId);
             List<ForumText> list = selectForumService.selectOwnForum(userId);
+            List<ForumText> onyMe = selectForumService.selectOnyMe(userId);
+            model.addAttribute("onyMe",onyMe);
             model.addAttribute("OwnForumList",list);
             model.addAttribute("currentUserMessage",user);
             model.addAttribute("UI",String.format("%08d",user.getId()));
@@ -467,7 +469,12 @@ public class UserContorller {
     @GetMapping("/personalCenter/getSpecialUserMessage")
     public String getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
         User user = managerService.selectUserById(userId);
+        Integer currentUserId = (Integer) session.getAttribute("userId");
         if(user != null){
+            if(Objects.equals(currentUserId, userId)){
+                List<ForumText> onyMe = selectForumService.selectOnyMe(userId);
+                model.addAttribute("onyMe",onyMe);
+            }
             List<ForumText> list = selectForumService.selectOwnForum(userId);
             model.addAttribute("OwnForumList",list);
             model.addAttribute("currentUserMessage",user);
