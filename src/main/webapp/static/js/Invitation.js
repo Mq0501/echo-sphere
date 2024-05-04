@@ -216,14 +216,11 @@ function Hoarding(event) {
                 console.log(data)
             }
         })
-
-
     }
 }
 //点赞
 function Like(event) {
     let forumId =event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-
     if (event.style.color == 'red') {
 
         $.ajax({
@@ -513,7 +510,7 @@ function ReportOnclick(event){
             Report.style.transition = 'all 2s linear';
             Report.style.display = 'none'
 
-            prompt('举报帖子成功！','#81ab00',"#6aab73",'rgba(9, 185, 113,0.7)');
+            prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
         },
         error:function(data){
             console.log(data)

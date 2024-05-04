@@ -10,18 +10,22 @@
     <link rel="stylesheet" href="../static/css/article.css" th:href="@{/static/css/article.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
 </head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="centerFun" th:fragment="centerFun">
     <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
     <!-- 查看别人页面时显示 -->
     <div class="others">
-        <a class="concern"><i class="iconfont">&#xe60e;</i>添加关注</a>
-        <a class="report"><i class="iconfont">&#xe652;</i>举报</a>
-        <a class="tsan"><i class="iconfont">&#xe651;</i></a>
-        <a class="collection"><i class="iconfont">&#xe60f;</i></a>
+        <button class="concern" th:value="${forum.id}"><i class="iconfont">&#xe60e;</i>添加关注</button>
+        <button class="report" th:value="${forum.id}"><i class="iconfont">&#xe652;</i>举报</button>
+        <button class="tsan" th:value="${forum.id}"><i class="iconfont">&#xe651;</i></button>
+        <button class="collection" th:value="${forum.id}"><i class="iconfont">&#xe60f;</i></button>
     </div>
-</div>
+    <div class="others">
+        <button class="delete"><i class="iconfont">&#xe622;</i></button>
+        <button class="edit"><i class="iconfont">&#xe60b;</i></button>
+    </div>
 </div>
 <div class="center">
     <div class="centerHead">
@@ -35,7 +39,7 @@
             </li>
         </ul>
         <div class="avatar">
-            <div><img th:src="${forum.sendUserVatar}" alt="头像"></div>
+            <a th:href="@{/personalCenter/getSpecialUserMessage(userId=${forum.userId})}"><img th:src="${forum.sendUserVatar}" alt="头像"></a>
         </div>
         <p class="personId" th:text="${forum.userNickname}">默认昵称</p>
     </div>
@@ -62,8 +66,14 @@
                 <form class="articleComments">
                     <p>评论</p>
                     <textarea name="" id="comments" cols="" rows=""></textarea>
-                    <button class="commentsPush">发布</button>
+                    <button class="commentsPush" th:value="${forum.id}">发布</button>
                 </form>
+                <div class="commentsOut">
+                    <div class="oneComment">
+                        <a><img class="comUserimg" th:src="${forum.sendUserVatar}"></a>
+                        <a><span></span></a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -71,6 +81,23 @@
     <div class="copyright" th:fragment="copyright">
         <span>©</span><a th:href="@{/personalCenter/getSpecialUserMessage(userId=${forum.userId})}" class="copyId" th:text="${forum.userNickname}">默认昵称</a>
         <span>Powered&nbsp;&nbsp;by</span><a th:href="@{/select/selectAllAllowForumsFirst}" class="copyApp">FUTURE</a>
+    </div>
+</div>
+<div class="reportOut">
+    <div class="report">
+        <div class="Htext">
+            <div class="htext">举报帖子</div>
+            <div class="divrest"><i class="iconfont">&#xe613;</i></div>
+        </div>
+        <div class="box">
+            <div class="ctext">举报理由</div>
+            <p class="limit">你还可以输入<span class="limitNum">200</span>字</p>
+            <textarea  class="searchbox" id="amendcoursename"></textarea>
+        </div>
+        <div class="addbuttonbox">
+            <button class="restbuttona" th:value="${forum.userId}">取消</button>
+            <button class="searchbuttonupdate" th:value="${forum.id}">确定</button>
+        </div>
     </div>
 </div>
 </body>
@@ -81,8 +108,13 @@
         window.location.replace("/Login/LoginOut");
     }
     if(id != userid){
-        const others = document.getElementsByClassName("others")[0]
-        others.style.display = "flex"
+        const others = document.getElementsByClassName("others")
+        others[0].style.display = "flex"
+        others[1].style.display = "none"
+    }else{
+        const others = document.getElementsByClassName("others")
+        others[1].style.display = "flex"
+        others[0].style.display = "none"
     }
 </script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
