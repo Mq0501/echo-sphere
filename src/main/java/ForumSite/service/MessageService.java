@@ -68,4 +68,11 @@ public interface MessageService {
      * @return 返回信息的实例
      */
     MessageAndComment selectMessageById(Integer id);
+
+    /**
+     * 更新查看信息的时间
+     * @param sendId 发送者id
+     * @param reserveId 接收者id
+     */
+    int updateCheckTime(Integer sendId,Integer reserveId);
 }

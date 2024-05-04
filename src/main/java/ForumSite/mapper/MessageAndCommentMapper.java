@@ -87,4 +87,19 @@ public interface MessageAndCommentMapper {
      * @return 影响数据库的行数
      */
     int updataReceiveVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);
+
+    /**
+     * 删除用户给自己发的私信
+     * @param userId 用户id
+     * @return 影响数据库的行数
+     */
+    int deleteMessageByUserId(@Param("userId")Integer[] userId);
+
+    /**
+     * 更新私信的查看时间
+     * @param sendId 发送者id
+     * @param receiveId 接收者id
+     * @return 影响数据库的行数
+     */
+    int updateCheckTime(@Param("sendId") Integer sendId,@Param("receiveId")Integer receiveId,@Param("checkTime") String checkTime);
 }

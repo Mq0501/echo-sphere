@@ -47,6 +47,17 @@ public class ManagerServiceImpl implements ManagerService {
 
     @Override
     public int deleteUser(Integer[] userId) {
+        //删除网络上的视频和图片
+        for(Integer u : userId){
+            
+        }
+
+        //删除该用户的作品
+        forumTextMapper.deleteForumByUserId(userId);
+        //删除该用户的收藏
+        forumTextMapper.deleteCollectiontionByUserId(userId);
+        //删除用户的自己给自己发的私信
+        messageAndCommentMapper.deleteMessageByUserId(userId);
         return userMapper.deleteUser(userId);
     }
 

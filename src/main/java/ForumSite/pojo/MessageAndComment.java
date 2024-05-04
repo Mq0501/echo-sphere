@@ -33,6 +33,8 @@ public class MessageAndComment {
     private ForumText forumText;
     @ApiModelProperty(value ="某个私信未读的条数",name = "counts")
     private Integer counts;
+    @ApiModelProperty(value ="私信的查看时间",name = "checkTime")
+    protected String checkTime;
 
     public MessageAndComment() {
     }
@@ -154,6 +156,14 @@ public class MessageAndComment {
         this.counts = counts;
     }
 
+    public String getCheckTime() {
+        return checkTime;
+    }
+
+    public void setCheckTime(String checkTime) {
+        this.checkTime = checkTime;
+    }
+
     @Override
     public String toString() {
         return "MessageAndComment{" +
@@ -170,6 +180,7 @@ public class MessageAndComment {
                 ", flag='" + flag + '\'' +
                 ", forumText=" + forumText +
                 ", counts=" + counts +
+                ", checkTime='" + checkTime + '\'' +
                 '}';
     }
 

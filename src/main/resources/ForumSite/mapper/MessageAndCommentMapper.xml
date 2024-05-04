@@ -119,4 +119,20 @@
         update messageAndComment set receiveVatar = #{vatar},receiveNickname = #{nickname} where receiveId = #{userId}
     </update>
 
+    <!--int deleteMessageByUserId(@Param("userId")Integer[] userId);-->
+    <delete id="deleteMessageByUserId">
+        delete from messageandcomment where sendId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+        and receiveId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--int updateCheckTime(@Param("sendId") Integer sendId,@Param("receiveId")Integer receiveId,@Param("checkTime") String checkTime);-->
+    <update id="updateCheckTime">
+        update messageandcomment set checkTime = #{checkTime} where (sendId = #{sendId} and receiveId = #{receiveId}) or (sendId = #{receiveId} and receiveId = #{sendId})
+    </update>
 </mapper>

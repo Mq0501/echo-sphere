@@ -150,6 +150,12 @@ public interface ForumTextMapper {
      */
     List<ForumText> selectOwnCollection(@Param("userId") Integer userId);
 
+    /**
+     * 查询收藏的贴子
+     * @param userId 用户id
+     * @param forumId 收藏的作品id
+     * @return 收藏
+     */
     Map<String, Object> selectIsAlreadyCollection(@Param("userId") Integer userId, @Param("forumId") Integer forumId);
 
     /**
@@ -189,4 +195,18 @@ public interface ForumTextMapper {
      * @return  返回仅自己可见的贴子集合
      */
     List<ForumText> selectOnlyMeForum(@Param("id") Integer id);
+
+    /**
+     * 根据用户的id删除对应的贴子
+     * @param userId 用户的id
+     * @return 影响数据库的行数
+     */
+    int deleteForumByUserId(@Param("userId") Integer[] userId);
+
+    /**
+     * 根据用户的id删除对应的收藏列表
+     * @param userId 用户id
+     * @return 影响数据库的行数
+     */
+    int deleteCollectiontionByUserId(@Param("userId")Integer[] userId);
 }

@@ -162,4 +162,20 @@ where collection.userId = #{userId}
     <select id="selectOnlyMeForum" resultType="ForumText">
         select * from forumText where userId = #{id} and isOnlyMe = '1'
     </select>
+
+    <!--int deleteForumByUserId(@Param("userId") Integer[] userId)-->
+    <delete id="deleteForumByUserId">
+        delete from forumText where userId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--int deleteCollectiontionByUserId(@Param("userId")Integer userId);-->
+    <delete id="deleteCollectiontionByUserId">
+        delete from collection where userId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
 </mapper>
