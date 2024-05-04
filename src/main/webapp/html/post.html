@@ -63,15 +63,20 @@
                     <i class="iconfont">&#xeb47;</i><span th:text="${forum.kindOfForumText}">标签</span>
                 </div>
                 <div class="postTime" th:text="${forum.putTime}">4.6.2024</div>
-                <form class="articleComments">
+                <div class="articleComments">
                     <p>评论</p>
                     <textarea name="" id="comments" cols="" rows=""></textarea>
                     <button class="commentsPush" th:value="${forum.id}">发布</button>
-                </form>
+                </div>
                 <div class="commentsOut">
-                    <div class="oneComment">
-                        <a><img class="comUserimg" th:src="${forum.sendUserVatar}"></a>
-                        <a><span></span></a>
+
+                    <div class="oneComment" style="word-wrap: break-word;">
+                        <a class="comUserimgOut"><img class="comUserimg" th:src="${forum.sendUserVatar}"></a>
+                        <div class="comCenter">
+                            <a class="comUsername"><span>用户名</span></a>
+                            <span>:</span>
+                            <span class="comContent">评论的内容</span>
+                        </div>
                     </div>
                 </div>
             </div>

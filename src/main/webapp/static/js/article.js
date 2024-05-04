@@ -168,14 +168,16 @@ function PostUp(){
     const comments = document.getElementById("comments").value
     console.log(comments)
     $.ajax({
-        url:"http://localhost:8080/message/sendCommentMessage",
+        url:"http://localhost:8080/message/sendCommentMessageInPersonCentry",
         type:'post',
         data:{
             content:comments,
-            receiveId :receiveId,
+            receiveId:receiveId,
+            otherUserId : id,
         },
         success:function (data){
             prompt('发布评论成功！',"#507a49", "#cfdcc3", "#e2efda");
+            document.getElementById("comments").value = ""
         },
         error:function (data){
             console.log(data)
@@ -187,3 +189,50 @@ const commentsPush = document.getElementsByClassName("commentsPush")[0]
 commentsPush.onclick = function (){
     PostUp()
 }
+
+// 渲染评论
+let Remarksize=10;
+let RemarkStr;
+let RemarkArr =[];
+function RemarkPage(c){
+    let commentId=commentsPush.value
+    console.log(commentId)
+    console.log(Remarksize)
+    console.log(c)
+
+    $.ajax({
+        url:"http://localhost:8080/message/selectCommentMessage",
+        type:'POST',
+        data:{
+            commentCount:Remarksize,
+            commentId:commentId,
+            pageNumber:c,
+        },
+        success:function (data){
+            console.log(data)
+            // RemarkStr=''
+            RemarkArr=data.list
+            // for(let i = 0; i<RemarkArr.length; i ++){
+            //     RemarkStr += `<div class="oneComment">
+            //             <a class="comUserimgOut"><img class="comUserimg" th:src="${forum.sendUserVatar}"></a>
+            //             <div class="comCenter">
+            //                 <a class="comUsername"><span>用户名</span></a>
+            //                 <span>:</span>
+            //                 <span class="comContent">评论的内容</span>
+            //             </div>
+            //         </div>`
+            // }
+
+            // $(a).append(RemarkStr);
+
+
+
+        },
+        error:function (data){
+            console.log(data)
+
+        }
+    })
+
+}
+RemarkPage(1)

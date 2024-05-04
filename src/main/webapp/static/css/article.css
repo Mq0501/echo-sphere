@@ -180,6 +180,44 @@ a {
     padding: 30px;
 }
 
+.commentsOut{
+    margin-top: 61px;
+}
+
+.oneComment{
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #ececec;
+    padding: 10px 0;
+}
+
+.comUserimgOut{
+    display: block;
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+.comUsername{
+    color: black;
+}
+
+.comCenter{
+    color: #999;
+    font-size: 15px;
+    word-wrap: break-word;
+}
+
+.comContent{
+    margin-left: 10px;
+}
+
+.comUserimg{
+    height: auto;
+    width: 30px;
+}
+
 .Htext{
     display: flex;
     justify-content: space-between;
