@@ -178,4 +178,14 @@ where collection.userId = #{userId}
             #{id}
         </foreach>
     </delete>
+
+    <!--List<ForumText> selectAllForum();-->
+    <select id="selectAllForum" resultType="ForumText">
+        select * from forumtext where (isIllegal = '0') or (isIllegal = '2' and (isDraft='1' or isOnlyMe = '1'))
+    </select>
+
+    <!--List<ForumText> selectAllForumByUserId(@Param("userId")Integer userId);-->
+    <select id="selectAllForumByUserId" resultType="ForumText">
+        select * from forumtext where userId = #{userId}
+    </select>
 </mapper>

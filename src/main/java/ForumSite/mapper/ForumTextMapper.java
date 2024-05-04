@@ -209,4 +209,17 @@ public interface ForumTextMapper {
      * @return 影响数据库的行数
      */
     int deleteCollectiontionByUserId(@Param("userId")Integer[] userId);
+
+    /**
+     * 查询所有的发布的贴子
+     * @return 贴子集合
+     */
+    List<ForumText> selectAllForum();
+
+    /**
+     * 查询该用户的所有作品
+     * @param userId 用户id
+     * @return 贴子集合
+     */
+    List<ForumText> selectAllForumByUserId(@Param("userId")Integer userId);
 }

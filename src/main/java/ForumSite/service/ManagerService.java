@@ -102,4 +102,6 @@ public interface ManagerService {
      * @return 返回int的数组
      */
     Integer[] getIntegetArrays(String str);
+
+    PageInfo<ForumText> selectForumSuperManager(Integer pageNumber);
 }
