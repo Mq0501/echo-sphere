@@ -19,7 +19,7 @@
 <div class="diaContent">
 <div class="onePriMessageOut">
     <div class="onePriMessage message">
-        <p class="onemessageHead">与<span th:text="${Message.list[0].receiveNickname}"></span>的私信对话</p>
+        <p class="onemessageHead">与<span th:text="${otherPersonName}"></span>的私信对话</p>
         <a class="returnPriMess" th:href="@{'/message/selectPrivateMessage?pageNumber=1'}">返回私信列表</a>
         <div class="talks">
 
@@ -27,8 +27,8 @@
                 <form class="sendTalks">
                     <p class="limit">你还可以输入200字</p>
                     <textarea name="" id="dialogBox" cols="20" rows="10"></textarea>
-                    <button class="talksPush" th:value="${Message.list[0].receiveId}">发送</button>
-                    <input type="text" class="sessionId" th:value="${Message.list[0].sendId}" hidden/>
+                    <button class="talksPush" th:value="${otherPersonId}">发送</button>
+                    <input type="text" class="sessionId" th:value="${ownId}" hidden/>
                 </form>
                 <!-- <span class="space"></span> -->
                 <div>

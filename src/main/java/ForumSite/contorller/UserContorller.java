@@ -445,10 +445,24 @@ public class UserContorller {
     public String selectPrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(sendId != null){
             Integer userId = (Integer)session.getAttribute("userId");
+            String otherPersonName;
+            Integer ownId,otherPersonId;
             if(userId != null){
-                int s = messageService.updateCheckTime(sendId,userId);
+                messageService.updateCheckTime(sendId,userId);
                 PageInfo<MessageAndComment> Message = messageService.selectReceiveMessageTwo(1,userId,sendId);
+                if(!userId.equals(Message.getList().get(0).getSendId())){
+                    otherPersonName = Message.getList().get(0).getSendNickname();
+                    otherPersonId = Message.getList().get(0).getSendId();
+                    ownId = Message.getList().get(0).getReceiveId();
+                } else {
+                    otherPersonName = Message.getList().get(0).getReceiveNickname();
+                    otherPersonId = Message.getList().get(0).getReceiveId();
+                    ownId = Message.getList().get(0).getSendId();
+                }
                 model.addAttribute("Message",Message);
+                model.addAttribute("otherPersonName",otherPersonName);
+                model.addAttribute("ownId",ownId);
+                model.addAttribute("otherPersonId",otherPersonId);
                 response.setStatus(200);
                 return "dialogue";
             } else {
@@ -476,6 +490,13 @@ public class UserContorller {
             response.setStatus(404);
         }
     }
+
+//    @ApiOperation("删除指定用户的发给我的指定的私信")
+//    @ApiImplicitParam(value = "发私信id",name = "messageId",required = true)
+//    @PostMapping("/message/deletePrivateMessageOne")
+//    public String deletePrivateMessageOne(Integer messageId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+//
+//    }
 
     @ApiOperation("删除指定用户的所有发给我的私信")
     @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
@@ -884,11 +905,12 @@ public class UserContorller {
     }
     @ApiOperation("修改自己的作品")
     @PostMapping("/update/updateForum")
-    public void updateForum(@Param("修改后的作品信息/可有可无") ForumText forum, @Param("图片或视频/可有可无") MultipartFile file, @ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    public void updateForum(@Param("必须有：贴子的id，和作者id") ForumText forum, @Param("图片或视频/可有可无") MultipartFile file, @ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(Objects.equals(forum.getUserId(), userId)) {
             sendForum.updateForum(forum, file, session);
             response.setStatus(200);
+            return;
         }
         response.setStatus(204);
     }
