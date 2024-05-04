@@ -100,7 +100,7 @@
     <select id="selectMessageByReceiveIdAndSendId" resultType="MessageAndComment">
         select * from messageandcomment where (receiveId = #{reciveId} and sendId = #{sendId})
         or
-        (receiveId = #{reciveId} and sendId = #{sendId}) and flag = '0'
+        (receiveId = #{sendId} and sendId = #{reciveId}) and flag = '0'
         order by time desc
     </select>
 
