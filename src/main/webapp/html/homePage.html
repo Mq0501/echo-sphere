@@ -30,7 +30,7 @@
     <div class="head">
         <div class="headCen">
             <div class="headLogo">
-                <a th:href="@{/select/selectAllAllowForumsFirs}">
+                <a th:href="@{/select/selectAllAllowForumsFirst}">
                     <img src="../static/img/logo.jpg" th:src="@{/static/img/logo.jpg}" alt="">
                     <span class="headh1">FUTURE</span>
                 </a>
@@ -82,7 +82,9 @@
             <!-- 个人发布文章功能 -->
             <div class="publishOut">
                 <a class="cenAvatar" th:href="@{/personalCenter/PCenter}">
-                    <img src="../static/img/avatar.jpg" th:src="${session.userVatar}" alt="默认头像"  class="cenAvatarimg">
+                    <div class="cenAvatarimg">
+                        <img src="../static/img/avatar.jpg" th:src="${session.userVatar}" alt="默认头像">
+                    </div>
                 </a>
                 <!-- 头部功能导航栏 -->
                 <div class="publish">

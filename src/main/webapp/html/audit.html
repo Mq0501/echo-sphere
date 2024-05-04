@@ -101,7 +101,6 @@
                     <div  th:each="num : ${WillPutForum.navigatepageNums}" style="display: inline-block">
                         <a class="specialstyle" th:if="${WillPutForum.pageNum == num }"  th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
                         <a class="style" th:if="${WillPutForum.pageNum != num }"  th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
-
                     </div>
                 </div>
                 <!-- 向后翻页 -->

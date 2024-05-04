@@ -61,8 +61,14 @@ html {
 
 .cenCenter .publishOut .cenAvatar .cenAvatarimg {
     width: 130px;
-    height: auto;
+    height: 126px;
+    overflow: hidden;
     transition: all ease 0.5s;
+}
+
+.cenAvatarimg img{
+    width: 100%;
+    height: auto;
 }
 
 .cenCenter .publishOut .publish {

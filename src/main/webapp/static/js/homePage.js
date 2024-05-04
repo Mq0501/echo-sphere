@@ -366,7 +366,6 @@ $(function() {
         chooseVideo.style.display = "block"
         console.log(videoUrl)
         showVideo.src = `${videoUrl}`
-
     })
 })
 

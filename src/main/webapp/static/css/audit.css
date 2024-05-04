@@ -309,10 +309,16 @@ body {
     /* 白色背景 */
     margin: 8% auto;
     /* 将弹窗内容框置于视口中央 */
-    padding: 20px;
+    padding: 20px 20px 50px 20px;
     border: 1px solid #888;
     width: 40%;
     /* 弹窗内容框宽度 */
+}
+
+.feedback{
+    position: relative;
+    display: flex;
+    flex-direction: column;
 }
 
 .modalBox .modalHandle .closeHandle {
@@ -412,7 +418,6 @@ body {
 
 #feedbackNotice{
     margin-top: 40px;
-    width: 500px;
     height: 70px;
     padding: 10px 20px;
     border: solid 1px #a4a4a4;
@@ -424,8 +429,9 @@ body {
     border: none;
     margin-top: 20px;
     color: white;
-    position: relative;
-    left: 440px;
+    position: absolute;
+    right: 0;
+    bottom: -40px;
     width: 100px;
     height: 30px;
     background-color: #1d7dd4;

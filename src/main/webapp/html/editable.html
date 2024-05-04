@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>editable</title>
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/editable.css" th:href="@{/static/css/editable.css}">
+</head>
+<body>
+    <div class="editHead">
+        <a class="returnHome" th:href="@{/select/selectAllAllowForumsFirst}"><img src="../static/img/微信图片_20240504085505.jpg" th:src="@{/static/img/微信图片_20240504085505.jpg}"></a>
+        <span class="editTitle">编辑文章</span>
+        <button id="pub">发布</button>
+        <div class="draft">
+            <div class="userDraft">
+                <img class="userImg" src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}">
+                <span><i class="iconfont">&#xe8db;</i></span>
+            </div>
+            <a href="#" class="returnDraft">草稿</a>
+        </div>
+    </div>
+    <div class="editCenter">
+        <div class="editContent">
+            <div class="postTitle">
+                <input type="text" autocomplete="off" placeholder="请填写标题（选填）">
+                <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
+            </div>
+            <div class="postCenter">
+                <textarea name="text" id="bodyInput" cols="" rows=""></textarea>
+                <span class="textWords">还可输入<span class="textNum num">1000</span>个字</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

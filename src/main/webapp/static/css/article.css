@@ -79,7 +79,7 @@ a {
 }
 
 .anArticle .articleCen {
-    width: 500px;
+    width: 550px;
     margin-left: 25px;
     flex-direction: column;
 }
@@ -158,10 +158,9 @@ a {
 }
 
 .anArticle .postTime {
-    margin-left: 20px;
     height: 25px;
     color: #999;
     padding: 5px 7px;
-    border-top: solid 2px #575757;
+    margin-bottom: 20px;
     border-bottom: solid 2px #c2c0c0;
 }

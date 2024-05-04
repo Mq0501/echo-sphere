@@ -1,0 +1,72 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.editHead{
+    position: fixed;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    width: 100%;
+    border-bottom: 1px solid #efefef;
+}
+
+.returnHome{
+    position: absolute;
+    left: 20px;
+    cursor: pointer;
+}
+
+.editHead .returnHome img{
+    height: 50px;
+    width: 130px;
+
+}
+
+.editTitle{
+    font-size: 20px;
+}
+
+#pub{
+    border: none;
+    margin-left: 413px;
+    height: 32px;
+    width: 100px;
+    font-size: 18px;
+    border-radius: 17px;
+}
+
+.userImg{
+    height: 40px;
+    width: 40px;
+    border-radius: 20px;
+}
+
+.
+
+.userDraft{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.draft{
+    position: absolute;
+    right: 64px;
+}
+
+
+.returnDraft{
+    display: none;
+    position: absolute;
+}
+
+.editCenter{
+    width: 100%;
+    padding: 100px 0;
+    display: flex;
+    justify-content: center;
+}
+
