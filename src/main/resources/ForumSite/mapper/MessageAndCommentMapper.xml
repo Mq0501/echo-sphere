@@ -68,7 +68,21 @@
     </delete>
 
     <!--List<MessageAndComment> selectMessageByReceiveIdNotReSendId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
-    <select id="selectMessageByReceiveIdNotReSendId" resultType="MessageAndComment">
+    <resultMap id="selectMessageByReceiveIdNotReSendIdMap" type="MessageAndComment">
+        <id column="id" property="id"></id>
+        <result column="sendId" property="sendId"></result>
+        <result column="sendVatar" property="sendVatar"></result>
+        <result column="sendNickname" property="sendNickname"></result>
+        <result column="context" property="context"></result>
+        <result column="receiveId" property="receiveId"></result>
+        <result column="receiveVatar" property="receiveVatar"></result>
+        <result column="receiveNickname" property="receiveNickname"></result>
+        <result column="forumId" property="forumId"></result>
+        <result column="time" property="time"></result>
+        <result column="flag" property="flag"></result>
+        <result column="counts" property="counts"></result>
+    </resultMap>
+    <select id="selectMessageByReceiveIdNotReSendId" resultMap="selectMessageByReceiveIdNotReSendIdMap">
         select m.*,(select count(*)
         from messageAndComment
         where time > checkTime and flag = #{flag} and sendId = sub.sendId

@@ -90,5 +90,5 @@ public interface SendForumService {
      * @param forum 被修改的贴子原有的信息
      * @return 影响数据库的行数
      */
-    int updateForum(ForumText forum);
+    int updateForum(ForumText forum,MultipartFile file,HttpSession session);
 }

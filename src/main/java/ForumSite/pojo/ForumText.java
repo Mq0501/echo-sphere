@@ -42,7 +42,7 @@ public class ForumText {
     private int commentCount;
     @ApiModelProperty(value = "是否没举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;
-    @ApiModelProperty(value = "收藏标记",name = "collectionId")
+    @ApiModelProperty(value = "收藏标记,收藏的id",name = "collectionId")
     private Integer collectionId;
 
     public ForumText() {

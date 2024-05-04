@@ -816,10 +816,10 @@ public class UserContorller {
 
     @ApiOperation("修改自己的作品")
     @ApiImplicitParam(value = "作品的id",name = "forumId")
-    public void updateForum(Integer forumId,@ApiIgnore("session") Session session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public void updateForum(Integer forumId,MultipartFile file,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(forumId != null){
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForum(forum);
+            sendForum.updateForum(forum,file,session);
             response.setStatus(200);
         } else {
             response.setStatus(404);

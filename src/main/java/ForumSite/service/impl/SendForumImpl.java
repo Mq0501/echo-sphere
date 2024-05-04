@@ -386,10 +386,32 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public int updateForum(ForumText forum) {
+    public int updateForum(ForumText forum,MultipartFile file,HttpSession session) {
         String textTitle = forum.getTextTitle();
         String text = forum.getText();
         String kindOfForumText = forum.getKindOfForumText();
+        String textImgPath = forum.getTextImgPath();
+        String textVideoPath = forum.getTextVideoPath();
+        if(textTitle != null && !textTitle.isEmpty()){
+            forum.setTextTitle(textTitle);
+        }
+        if(text != null && !text.isEmpty()){
+            forum.setText(text);
+        }
+        if(kindOfForumText != null && !kindOfForumText.isEmpty()){
+            forum.setKindOfForumText(kindOfForumText);
+        }
+        if(textImgPath != null && !textImgPath.isEmpty()){
+            //删除原来的图片
+            FtpUtil.deleteFile("/img",textImgPath);
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发布一个作品
+            putForumPhoto(forum,file,session);
+        }
+        if(textVideoPath != null && !textVideoPath.isEmpty()){
+            //
+        }
         return 0;
     }
 }
