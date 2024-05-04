@@ -10,6 +10,7 @@ import ForumSite.service.*;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
 import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -814,19 +815,24 @@ public class UserContorller {
         }
     }
 
-    @ApiOperation("修改自己的作品")
-    @ApiImplicitParam(value = "作品的id",name = "forumId")
-    public void updateForum(Integer forumId,MultipartFile file,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        Integer userId = (Integer) session.getAttribute("userId");
+    @ApiOperation("跳转到修改贴子页面")
+    @ApiImplicitParam(value = "贴子id",name = "forumId")
+    @PostMapping(" /update/OwnForum")
+    public String toEditable(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(forumId != null){
             ForumText forum = selectForumService.selectForumById(forumId);
-            if(Objects.equals(forum.getUserId(), userId)) {
-                sendForum.updateForum(forum, file, session);
-                response.setStatus(200);
-            }
-            response.setStatus(204);
-        } else {
-            response.setStatus(404);
+            model.addAttribute(forum);
         }
+        return "editable";
+    }
+    @ApiOperation("修改自己的作品")
+    @PostMapping("/update/updateForum")
+    public void updateForum(@Param("修改后的作品信息/可有可无") ForumText forum, @Param("图片或视频/可有可无") MultipartFile file, @ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(Objects.equals(forum.getUserId(), userId)) {
+            sendForum.updateForum(forum, file, session);
+            response.setStatus(200);
+        }
+        response.setStatus(204);
     }
 }

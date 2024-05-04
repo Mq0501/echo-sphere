@@ -101,7 +101,7 @@
         select * from messageandcomment where (receiveId = #{reciveId} and sendId = #{sendId})
         or
         (receiveId = #{reciveId} and sendId = #{sendId}) and flag = '0'
-        order by time desc;
+        order by time desc
     </select>
 
     <!--MessageAndComment selectMessageById(@Param("id") Integer id);-->
