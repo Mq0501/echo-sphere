@@ -189,4 +189,11 @@ public interface ForumTextMapper {
      * @return  返回仅自己可见的贴子集合
      */
     List<ForumText> selectOnlyMeForum(@Param("id") Integer id);
+
+    /**
+     * 修改贴子
+     * @param forumText 修改好的贴子
+     * @return 影响数据库的行数
+     */
+    int updateForum(ForumText forumText);
 }

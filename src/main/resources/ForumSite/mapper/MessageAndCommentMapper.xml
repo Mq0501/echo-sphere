@@ -69,12 +69,27 @@
 
     <!--List<MessageAndComment> selectMessageByReceiveIdNotReSendId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
     <select id="selectMessageByReceiveIdNotReSendId" resultType="MessageAndComment">
-        select * from messageAndComment where receiveId = #{reciveId} and flag  = #{flag} group by sendId
+        select m.*,(select count(*)
+        from messageAndComment
+        where time > checkTime and flag = #{flag} and sendId = sub.sendId
+        ) as counts
+        from messageAndComment m
+        join (
+        select sendId, MAX(time) as maxTime
+        from messageAndComment
+        where receiveId = #{reciveId} and flag = #{flag}
+        group by sendId
+        ) sub on m.sendId = sub.sendId and m.time = sub.maxTime
+        where m.receiveId = #{reciveId} and m.flag = #{flag}
+        order by m.time desc
     </select>
 
     <!--List<MessageAndComment> selectMessageByReceiveIdAndSendId(@Param("reciveId") Integer reciveId,@Param("sendId") Integer sendId,@Param("flag") String flag);-->
     <select id="selectMessageByReceiveIdAndSendId" resultType="MessageAndComment">
-        select * from messageAndComment where receiveId = #{reciveId} and sendId = #{sendId} and flag = #{flag} order by time desc
+        select * from messageandcomment where (receiveId = #{reciveId} and sendId = #{sendId})
+        or
+        (receiveId = #{reciveId} and sendId = #{sendId}) and flag = '0'
+        order by time desc;
     </select>
 
     <!--MessageAndComment selectMessageById(@Param("id") Integer id);-->

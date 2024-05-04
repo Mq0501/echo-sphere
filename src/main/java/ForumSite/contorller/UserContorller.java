@@ -402,8 +402,8 @@ public class UserContorller {
         return "message";
     }
 
-    @ApiOperation("分页查询登录用户私信---查询该用户收到 某个用户的 所有私信" +
-            "返回值为：用户发给登录用户的所有私信")
+    @ApiOperation("分页查询登录用户私信---查询及查询自己发的，也查询别人发的，会以时间的顺序查询，" +
+            "即，我发一条，别人发一条，我再发两条，那返回的顺序就是从最新的开始返回：我最晚发的两条，别人发的一条，我发的一条")
     @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
     @GetMapping("/message/selectPrivateMessageTwo")
     public String selectPrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
@@ -787,6 +787,7 @@ public class UserContorller {
         response.setStatus(200);
     }
 
+    @ApiOperation("根据id获取用户的信息")
     @GetMapping("/send/intoSendMessage")
     public String intoSendMessage(Integer id,@ApiIgnore("model") Model modle){
         User user = managerService.selectUserById(id);
@@ -796,6 +797,32 @@ public class UserContorller {
         } else {
             return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
         }
+    }
 
+    @ApiOperation("通过贴子id获取单独的一个贴子信息，返回值：贴子的所有信息")
+    @ApiImplicitParam(value = "贴子id",name = "forumId")
+    @PostMapping("/select/getForumById")
+    public String getForumById(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(forumId != null){
+            ForumText forum = selectForumService.selectForumById(forumId);
+            model.addAttribute("forum",forum);
+            response.setStatus(200);
+            return "post";
+        } else {
+            response.setStatus(404);
+            return "post";
+        }
+    }
+
+    @ApiOperation("修改自己的作品")
+    @ApiImplicitParam(value = "作品的id",name = "forumId")
+    public void updateForum(Integer forumId,@ApiIgnore("session") Session session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(forumId != null){
+            ForumText forum = selectForumService.selectForumById(forumId);
+            sendForum.updateForum(forum);
+            response.setStatus(200);
+        } else {
+            response.setStatus(404);
+        }
     }
 }

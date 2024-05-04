@@ -384,4 +384,12 @@ public class SendForumImpl implements SendForumService {
             forumText.setViewCount(forumText.getViewCount() + 1);
         return forumTextMapper.updateForumText(forumText);
     }
+
+    @Override
+    public int updateForum(ForumText forum) {
+        String textTitle = forum.getTextTitle();
+        String text = forum.getText();
+        String kindOfForumText = forum.getKindOfForumText();
+        return 0;
+    }
 }
