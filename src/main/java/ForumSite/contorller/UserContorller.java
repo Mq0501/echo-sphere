@@ -817,7 +817,7 @@ public class UserContorller {
 
     @ApiOperation("跳转到修改贴子页面")
     @ApiImplicitParam(value = "贴子id",name = "forumId")
-    @PostMapping(" /update/OwnForum")
+    @PostMapping("/update/toEditable")
     public String toEditable(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(forumId != null){
             ForumText forum = selectForumService.selectForumById(forumId);
