@@ -191,15 +191,12 @@ commentsPush.onclick = function (){
 }
 
 // 渲染评论
-let Remarksize=10;
-let RemarkStr;
-let RemarkArr =[];
+let Remarksize=10
+let pageNum = 1
+let RemarkArr =[]
 function RemarkPage(c){
     let commentId=commentsPush.value
-    console.log(commentId)
-    console.log(Remarksize)
-    console.log(c)
-
+    let commentsOut = document.getElementsByClassName("commentsOut")[0]
     $.ajax({
         url:"http://localhost:8080/message/selectCommentMessage",
         type:'POST',
@@ -209,24 +206,17 @@ function RemarkPage(c){
             pageNumber:c,
         },
         success:function (data){
-            console.log(data)
-            // RemarkStr=''
             RemarkArr=data.list
-            // for(let i = 0; i<RemarkArr.length; i ++){
-            //     RemarkStr += `<div class="oneComment">
-            //             <a class="comUserimgOut"><img class="comUserimg" th:src="${forum.sendUserVatar}"></a>
-            //             <div class="comCenter">
-            //                 <a class="comUsername"><span>用户名</span></a>
-            //                 <span>:</span>
-            //                 <span class="comContent">评论的内容</span>
-            //             </div>
-            //         </div>`
-            // }
-
-            // $(a).append(RemarkStr);
-
-
-
+            for(let i = 0; i<RemarkArr.length; i ++){
+                commentsOut.innerHTML = commentsOut.innerHTML + `<div class="oneComment">
+                        <a class="comUserimgOut" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${RemarkArr[i].sendId}"><img class="comUserimg" src="${RemarkArr[i].sendVatar}"></a>
+                        <div class="comCenter">
+                            <a class="comUsername" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${RemarkArr[i].sendId}"><span>${RemarkArr[i].sendNickname}</span></a>
+                            <span>:</span>
+                            <span class="comContent">${RemarkArr[i].context}</span>
+                        </div>
+                    </div>`
+            }
         },
         error:function (data){
             console.log(data)
@@ -235,4 +225,37 @@ function RemarkPage(c){
     })
 
 }
-RemarkPage(1)
+RemarkPage(pageNum)
+
+// 点击查看更多渲染
+const seeMore = document.getElementsByClassName("seeMore")[0]
+seeMore.onclick = function (){
+    pageNum++;
+    RemarkPage(pageNum);
+    if(RemarkArr.length == 0){
+        prompt('暂无更多评论！',"#084298", "#b6d4fe", "#cfe2ff");
+    }
+}
+
+// 删除自己帖子
+const deleteBtn = document.getElementsByClassName("delete")[0]
+deleteBtn.onclick = function (){
+    confirm("确认删除该帖子?").then(() => {
+        let forumId = deleteBtn.value
+        $.ajax({
+            url: `http://localhost:8080/option/deleteForumSite`,
+            type: "POST",
+            data: {
+                HTMLname: 'PersonalCenter',
+                forumId: forumId,
+            },
+            success: function (result) {
+                prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                time()
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    })
+}

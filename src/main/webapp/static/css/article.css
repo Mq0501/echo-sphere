@@ -276,3 +276,11 @@ a {
 .addbuttonbox button:hover{
     background-color: #4d89f8;
 }
+
+.seeMore{
+    background-color: #e3e3e3;
+    color: #757474;
+    text-align: center;
+    padding: 5px;
+    cursor: pointer;
+}
