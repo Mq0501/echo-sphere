@@ -1,18 +1,5 @@
 ﻿
-document.addEventListener('DOMContentLoaded', function() {
-    const dialogBox = document.getElementById('dialogBox');
-    const limitElement = document.querySelector('.limit');
-    dialogBox.addEventListener('input', function() {
-        const maxLength = 200;
-        const currentLength = dialogBox.value.length;
-        let remaining = maxLength - currentLength;
-        if (remaining < 0) {
-            remaining = 0;
-            dialogBox.value = dialogBox.value.slice(0, maxLength);
-        }
-        limitElement.textContent = "你还可以输入" + remaining + "字";
-    });
-});
+
 //给其他人发私信
 function sendMessage(){
     const dialogBox = document.getElementById('dialogBox');
@@ -37,6 +24,7 @@ function sendMessage(){
                 },
                 success:function(){
                     prompt("发送成功","#07cd66","#07cd66","white")
+                    dialogBox.value = '';
                 },
                 error:function(){
 
@@ -49,6 +37,27 @@ function sendMessage(){
 
 }sendMessage()
 
+document.addEventListener('DOMContentLoaded', function() {
+    const dialogBox = document.getElementById('dialogBox');
+    const limitElement = document.querySelector('.limit');
+    dialogBox.addEventListener('input', function() {
+        const maxLength = 200;
+        const currentLength = dialogBox.value.length;
+        let remaining = maxLength - currentLength;
+        if (remaining < 0) {
+            remaining = 0;
+            dialogBox.value = dialogBox.value.slice(0, maxLength);
+        }
+        limitElement.textContent = "你还可以输入" + remaining + "字";
+    });
+
+    const talksPush = document.querySelector('.talksPush');
+    talksPush.addEventListener('click', function() {
+        dialogBox.value = ''; // 清空文本框内容
+        let remaining = maxLength; // 重置剩余字数为最大长度
+        limitElement.textContent = "你还可以输入" + remaining + "字";
+    });
+});
 function checkEmpty(text) {
     if (!text.trim()) {
         // 如果文本为空，弹出提示框并返回true
