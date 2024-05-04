@@ -326,7 +326,7 @@ public class UserContorller {
         return "sendMessage";
     }
 
-    @ApiOperation("登录用户发评论")
+    @ApiOperation("登录用户发评论----首页发评论")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "被评论作品id",name = "receiveId",required = true),
             @ApiImplicitParam(value = "评论的内容",name = "content",required = true)
@@ -357,6 +357,38 @@ public class UserContorller {
         response.setStatus(200);
     }
 
+    @ApiOperation("登录用户发评论 ---- 个人中心发评论")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "被评论作品id",name = "receiveId",required = true),
+            @ApiImplicitParam(value = "评论的内容",name = "content",required = true),
+            @ApiImplicitParam(value = "点开的那个人的用户的id",name = "otherUserId",required = true),
+    })
+    @PostMapping("/message/sendCommentMessageInPersonCentry")
+    public String sendCommentMessageInPersonCentry(Integer otherUserId,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        if(content.length() <= 200){
+            Integer sendId = (Integer)session.getAttribute("userId");
+            User sendUser = managerService.selectUserById(sendId);
+            MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
+                    sendUser.getNickname(),content,receiveId,null,null,
+                    null,"1");
+            ForumText forum = selectForumService.selectForumById(receiveId);
+            if(!messageAndComment.getContext().isEmpty()){
+                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true) != 0){
+                    //TODO 发送成功
+                    model.addAttribute("isPut","true");  //成功
+                } else {
+                    //TODO 发送失败
+                    model.addAttribute("isPut", "false");  //失败
+                }
+            }
+        } else {
+            //TODO 发送失败
+            model.addAttribute("isPut", "false");  //失败
+        }
+        response.setStatus(200);
+        return "redirect:/personalCenter/getSpecialUserMessage?userId=" + otherUserId;
+    }
+
 
     @ApiOperation("登录用户发举报")
     @ApiImplicitParams(value = {
@@ -364,6 +396,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "被举报贴子",name = "forumId",required = true),
             @ApiImplicitParam(value = "举报信息",name = "message",required = true),
     })
+    @ResponseBody
     @PostMapping("/message/reportForum")
     public void reportForum(Integer receiveId,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(message.length() <= 200){
