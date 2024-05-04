@@ -87,7 +87,7 @@
                 </li>
             </ul>
             <div class="avatar">
-               <div><img th:src="${currentUserMessage.vatar}" alt="头像"></div>
+               <a th:href="@{/personalCenter/getSpecialUserMessage(userId=${currentUserMessage.id})}"><img th:src="${currentUserMessage.vatar}" alt="头像"></a>
             </div>
             <p class="personId" th:text="${currentUserMessage.nickname}">默认昵称</p>
             <p class="motto" th:text="${currentUserMessage.introduce}">人生格言</p>
