@@ -1,4 +1,4 @@
-﻿// 查看弹窗显示逻辑
+// 查看弹窗显示逻辑
 function clickModal() {
     const lookButtons = document.getElementsByClassName('look');
     const modals = document.getElementsByClassName('modal');

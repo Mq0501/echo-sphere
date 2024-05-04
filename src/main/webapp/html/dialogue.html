@@ -19,31 +19,56 @@
 <div class="diaContent">
 <div class="onePriMessageOut">
     <div class="onePriMessage message">
-        <p class="onemessageHead">与<span th:text="${Message[0].sendNickname}"></span>的私信对话</p>
+        <p class="onemessageHead">与<span th:text="${Message.list[0].sendNickname}"></span>的私信对话</p>
         <a class="returnPriMess" th:href="@{'/message/selectPrivateMessage?pageNumber=1'}">返回私信列表</a>
         <div class="talks">
             <div class="sendTalksOut aTalks">
                 <form class="sendTalks">
                     <p class="limit">你还可以输入200字</p>
                     <textarea name="" id="dialogBox" cols="20" rows="10"></textarea>
-                    <button class="talksPush" th:value="${Message[0].sendId}">发送</button>
-                    <input type="text" class="sessionId" th:value="${Message[0].receiveId}" hidden/>
+                    <button class="talksPush" th:value="${Message.list[0].sendId}">发送</button>
+                    <input type="text" class="sessionId" th:value="${Message.list[0].receiveId}" hidden/>
                 </form>
                 <!-- <span class="space"></span> -->
                 <div>
                     <img th:src="${session.userVatar}" alt="">
                 </div>
             </div>
-            <div class="hisTalks aTalks" th:each="mes,status :${Message}">
+            <div class="dialogueBlock" th:each="mes,status :${Message.list}">
+            <!-- 右边，自己发送的对话 -->
+            <div class="myTalks aTalks" th:if="${session.useId} eq ${mes.sendId}">
+                <div class="mytalksPart talksPart">
+                    <div class="talkLeft" >
+                    <div class="TalksText" th:text="${mes.context}">111111111</div>
+                    <div class="TalksTime" th:text="${mes.time}">2024-04-09&nbsp;22:11</div>
+                    </div>
+                    <div class="talkRight">
+                        <button class="">回复</button>
+                        <button class="">删除</button>
+                    </div>
+                </div>
+                <div class="myAvatar">
+                    <img src="../static/img/avatar.jpg" th:src="${session.userVatar}" alt="">
+                </div>
+            </div>
+            <!-- 左边，别人发来的对话 -->
+            <div class="hisTalks aTalks" th:if="${session.useId} ne ${mes.sendId}">
                 <div class="hisAvatar">
                     <img src="../static/img/avatar.jpg" th:src="${mes.sendVatar}" alt="">
                 </div>
-                <div class="histalksPart talksPart">
-                    <div class="TalksText" th:text="${mes.context}">嗨</div>
+                <div class="histalksPart talksPart" >
+                    <div class="talkLeft">
+                    <div class="TalksText" th:text="${mes.context}"></div>
                     <div class="TalksTime" th:text="${mes.time}">2024-04-09&nbsp;22:11</div>
+                    </div>
+                    <div class="talkRight">
+                        <button class="">回复</button>
+                        <button class="">删除</button>
+                    </div>
                 </div>
             </div>
-<!--            <div class="more" th:value="${thePersonSendMessageToMe.pageNum}" >点击查看更多</div>-->
+            </div>
+            <div class="more">查看更多消息</div>
         </div>
     </div>
 </div>

@@ -85,3 +85,30 @@ function prompt(part, color, borColor, bacColor) {
         }
     }, 20)
 }
+
+//渲染与用户对话内容
+function dialogueList(){
+    let pageSize;
+    let messageArr=[]
+    //获取登录用户和对话用户的id
+    //对话用户id
+    const talksPush = document.querySelector('.talksPush');
+    const sendId = talksPush.getAttribute('value');
+    //登录用户id
+    const sessionId=document.querySelector('.sessionId')
+    const reveiveId=sessionId.getAttribute('value')
+    $.ajax({
+        type: "GET",
+        url: 'http://localhost:8080/message/selectPrivateMessageTwo',
+        data:{
+            sendId:sendId
+        },
+        success:function(data){
+            pageSize=data.list.total
+
+        },
+        error:function(){
+
+        }
+    })
+}//dialogueList()
