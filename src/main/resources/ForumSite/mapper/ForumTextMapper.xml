@@ -162,4 +162,30 @@ where collection.userId = #{userId}
     <select id="selectOnlyMeForum" resultType="ForumText">
         select * from forumText where userId = #{id} and isOnlyMe = '1'
     </select>
+
+    <!--int deleteForumByUserId(@Param("userId") Integer[] userId)-->
+    <delete id="deleteForumByUserId">
+        delete from forumText where userId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--int deleteCollectiontionByUserId(@Param("userId")Integer userId);-->
+    <delete id="deleteCollectiontionByUserId">
+        delete from collection where userId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--List<ForumText> selectAllForum();-->
+    <select id="selectAllForum" resultType="ForumText">
+        select * from forumtext where (isIllegal = '0') or (isIllegal = '2' and (isDraft='1' or isOnlyMe = '1'))
+    </select>
+
+    <!--List<ForumText> selectAllForumByUserId(@Param("userId")Integer userId);-->
+    <select id="selectAllForumByUserId" resultType="ForumText">
+        select * from forumtext where userId = #{userId}
+    </select>
 </mapper>

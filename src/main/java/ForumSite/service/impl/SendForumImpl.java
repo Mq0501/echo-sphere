@@ -387,19 +387,20 @@ public class SendForumImpl implements SendForumService {
 
     @Override
     public void updateForum(ForumText forum,MultipartFile file,HttpSession session) {
+        ForumText oldForum = forumTextMapper.selectForumById(forum.getId());
         String textTitle = forum.getTextTitle();
         String text = forum.getText();
         String kindOfForumText = forum.getKindOfForumText();
-        String textImgPath = forum.getTextImgPath();
-        String textVideoPath = forum.getTextVideoPath();
+        String textImgPath = oldForum.getTextImgPath();
+        String textVideoPath = oldForum.getTextVideoPath();
         if(textTitle != null && !textTitle.isEmpty()){
-            forum.setTextTitle(textTitle);
+            oldForum.setTextTitle(textTitle);
         }
         if(text != null && !text.isEmpty()){
-            forum.setText(text);
+            oldForum.setText(text);
         }
         if(kindOfForumText != null && !kindOfForumText.isEmpty()){
-            forum.setKindOfForumText(kindOfForumText);
+            oldForum.setKindOfForumText(kindOfForumText);
         }
 
         //文本 + 图片
@@ -407,34 +408,34 @@ public class SendForumImpl implements SendForumService {
             //删除原来的图片
             FtpUtil.deleteFile("/img",textImgPath);
             //删除数据库的作品
-            managerService.deleteForum(new Integer[]{forum.getId()});
+            managerService.deleteForum(new Integer[]{oldForum.getId()});
             //重新发送一个作品
-            putForumTextAndPhoto(forum,file,session);
+            putForumTextAndPhoto(oldForum,file,session);
         }
         //修改图片
         else if(textImgPath != null && !textImgPath.isEmpty()){
             //删除原来的图片
             FtpUtil.deleteFile("/img",textImgPath);
             //删除数据库的作品
-            managerService.deleteForum(new Integer[]{forum.getId()});
+            managerService.deleteForum(new Integer[]{oldForum.getId()});
             //重新发布一个作品
-            putForumPhoto(forum,file,session);
+            putForumPhoto(oldForum,file,session);
         }
         //修改视频
         else if(textVideoPath != null && !textVideoPath.isEmpty()){
             //删除原来的视频
             FtpUtil.deleteFile("/video",textVideoPath);
             //删除数据库的作品
-            managerService.deleteForum(new Integer[]{forum.getId()});
+            managerService.deleteForum(new Integer[]{oldForum.getId()});
             //重新发布一个作品
-            putForumPhoto(forum,file,session);
+            putForumPhoto(oldForum,file,session);
         }
         //修改文本
         else if(text != null && !text.isEmpty()){
             //删除数据库的作品
-            managerService.deleteForum(new Integer[]{forum.getId()});
+            managerService.deleteForum(new Integer[]{oldForum.getId()});
             //重新发布一个作品
-            putForumText(forum);
+            putForumText(oldForum);
         }
     }
 }

@@ -81,13 +81,13 @@
         <result column="counts" property="counts"></result>
     </resultMap>
     <select id="selectMessageByReceiveIdNotReSendId" resultMap="selectMessageByReceiveIdNotReSendIdMap">
-        select m.*,(select count(*)
+        select m.*,
+        (select count(*)
         from messageAndComment
-        where time > checkTime and flag = #{flag} and sendId = sub.sendId
-        ) as counts
+        where time > checkTime and flag = #{flag} and sendId = sub.sendId and receiveId = sub.receiveId) as counts
         from messageAndComment m
         join (
-        select sendId, MAX(time) as maxTime
+        select sendId,receiveId,MAX(time) as maxTime
         from messageAndComment
         where receiveId = #{reciveId} and flag = #{flag}
         group by sendId
@@ -101,7 +101,7 @@
         select * from messageandcomment where (receiveId = #{reciveId} and sendId = #{sendId})
         or
         (receiveId = #{reciveId} and sendId = #{sendId}) and flag = '0'
-        order by time desc;
+        order by time desc
     </select>
 
     <!--MessageAndComment selectMessageById(@Param("id") Integer id);-->
@@ -119,4 +119,20 @@
         update messageAndComment set receiveVatar = #{vatar},receiveNickname = #{nickname} where receiveId = #{userId}
     </update>
 
+    <!--int deleteMessageByUserId(@Param("userId")Integer[] userId);-->
+    <delete id="deleteMessageByUserId">
+        delete from messageandcomment where sendId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+        and receiveId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--int updateCheckTime(@Param("sendId") Integer sendId,@Param("receiveId")Integer receiveId,@Param("checkTime") String checkTime);-->
+    <update id="updateCheckTime">
+        update messageandcomment set checkTime = #{checkTime} where sendId = #{sendId} and receiveId = #{receiveId}
+    </update>
 </mapper>

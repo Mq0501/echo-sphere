@@ -21,7 +21,7 @@
             <p class="messageHead"><span class="useId" th:text="${session.nickname}"></span>的私信</p>
             <div class="box">
             <div class="userNav" th:each="mes :${privateMessage.list}">
-                <button class="messDelete" th:value="${mes.sendId}"><i class="iconfont">&#xe613;</i></button>
+                <button class="messDelete" th:value="${mes.sendId}" title="清空私信内容并从列表中移除"><i class="iconfont">&#xe613;</i></button>
                 <div class="headShot">
                     <img th:src="${mes.sendVatar}" alt="用户头像">
                 </div>
@@ -35,7 +35,7 @@
                     </div>
                     <div class="messEnd">
                         <span class="newTime" th:text="${mes.time}">2024-04-09&nbsp;21:04</span>
-                        <a class="total" th:href="@{'/message/selectPrivateMessageTwo?sendId='+${mes.sendId}+'&pageNumber=1'}">点击查看</a>
+                        <a class="total" th:href="@{'/message/selectPrivateMessageTwo?sendId='+${mes.sendId}}"><div class="newMess newNum" th:text="${mes.counts}" th:value="${mes.counts}">5</div><span class="newCon">条新的私信，</span><span>点击查看</span></a>
                     </div>
                 </div>
             </div>
