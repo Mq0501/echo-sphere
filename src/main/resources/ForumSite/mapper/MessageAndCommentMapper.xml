@@ -77,9 +77,7 @@
         <result column="receiveId" property="receiveId"></result>
         <result column="receiveVatar" property="receiveVatar"></result>
         <result column="receiveNickname" property="receiveNickname"></result>
-        <result column="forumId" property="forumId"></result>
         <result column="time" property="time"></result>
-        <result column="flag" property="flag"></result>
         <result column="counts" property="counts"></result>
     </resultMap>
     <select id="selectMessageByReceiveIdNotReSendId" resultMap="selectMessageByReceiveIdNotReSendIdMap">

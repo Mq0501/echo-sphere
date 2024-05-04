@@ -386,7 +386,7 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public int updateForum(ForumText forum,MultipartFile file,HttpSession session) {
+    public void updateForum(ForumText forum,MultipartFile file,HttpSession session) {
         String textTitle = forum.getTextTitle();
         String text = forum.getText();
         String kindOfForumText = forum.getKindOfForumText();
@@ -401,7 +401,18 @@ public class SendForumImpl implements SendForumService {
         if(kindOfForumText != null && !kindOfForumText.isEmpty()){
             forum.setKindOfForumText(kindOfForumText);
         }
-        if(textImgPath != null && !textImgPath.isEmpty()){
+
+        //文本 + 图片
+        if(text != null && !text.isEmpty() && textImgPath != null && !textImgPath.isEmpty()){
+            //删除原来的图片
+            FtpUtil.deleteFile("/img",textImgPath);
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发送一个作品
+            putForumTextAndPhoto(forum,file,session);
+        }
+        //修改图片
+        else if(textImgPath != null && !textImgPath.isEmpty()){
             //删除原来的图片
             FtpUtil.deleteFile("/img",textImgPath);
             //删除数据库的作品
@@ -409,9 +420,21 @@ public class SendForumImpl implements SendForumService {
             //重新发布一个作品
             putForumPhoto(forum,file,session);
         }
-        if(textVideoPath != null && !textVideoPath.isEmpty()){
-            //
+        //修改视频
+        else if(textVideoPath != null && !textVideoPath.isEmpty()){
+            //删除原来的视频
+            FtpUtil.deleteFile("/video",textVideoPath);
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发布一个作品
+            putForumPhoto(forum,file,session);
         }
-        return 0;
+        //修改文本
+        else if(text != null && !text.isEmpty()){
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发布一个作品
+            putForumText(forum);
+        }
     }
 }
