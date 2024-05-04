@@ -801,7 +801,7 @@ public class UserContorller {
 
     @ApiOperation("通过贴子id获取单独的一个贴子信息，返回值：贴子的所有信息")
     @ApiImplicitParam(value = "贴子id",name = "forumId")
-    @PostMapping("/select/getForumById")
+    @GetMapping("/select/getForumById")
     public String getForumById(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(forumId != null){
             ForumText forum = selectForumService.selectForumById(forumId);
@@ -816,11 +816,15 @@ public class UserContorller {
 
     @ApiOperation("修改自己的作品")
     @ApiImplicitParam(value = "作品的id",name = "forumId")
-    public void updateForum(Integer forumId,@ApiIgnore("session") Session session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public void updateForum(Integer forumId,MultipartFile file,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
         if(forumId != null){
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForum(forum);
-            response.setStatus(200);
+            if(Objects.equals(forum.getUserId(), userId)) {
+                sendForum.updateForum(forum, file, session);
+                response.setStatus(200);
+            }
+            response.setStatus(204);
         } else {
             response.setStatus(404);
         }

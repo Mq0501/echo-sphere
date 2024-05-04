@@ -386,10 +386,55 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public int updateForum(ForumText forum) {
+    public void updateForum(ForumText forum,MultipartFile file,HttpSession session) {
         String textTitle = forum.getTextTitle();
         String text = forum.getText();
         String kindOfForumText = forum.getKindOfForumText();
-        return 0;
+        String textImgPath = forum.getTextImgPath();
+        String textVideoPath = forum.getTextVideoPath();
+        if(textTitle != null && !textTitle.isEmpty()){
+            forum.setTextTitle(textTitle);
+        }
+        if(text != null && !text.isEmpty()){
+            forum.setText(text);
+        }
+        if(kindOfForumText != null && !kindOfForumText.isEmpty()){
+            forum.setKindOfForumText(kindOfForumText);
+        }
+
+        //文本 + 图片
+        if(text != null && !text.isEmpty() && textImgPath != null && !textImgPath.isEmpty()){
+            //删除原来的图片
+            FtpUtil.deleteFile("/img",textImgPath);
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发送一个作品
+            putForumTextAndPhoto(forum,file,session);
+        }
+        //修改图片
+        else if(textImgPath != null && !textImgPath.isEmpty()){
+            //删除原来的图片
+            FtpUtil.deleteFile("/img",textImgPath);
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发布一个作品
+            putForumPhoto(forum,file,session);
+        }
+        //修改视频
+        else if(textVideoPath != null && !textVideoPath.isEmpty()){
+            //删除原来的视频
+            FtpUtil.deleteFile("/video",textVideoPath);
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发布一个作品
+            putForumPhoto(forum,file,session);
+        }
+        //修改文本
+        else if(text != null && !text.isEmpty()){
+            //删除数据库的作品
+            managerService.deleteForum(new Integer[]{forum.getId()});
+            //重新发布一个作品
+            putForumText(forum);
+        }
     }
 }

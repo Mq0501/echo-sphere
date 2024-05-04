@@ -31,6 +31,8 @@ public class MessageAndComment {
     private String flag;
     @ApiModelProperty(value ="查询举报时携带的被举报的贴子",name = "forumText")
     private ForumText forumText;
+    @ApiModelProperty(value ="某个私信未读的条数",name = "counts")
+    private Integer counts;
 
     public MessageAndComment() {
     }
@@ -144,6 +146,14 @@ public class MessageAndComment {
         this.forumText = forumText;
     }
 
+    public Integer getCounts() {
+        return counts;
+    }
+
+    public void setCounts(Integer counts) {
+        this.counts = counts;
+    }
+
     @Override
     public String toString() {
         return "MessageAndComment{" +
@@ -158,6 +168,8 @@ public class MessageAndComment {
                 ", forumId=" + forumId +
                 ", time='" + time + '\'' +
                 ", flag='" + flag + '\'' +
+                ", forumText=" + forumText +
+                ", counts=" + counts +
                 '}';
     }
 

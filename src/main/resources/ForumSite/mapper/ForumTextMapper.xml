@@ -162,10 +162,4 @@ where collection.userId = #{userId}
     <select id="selectOnlyMeForum" resultType="ForumText">
         select * from forumText where userId = #{id} and isOnlyMe = '1'
     </select>
-
-    <!--int updateForum(ForumText forumText);-->
-    <update id="updateForum">
-        update forumText set textTitle = #{textTitle},text = #{text},textImgPath = #{textImgPath},textVideoPath = #{textVideoPath},kindOfForumText = #{kindOfForumText},
-        putTime = #{putTime} where id = #{id}
-    </update>
 </mapper>
