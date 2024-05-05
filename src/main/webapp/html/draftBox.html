@@ -41,7 +41,7 @@
                     </video>
                     <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
                     <div class="draftBtn">
-                        <button class="draftEdit" th:value="${draft.id}">编辑</button>
+                        <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draft.id})}">编辑</a>
                         <button class="draftPublish" th:value="${draft.id}">发布</button>
                         <button class="draftDelete" th:value="${draft.id}">删除</button>
                     </div>

@@ -15,11 +15,12 @@
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<input class="userId" th:value="${forum.userId}" style="display:none">
 <div class="centerFun" th:fragment="centerFun">
     <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
     <!-- 查看别人页面时显示 -->
     <div class="others">
-        <button class="concern" th:value="${forum.id}"><i class="iconfont">&#xe60e;</i>添加关注</button>
+        <button class="concern" th:value="${forum.userId}"><i class="iconfont">&#xe60e;</i>添加关注</button>
         <button class="report" th:value="${forum.id}"><i class="iconfont">&#xe652;</i>举报</button>
         <button class="tsan" th:value="${forum.id}"><i class="iconfont">&#xe651;</i></button>
         <button class="collection" th:value="${forum.id}"><i class="iconfont">&#xe60f;</i></button>
