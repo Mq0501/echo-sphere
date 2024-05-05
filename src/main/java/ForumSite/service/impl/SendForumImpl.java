@@ -311,6 +311,90 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
+    public boolean putForumTextAndVideo(ForumText forumText, MultipartFile video, HttpSession session) {
+        if(forumText.getTextTitle().length() <= 10 && forumText.getText().length() <= 1000 && forumText.getKindOfForumText().length() <= 5){
+            boolean flag = true;
+            if(!video.isEmpty() && video.getSize() <= 20971520){
+                //获取照片的名字
+                String videoName = video.getOriginalFilename();
+                //获取后缀
+                String houzuiName = videoName.substring(videoName.lastIndexOf("."));
+                String uuid = UUID.randomUUID().toString();
+                videoName = uuid + houzuiName;
+
+                /**
+                 //获取ServletContext对象
+                 ServletContext servletContext = session.getServletContext();
+                 //获取当前工程下photo目录的真实路径
+                 String photoPath = servletContext.getRealPath("photo");
+                 //如果文件夹不存在，则创建对应的文件夹
+                 File file = new File(photoPath);
+                 if(!file.exists()){
+                 file.mkdir();
+                 }
+                 //拼接文件的最终路径
+                 String finalPath = photoPath + File.separator + photoName;*/
+
+                String finalPath = IP + "/video/" + videoName;
+                //将图片的路径添加到图片信息中
+                forumText.setTextImgPath(finalPath);
+                //将用户头像放入图片信息中
+                User user = managerService.selectUserById(forumText.getUserId());
+                forumText.setSendUserVatar(user.getVatar());
+                //将用户的昵称信息放入
+                forumText.setUserNickname(user.getNickname());
+                //将现在的时间添加到信息中
+                LocalDateTime now = LocalDateTime.now();
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+                forumText.setPutTime(now.format(formatter));
+
+                //将多余的信息赋值为“”
+                if(forumText.getTextTitle() == null)
+                    forumText.setTextTitle("");
+                if(forumText.getText() == null)
+                    forumText.setText("");
+                if(forumText.getKindOfForumText() == null)
+                    forumText.setKindOfForumText("");
+
+                if(forumText.getTime() == null || forumText.getTime().isEmpty()){
+                    forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
+                } else {
+                    forumText.setIsDraft("1");  //设定时间后，放入草稿箱
+                }
+
+                if(forumText.getIsDraft() == null || forumText.getIsDraft().isEmpty()){
+                    forumText.setIsDraft("0");  //如果草稿为空，就设为非草稿
+                }
+
+                if(forumText.getIsOnlyMe() == null || forumText.getIsOnlyMe().isEmpty()){
+                    forumText.setIsOnlyMe("0");  //如果尽自己可见为空 就设为所有人可见
+                }
+                forumText.setIsIllegal("2"); //设为未审核通过
+
+                //实现文件上传
+                try {
+
+                    if(forumTextMapper.sendForumTextAndVideo(forumText) == 0){
+                        flag = false;  //上传失败
+                    } else {
+                        if(!FtpUtil.uploadFile("/video",videoName,video.getInputStream()))
+                            flag = false;
+                        /**photo.transferTo(new File(finalPath));*/
+                    }
+                } catch (IOException e) {
+                    flag = false;  //上传失败
+                    throw new RuntimeException(e);
+                }
+            } else {
+                flag = false;
+            }
+            return flag;
+        } else {
+            return false;
+        }
+    }
+
+    @Override
     public long getValueOfMinutesBetweenNowTime(String time) {
         String[] split = time.split("T"); // 2024-04-16T09:11
         String[] split1 = split[0].split("-"); //2024-04-16

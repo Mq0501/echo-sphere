@@ -34,13 +34,23 @@ public interface SendForumService {
     boolean putForumText(ForumText forumText);
 
     /**
-     * 上传文本和视频
-     * @param forumText 文本和视频信息
-     * @param photo 视频对象
+     * 上传文本和图片
+     * @param forumText 文本和图片信息
+     * @param photo 图片对象
      * @param session 文本对象
      * @return false 上传失败  true 上传成功
      */
     boolean putForumTextAndPhoto(ForumText forumText,MultipartFile photo, HttpSession session);
+
+    /**
+     * 上传文本和视频
+     * @param forumText 文本和视频信息
+     * @param video 视频对象
+     * @param session 文本对象
+     * @return false 上传失败  true 上传成功
+     */
+    boolean putForumTextAndVideo(ForumText forumText,MultipartFile video, HttpSession session);
+
 
     /**
      * 定时任务器，用于计算输入的时间与当前的时间相差多少分钟并返回

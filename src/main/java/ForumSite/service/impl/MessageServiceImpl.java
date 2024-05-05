@@ -78,9 +78,11 @@ public class MessageServiceImpl implements MessageService {
 
 
     @Override
-    public int deleteMessageById(Integer id) {
-        MessageAndComment message = messageAndCommentMapper.selectMessageById(id);
-        forumTextMapper.updateForumIllegalStatus(message.getForumId(),"0");
+    public int deleteMessageById(Integer id,boolean isManager) {
+        if(isManager){
+            MessageAndComment message = messageAndCommentMapper.selectMessageById(id);
+            forumTextMapper.updateForumIllegalStatus(message.getForumId(),"0");
+        }
         return messageAndCommentMapper.deleteMessageByID(id);
     }
 

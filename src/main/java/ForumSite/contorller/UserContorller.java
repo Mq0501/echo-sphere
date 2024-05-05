@@ -491,12 +491,16 @@ public class UserContorller {
         }
     }
 
-//    @ApiOperation("删除指定用户的发给我的指定的私信")
-//    @ApiImplicitParam(value = "发私信id",name = "messageId",required = true)
-//    @PostMapping("/message/deletePrivateMessageOne")
-//    public String deletePrivateMessageOne(Integer messageId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-//
-//    }
+    @ApiOperation("删除指定用户的发给我的指定的私信")
+    @ApiImplicitParam(value = "发私信id",name = "messageId",required = true)
+    @ResponseBody
+    @PostMapping("/message/deletePrivateMessageOne")
+    public void deletePrivateMessageOne(Integer messageId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+        if(messageId != null){
+            messageService.deleteMessageById(messageId,false);
+            response.setStatus(200);
+        }
+    }
 
     @ApiOperation("删除指定用户的所有发给我的私信")
     @ApiImplicitParam(value = "发私信用户id",name = "sendId",required = true)
@@ -638,12 +642,18 @@ public class UserContorller {
         return "redirect:/select/selectAllAllowForumsFirst?pageNumber=1";
     }
 
-    @ApiOperation(value = "登录用户发送照片和文本")
+    @ApiOperation(value = "登录用户发送图片 + 文本，或视频 + 文本")
+    @ApiImplicitParam(value = "标记：0 为图片 1 为视频",name = "flag")
     @PostMapping("/option/sendForumTextAndPhoto")
-    public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("照片文件") MultipartFile photo,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,Integer flag,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
         forumText.setUserId((Integer)session.getAttribute("userId"));
-        if(sendForum.putForumTextAndPhoto(forumText,photo,session))  //上传图片和文本
+        if(flag != null){ //上传图片和文本
+            if(flag == 0)
+                sendForum.putForumTextAndPhoto(forumText,file,session);
+            if(flag == 1)
+                sendForum.putForumTextAndVideo(forumText,file,session);
             model.addAttribute("isPut","true");  //成功
+        }
         else
             model.addAttribute("isPut", "false");  //失败
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){

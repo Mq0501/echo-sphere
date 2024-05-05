@@ -32,6 +32,13 @@
         #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
+    <!--int sendForumTextAndVideo(ForumText forumText);-->
+    <insert id="sendForumTextAndVideo" useGeneratedKeys="true" keyProperty="id">
+        insert into forumText(id,userId,textTitle,text,textVideoPath,kindOfForumText,
+        isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{text},#{textVideoPath},
+        #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
+    </insert>
+
     <!--int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);-->
     <update id="updataTimeAndisDraft">
         update forumText set time = #{time},isDraft = #{isDraft},isIllegal = '2' where id = #{id}

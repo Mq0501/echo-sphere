@@ -37,6 +37,13 @@ public interface ForumTextMapper {
     int sendForumTextAndPhoto(ForumText forumText);
 
     /**
+     * 向数据库中储存文章和视频
+     * @param forumText 文章和视频信息
+     * @return 影响数据库的行数
+     */
+    int sendForumTextAndVideo(ForumText forumText);
+
+    /**
      * 更新时间
      * @param id 作品编号
      * @param time 时间

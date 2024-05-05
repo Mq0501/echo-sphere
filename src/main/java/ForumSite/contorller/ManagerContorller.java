@@ -253,7 +253,7 @@ public class ManagerContorller {
 
     @PostMapping("/forumManager/refuseReportMessage")
     public String refuseReportMessage(Integer messageId,String pageNumber,@ApiIgnore("response") HttpServletResponse response){
-        if(messageService.deleteMessageById(messageId) != 0){
+        if(messageService.deleteMessageById(messageId,true) != 0){
             // 拒收成功
             return "redirect:/forumManager/selectReportMessage?pageNumber=" + pageNumber;
         } else {
