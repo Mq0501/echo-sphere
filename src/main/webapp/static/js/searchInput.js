@@ -21,11 +21,13 @@ searchText.onclick = function () {
         if (e && e.keyCode == 13) { //回车键的键值为13
             let content = personSearch.value
             const personEssays = document.getElementsByClassName("personEssays")[0]
+            console.log(userId)
             $.ajax({
                 url: `http://localhost:8080/select/fuzzyQueryOwnForums`,
                 type: "POST",
                 data: {
                     content: content,
+                    otherUserId: userId,
                 },
                 success: function (date) {
                     personEssays.innerHTML = ""
@@ -105,8 +107,3 @@ searchText.onclick = function () {
     }
 }
 
-// if(id == userId){
-//     document.getElementsByClassName("sendMessage")[0].href = "@{/message/selectPrivateMessage?pageNumber=1}"
-// }else{
-//     document.getElementsByClassName("sendMessage")[0].href = "@{/message/sendPersonMessage}"
-// }

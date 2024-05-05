@@ -107,6 +107,14 @@ body {
 }
 
 
+.draftEdit{
+    margin-right: 15px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #999;
+}
+
 .draftBtn button{
     border: none;
     background: none;

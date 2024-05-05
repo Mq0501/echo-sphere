@@ -1,4 +1,5 @@
-﻿//评论输入框
+﻿const userId = document.getElementsByClassName("userId")[0].value
+//评论输入框
 let comments = document.getElementById("comments");
 comments.onclick = function () {
     comments.style.height = "150px"
@@ -262,4 +263,28 @@ deleteBtn.onclick = function (){
             },
         })
     })
+}
+
+function concern(btn){
+    btn.onclick = function (){
+        let followedUserId = btn.value
+        $.ajax({
+            url: `http://localhost:8080/follow/addFollow`,
+            type: "GET",
+            data: {
+                followedUserId: followedUserId,
+            },
+            success: function (result) {
+                prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                btn.innerHtml = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
+if(id != userId) {
+    const concernBtn = document.getElementsByClassName("concern")[0]
+    concern(concernBtn)
 }

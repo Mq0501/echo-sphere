@@ -13,23 +13,44 @@
         <button id="pub">发布</button>
         <div class="draft">
             <div class="userDraft">
-                <img class="userImg" src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}">
+                <div class="imgOut">
+                    <img class="userImg" th:src="${forum.sendUserVatar}">
+                </div>
                 <span><i class="iconfont">&#xe8db;</i></span>
             </div>
-            <a href="#" class="returnDraft">草稿</a>
+            <a th:href="@{/select/selectOwnDraftForum}" class="returnDraft">草稿</a>
         </div>
     </div>
     <div class="editCenter">
         <div class="editContent">
             <div class="postTitle">
-                <input type="text" autocomplete="off" placeholder="请填写标题（选填）">
+                <input type="text" autocomplete="off" class="titleInp" placeholder="请填写标题（选填）" th:value="${forum.textTitle}">
                 <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
             </div>
+            <div class="postTag">
+                <input type="text" autocomplete="off" class="tagInp" placeholder="请填写标签（选填）" th:value="${forum.kindOfForumText}">
+            </div>
+            <div class="chooseFileBtn">
+                <div class="chooseFileInp"><i class="iconfont">&#xe635;</i>选择文件</div>
+            </div>
+            <div class="photo">
+                <img alt="上传的图片" th:src="${forum.textImgPath}" id="img2">
+                <span id="longImgDelete"><i class="iconfont">&#xe613;</i></span>
+            </div>
+            <div class="longVideo">
+                <video width="472px" id="longVideo" height="auto" th:src="${forum.textVideoPath}" controls>
+                    <source type="video/mp4">
+                </video>
+                <span id="longVideoDelete"><i class="iconfont">&#xe613;</i></span>
+            </div>
+            <input id="file" class="chooseFile" type="file" name="photo" accept="image/jpeg,video/*" value="">
             <div class="postCenter">
-                <textarea name="text" id="bodyInput" cols="" rows=""></textarea>
+                <textarea name="text" id="bodyInput" cols="" rows="" th:value="${forum.text}"></textarea>
                 <span class="textWords">还可输入<span class="textNum num">1000</span>个字</span>
             </div>
         </div>
     </div>
 </body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/editable.js" th:src="@{/static/js/editable.js}" ></script>
 </html>

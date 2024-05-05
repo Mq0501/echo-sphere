@@ -342,6 +342,16 @@ html {
     font-size: 12px;
 }
 
+#longVideoDelete{
+    position: absolute;
+    right: 30px;
+}
+
+#longVideoDelete i{
+    font-size: 60px;
+    color: #999;
+}
+
 .cenCenter .publishOut .postText .edit .editTab {
     border: solid 1px #a4a4a4;
     height: 40px;
