@@ -28,12 +28,6 @@ function deleteMessage(){
 
 }deleteMessage()
 
-//点击查看每个用户发来的私信
-function checkMessage(){
-    const checkBtn=document.querySelectorAll("total");
-
-
-}checkMessage()
 function dataConfirm(){
     const box=document.querySelector(".box")
     const pageQuery=document.querySelector(".pageQuery")
