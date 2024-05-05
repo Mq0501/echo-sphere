@@ -1,4 +1,4 @@
-//搜索框
+﻿//搜索框
 let searchText = document.getElementsByClassName("searchText")[0]
 let personSearch = document.getElementsByClassName("personSearch")[0]
 searchText.onclick = function () {

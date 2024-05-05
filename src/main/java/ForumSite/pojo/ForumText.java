@@ -44,6 +44,10 @@ public class ForumText {
     private String isIllegal;
     @ApiModelProperty(value = "收藏标记,收藏的id",name = "collectionId")
     private Integer collectionId;
+    @ApiModelProperty(value = "如果值，就表示当前用户收藏过该作品",name = "collectionForum")
+    private Integer collectionForum;
+    @ApiModelProperty(value = "如果有值，就表示当前用户点赞过该作品",name = "likeForumId")
+    private Integer likeForumId;
 
     public ForumText() {
     }
@@ -220,6 +224,22 @@ public class ForumText {
         this.collectionId = collectionId;
     }
 
+    public Integer getCollectionForum() {
+        return collectionForum;
+    }
+
+    public void setCollectionForum(Integer collectionForum) {
+        this.collectionForum = collectionForum;
+    }
+
+    public Integer getLikeForumId() {
+        return likeForumId;
+    }
+
+    public void setLikeForumId(Integer likeForumId) {
+        this.likeForumId = likeForumId;
+    }
+
     @Override
     public String toString() {
         return "ForumText{" +
@@ -242,6 +262,8 @@ public class ForumText {
                 ", commentCount=" + commentCount +
                 ", isIllegal='" + isIllegal + '\'' +
                 ", collectionId=" + collectionId +
+                ", collectionForum=" + collectionForum +
+                ", likeForumId=" + likeForumId +
                 '}';
     }
 

@@ -1,4 +1,4 @@
-//confirm
+﻿//confirm
 function confirm(part) {
     let pickOut = document.getElementsByClassName("pickOut")[0];
     let pickCen = document.getElementsByClassName("pickCen")[0];

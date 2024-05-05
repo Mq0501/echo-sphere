@@ -1,4 +1,4 @@
-
+﻿
 
 //变量声明 UTF-8 测试
 let emailnumber = document.querySelector('.emailnumber')

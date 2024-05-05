@@ -1,5 +1,6 @@
 package ForumSite.service.impl;
 
+import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.UserMapper;
 import ForumSite.pojo.User;
 import ForumSite.service.LoginService;
@@ -20,6 +21,8 @@ public class LoginImpl implements LoginService {
 
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private FollowAndLikeMapper followAndLikeMapper;
 
     @Override
     public String getConfirmCode() {
@@ -165,5 +168,28 @@ public class LoginImpl implements LoginService {
             model.addAttribute("boxShadow","0px 0px 3px 1px pink");
             model.addAttribute("border","solid 1px #ff6cae");
         }
+    }
+
+    @Override
+    public void setLoginMessage(HttpSession session, User user) {
+        //放置基本信息
+        session.setAttribute("userId",user.getId());
+        session.setAttribute("nickname",user.getNickname());
+        session.setAttribute("userVatar",user.getVatar());
+        session.setAttribute("email",user.getEmail());
+        //粉丝的数量
+        session.setAttribute("countOfFollowMe",followAndLikeMapper.selectCountOfFollowMe(user.getId()));
+        //关注数
+        session.setAttribute("countOfMyFollow",followAndLikeMapper.selectCountOfMyFollow(user.getId()));
+    }
+
+    @Override
+    public void deleteUserMessage(HttpSession session) {
+        session.removeAttribute("userId");
+        session.removeAttribute("nickname");
+        session.removeAttribute("userVatar");
+        session.removeAttribute("email");
+        session.removeAttribute("countOfFollowMe");
+        session.removeAttribute("countOfMyFollow");
     }
 }

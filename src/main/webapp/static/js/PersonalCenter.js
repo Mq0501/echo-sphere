@@ -1,4 +1,4 @@
-const userId = document.getElementsByClassName("userId")[0].value
+﻿const userId = document.getElementsByClassName("userId")[0].value
 
 function confirm(part) {
     let pickOut = document.getElementsByClassName("pickOut")[0];

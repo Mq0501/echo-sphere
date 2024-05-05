@@ -1,4 +1,4 @@
-// 搜索框
+﻿// 搜索框
 const searchVal = document.getElementById("searchVal")
 searchVal.onclick= function(){
     const searchResult = document.getElementsByClassName("searchResult")[0]

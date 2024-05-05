@@ -1,4 +1,4 @@
-//点击对应li实现显示边框
+﻿//点击对应li实现显示边框
 function clickShow(clicked){
     const li=document.querySelectorAll(".navHeader li");
     li.forEach(item => {

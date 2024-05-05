@@ -1,6 +1,7 @@
 package ForumSite.service.impl;
 
 import ForumSite.Util.FtpUtil;
+import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
@@ -24,6 +25,8 @@ public class SendForumImpl implements SendForumService {
 
     @Autowired
     private ForumTextMapper forumTextMapper;
+    @Autowired
+    private FollowAndLikeMapper followAndLikeMapper;
     @Autowired
     private ManagerService managerService;
     private final Timer time = new Timer();
@@ -67,11 +70,6 @@ public class SendForumImpl implements SendForumService {
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
-
-            //将多余的信息赋值为“”
-            forumText.setTextTitle("");
-            forumText.setText("");
-            forumText.setKindOfForumText("");
 
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
@@ -142,11 +140,6 @@ public class SendForumImpl implements SendForumService {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
 
-            //将多余的信息赋值为“”
-            forumText.setTextTitle("");
-            forumText.setText("");
-            forumText.setKindOfForumText("");
-
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
             } else {
@@ -195,14 +188,6 @@ public class SendForumImpl implements SendForumService {
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
             forumText.setPutTime(now.format(formatter));
-
-            //将多余的信息赋值为“”
-            if(forumText.getTextTitle() == null)
-                forumText.setTextTitle("");
-            if(forumText.getText() == null)
-                forumText.setText("");
-            if(forumText.getKindOfForumText() == null)
-                forumText.setKindOfForumText("");
 
             if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                 forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
@@ -263,14 +248,6 @@ public class SendForumImpl implements SendForumService {
                 LocalDateTime now = LocalDateTime.now();
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 forumText.setPutTime(now.format(formatter));
-
-                //将多余的信息赋值为“”
-                if(forumText.getTextTitle() == null)
-                    forumText.setTextTitle("");
-                if(forumText.getText() == null)
-                    forumText.setText("");
-                if(forumText.getKindOfForumText() == null)
-                    forumText.setKindOfForumText("");
 
                 if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                     forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
@@ -347,14 +324,6 @@ public class SendForumImpl implements SendForumService {
                 LocalDateTime now = LocalDateTime.now();
                 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
                 forumText.setPutTime(now.format(formatter));
-
-                //将多余的信息赋值为“”
-                if(forumText.getTextTitle() == null)
-                    forumText.setTextTitle("");
-                if(forumText.getText() == null)
-                    forumText.setText("");
-                if(forumText.getKindOfForumText() == null)
-                    forumText.setKindOfForumText("");
 
                 if(forumText.getTime() == null || forumText.getTime().isEmpty()){
                     forumText.setTime("0");  //如果时间为空，就设为审核后直接发布
@@ -445,14 +414,21 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public int updateForumText(ForumText forumText,Integer type,boolean isAdd) {
+    public int updateForumText(ForumText forumText,Integer type,boolean isAdd,Integer userId) {
         if(type == 0)
-            if(isAdd)
-                //点赞数增加一
-                forumText.setLikeCount(forumText.getLikeCount() + 1);
-            else
+            if(isAdd){
+                if(followAndLikeMapper.selectOneLike(userId,forumText.getId()) == null) {
+                    //点赞数增加一
+                    forumText.setLikeCount(forumText.getLikeCount() + 1);
+                    //记录点赞
+                    followAndLikeMapper.addLike(userId, forumText.getId());
+                }
+            } else {
                 //点赞数减一
                 forumText.setLikeCount(forumText.getLikeCount() - 1);
+                //删除记录的点赞数
+                followAndLikeMapper.deleteLike(userId,forumText.getId());
+            }
         if(type == 1)
                 //评论数增加一
                 forumText.setCommentCount(forumText.getCommentCount() + 1);
@@ -471,7 +447,7 @@ public class SendForumImpl implements SendForumService {
 
     @Override
     public void updateForum(ForumText forum,MultipartFile file,HttpSession session) {
-        ForumText oldForum = forumTextMapper.selectForumById(forum.getId());
+        ForumText oldForum = forumTextMapper.selectForumById(forum.getId(),-1);
         String textTitle = forum.getTextTitle();
         String text = forum.getText();
         String kindOfForumText = forum.getKindOfForumText();

@@ -9,6 +9,7 @@ import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import javax.servlet.http.HttpSession;
 import java.util.List;
 
 @Service
@@ -17,10 +18,11 @@ public class SelectForumImpl implements SelectForumService {
     ForumTextMapper forumTextMapper;
 
     @Override
-    public PageInfo<ForumText> selectAllAllowForum(int pageNumber) {
+    public PageInfo<ForumText> selectAllAllowForum(int pageNumber,HttpSession session) {
         PageHelper.startPage(pageNumber,5); //每页显示 5 条贴子信息
+        Integer userId = (Integer) session.getAttribute("userId");
         //查询所有贴子
-        List<ForumText> list = forumTextMapper.selectAllAllowForum();
+        List<ForumText> list = forumTextMapper.selectAllAllowForum(userId);
         PageInfo<ForumText> page = new PageInfo(list);
         return page;
     }
@@ -41,8 +43,8 @@ public class SelectForumImpl implements SelectForumService {
     }
 
     @Override
-    public ForumText selectForumById(Integer id) {
-        return forumTextMapper.selectForumById(id);
+    public ForumText selectForumById(Integer id,Integer userId) {
+        return forumTextMapper.selectForumById(id,userId);
     }
 
     @Override
