@@ -33,9 +33,9 @@ public class ForumContorller {
 
     @ApiOperation("无限滚动 ---- 前章")
     @GetMapping("/select/selectAllAllowForumsFirst")
-    public String selectAllAllowForumsFirst(@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    public String selectAllAllowForumsFirst(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         //实现无限滚动 ---- 前章
-        PageInfo<ForumText> page = selectForumService.selectAllAllowForum(1);
+        PageInfo<ForumText> page = selectForumService.selectAllAllowForum(1,session);
         model.addAttribute("page",page);
         response.setStatus(200);
         return "homePage";
@@ -45,11 +45,11 @@ public class ForumContorller {
     @ApiImplicitParam(value = "当前页码",name = "pageNumber")
     @GetMapping("/select/selectAllAllowForumsLast")
     @ResponseBody
-    public PageInfo<ForumText> selectAllAllowForumsLast(Integer pageNumber,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    public PageInfo<ForumText> selectAllAllowForumsLast(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         PageInfo<ForumText> page = null;
         if(pageNumber != null){
             //实现无限滚动 ---- 终章
-            page = selectForumService.selectAllAllowForum(pageNumber);
+            page = selectForumService.selectAllAllowForum(pageNumber,session);
             response.setStatus(200);
             return page;
         }

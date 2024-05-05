@@ -4,8 +4,10 @@ package ForumSite.mapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
 import org.apache.ibatis.annotations.Param;
+import org.springframework.web.servlet.handler.UserRoleAuthorizationInterceptor;
 
 import java.util.List;
+import java.util.Map;
 
 public interface FollowAndLikeMapper {
     /**
@@ -41,6 +43,14 @@ public interface FollowAndLikeMapper {
      * @return 所用点赞贴子集合
      */
     List<ForumText> selectLike(@Param("userId") Integer userId);
+
+    /**
+     * 查询一个点赞贴子
+     * @param userId 用户id
+     * @param forumId 贴子id
+     * @return 贴子的对象
+     */
+    ForumText selectOneLike(@Param("userId") Integer userId,@Param("forumId") Integer forumId);
 
     /**
      * 关注的操作
@@ -83,5 +93,21 @@ public interface FollowAndLikeMapper {
      */
     List<User> selectFollowMe(@Param("userId")Integer userId);
 
+    User selectFollowOne(@Param("userId")Integer userId,@Param("followedUserId")Integer followedUserId);
 
+    /**
+     * 查询关注的用户的数量
+     * 即：粉丝数
+     * @param userId 用户id
+     * @return 粉丝数
+     */
+    int selectCountOfFollowMe(@Param("userId") Integer userId);
+
+    /**
+     * 查询用户关注的的数量
+     * 即：关注数
+     * @param userId 用户id
+     * @return 关注数
+     */
+    int selectCountOfMyFollow(@Param("userId") Integer userId);
 }

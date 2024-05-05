@@ -30,6 +30,11 @@
         where likeTable.userId = #{userId}
     </select>
 
+    <!--ForumText selectOneLike(@Param("userId") Integer userId,@Param("forumId") Integer forumId);-->
+    <select id="selectOneLike" resultType="ForumText">
+        select * from likeTable where forumId = #{forumId} and userId = #{userId}
+    </select>
+
     <!--int addFollow(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);-->
     <insert id="addFollow">
         insert into follow values (null,#{userId},#{followedUserId})
@@ -62,5 +67,20 @@
         user
         on follow.userId = user.id
         where follow.followedUserId = #{userId}
+    </select>
+
+    <!--User selectFollowOne(@Param("userId")Integer userId,@Param("followedUserId")Integer followedUserId);-->
+    <select id="selectFollowOne" resultType="User">
+        select * from follow where userId = #{userId} and followedUserId = #{followedUserId}
+    </select>
+
+    <!--int selectCountOfFollowMe(@Param("userId") Integer userId);-->
+    <select id="selectCountOfFollowMe" resultType="int">
+        select count(followedUserId) from follow where followedUserId = #{userId}
+    </select>
+
+    <!--int selectCountOfMyFollow(@Param("userId") Integer userId);-->
+    <select id="selectCountOfMyFollow" resultType="int">
+        select count(userId) from follow where userId = #{userId}
     </select>
 </mapper>

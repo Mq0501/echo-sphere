@@ -73,4 +73,13 @@ public interface LoginService {
      * @param type 样式类型
      */
     void getCSS(Model model,int type);
+
+    /**
+     * 设置用户登录是的信息
+     * @param session 域
+     * @param user 用户信息
+     */
+    void setLoginMessage(HttpSession session,User user);
+
+    void deleteUserMessage(HttpSession session);
 }

@@ -132,7 +132,7 @@ public class ManagerServiceImpl implements ManagerService {
     @Override
     public int deleteForum(Integer[] ids) {
         for(Integer id : ids){
-            ForumText forum = forumTextMapper.selectForumById(id);
+            ForumText forum = forumTextMapper.selectForumById(id,-1);
             if(forum !=null){
                 String textImgPath = forum.getTextImgPath();
                 String videoPath = forum.getTextVideoPath();

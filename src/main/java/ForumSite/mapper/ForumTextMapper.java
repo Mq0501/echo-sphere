@@ -62,7 +62,7 @@ public interface ForumTextMapper {
      * 查询所有的用户发的贴子
      * @return 贴子信息的集合
      */
-    List<ForumText> selectAllAllowForum();
+    List<ForumText> selectAllAllowForum(@Param("userId") Integer userId);
 
     /**
      * 查询指定用户id的贴子
@@ -118,7 +118,7 @@ public interface ForumTextMapper {
      * @param id 帖子的id
      * @return 帖子的实体类
      */
-    ForumText selectForumById(@Param("id") Integer id);
+    ForumText selectForumById(@Param("id") Integer id,@Param("userId") Integer userId);
 
     /**
      * 更新贴子的点赞数、收藏量、评论量、关注量

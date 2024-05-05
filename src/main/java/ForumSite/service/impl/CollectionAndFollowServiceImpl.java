@@ -38,7 +38,7 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
 
     @Override
     public int addFollow(Integer userId, Integer followedUserId) {
-        if(userId != null && followedUserId != null)
+        if(userId != null && followedUserId != null && followAndLikeMapper.selectFollowOne(userId,followedUserId) == null)
             return followAndLikeMapper.addFollow(userId,followedUserId);
         return 0;
     }

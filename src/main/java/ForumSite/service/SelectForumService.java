@@ -5,6 +5,7 @@ import ForumSite.pojo.User;
 import com.github.pagehelper.PageInfo;
 import org.apache.ibatis.annotations.Param;
 
+import javax.servlet.http.HttpSession;
 import java.util.List;
 
 public interface SelectForumService {
@@ -12,7 +13,7 @@ public interface SelectForumService {
      * 查询所有合法的贴子
      * @return 贴子所有信息的集合
      */
-    PageInfo<ForumText> selectAllAllowForum(int pageNumber);
+    PageInfo<ForumText> selectAllAllowForum(int pageNumber, HttpSession session);
 
     /**
      * 查询指定用户已经发布的贴子
@@ -40,7 +41,7 @@ public interface SelectForumService {
      * @param id 指定的id
      * @return 贴子的实类对象
      */
-    ForumText selectForumById(Integer id);
+    ForumText selectForumById(Integer id,Integer userId);
 
     /**
      * 查询指定用户待审核的贴子
