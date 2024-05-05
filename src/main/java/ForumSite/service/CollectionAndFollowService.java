@@ -2,6 +2,7 @@ package ForumSite.service;
 
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
+import com.github.pagehelper.PageInfo;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -57,12 +58,12 @@ public interface CollectionAndFollowService {
      * @param userId 用户的id
      * @return 被关注的人的集合
      */
-    List<User> selectFollow(Integer userId);
+    PageInfo<User> selectFollow(Integer userId, Integer pageNumber);
 
     /**
      * 根据用户的id查询关注该用户的的所有人
      * @param userId 用户id
      * @return 关注我的人的集合
      */
-    List<User> selectFollowMe(@Param("userId")Integer userId);
+    PageInfo<User> selectFollowMe(Integer userId, Integer pageNumber);
 }

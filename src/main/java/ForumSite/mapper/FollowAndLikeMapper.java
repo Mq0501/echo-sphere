@@ -80,7 +80,7 @@ public interface FollowAndLikeMapper {
     int ddeleteFollowByUserId(@Param("userId")Integer[] userId);
 
     /**
-     * 根据用户的id，查询该用户所有关注的人
+     * 根据用户的id，查询该用户关注所有的人
      * @param userId 用户的id
      * @return 被关注的人的集合
      */

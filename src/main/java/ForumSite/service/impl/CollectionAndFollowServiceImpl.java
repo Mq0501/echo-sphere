@@ -5,6 +5,8 @@ import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
 import ForumSite.service.CollectionAndFollowService;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -61,16 +63,22 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
     }
 
     @Override
-    public List<User> selectFollow(Integer userId) {
+    public PageInfo<User> selectFollow(Integer userId,Integer pageNumber) {
+        PageHelper.startPage(pageNumber,5);
         if(userId != null){
-            return followAndLikeMapper.selectFollow(userId);
+            List<User> users = followAndLikeMapper.selectFollow(userId);
+            PageInfo<User> page = new PageInfo<>(users);
+            return page;
         }
         return null;
     }
     @Override
-    public List<User> selectFollowMe(Integer userId) {
+    public PageInfo<User> selectFollowMe(Integer userId, Integer pageNumber) {
+        PageHelper.startPage(pageNumber,5);
         if(userId != null){
-            return followAndLikeMapper.selectFollowMe(userId);
+            List<User> users = followAndLikeMapper.selectFollowMe(userId);
+            PageInfo<User> page = new PageInfo<>(users);
+            return page;
         }
         return null;
     }
