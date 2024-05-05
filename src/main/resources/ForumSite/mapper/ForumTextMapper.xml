@@ -184,6 +184,9 @@ where collection.userId = #{userId}
     <!--List<ForumText> fuzzyQueryForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent);-->
     <select id="fuzzyQueryForum" resultType="ForumText">
         select * from forumText where kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%"
+        <if test="forumContent != '??@%^%??@$??!@#%$##^$@%#'">
+            and isOnlyMe = '0' and isDraft = '0' and time = '0' and isIllegal != '2'
+        </if>
     </select>
 
     <!--int upadteUserVatar(@Param("userId") Integer userId,@Param("newVatar") String newVatar,@Param("nickname")String nickname);-->

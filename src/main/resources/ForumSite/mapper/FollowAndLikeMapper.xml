@@ -83,4 +83,9 @@
     <select id="selectCountOfMyFollow" resultType="int">
         select count(userId) from follow where userId = #{userId}
     </select>
+
+    <!--Map<String,Object> selectFollowByUserIdAndFollowedUserId(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);-->
+    <select id="selectFollowByUserIdAndFollowedUserId" resultType="map">
+        select * from follow where userId = #{userId} and followedUserId = #{followedUserId}
+    </select>
 </mapper>

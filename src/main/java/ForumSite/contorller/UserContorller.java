@@ -535,9 +535,14 @@ public class UserContorller {
     @ApiImplicitParam(value = "要查看的用户id",name = "userId")
     @GetMapping("/personalCenter/getSpecialUserMessage")
     public String getSpecialUserMessage(Integer userId,@ApiIgnore("model") Model model, @ApiIgnore("session")HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        String isFollow;
         User user = managerService.selectUserById(userId);
         Integer currentUserId = (Integer) session.getAttribute("userId");
         if(user != null){
+            if(collectionService.selectFollowByUserIdAndFollowedUserId(currentUserId,userId))
+                isFollow = "true";
+            else
+                isFollow = "false";
             if(Objects.equals(currentUserId, userId)){
                 List<ForumText> onyMe = selectForumService.selectOnyMe(userId);
                 model.addAttribute("onyMe",onyMe);
@@ -546,6 +551,7 @@ public class UserContorller {
             model.addAttribute("OwnForumList",list);
             model.addAttribute("currentUserMessage",user);
             model.addAttribute("UI",String.format("%08d",user.getId()));
+            model.addAttribute("isFollow",isFollow);
             response.setStatus(200);
             return "PersonalCenter";
         } else {

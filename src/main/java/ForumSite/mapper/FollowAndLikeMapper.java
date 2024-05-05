@@ -110,4 +110,12 @@ public interface FollowAndLikeMapper {
      * @return 关注数
      */
     int selectCountOfMyFollow(@Param("userId") Integer userId);
+
+    /**
+     * 根据用户查询该用户是否被当前用户关注过
+     * @param userId 当前前用户
+     * @param followedUserId 被关注的人
+     * @return Map集合
+     */
+    Map<String,Object> selectFollowByUserIdAndFollowedUserId(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);
 }
