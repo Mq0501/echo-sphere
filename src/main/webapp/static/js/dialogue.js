@@ -25,6 +25,7 @@ function sendMessage(){
                 success:function(){
                     prompt("发送成功","#07cd66","#07cd66","white")
                     dialogBox.value = '';
+                    time()
                 },
                 error:function(){
 
@@ -96,28 +97,149 @@ function prompt(part, color, borColor, bacColor) {
 }
 
 //渲染与用户对话内容
-function dialogueList(){
-    let pageSize;
-    let messageArr=[]
-    //获取登录用户和对话用户的id
-    //对话用户id
+function dialogueList() {
     const talksPush = document.querySelector('.talksPush');
     const sendId = talksPush.getAttribute('value');
-    //登录用户id
-    const sessionId=document.querySelector('.sessionId')
-    const reveiveId=sessionId.getAttribute('value')
-    $.ajax({
-        type: "GET",
-        url: 'http://localhost:8080/message/selectPrivateMessageTwo',
-        data:{
-            sendId:sendId
-        },
-        success:function(data){
-            pageSize=data.list.total
+    const sessionId = document.querySelector('.sessionId');
+    const receiveId = sessionId.getAttribute('value');
+    const session = document.querySelector('.sessionUser');
+    const sessionValue = session.getAttribute('value');
+    const more = document.querySelector('.more');
+    let pageNumber = 2;
 
-        },
-        error:function(){
+    more.onclick = function () {
+        $.ajax({
+            type: "GET",
+            url: 'http://localhost:8080/message/selectPrivateMessageThree',
+            data: {
+                sendId: sendId,
+                pageNumber: pageNumber
+            },
+            success: function (data) {
+                const messageArr = data.list;
+                console.log(messageArr)
+                for (let i = 0; i < messageArr.length; i++) {
+                    let str = '';
+                    if (messageArr[i].sendId == sessionValue) {
+                        str += `<div class="myTalks aTalks" id="dia">
+                                    <div class="mytalksPart talksPart">
+                                        <div class="talkLeft">
+                                            <div class="TalksText">${messageArr[i].context}</div>
+                                            <div class="TalksTime">${messageArr[i].time}</div>
+                                        </div>
+                                        <div class="talkRight">
+                                            <button class="delete" value="${messageArr[i].id}">删除</button>
+                                        </div>
+                                    </div>
+                                    <div class="myAvatar">
+                                        <img src="${messageArr[i].sendVatar}" alt="">
+                                    </div>
+                                </div>`;
+                    } else {
+                        str += `<div class="hisTalks aTalks" id="dia">
+                                    <div class="hisAvatar">
+                                        <img src="${messageArr[i].sendVatar}" alt="">
+                                    </div>
+                                    <div class="histalksPart talksPart">
+                                        <div class="talkLeft">
+                                            <div class="TalksText">${messageArr[i].context}</div>
+                                            <div class="TalksTime">${messageArr[i].time}</div>
+                                        </div>
+                                        <div class="talkRight" >
+                                            <button class="replay">回复</button>
+                                            <button class="delete" value="${messageArr[i].id}">删除</button>
+                                        </div>
+                                    </div>
+                                </div>`;
+                    }
+                    $('.dialogueBox').append(str);
+                }
+                pageNumber++;
+                if (data.hasNextPage) {
+                    // 如果值为true，保持more盒子里的文字不变
+                } else {
+                    // 如果值为false，替换more盒子里的文字为"没有更多消息了"
+                    document.querySelector('.more').innerText = '没有更多消息了';
+                    document.querySelector('.packUp').innerText = '收起';
+                    // 添加点击事件
+                    document.querySelector('.packUp').addEventListener('click', () => {
+                        window.location.reload()
+                        document.querySelector('.more').innerText = '查看更多消息';
+                        document.querySelector('.packUp').innerText = '';
+                    });
+                }
+
+                deleteOne()
+            },
+            error: function () {
+
+            }
+        });
+    }
+}
+
+dialogueList();
+
+//删除某一条私信
+function deleteOne(){
+    const deleteBttn=document.getElementsByClassName('delete')
+    for(let i=0;i<deleteBttn.length;i++){
+        deleteBttn[i].onclick = function (){
+            confirm("确定删除吗?").then(() => {
+                const messageId=deleteBttn[i].value
+                console.log(messageId)
+                $.ajax({
+                    type:"POST",
+                    url:'http://localhost:8080/message/deletePrivateMessageOne',
+                    data:{
+                        messageId:messageId
+                    },
+                    success:function (){
+                        prompt("删除完成","red","red","white")
+                        time()
+                    },
+                    error:function(){
+
+                    }
+                })
+            })
+                .catch(function () {})
 
         }
-    })
-}//dialogueList()
+    }
+}deleteOne()
+
+function confirm(part) {
+    let pickOut = document.getElementsByClassName("pickOut")[0];
+    let pickCen = document.getElementsByClassName("pickCen")[0];
+    pickOut.style.display = "flex";
+    let pickText = document.getElementsByClassName("pickText")[0];
+    pickText.innerHTML = part;
+    let timer = setInterval(function () {
+        pickCen.style.opacity = "1";
+        pickCen.style.top = "50px";
+    }, 50)
+    let p = new Promise((resolve, reject) => {
+        let pickbtn = document.getElementsByClassName("pickbtn");
+        pickbtn[0].onclick = function () {
+            resolve();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+        pickbtn[1].onclick = function () {
+            reject();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+    });
+    return p;
+}
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
+}
