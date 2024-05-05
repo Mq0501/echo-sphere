@@ -79,8 +79,8 @@
         <div class="centerHead" th:fragment="centerHead">
             <ul class="funNav">
                 <li>
-                    <a th:if="${forum.userId} ne ${session.userId}" id="111" th:href="@{/send/intoSendMessage(id=${forum.userId})}" class="mess">私信</a>
-                    <a th:if="${forum.userId} eq ${session.userId}" id="222" th:href="@{/message/selectPrivateMessage?pageNumber=1}" class="mess">私信</a>
+                    <a th:if="${currentUserMessage.id} ne ${session.userId}" th:href="@{/send/intoSendMessage(id=${currentUserMessage.id})}" class="mess">私信</a>
+                    <a th:if="${currentUserMessage.id} eq ${session.userId}" th:href="@{/message/selectPrivateMessage?pageNumber=1}" class="mess">私信</a>
                 </li>
                 <li class="search">
                     <a href="#" class="searchText">搜索</a>

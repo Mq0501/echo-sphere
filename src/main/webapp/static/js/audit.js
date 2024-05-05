@@ -47,20 +47,23 @@ const revise = document.getElementsByClassName("revise")
 for(let i = 0; i < revise.length; i++){
     revise[i].onclick = function (){
         let userId = revise[i].value
-        $.ajax({
-            url: `http://localhost:8080/forumManager/updateForumStatus?id=${userId}`,
-            type: "GET",
-            data: {
-                id: userId,
-            },
-            success: function (result) {
-                prompt("已通过审核！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
-            },
-            error: function (error) {
-                console.log(error);
-            },
+        confirm("确定通过该帖子的审核吗?").then(() => {
+            $.ajax({
+                    url: `http://localhost:8080/forumManager/updateForumStatus?id=${userId}`,
+                    type: "GET",
+                    data: {
+                        id: userId,
+                    },
+                    success: function (result) {
+                        prompt("已通过审核！！", "#507a49", "#cfdcc3", "#e2efda");
+                        time()
+                    },
+                    error: function (error) {
+                        console.log(error);
+                    },
+                })
         })
+            .catch(function () {})
     }
 }
 

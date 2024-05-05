@@ -166,24 +166,28 @@ forumIdbtn.onclick = function (){
 function PostUp(){
     const receiveId =  commentsPush.value
     const comments = document.getElementById("comments").value
-    console.log(comments)
-    $.ajax({
-        url:"http://localhost:8080/message/sendCommentMessageInPersonCentry",
-        type:'post',
-        data:{
-            content:comments,
-            receiveId:receiveId,
-            otherUserId : id,
-        },
-        success:function (data){
-            prompt('发布评论成功！',"#507a49", "#cfdcc3", "#e2efda");
-            document.getElementById("comments").value = ""
-        },
-        error:function (data){
-            console.log(data)
+    if(comments == ""){
+        prompt("请输入评论内容！", "#a94442", "#ebccd1", "#f2dede");
+    }else{
+        $.ajax({
+            url:"http://localhost:8080/message/sendCommentMessageInPersonCentry",
+            type:'post',
+            data:{
+                content:comments,
+                receiveId:receiveId,
+                otherUserId : id,
+            },
+            success:function (data){
+                prompt('发布评论成功！',"#507a49", "#cfdcc3", "#e2efda");
+                document.getElementById("comments").value = ""
+            },
+            error:function (data){
+                console.log(data)
 
-        }
-    })
+            }
+        })
+    }
+
 }
 const commentsPush = document.getElementsByClassName("commentsPush")[0]
 commentsPush.onclick = function (){
