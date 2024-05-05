@@ -480,14 +480,15 @@ public class UserContorller {
     })
     @GetMapping("/message/selectPrivateMessageThree")
     @ResponseBody
-    public void selectPrivateMessageThree(Integer pageNumber,Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public PageInfo<MessageAndComment> selectPrivateMessageThree(Integer pageNumber,Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(pageNumber != null){
             Integer userId = (Integer)session.getAttribute("userId");
             PageInfo<MessageAndComment> MessageThree = messageService.selectReceiveMessageTwo(pageNumber,userId,sendId);
-            model.addAttribute("MessageThree",MessageThree);
             response.setStatus(200);
+            return MessageThree;
         } else {
             response.setStatus(404);
+            return null;
         }
     }
 

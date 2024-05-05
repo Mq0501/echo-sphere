@@ -337,7 +337,7 @@ public class SendForumImpl implements SendForumService {
 
                 String finalPath = IP + "/video/" + videoName;
                 //将图片的路径添加到图片信息中
-                forumText.setTextImgPath(finalPath);
+                forumText.setTextVideoPath(finalPath);
                 //将用户头像放入图片信息中
                 User user = managerService.selectUserById(forumText.getUserId());
                 forumText.setSendUserVatar(user.getVatar());
