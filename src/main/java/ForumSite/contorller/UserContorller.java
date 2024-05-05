@@ -908,7 +908,7 @@ public class UserContorller {
     public String toEditable(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(forumId != null){
             ForumText forum = selectForumService.selectForumById(forumId);
-            model.addAttribute(forum);
+            model.addAttribute("forum",forum);
         }
         return "editable";
     }
