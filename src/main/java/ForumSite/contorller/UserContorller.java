@@ -953,19 +953,26 @@ public class UserContorller {
     }
 
     @ApiOperation("查询我关注的人")
+    @ApiImplicitParam(value = "要查询的页码",name = "pageNumber")
     @GetMapping("/follow/selectMyFollow")
-    public void selectMyFollow(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String selectMyFollow(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
-        List<User> myFollow = collectionService.selectFollow(userId);
-        model.addAttribute("myFollow",myFollow);
-        response.setStatus(200);
+        if(userId != null && pageNumber != null){
+            PageInfo<User> myFollow = collectionService.selectFollow(userId, pageNumber);
+            model.addAttribute("myFollow",myFollow);
+            response.setStatus(200);
+        } else {
+            response.setStatus(404);
+        }
+        return "focusPeople";
     }
 
     @ApiOperation("查询关注我的人")
+    @ApiImplicitParam(value = "要查询的页码",name = "pageNumber")
     @GetMapping("/follow/selectFollowMe")
-    public void selectFollowMe(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public void selectFollowMe(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
-        List<User> followMe = collectionService.selectFollowMe(userId);
+        PageInfo<User> followMe = collectionService.selectFollowMe(userId,pageNumber);
         model.addAttribute("followMe",followMe);
         response.setStatus(200);
     }
