@@ -1,7 +1,6 @@
 package ForumSite.contorller;
 
 import ForumSite.Util.Encryption;
-import ForumSite.Util.FtpUtil;
 import ForumSite.Util.ResponUtil;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
@@ -9,7 +8,6 @@ import ForumSite.pojo.User;
 import ForumSite.service.*;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
-import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -18,10 +16,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 import springfox.documentation.annotations.ApiIgnore;
 
-import javax.mail.Session;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import java.io.IOException;
 import java.util.*;
 
 @Api(tags = "用户",description = " ")
@@ -38,7 +34,7 @@ public class UserContorller {
     @Autowired
     SendForumService sendForum;
     @Autowired
-    CollectionService collectionService;
+    CollectionAndFollowService collectionService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
 
     /**
@@ -342,7 +338,7 @@ public class UserContorller {
                     null,"1");
             ForumText forum = selectForumService.selectForumById(receiveId);
             if(!messageAndComment.getContext().isEmpty()){
-                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true) != 0){
+                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true,null) != 0){
                     //TODO 发送成功
                     model.addAttribute("isPut","true");  //成功
                 } else {
@@ -373,7 +369,7 @@ public class UserContorller {
                     null,"1");
             ForumText forum = selectForumService.selectForumById(receiveId);
             if(!messageAndComment.getContext().isEmpty()){
-                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true) != 0){
+                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true,null) != 0){
                     //TODO 发送成功
                     model.addAttribute("isPut","true");  //成功
                 } else {
@@ -767,10 +763,11 @@ public class UserContorller {
     })
     @ResponseBody
     @GetMapping("/forum/addUserLikeForum")
-    public void addUserLikeForum(@RequestParam("id")Integer forumId,@ApiIgnore("response")HttpServletResponse response){
-        if(forumId != null) {
+    public void addUserLikeForum(@RequestParam("id")Integer forumId,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session")HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(forumId != null && userId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForumText(forum,0,true);
+            sendForum.updateForumText(forum,0,true,userId);
         }
         response.setStatus(200);
     }
@@ -781,10 +778,11 @@ public class UserContorller {
     })
     @ResponseBody
     @GetMapping("/forum/downUserLikeForum")
-    public void downUserLikeForum(@RequestParam("id")Integer forumId,@ApiIgnore("response")HttpServletResponse response){
-        if(forumId != null) {
+    public void downUserLikeForum(@RequestParam("id")Integer forumId,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session")HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(forumId != null && userId != null) {
             ForumText forum = selectForumService.selectForumById(forumId);
-            sendForum.updateForumText(forum,0,false);
+            sendForum.updateForumText(forum,0,false,userId);
         }
         response.setStatus(200);
     }
@@ -906,7 +904,7 @@ public class UserContorller {
 
     @ApiOperation("跳转到修改贴子页面")
     @ApiImplicitParam(value = "贴子id",name = "forumId")
-    @PostMapping("/update/toEditable")
+    @GetMapping("/update/toEditable")
     public String toEditable(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         if(forumId != null){
             ForumText forum = selectForumService.selectForumById(forumId);
@@ -924,5 +922,52 @@ public class UserContorller {
             return;
         }
         response.setStatus(204);
+    }
+
+    @ApiOperation("用户添加关注")
+    @GetMapping("/follow/addFollow")
+    public void addFollow(Integer followedUserId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(collectionService.addFollow(userId,followedUserId) != 0){
+            //关注成功
+            model.addAttribute("isSuccess","true");
+            response.setStatus(200);
+        }else {
+            //关注失败
+            model.addAttribute("isSuccess","false");
+            response.setStatus(404);
+        }
+    }
+    @ApiOperation("用户取消关注")
+    @GetMapping("/follow/deleteFollow")
+    public void deleteFollow(Integer followedUserId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(collectionService.ddeleteFollow(userId,followedUserId) != 0){
+            //关注成功
+            model.addAttribute("isSuccess","true");
+            response.setStatus(200);
+        }else {
+            //关注失败
+            model.addAttribute("isSuccess","false");
+            response.setStatus(404);
+        }
+    }
+
+    @ApiOperation("查询我关注的人")
+    @GetMapping("/follow/selectMyFollow")
+    public void selectMyFollow(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<User> myFollow = collectionService.selectFollow(userId);
+        model.addAttribute("myFollow",myFollow);
+        response.setStatus(200);
+    }
+
+    @ApiOperation("查询关注我的人")
+    @GetMapping("/follow/selectFollowMe")
+    public void selectFollowMe(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<User> followMe = collectionService.selectFollowMe(userId);
+        model.addAttribute("followMe",followMe);
+        response.setStatus(200);
     }
 }

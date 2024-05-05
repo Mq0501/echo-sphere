@@ -1,7 +1,11 @@
 package ForumSite.mapper;
 
 
+import ForumSite.pojo.ForumText;
+import ForumSite.pojo.User;
 import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
 
 public interface FollowAndLikeMapper {
     /**
@@ -16,8 +20,68 @@ public interface FollowAndLikeMapper {
      */
     int addLike(@Param("userId") Integer userId, @Param("forumId") Integer forumId);
 
-    int deleteLike(@Param("likeId") Integer likeId);
+    /**
+     * 删除点赞数
+     * @param userId 点赞的id
+     * @param forumId 点赞作品id
+     * @return 影响数据库的行数
+     */
+    int deleteLike(@Param("userId") Integer userId,@Param("forumId") Integer forumId);
 
-    int selectLike(@Param("userId") Integer userId);
+    /**
+     * 根据用户id删除点赞数
+     * @param uaerId 用户的id
+     * @return 影响数据库的行数
+     */
+    int deleteLikeByUserId(@Param("uaerId") Integer[] uaerId);
+
+    /**
+     * 查询指定用户的所有点赞的贴子
+     * @param userId 用户id
+     * @return 所用点赞贴子集合
+     */
+    List<ForumText> selectLike(@Param("userId") Integer userId);
+
+    /**
+     * 关注的操作
+     */
+
+    /**
+     * 增加关注
+     * @param userId 自己的id
+     * @param followedUserId 被关注者id
+     * @return 影响数据库的行数
+     */
+    int addFollow(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);
+
+    /**
+     * 根据用户和被关注着的id删除关注
+     * @param userId 关注者id
+     * @param followedUserId 被关注者id
+     * @return 影响数据的行数
+     */
+    int ddeleteFollow(@Param("userId")Integer userId,@Param("followedUserId")Integer followedUserId);
+
+    /**
+     * 根据用户id删除用户所有的关注信息
+     * @param userId 用户id
+     * @return 影响数据库的行数
+     */
+    int ddeleteFollowByUserId(@Param("userId")Integer[] userId);
+
+    /**
+     * 根据用户的id，查询该用户所有关注的人
+     * @param userId 用户的id
+     * @return 被关注的人的集合
+     */
+    List<User> selectFollow(@Param("userId")Integer userId);
+
+    /**
+     * 根据用户的id查询关注该用户的的所有人
+     * @param userId 用户id
+     * @return 关注我的人的集合
+     */
+    List<User> selectFollowMe(@Param("userId")Integer userId);
+
 
 }

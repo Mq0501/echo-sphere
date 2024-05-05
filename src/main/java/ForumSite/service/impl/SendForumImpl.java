@@ -1,6 +1,7 @@
 package ForumSite.service.impl;
 
 import ForumSite.Util.FtpUtil;
+import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
@@ -24,6 +25,8 @@ public class SendForumImpl implements SendForumService {
 
     @Autowired
     private ForumTextMapper forumTextMapper;
+    @Autowired
+    private FollowAndLikeMapper followAndLikeMapper;
     @Autowired
     private ManagerService managerService;
     private final Timer time = new Timer();
@@ -445,14 +448,19 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public int updateForumText(ForumText forumText,Integer type,boolean isAdd) {
+    public int updateForumText(ForumText forumText,Integer type,boolean isAdd,Integer userId) {
         if(type == 0)
-            if(isAdd)
+            if(isAdd){
                 //点赞数增加一
                 forumText.setLikeCount(forumText.getLikeCount() + 1);
-            else
+                //记录点赞
+                followAndLikeMapper.addLike(userId,forumText.getId());
+            } else {
                 //点赞数减一
                 forumText.setLikeCount(forumText.getLikeCount() - 1);
+                //删除记录的点赞数
+                followAndLikeMapper.deleteLike(userId,forumText.getId());
+            }
         if(type == 1)
                 //评论数增加一
                 forumText.setCommentCount(forumText.getCommentCount() + 1);

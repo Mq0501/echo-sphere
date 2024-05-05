@@ -1,6 +1,7 @@
 package ForumSite.service.impl;
 
 import ForumSite.Util.FtpUtil;
+import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.mapper.MessageAndCommentMapper;
 import ForumSite.mapper.UserMapper;
@@ -34,6 +35,8 @@ public class ManagerServiceImpl implements ManagerService {
     ForumTextMapper forumTextMapper;
     @Autowired
     MessageAndCommentMapper messageAndCommentMapper;
+    @Autowired
+    FollowAndLikeMapper followAndLikeMapper;
     private final String IP = "http://47.94.87.221";
 
     @Override
@@ -67,6 +70,10 @@ public class ManagerServiceImpl implements ManagerService {
         forumTextMapper.deleteForumByUserId(userId);
         //删除该用户的收藏
         forumTextMapper.deleteCollectiontionByUserId(userId);
+        //删除用户的关注
+        followAndLikeMapper.ddeleteFollowByUserId(userId);
+        //删除用户点赞记录
+        followAndLikeMapper.deleteLikeByUserId(userId);
         //删除用户的自己给自己发的私信
         messageAndCommentMapper.deleteMessageByUserId(userId);
         return userMapper.deleteUser(userId);
