@@ -840,12 +840,21 @@ public class UserContorller {
     }
 
     @ApiOperation("模糊查询自己发的贴子")
-    @ApiImplicitParam(value = "搜索框的内容",name = "content")
+    @ApiImplicitParams(value = {
+        @ApiImplicitParam(value = "搜索框的内容",name = "content"),
+        @ApiImplicitParam(value = "其他的用户id",name = "otherUserId")
+    })
     @PostMapping("/select/fuzzyQueryOwnForums")
     @ResponseBody
-    public List<ForumText> fuzzyQueryOwnForums(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+    public List<ForumText> fuzzyQueryOwnForums(String content,Integer otherUserId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId;
         //模糊查询贴子
-        Integer userId = (Integer) session.getAttribute("userId");
+        Integer uId = (Integer) session.getAttribute("userId");
+        if(otherUserId != null){
+            userId = otherUserId;
+        } else {
+            userId = uId;
+        }
         if(userId != null){
              List<ForumText> forumList = selectForumService.fuzzyQueryOwnForum(content, content, userId);
              return forumList;
