@@ -1,4 +1,4 @@
-//过滤标签，空格
+﻿//过滤标签，空格
 function setText(val) {
     if (val != null && val != "") {
         var re1 = new RegExp("<.+?>|&.+?;", "g"); //匹配html标签的正则表达式，"g"是搜索匹配多个符合的内容

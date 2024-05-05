@@ -1,4 +1,4 @@
-//提示框
+﻿//提示框
 let timimg
 function prompt(part, color, borColor, bacColor) {
     clearInterval(timimg);

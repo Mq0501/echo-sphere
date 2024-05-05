@@ -1,4 +1,4 @@
-
+﻿
 // 提示框
 
 function prompt(part, color, borColor, bacColor) {

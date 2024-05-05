@@ -1,4 +1,4 @@
-let addbutton = document.querySelector('.addbutton')
+﻿let addbutton = document.querySelector('.addbutton')
 let addbigbox = document.querySelector('.addbigbox')
 let tianjia = document.querySelector('.tianjia')
 let allchosebutton = document.getElementById('allchosebutton')

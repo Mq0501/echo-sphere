@@ -925,6 +925,7 @@ public class UserContorller {
     }
 
     @ApiOperation("用户添加关注")
+    @ApiImplicitParam(value = "被关注人的id",name = "followedUserId")
     @GetMapping("/follow/addFollow")
     public void addFollow(Integer followedUserId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
@@ -939,6 +940,7 @@ public class UserContorller {
         }
     }
     @ApiOperation("用户取消关注")
+    @ApiImplicitParam(value = "被关注人的id",name = "followedUserId")
     @GetMapping("/follow/deleteFollow")
     public void deleteFollow(Integer followedUserId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
