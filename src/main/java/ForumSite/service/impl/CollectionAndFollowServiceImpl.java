@@ -65,7 +65,7 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
 
     @Override
     public PageInfo<User> selectFollow(Integer userId,Integer pageNumber) {
-        PageHelper.startPage(pageNumber,5);
+        PageHelper.startPage(pageNumber,6);
         if(userId != null){
             List<User> users = followAndLikeMapper.selectFollow(userId);
             PageInfo<User> page = new PageInfo<>(users);

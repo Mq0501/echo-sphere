@@ -67,7 +67,7 @@
         from follow
         join user
         on user.id = follow.followedUserId
-        where follow.userId = #{userId}
+        where follow.userId = #{userId} order by maxPutTime
     </select>
 
     <!--List<User> selectFollowMe(@Param("userId")Integer userId);-->

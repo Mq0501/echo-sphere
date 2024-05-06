@@ -1,0 +1,75 @@
+package ForumSite.pojo;
+
+import java.util.Objects;
+
+public class Topic {
+    private Integer id;  //话题id
+    private String title;  //话题标题
+    private Integer participate;  //话题的参与度 就是参与该话题的用户的数量
+    private Integer viewVolume;  //话题的浏览量
+
+    public Topic() {
+    }
+
+    public Topic(Integer id, String title, Integer participate, Integer viewVolume) {
+        this.id = id;
+        this.title = title;
+        this.participate = participate;
+        this.viewVolume = viewVolume;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public Integer getParticipate() {
+        return participate;
+    }
+
+    public void setParticipate(Integer participate) {
+        this.participate = participate;
+    }
+
+    public Integer getViewVolume() {
+        return viewVolume;
+    }
+
+    public void setViewVolume(Integer viewVolume) {
+        this.viewVolume = viewVolume;
+    }
+
+    @Override
+    public String toString() {
+        return "topic{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", participate=" + participate +
+                ", viewVolume=" + viewVolume +
+                '}';
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        Topic topic = (Topic) object;
+        return Objects.equals(id, topic.id) && Objects.equals(title, topic.title) && Objects.equals(participate, topic.participate) && Objects.equals(viewVolume, topic.viewVolume);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, title, participate, viewVolume);
+    }
+}

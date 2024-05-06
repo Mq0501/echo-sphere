@@ -589,56 +589,52 @@ public class UserContorller {
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
     public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText, @ApiParam(value = "图片文件") MultipartFile photo, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
-        String isPut = null;
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumPhoto(forumText,photo,session))  //上传图片
-            isPut = "true";  //成功
+            session.setAttribute("isPut","true");
         else
-            isPut = "true";  //失败
+            session.setAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation(value = "登录用户发送视频")
     @PostMapping("/option/sendForumVideo")
     public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        String isPut = null;
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumVideo(forumText,video,session))//上传视频
-            isPut = "true";  //成功
+            model.addAttribute("isPut","true");
         else
-            isPut = "true";  //失败
+            model.addAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
 
     }
 
     @ApiOperation(value = "登录用户发送文本")
     @PostMapping("/option/sendForumText")
     public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
-        String isPut = null;
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumText(forumText))  //上传文本
-            isPut = "true";  //成功
+            model.addAttribute("isPut","true");
         else
-            isPut = "true";  //失败
+            model.addAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
         }
         response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation(value = "登录用户发送图片 + 文本，或视频 + 文本")
     @PostMapping("/option/sendForumTextAndPhoto")
     public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        String isPut = null;
         Integer flag = null;
         if(file != null){
             forumText.setUserId((Integer)session.getAttribute("userId"));
@@ -653,16 +649,16 @@ public class UserContorller {
                     sendForum.putForumTextAndPhoto(forumText,file,session);
                 if(flag == 1)
                     sendForum.putForumTextAndVideo(forumText,file,session);
-                isPut = "true";  //成功
+                model.addAttribute("isPut","true");
             }
             else
-                isPut = "true";  //失败
+                model.addAttribute("isPut","false");
             if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
                 managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
             }
             response.setStatus(200);
         }
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation(value = "登录用户删除贴子")
@@ -749,11 +745,11 @@ public class UserContorller {
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null) {
             List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
-            List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
+            //List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
             List<ForumText> list = selectForumService.selectOwnWillPutForum(userId);
             model.addAttribute("ownWillForum",list);
             model.addAttribute("draftForum",draftForum);
-            model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
+            //model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");
