@@ -495,10 +495,8 @@ function openReport(event) {
     //确定举报
 function ReportOnclick(event){
  let ReportMassage = document.querySelector('.searchbox').value
-    let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-    console.log(event.parentNode.parentNode.parentNode)
+    let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstElementChild.nextElementSibling.id
     let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-    console.log(ReportMassage)
     $.ajax({
         url:"http://localhost:8080//message/reportForum",
         type:"post",
