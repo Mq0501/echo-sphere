@@ -116,17 +116,17 @@ userDraft.onclick = function (){
 // 渲染显示图片或视频
 const img2 = document.getElementById("img2")
 const longVi = document.getElementById("longVideo")
+console.log(img2.src)
+console.log(longVi.src)
 if(img2.src != ""){
     chooseFileInp.style.display = "none"
     photo.style.display = "block"
     longVideo.style.display = "none"
-}
-if(longVi != ""){
+} else if(longVi.src != ""){
     chooseFileInp.style.display = "none"
     longVideo.style.display = "block"
     photo.style.display = "none"
-}
-if(img2.src == "" && longVi == ""){
+} else if(img2.src == "" && longVi == ""){
     chooseFileInp.style.display = "block"
     longVideo.style.display = "none"
     photo.style.display = "none"

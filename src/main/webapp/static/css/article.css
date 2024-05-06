@@ -284,3 +284,27 @@ a {
     padding: 5px;
     cursor: pointer;
 }
+
+.returnCenter{
+    width: 58px;
+    display: block;
+    margin-right: 10px;
+    background-color: #464545;
+    padding: 3px 0 0 6px;
+    font-size: 13px;
+    color: white;
+    height: 22px;
+    border: none;
+    border-radius: 3px;
+    text-decoration: none;
+}
+
+.returnCenter:hover{
+    background-color: #716f6f;
+    cursor: pointer;
+}
+
+.returnCenter i {
+    font-size: 13px;
+    margin-right: 5px;
+}

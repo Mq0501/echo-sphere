@@ -20,7 +20,7 @@
     <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
     <!-- 查看别人页面时显示 -->
     <div class="others">
-        <button class="concern" th:value="${forum.userId}"><i class="iconfont">&#xe60e;</i>添加关注</button>
+        <a class="returnCenter" th:href="@{/personalCenter/getSpecialUserMessage(userId=${forum.userId})}"><i class="iconfont">&#xe75d;</i>返回</a>
         <button class="report" th:value="${forum.id}"><i class="iconfont">&#xe652;</i>举报</button>
         <button class="tsan" th:value="${forum.id}"><i class="iconfont">&#xe651;</i></button>
         <button class="collection" th:value="${forum.id}"><i class="iconfont">&#xe60f;</i></button>
@@ -53,7 +53,7 @@
             <div class="category">
                 <div class="textPost postCate" th:if="${forum.text}"><i class="iconfont">&#xe60b;</i></div>
                 <div class="imgPost postCate" th:if="${forum.textImgPath}" th:unless="${forum.text}"><i class="iconfont">&#xe694;</i></div>
-                <div class="videoPost postCate" th:if="${forum.textVideoPath}"><i class="iconfont">&#xe62a;</i></div>
+                <div class="videoPost postCate" th:if="${forum.textVideoPath}" th:unless="${forum.text}"><i class="iconfont">&#xe62a;</i></div>
             </div>
             <div class="articleCen">
                 <div class="articleBody">
@@ -117,6 +117,8 @@
         others[1].style.display = "flex"
         others[0].style.display = "none"
     }
+    let collectionForum = [[${forum.collectionForum}]]
+    let likeForumId = [[${forum.likeForumId}]]
 </script>
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>

@@ -24,10 +24,10 @@ for(let i = 0; i < original.length; i++){
 
 // 显示反馈窗口
 const deletebtn = document.getElementsByClassName("delete")
-const feedbackOut = document.getElementsByClassName("feedbackOut")[0]
+const feedbackOut = document.getElementsByClassName("feedbackOut")
 for(let i = 0; i < original.length; i++){
     deletebtn[i].onclick = function (){
-        feedbackOut.style.display = "block"
+        feedbackOut[i].style.display = "block"
     }
 
 }
@@ -36,7 +36,7 @@ for(let i = 0; i < original.length; i++){
 const cancel = document.getElementsByClassName("cancel")
 for(let i = 0; i < cancel.length; i++){
     cancel[i].onclick = function (){
-        feedbackOut.style.display = "none"
+        feedbackOut[i].style.display = "none"
     }
 }
 
@@ -71,30 +71,34 @@ for(let i = 0; i < revise.length; i++){
 
 
 // 反馈信息
-const feedbackTrue = document.getElementById("feedbackTrue")
-feedbackTrue.onclick = function (){
-    const feedbackNotice = setText(document.getElementById("feedbackNotice").value)
-    const feedbackTrue = document.getElementById("feedbackTrue").value
-    const feedbackId = document.getElementById("feedbackId").value
-    if(feedbackNotice == undefined){
-        prompt("内容不得为空", "#a94442", "#ebccd1", "#f2dede");
-    }else{
-        $.ajax({
-            url: "http://localhost:8080/forumManager/feedbackWillPutForum",
-            type: "POST",
-            data: {
-                content: feedbackNotice,
-                id: feedbackTrue,
-                messageId: feedbackId,
-            },
-            success: function (result) {
-                prompt("反馈成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
+const feedbackNot = document.getElementsByClassName("feedbackNotice")
+const feedbackTrue = document.getElementsByClassName("feedbackTrue")
+const feedbackId = document.getElementsByClassName("feedbackId")
+for(let i = 0; i < feedbackTrue.length; i++){
+    let id = feedbackTrue[i].value
+    let messageId = feedbackId[i].value
+    feedbackTrue[i].onclick = function (){
+        let content = setText(feedbackNot[i].value)
+        if(content == undefined){
+            prompt("内容不得为空", "#a94442", "#ebccd1", "#f2dede");
+        }else{
+            $.ajax({
+                url: "http://localhost:8080/forumManager/feedbackWillPutForum",
+                type: "POST",
+                data: {
+                    content: content,
+                    id: id,
+                    messageId: messageId,
+                },
+                success: function (result) {
+                    prompt("反馈成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
+        }
     }
 }
 

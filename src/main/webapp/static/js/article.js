@@ -6,6 +6,10 @@ comments.onclick = function () {
 }
 
 //收藏
+const collection = document.getElementsByClassName("collection")[0]
+if(collectionForum != null){
+    collection.style.color = "yellow"
+}
 function Hoarding(event) {
     event.onclick = function (){
         let forumId =event.value
@@ -45,11 +49,14 @@ function Hoarding(event) {
         }
     }
 }
-const collection = document.getElementsByClassName("collection")[0]
 Hoarding(collection)
 
 
 //点赞
+const tsan = document.getElementsByClassName("tsan")[0]
+if(likeForumId != null){
+    tsan.style.color = "red"
+}
 function Like(event) {
     event.onclick = function (){
         let forumId =event.value
@@ -92,7 +99,6 @@ function Like(event) {
         }
     }
 }
-const tsan = document.getElementsByClassName("tsan")[0]
 Like(tsan)
 
 // 限制字数
@@ -265,26 +271,8 @@ deleteBtn.onclick = function (){
     })
 }
 
-function concern(btn){
-    btn.onclick = function (){
-        let followedUserId = btn.value
-        $.ajax({
-            url: `http://localhost:8080/follow/addFollow`,
-            type: "GET",
-            data: {
-                followedUserId: followedUserId,
-            },
-            success: function (result) {
-                prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                btn.innerHtml = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-}
-if(id != userId) {
-    const concernBtn = document.getElementsByClassName("concern")[0]
-    concern(concernBtn)
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },2000)
 }

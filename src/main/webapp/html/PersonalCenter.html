@@ -21,9 +21,8 @@
         window.location.replace("/Login/LoginOut");
     }
     let otherUserId = [[${currentUserMessage.id}]]
-    console.log(otherUserId)
+    let isFollow = [[${isFollow}]]
 </script>
-
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="confirm" th:replace="~{confilm :: confilm}"></div>
@@ -101,7 +100,7 @@
                 <div class="category">
                     <div class="textPost postCate" th:if="${post.text}"><i class="iconfont">&#xe60b;</i></div>
                     <div class="imgPost postCate" th:if="${post.textImgPath}" th:unless="${post.text}"><i class="iconfont">&#xe694;</i></div>
-                    <div class="videoPost postCate" th:if="${post.textVideoPath}"><i class="iconfont">&#xe62a;</i></div>
+                    <div class="videoPost postCate" th:if="${post.textVideoPath}" th:unless="${post.text}"><i class="iconfont">&#xe62a;</i></div>
                     <div class="textDelete"><i class="iconfont">&#xe6a0;</i></div>
                     <button class="deleteId" th:value="${post.id}" style="display: none"></button>
                 </div>

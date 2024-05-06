@@ -1,5 +1,8 @@
 ﻿const userId = document.getElementsByClassName("userId")[0].value
-
+const concernBtn = document.getElementsByClassName("concern")[0]
+if(isFollow == "true"){
+    concernBtn.innerHTML = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
+}
 function confirm(part) {
     let pickOut = document.getElementsByClassName("pickOut")[0];
     let pickCen = document.getElementsByClassName("pickCen")[0];
@@ -165,34 +168,58 @@ function postDelete(){
 }
 postDelete()
 
-function time(){
-    setTimeout(function (){
-        window.location.reload();
-    },1000)
-}
 
 // 添加关注
 function concern(btn){
     btn.onclick = function (){
         let followedUserId = btn.value
-        $.ajax({
-            url: `http://localhost:8080/follow/addFollow`,
-            type: "GET",
-            data: {
-                followedUserId: followedUserId,
-            },
-            success: function (result) {
-                prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                btn.innerHtml = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
+        if(isFollow == "true"){
+            confirm("确认取消关注该用户吗?").then(() => {
+                $.ajax({
+                    url: `http://localhost:8080/follow/deleteFollow`,
+                    type: "GET",
+                    data: {
+                        followedUserId: followedUserId,
+                    },
+                    success: function (result) {
+                        prompt("已取消关注！！", "#507a49", "#cfdcc3", "#e2efda");
+                        btn.innerHTML = "<i class=\"iconfont\">&#xe60e;</i>添加关注"
+                        time()
+                    },
+                    error: function (error) {
+                        console.log(error);
+                    },
+                })
+            })
+                .catch(function () {})
+        }else if(isFollow == "false"){
+            $.ajax({
+                url: `http://localhost:8080/follow/addFollow`,
+                type: "GET",
+                data: {
+                    followedUserId: followedUserId,
+                },
+                success: function (result) {
+                    prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    btn.innerHTML = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
+        }
+
     }
 }
+
 if(id != userId) {
-    const concernBtn = document.getElementsByClassName("concern")[0]
     concern(concernBtn)
+}
+
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },2000)
 }
 
