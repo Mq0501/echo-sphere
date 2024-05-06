@@ -143,7 +143,7 @@ public class UserContorller {
             String newPassword = Encryption.encrypt(password,Encryption.key);
             user.setPassword(newPassword);
             //设置默认头像
-            user.setVatar("http://47.94.87.221/vatar/defaultUserVatar.png");
+            user.setVatar("http://123.57.144.143/vatar/defaultUserVatar.png");
             int rows = login.addNewUser(user);
             if (rows != 0) {
                 //TODO 添加用户成功

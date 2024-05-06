@@ -30,7 +30,7 @@ public class SendForumImpl implements SendForumService {
     @Autowired
     private ManagerService managerService;
     private final Timer time = new Timer();
-    private final String IP = "http://47.94.87.221";
+    private final String IP = "http://123.57.144.143";
 
     @Override
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
