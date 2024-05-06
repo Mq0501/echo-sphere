@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="utf-8">
 		<title>关注的人</title>
 	</head>
     <link rel="stylesheet" type="text/css" href="../static/css/focusPeople.css"/>
+    <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
 	<style>
 		@import url("../static/iconfont/iconfont.css");
 	</style>
@@ -33,98 +35,28 @@
                </div>
                <div class="focusPeople">
                 <div class="classify">
-                    <span>最近互动 |</span>
                     <span>最新关注</span>
                 </div>
                 <div class="list">
                     <ul>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/img4.jpg"/></a></div>
+                        <li th:each="follow,status :${myFollow.list}">
+                            <a class="focusImg" ><img th:src="${follow.vatar}"/></a>
                             <div class="focusContent">
-                                <p class="name">爱摸鱼的特</p>
-                                <span class="time">04/11 20:24更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/img4.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">爱摸鱼的特</p>
-                                <span class="time">04/11 20:24更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/img4.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">爱摸鱼的特</p>
-                                <span class="time">04/11 20:24更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/img4.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">爱摸鱼的特</p>
-                                <span class="time">04/11 20:24更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/img4.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">爱摸鱼的特</p>
-                                <span class="time">04/11 20:24更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/img6.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">三个设计师</p>
-                                <span class="time">04/10 15:11更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/ig4.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">岳震今天努力了吗</p>
-                                <span class="time">04/10 10:44更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/img3.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">喵哒栗子</p>
-                                <span class="time">04/09 21:02更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/pic5.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">侯博然的慵懒人生</p>
-                                <span class="time">04/09 19:34更新</span>
-                            </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
-                        </li>
-                        <li>
-                            <div class="focusImg"><a href=""><img src="../static/img/pic4.jpg"/></a></div>
-                            <div class="focusContent">
-                                <p class="name">核桃蛋的博物馆</p>
-                                <span class="time">04/09 13:08更新</span>
+                                <p class="name" th:text="${follow.nickname}">核桃蛋的博物馆</p>
+                                <span class="time" th:text="${follow.maxPutTime}">04/09 13:08更新</span>
                             </div>
                             <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
                         </li>
                     </ul>
                 </div>
-                <div class="action">
-                <button class="prePage">上一页</button>
-                <input type="text" class="showPage">
-                <button class="nextPage">下一页</button>
-                </div>
+                   <div class="pageQuery">
+                       <a class="pre" title="上一页" th:if="${myFollow.hasPreviousPage}" th:href="@{'/follow/selectMyFollow?pageNumber=' + ${myFollow.prePage}}"><i class="iconfont">&#xe764;</i></a>
+                       <div class="showPage">
+                           <span class="current" th:text="${myFollow.pageNum}"></span>/<span class="allPage" th:text="${myFollow.pages}"></span>
+                       </div>
+                       <input type="text" name="pageNumber" th:value="${myFollow.pageNum}" hidden>
+                       <a class="next" title="下一页" th:if="${myFollow.hasNextPage}" th:href="@{'/follow/selectMyFollow?pageNumber=' + ${myFollow.nextPage}}"><i class="iconfont">&#xe765;</i></a>
+                   </div>
                </div>
                <div class="search">
                 <input type="text" placeholder="输入用户名称，查找关注的人" class="searchInput">
