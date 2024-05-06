@@ -1,4 +1,4 @@
-const userId = document.getElementsByClassName("userId")[0].value
+﻿const userId = document.getElementsByClassName("userId")[0].value
 
 function confirm(part) {
     let pickOut = document.getElementsByClassName("pickOut")[0];
@@ -129,42 +129,70 @@ function jump(){
     }
 }
 
-// 删除帖子
-const textDelete = document.getElementsByClassName("textDelete")
-const deleteId = document.getElementsByClassName("deleteId")
-for(let i = 0; i < textDelete.length; i++){
-    textDelete[i].onclick = function(){
-        confirm("确认删除该帖子?").then(() => {
-            let forumId = deleteId[i].value
-            $.ajax({
-                url: `http://localhost:8080/option/deleteForumSite`,
-                type: "POST",
-                data: {
-                    HTMLname: 'PersonalCenter',
-                    forumId: forumId,
-                },
-                success: function (result) {
-                    prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                    time()
-                },
-                error: function (error) {
-                    console.log(error);
-                },
+function postDelete(){
+    // 删除帖子
+    const textDelete = document.getElementsByClassName("textDelete")
+    const deleteId = document.getElementsByClassName("deleteId")
+    for(let i = 0; i < textDelete.length; i++){
+        textDelete[i].onclick = function(){
+            confirm("确认删除该帖子?").then(() => {
+                let forumId = deleteId[i].value
+                $.ajax({
+                    url: `http://localhost:8080/option/deleteForumSite`,
+                    type: "POST",
+                    data: {
+                        HTMLname: 'PersonalCenter',
+                        forumId: forumId,
+                    },
+                    success: function (result) {
+                        prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                        time()
+                    },
+                    error: function (error) {
+                        console.log(error);
+                    },
+                })
             })
-        })
-            .catch(function () {})
-    }
-    if(id != userId){
-        perInformation.style.display = "none"
-        for(let i = 0; i < textDelete.length; i++){
-            console.log(textDelete[i])
-            textDelete[i].style.display = "none"
+                .catch(function () {})
+        }
+        if(id != userId){
+            perInformation.style.display = "none"
+            for(let i = 0; i < textDelete.length; i++){
+                textDelete[i].style.display = "none"
+            }
         }
     }
 }
+postDelete()
 
 function time(){
     setTimeout(function (){
         window.location.reload();
     },1000)
 }
+
+// 添加关注
+function concern(btn){
+    btn.onclick = function (){
+        let followedUserId = btn.value
+        $.ajax({
+            url: `http://localhost:8080/follow/addFollow`,
+            type: "GET",
+            data: {
+                followedUserId: followedUserId,
+            },
+            success: function (result) {
+                prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                btn.innerHtml = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
+if(id != userId) {
+    const concernBtn = document.getElementsByClassName("concern")[0]
+    concern(concernBtn)
+}
+

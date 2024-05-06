@@ -1,4 +1,4 @@
-// 取消收藏
+﻿// 取消收藏
 const collectDelete = document.getElementsByClassName("collectDelete")
 for(let i = 0; i < collectDelete.length; i++){
     collectDelete[i].onclick = function (){

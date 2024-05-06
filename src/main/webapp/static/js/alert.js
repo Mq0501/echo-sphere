@@ -1,4 +1,4 @@
-//提示框
+﻿//提示框
 let timimg
 function prompt(part, color, borColor, bacColor) {
     clearInterval(timimg);
@@ -20,3 +20,8 @@ function prompt(part, color, borColor, bacColor) {
         }
     }, 30)
 }
+
+
+// 红  "#a94442", "#ebccd1", "#f2dede"
+// 蓝  "#084298", "#b6d4fe", "#cfe2ff"
+// 绿  "#507a49", "#cfdcc3", "#e2efda"

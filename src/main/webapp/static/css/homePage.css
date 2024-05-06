@@ -61,8 +61,14 @@ html {
 
 .cenCenter .publishOut .cenAvatar .cenAvatarimg {
     width: 130px;
-    height: auto;
+    height: 126px;
+    overflow: hidden;
     transition: all ease 0.5s;
+}
+
+.cenAvatarimg img{
+    width: 100%;
+    height: auto;
 }
 
 .cenCenter .publishOut .publish {
@@ -334,6 +340,16 @@ html {
     right: 0;
     top: 24px;
     font-size: 12px;
+}
+
+#longVideoDelete{
+    position: absolute;
+    right: 30px;
+}
+
+#longVideoDelete i{
+    font-size: 60px;
+    color: #999;
 }
 
 .cenCenter .publishOut .postText .edit .editTab {

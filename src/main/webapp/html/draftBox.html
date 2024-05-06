@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>通知</title>
+    <title>草稿</title>
     <link rel="stylesheet" href="../static/css/draftBox.css" th:href="@{/static/css/draftBox.css}">
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
@@ -11,7 +11,10 @@
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
-
+<script type="text/javascript" th:inline="javascript">
+    let draftForum = [[${draftForum}]]
+    let a = typeof(draftForum)
+</script>
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
 <!-- 首页导航栏 -->
@@ -26,7 +29,7 @@
                 <div class="headright">审核中心</div>
             </div>
             <div class="draftPost">
-                <p th:unless="${draftForum}">没有草稿</p>
+                <p th:if="${draftForum}">暂无草稿</p>
                 <div class="draftText" th:if="${draftForum}" th:each="draft,status :${draftForum}">
                     <p class="draftTitle" th:text="${draft.textTitle}"></p>
                     <div class="textBody">
@@ -38,13 +41,14 @@
                     </video>
                     <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
                     <div class="draftBtn">
+                        <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draft.id})}">编辑</a>
                         <button class="draftPublish" th:value="${draft.id}">发布</button>
                         <button class="draftDelete" th:value="${draft.id}">删除</button>
                     </div>
                 </div>
             </div>
             <div class="auditCenter">
-                <p th:unless="${ownWillForum}">没有审核中文章</p>
+                <p th:if="${ownWillForum}">没有审核中文章</p>
                 <div class="draftText" th:if="${ownWillForum}" th:each="audit,status :${ownWillForum}">
                     <p class="draftTitle" th:text="${audit.textTitle}"></p>
                     <div class="textBody">
@@ -62,7 +66,6 @@
     <div class="sidebar" th:replace="~{homePage :: sidebar}">
     </div>
     <div class="return" th:include="~{homePage :: return}"></div>
-
 </div>
 </body>
 <script src="http://code.jquery.com/jquery-latest.js"></script>

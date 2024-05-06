@@ -90,6 +90,8 @@ body {
 }
 
 .priMessage .userNav .messCen .messText {
+    width: 400px;
+    overflow: hidden;
     font-size: 14px;
     line-height: 25px;
     margin-bottom: 10px;
@@ -150,4 +152,21 @@ a{
     border: 0;
     outline: none;
     background-color: white;
+}
+.newNum{
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background-color: #d53939;
+    color: white;
+    display: block;
+    text-align: center;
+    font-weight: bold;
+}
+.total{
+    display: flex;
+}
+.newMess{
+    display: flex;
+    flex-wrap: nowrap;
 }

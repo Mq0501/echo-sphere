@@ -1,4 +1,4 @@
-//过滤标签，空格
+﻿//过滤标签，空格
 function setText(val) {
     if (val != null && val != "") {
         var re1 = new RegExp("<.+?>|&.+?;", "g"); //匹配html标签的正则表达式，"g"是搜索匹配多个符合的内容
@@ -47,20 +47,23 @@ const revise = document.getElementsByClassName("revise")
 for(let i = 0; i < revise.length; i++){
     revise[i].onclick = function (){
         let userId = revise[i].value
-        $.ajax({
-            url: `http://localhost:8080/forumManager/updateForumStatus?id=${userId}`,
-            type: "GET",
-            data: {
-                id: userId,
-            },
-            success: function (result) {
-                prompt("已通过审核！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
-            },
-            error: function (error) {
-                console.log(error);
-            },
+        confirm("确定通过该帖子的审核吗?").then(() => {
+            $.ajax({
+                    url: `http://localhost:8080/forumManager/updateForumStatus?id=${userId}`,
+                    type: "GET",
+                    data: {
+                        id: userId,
+                    },
+                    success: function (result) {
+                        prompt("已通过审核！！", "#507a49", "#cfdcc3", "#e2efda");
+                        time()
+                    },
+                    error: function (error) {
+                        console.log(error);
+                    },
+                })
         })
+            .catch(function () {})
     }
 }
 

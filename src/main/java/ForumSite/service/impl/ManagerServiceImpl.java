@@ -1,6 +1,7 @@
 package ForumSite.service.impl;
 
 import ForumSite.Util.FtpUtil;
+import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.mapper.MessageAndCommentMapper;
 import ForumSite.mapper.UserMapper;
@@ -23,6 +24,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -33,7 +35,9 @@ public class ManagerServiceImpl implements ManagerService {
     ForumTextMapper forumTextMapper;
     @Autowired
     MessageAndCommentMapper messageAndCommentMapper;
-    private final String IP = "http://47.94.87.221";
+    @Autowired
+    FollowAndLikeMapper followAndLikeMapper;
+    private final String IP = "http://123.57.144.143";
 
     @Override
     public PageInfo<User> selectUserPage(int pageNumber) {
@@ -41,12 +45,37 @@ public class ManagerServiceImpl implements ManagerService {
         //查询所有用户
         List<User> usersList = userMapper.selectAlluser();
         //navigatePages ：导航页数  上一页 2 3 4 下一页 导航页数为 3
-        PageInfo<User> page = new PageInfo(usersList);
+        PageInfo<User> page = new PageInfo(usersList,5);
         return page;
     }
 
     @Override
     public int deleteUser(Integer[] userId) {
+        //删除网络上的视频和图片
+        for(Integer u : userId){
+            List<ForumText> u_f = forumTextMapper.selectAllForumByUserId(u);
+            for (ForumText f : u_f){
+                if(f.getTextImgPath() != null && !Objects.equals(f.getTextImgPath(),"")){
+                    FtpUtil.deleteFile("/img",f.getTextImgPath().substring(f.getTextImgPath().lastIndexOf("/") + 1));
+                }
+                if(f.getTextVideoPath() != null && !Objects.equals(f.getTextVideoPath(),"")){
+                    FtpUtil.deleteFile("/video",f.getTextVideoPath().substring(f.getTextVideoPath().lastIndexOf("/") + 1));
+                }
+                if(f.getSendUserVatar() != null && !Objects.equals(f.getSendUserVatar(),"") && !f.getSendUserVatar().substring(f.getSendUserVatar().lastIndexOf("/") + 1).equals("defaultUserVatar.png")){
+                    FtpUtil.deleteFile("/vatar",f.getSendUserVatar().substring(f.getSendUserVatar().lastIndexOf("/") + 1));
+                }
+            }
+        }
+        //删除该用户的作品
+        forumTextMapper.deleteForumByUserId(userId);
+        //删除该用户的收藏
+        forumTextMapper.deleteCollectiontionByUserId(userId);
+        //删除用户的关注
+        followAndLikeMapper.ddeleteFollowByUserId(userId);
+        //删除用户点赞记录
+        followAndLikeMapper.deleteLikeByUserId(userId);
+        //删除用户的自己给自己发的私信
+        messageAndCommentMapper.deleteMessageByUserId(userId);
         return userMapper.deleteUser(userId);
     }
 
@@ -64,7 +93,7 @@ public class ManagerServiceImpl implements ManagerService {
     public PageInfo<User> fuzzyQuery(Integer pageNumber,String nickName) {
         PageHelper.startPage(pageNumber,5);
         List<User> users = userMapper.fuzzySelect(nickName);
-        PageInfo<User> page = new PageInfo<>(users);
+        PageInfo<User> page = new PageInfo<>(users,5);
         return page;
     }
 
@@ -96,14 +125,14 @@ public class ManagerServiceImpl implements ManagerService {
     public PageInfo<ForumText> selectForumManager(Integer pageNumber,String type) {
         PageHelper.startPage(pageNumber,5);
         List<ForumText> list = forumTextMapper.selectForumManager(type);
-        PageInfo<ForumText> p = new PageInfo(list);
+        PageInfo<ForumText> p = new PageInfo(list,5);
         return p;
     }
 
     @Override
     public int deleteForum(Integer[] ids) {
         for(Integer id : ids){
-            ForumText forum = forumTextMapper.selectForumById(id);
+            ForumText forum = forumTextMapper.selectForumById(id,-1);
             if(forum !=null){
                 String textImgPath = forum.getTextImgPath();
                 String videoPath = forum.getTextVideoPath();
@@ -127,7 +156,7 @@ public class ManagerServiceImpl implements ManagerService {
         //查询所有用户
         List<MessageAndComment> reportMessageList = messageAndCommentMapper.selectReportMessage();
         //navigatePages ：导航页数  上一页 2 3 4 下一页 导航页数为 3
-        PageInfo<MessageAndComment> page = new PageInfo(reportMessageList);
+        PageInfo<MessageAndComment> page = new PageInfo(reportMessageList,5);
         return page;
     }
 
@@ -167,6 +196,7 @@ public class ManagerServiceImpl implements ManagerService {
                     forumTextMapper.upadteUserVatar(userId,finalPath,nickname);
                     messageAndCommentMapper.updataSnedVatar(userId,finalPath,nickname);
                     messageAndCommentMapper.updataReceiveVatar(userId,finalPath,nickname);
+                    session.setAttribute("userVatar",finalPath);
                 }
                 return finalPath;
             } catch (IOException e) {
@@ -186,5 +216,15 @@ public class ManagerServiceImpl implements ManagerService {
             ids[i] = Integer.parseInt(tt[1]);
         }
         return ids;
+    }
+
+    @Override
+    public PageInfo<ForumText> selectForumSuperManager(Integer pageNumber) {
+        PageHelper.startPage(pageNumber,5); //每个页面显示 5 条用户信息
+        //查询所有用户的贴子
+        List<ForumText> list = forumTextMapper.selectAllForum();
+        //navigatePages ：导航页数  上一页 2 3 4 下一页 导航页数为 3
+        PageInfo<ForumText> page = new PageInfo(list,5);
+        return page;
     }
 }

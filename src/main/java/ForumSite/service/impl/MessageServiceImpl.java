@@ -78,9 +78,11 @@ public class MessageServiceImpl implements MessageService {
 
 
     @Override
-    public int deleteMessageById(Integer id) {
-        MessageAndComment message = messageAndCommentMapper.selectMessageById(id);
-        forumTextMapper.updateForumIllegalStatus(message.getForumId(),"0");
+    public int deleteMessageById(Integer id,boolean isManager) {
+        if(isManager){
+            MessageAndComment message = messageAndCommentMapper.selectMessageById(id);
+            forumTextMapper.updateForumIllegalStatus(message.getForumId(),"0");
+        }
         return messageAndCommentMapper.deleteMessageByID(id);
     }
 
@@ -92,5 +94,13 @@ public class MessageServiceImpl implements MessageService {
     @Override
     public MessageAndComment selectMessageById(Integer id) {
         return messageAndCommentMapper.selectMessageById(id);
+    }
+
+    @Override
+    public int updateCheckTime(Integer sendId, Integer reserveId) {
+        //添加时间
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        return messageAndCommentMapper.updateCheckTime(sendId,reserveId,now.format(formatter));
     }
 }

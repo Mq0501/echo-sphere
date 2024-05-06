@@ -19,10 +19,10 @@ public class FtpUtil {
      * @param password FTP登录密码
      * @param basePath FTP服务器基础目录
      */
-    private static String host = "47.94.87.221";
+    private static String host = "123.57.144.143";
     private static final int port = 21;
-    private static final String username = "47_94_87_221";
-    private static final String password = "MNcaHDzPBt6T";
+    private static final String username = "123_57_144_143";
+    private static final String password = "JQ8BkQkjyexA";
     private static final String basePath = "";
 
     /**

@@ -1,4 +1,4 @@
-let draftHead = document.getElementsByClassName("draftHead")[0];
+﻿let draftHead = document.getElementsByClassName("draftHead")[0];
 draftHead.onclick = function (e){
     const headleft = document.getElementsByClassName("headleft")[0];
     const headright = document.getElementsByClassName("headright")[0];

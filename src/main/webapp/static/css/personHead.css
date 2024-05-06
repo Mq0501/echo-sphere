@@ -47,7 +47,7 @@
     align-items: center;
 }
 
-.avatar div{
+.avatar a{
     width: 150px;
     height: 150px;
     border-radius: 100px;
@@ -89,7 +89,7 @@
 }
 
 .centerFun {
-    position: absolute;
+    position: fixed;
     top: 10px;
     right: 20px;
     display: flex;
@@ -97,25 +97,25 @@
     z-index: 10;
 }
 
-.centerFun a {
+.centerFun button {
     display: block;
     margin-right: 10px;
     background-color: #464545;
-    padding-top: 2px;
-    padding-left: 7px;
+    padding: 3px 6px;
     font-size: 13px;
     color: white;
-    height: 22px;
+    height: 24px;
+    border: none;
     border-radius: 3px;
     text-decoration: none;
 }
 
-.centerFun a:hover {
+.centerFun button:hover {
     background-color: #716f6f;
     cursor: pointer;
 }
 
-.centerFun a i {
+.centerFun button i {
     font-size: 13px;
     margin-right: 5px;
 }
@@ -131,6 +131,16 @@
 }
 
 .centerFun .returnHome {
+    display: block;
+    margin-right: 10px;
+    background-color: #464545;
+    padding-top: 2px;
+    padding-left: 7px;
+    font-size: 13px;
+    color: white;
+    height: 22px;
+    border-radius: 3px;
+    text-decoration: none;
     width: 80px;
 }
 
@@ -140,24 +150,33 @@
 }
 
 .centerFun .concern {
-    width: 80px;
+    width: 84px;
 }
 
 .centerFun .share {
-    width: 55px;
+    width: 60px;
 }
 
 .centerFun .report {
-    width: 55px;
+    width: 60px;
 }
 
 .centerFun .tsan {
-    width: 20px;
+    width: 24px;
 }
 
 .centerFun .collection {
-    width: 20px;
+    width: 24px;
 }
+
+.centerFun .edit{
+    width: 24px;
+}
+
+.centerFun .delete{
+    width: 24px;
+}
+
 
 .copyright {
     background-color: white;

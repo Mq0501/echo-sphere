@@ -9,7 +9,7 @@ public class Encryption {
 
 //    public static void main(String[] args) {
 //        // 要加密的数据
-//        String data = "123456As";
+//        String data = "admin";
 //
 //        // 加密
 //        String encryptedData = encrypt(data, key);

@@ -1,4 +1,4 @@
-function clickMove() {
+﻿function clickMove() {
     const flexBlock = document.querySelector('.flex');
     const navLeft = document.querySelector('.navLeft');
     let isExpanded = false; // 标记.navLeft是否已扩展

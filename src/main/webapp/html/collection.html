@@ -21,7 +21,7 @@
                 <div class="headleft">收藏</div>
             </div>
             <div class="collectPost">
-                <p th:unless="${collectionForumList}">暂无收藏内容</p>
+                <p th:if="${collectionForumList}">暂无收藏内容</p>
                 <div class="collectText" th:if="${collectionForumList}" th:each="collect,status :${collectionForumList}">
                     <p class="collectTitle" th:text="${collect.textTitle}"></p>
                     <div class="textBody">

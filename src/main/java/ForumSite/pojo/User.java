@@ -21,6 +21,8 @@ public class User {
     private String introduce;
     @ApiModelProperty(value = "是否被举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;
+    @ApiModelProperty(value = "是否被举报('0' 没有 '1' 有)",name = "isIllegal")
+    private String maxPutTime;
 
     public User() {
     }
@@ -100,6 +102,14 @@ public class User {
         this.isIllegal = isIllegal;
     }
 
+    public String getMaxPutTime() {
+        return maxPutTime;
+    }
+
+    public void setMaxPutTime(String maxPutTime) {
+        this.maxPutTime = maxPutTime;
+    }
+
     @Override
     public String toString() {
         return "User{" +
@@ -111,6 +121,7 @@ public class User {
                 ", vatar='" + vatar + '\'' +
                 ", introduce='" + introduce + '\'' +
                 ", isIllegal='" + isIllegal + '\'' +
+                ", maxPutTime='" + maxPutTime + '\'' +
                 '}';
     }
 }

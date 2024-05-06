@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="ForumSite.mapper.FollowAndLikeMapper">
+<!--int addLike(@Param("userId") Integer userId, @Param("forumId") Integer forumId);-->
+    <insert id="addLike">
+        insert into likeTable values (null,#{userId},#{forumId})
+    </insert>
+
+    <!--int deleteLike(@Param("userId") Integer userId,@Param("forumId") Integer forumId);-->
+    <delete id="deleteLike">
+        delete from likeTable where userId = #{userId} and forumId = #{forumId}
+    </delete>
+
+    <!--int deleteLikeByUserId(@Param("uaerId") Integer[] uaerId);-->
+    <delete id="deleteLikeByUserId">
+        delete from likeTable where userId in
+        <foreach collection="uaerId" item="id" open="(" separator="," close=")" >
+            #{id}
+        </foreach>
+    </delete>
+
+    <!--List<ForumText> selectLike(@Param("userId") Integer userId);-->
+    <select id="selectLike" resultType="ForumText">
+        select forumtext.* from likeTable
+        join
+        forumtext
+        on likeTable.forumId = forumtext.id
+        where likeTable.userId = #{userId}
+    </select>
+
+    <!--ForumText selectOneLike(@Param("userId") Integer userId,@Param("forumId") Integer forumId);-->
+    <select id="selectOneLike" resultType="ForumText">
+        select * from likeTable where forumId = #{forumId} and userId = #{userId}
+    </select>
+
+    <!--int addFollow(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);-->
+    <insert id="addFollow">
+        insert into follow values (null,#{userId},#{followedUserId})
+    </insert>
+
+    <!--int ddeleteFollow(@Param("userId")Integer userId,@Param("followedUserId")Integer followedUserId);-->
+    <delete id="ddeleteFollow">
+        delete from follow where userId = #{userId} and  followedUserId = #{followedUserId}
+    </delete>
+    <!--int ddeleteFollowByUserId(@Param("userId")Integer[] userId);-->
+    <delete id="ddeleteFollowByUserId">
+        delete from follow where userId in
+        <foreach collection="userId" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <!--List<User> selectFollow(@Param("userId")Integer userId);-->
+    <resultMap id="selectFollowMap" type="User">
+        <result column="id" property="id"></result>
+        <result column="nickname" property="nickname"></result>
+        <result column="email" property="email"></result>
+        <result column="password" property="password"></result>
+        <result column="gender" property="gender"></result>
+        <result column="vatar" property="vatar"></result>
+        <result column="introduce" property="introduce"></result>
+        <result column="maxPutTime" property="maxPutTime"></result>
+    </resultMap>
+    <select id="selectFollow" resultMap="selectFollowMap">
+        select user.*,(select max(putTime) from forumtext where userId = user.id) maxPutTime
+        from follow
+        join user
+        on user.id = follow.followedUserId
+        where follow.userId = #{userId}
+    </select>
+
+    <!--List<User> selectFollowMe(@Param("userId")Integer userId);-->
+    <select id="selectFollowMe" resultType="User">
+        select user.* from follow
+        join
+        user
+        on follow.userId = user.id
+        where follow.followedUserId = #{userId}
+    </select>
+
+    <!--User selectFollowOne(@Param("userId")Integer userId,@Param("followedUserId")Integer followedUserId);-->
+    <select id="selectFollowOne" resultType="User">
+        select * from follow where userId = #{userId} and followedUserId = #{followedUserId}
+    </select>
+
+    <!--int selectCountOfFollowMe(@Param("userId") Integer userId);-->
+    <select id="selectCountOfFollowMe" resultType="int">
+        select count(followedUserId) from follow where followedUserId = #{userId}
+    </select>
+
+    <!--int selectCountOfMyFollow(@Param("userId") Integer userId);-->
+    <select id="selectCountOfMyFollow" resultType="int">
+        select count(userId) from follow where userId = #{userId}
+    </select>
+
+    <!--Map<String,Object> selectFollowByUserIdAndFollowedUserId(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);-->
+    <select id="selectFollowByUserIdAndFollowedUserId" resultType="map">
+        select * from follow where userId = #{userId} and followedUserId = #{followedUserId}
+    </select>
+</mapper>

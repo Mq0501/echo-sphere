@@ -37,6 +37,13 @@ public interface ForumTextMapper {
     int sendForumTextAndPhoto(ForumText forumText);
 
     /**
+     * 向数据库中储存文章和视频
+     * @param forumText 文章和视频信息
+     * @return 影响数据库的行数
+     */
+    int sendForumTextAndVideo(ForumText forumText);
+
+    /**
      * 更新时间
      * @param id 作品编号
      * @param time 时间
@@ -55,7 +62,7 @@ public interface ForumTextMapper {
      * 查询所有的用户发的贴子
      * @return 贴子信息的集合
      */
-    List<ForumText> selectAllAllowForum();
+    List<ForumText> selectAllAllowForum(@Param("userId") Integer userId);
 
     /**
      * 查询指定用户id的贴子
@@ -111,7 +118,7 @@ public interface ForumTextMapper {
      * @param id 帖子的id
      * @return 帖子的实体类
      */
-    ForumText selectForumById(@Param("id") Integer id);
+    ForumText selectForumById(@Param("id") Integer id,@Param("userId") Integer userId);
 
     /**
      * 更新贴子的点赞数、收藏量、评论量、关注量
@@ -150,6 +157,12 @@ public interface ForumTextMapper {
      */
     List<ForumText> selectOwnCollection(@Param("userId") Integer userId);
 
+    /**
+     * 查询收藏的贴子
+     * @param userId 用户id
+     * @param forumId 收藏的作品id
+     * @return 收藏
+     */
     Map<String, Object> selectIsAlreadyCollection(@Param("userId") Integer userId, @Param("forumId") Integer forumId);
 
     /**
@@ -182,4 +195,38 @@ public interface ForumTextMapper {
      * @return 影像数据库的行数
      */
     int upadteUserVatar(@Param("userId") Integer userId,@Param("newVatar") String newVatar,@Param("nickname")String nickname);
+
+    /**
+     * 查询仅自己可见的贴子
+     * @param id 登录用户的id
+     * @return  返回仅自己可见的贴子集合
+     */
+    List<ForumText> selectOnlyMeForum(@Param("id") Integer id);
+
+    /**
+     * 根据用户的id删除对应的贴子
+     * @param userId 用户的id
+     * @return 影响数据库的行数
+     */
+    int deleteForumByUserId(@Param("userId") Integer[] userId);
+
+    /**
+     * 根据用户的id删除对应的收藏列表
+     * @param userId 用户id
+     * @return 影响数据库的行数
+     */
+    int deleteCollectiontionByUserId(@Param("userId")Integer[] userId);
+
+    /**
+     * 查询所有的发布的贴子
+     * @return 贴子集合
+     */
+    List<ForumText> selectAllForum();
+
+    /**
+     * 查询该用户的所有作品
+     * @param userId 用户id
+     * @return 贴子集合
+     */
+    List<ForumText> selectAllForumByUserId(@Param("userId")Integer userId);
 }

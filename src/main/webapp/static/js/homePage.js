@@ -366,7 +366,6 @@ $(function() {
         chooseVideo.style.display = "block"
         console.log(videoUrl)
         showVideo.src = `${videoUrl}`
-
     })
 })
 
@@ -381,15 +380,14 @@ $(function() {
         fileSize = event.target.files[0].size;
         console.log(fileSize)
         var size = fileSize / 1024;
-        if(fileName !="jpg" && fileName !="png"){
-            prompt("请选择jpg、png格式图片上传！", "#a94442", "#ebccd1", "#f2dede");
+        if(fileName != "jpg" && fileName != "png" && fileName != "mp4"){
+            prompt("请选择jpg、png、mp4格式图片或视频上传！", "#a94442", "#ebccd1", "#f2dede");
             event.target.value="";
             return
         }
         else if(size>10000){
-            prompt("图片不得大于10M！", "#a94442", "#ebccd1", "#f2dede");
+            prompt("文件不得大于10M！", "#a94442", "#ebccd1", "#f2dede");
             event.target.value="";
-            console.log(111)
             return   //阻止submit提交
         }
         // 通过FileReader读取文件对象信息
@@ -405,10 +403,18 @@ $(function() {
         // imgputstyle.innerHtml = ``
         const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[1]
         chooseImgbtn.style.display = "none"
-        const img2 = document.getElementById("img2")
-        const photo = document.getElementsByClassName("photo")[1]
-        photo.style.display = "block"
-        img2.src = `${imageUrl}`
+        if(fileName == "jpg" || fileName == "png"){
+            const img2 = document.getElementById("img2")
+            const photo = document.getElementsByClassName("photo")[1]
+            photo.style.display = "block"
+            img2.src = `${imageUrl}`
+        }else if(fileName == "mp4"){
+            const longVideo = document.getElementsByClassName("longVideo")[0]
+            const longVi = document.getElementById("longVideo")
+            longVideo.style.display = "block"
+            longVi.src = `${imageUrl}`
+        }
+
     })
 })
 
@@ -441,16 +447,29 @@ videoDelete.onclick = function (){
 
 // 删除长文章中的照片
 const longImgDelete = document.getElementById("longImgDelete")
-longImgDelete.onclick = function (){
-    const chooseImg = document.getElementById("chooseImg")
-    chooseImg.value = ""
-    const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[1]
-    chooseImgbtn.style.display = "flex"
-    const img2 = document.getElementById("img2")
-    const photo = document.getElementsByClassName("photo")[1]
-    photo.style.display = "none"
-    img2.src = ``
+const longVideoDelete = document.getElementById("longVideoDelete")
+function a(btn){
+    btn.onclick = function (){
+        const chooseImg = document.getElementById("chooseImg")
+        chooseImg.value = ""
+        const chooseImgbtn = document.getElementsByClassName("chooseImgbtn")[1]
+        chooseImgbtn.style.display = "flex"
+        if(btn == longImgDelete){
+            const img2 = document.getElementById("img2")
+            const photo = document.getElementsByClassName("photo")[1]
+            photo.style.display = "none"
+            img2.src = ``
+        }else if(btn == longVideoDelete){
+            const longVideo = document.getElementsByClassName("longVideo")[0]
+            const longVi = document.getElementById("longVideo")
+            longVideo.style.display = "none"
+            longVi.src = ``
+        }
+    }
 }
+a(longImgDelete)
+a(longVideoDelete)
+
 
 //过滤标签，空格
 function setText(val) {

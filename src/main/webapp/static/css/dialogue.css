@@ -55,7 +55,9 @@
 .onePriMessage .talks .aTalks .talksPart {
     position: relative;
     top: 30px;
+    display: flex;
     border: solid 1px #a4a4a4;
+    flex-wrap: nowrap;
     width: 400px;
     padding: 13px 10px;
     font-size: 14px;
@@ -134,7 +136,7 @@
 a{
     text-decoration: none;
 }
-.more{
+.more,.packUp{
     width: 100px;
     height: 20px;
     color: gray;
@@ -143,4 +145,26 @@ a{
     padding-top: 25px;
     margin: 0 auto;
     cursor: pointer;
+}
+.talkRight{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+.talkRight button{
+    width: 50px;
+    height: 25px;
+    outline: none;
+    border: 0;
+    cursor: pointer;
+    margin-left:15px ;
+    border-radius: 5px;
+}
+.talkLeft{
+    width: 250px;
+    margin-right: 20px;
+}
+.TalksText{
+    width: 250px;
+    word-wrap: break-word;
 }

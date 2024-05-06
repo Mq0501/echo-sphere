@@ -28,12 +28,6 @@ function deleteMessage(){
 
 }deleteMessage()
 
-//点击查看每个用户发来的私信
-function checkMessage(){
-    const checkBtn=document.querySelectorAll("total");
-
-
-}checkMessage()
 function dataConfirm(){
     const box=document.querySelector(".box")
     const pageQuery=document.querySelector(".pageQuery")
@@ -100,10 +94,20 @@ function confirm(part) {
     });
     return p;
 }
-let btn = document.getElementsByClassName("btn")[0];
-btn.onclick = function(){
-    confirm("请选择?").then(() => {
-        console.log(true)
-    })
-        .catch(function () {})
-}
+
+//新消息显示逻辑
+function newMess() {
+    const newNum = document.getElementsByClassName('newNum');
+    const newMess = document.getElementsByClassName('newMess');
+    const newCon= document.getElementsByClassName('newCon');
+    for (let i = 0; i < newNum.length; i++) {
+        const value = parseInt(newNum[i].getAttribute('value'));
+        if (value === 0) {
+            newMess[i].style.display = 'none';
+            newCon[i].style.display = 'none';
+        } else {
+            newMess[i].style.display = 'block';
+            newCon[i].style.display = 'block';
+        }
+    }
+}newMess()

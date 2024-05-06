@@ -1,4 +1,4 @@
-//confirm
+﻿//confirm
 function confirm(part) {
     let pickOut = document.getElementsByClassName("pickOut")[0];
     let pickCen = document.getElementsByClassName("pickCen")[0];
@@ -28,10 +28,16 @@ function confirm(part) {
     });
     return p;
 }
-let btn = document.getElementsByClassName("btn")[0];
-btn.onclick = function(){
-    confirm("请选择?").then(() => {
-        console.log(true)
-    })
-        .catch(function () {})
+// let btn = document.getElementsByClassName("btn")[0];
+// btn.onclick = function(){
+//     confirm("请选择?").then(() => {
+//         console.log(true)
+//     })
+//         .catch(function () {})
+// }
+
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
 }

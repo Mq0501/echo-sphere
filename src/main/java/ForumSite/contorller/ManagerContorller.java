@@ -126,11 +126,11 @@ public class ManagerContorller {
     /**
      * 对作品的管理
      */
-    @ApiOperation("分页查询已发布的贴子")
+    @ApiOperation("分页查询所有贴子")
     @ApiImplicitParam(value = "当前页码",name = "pageNumber",required = true)
     @GetMapping("/forumManager/queryAllowForum")
     public String queryAllowForum(Integer pageNumber,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        PageInfo<ForumText> page = managerService.selectForumManager(pageNumber,"0");
+        PageInfo<ForumText> page = managerService.selectForumSuperManager(pageNumber);
         model.addAttribute("AllowForum",page);
         response.setStatus(200);
         return "InvitationManagement";
@@ -253,7 +253,7 @@ public class ManagerContorller {
 
     @PostMapping("/forumManager/refuseReportMessage")
     public String refuseReportMessage(Integer messageId,String pageNumber,@ApiIgnore("response") HttpServletResponse response){
-        if(messageService.deleteMessageById(messageId) != 0){
+        if(messageService.deleteMessageById(messageId,true) != 0){
             // 拒收成功
             return "redirect:/forumManager/selectReportMessage?pageNumber=" + pageNumber;
         } else {
