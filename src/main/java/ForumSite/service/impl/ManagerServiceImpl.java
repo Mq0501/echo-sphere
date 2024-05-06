@@ -37,7 +37,7 @@ public class ManagerServiceImpl implements ManagerService {
     MessageAndCommentMapper messageAndCommentMapper;
     @Autowired
     FollowAndLikeMapper followAndLikeMapper;
-    private final String IP = "http://47.94.87.221";
+    private final String IP = "http://123.57.144.143";
 
     @Override
     public PageInfo<User> selectUserPage(int pageNumber) {

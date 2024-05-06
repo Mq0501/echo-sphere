@@ -82,7 +82,9 @@
         on a.id = forumtext.id
         left join
         (select likeTable.forumId likeForumId from likeTable where userId = #{userId}) l
-        on forumtext.id = l.likeForumId order by time desc
+        on forumtext.id = l.likeForumId
+        where forumtext.isDraft = '0' and time = '0' and isIllegal != '2'
+        order by time desc
     </select>
 
     <!--List<ForumText> selectOwnForum(@Param("userId") Integer userId);-->
@@ -184,6 +186,9 @@ where collection.userId = #{userId}
     <!--List<ForumText> fuzzyQueryForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent);-->
     <select id="fuzzyQueryForum" resultType="ForumText">
         select * from forumText where kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%"
+        <if test="forumContent != '??@%^%??@$??!@#%$##^$@%#'">
+            and isOnlyMe = '0' and isDraft = '0' and time = '0' and isIllegal != '2'
+        </if>
     </select>
 
     <!--int upadteUserVatar(@Param("userId") Integer userId,@Param("newVatar") String newVatar,@Param("nickname")String nickname);-->

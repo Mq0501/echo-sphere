@@ -20,6 +20,8 @@
     if(id == null){
         window.location.replace("/Login/LoginOut");
     }
+    let otherUserId = [[${currentUserMessage.id}]]
+    console.log(otherUserId)
 </script>
 
 <body>
@@ -69,9 +71,9 @@
     <div class="centerFun" th:fragment="centerFun">
         <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
         <!-- 查看别人页面时显示 -->
-        <div class="others">
-            <a class="concern"><i class="iconfont">&#xe60e;</i>添加关注</a>
-            <a class="report"><i class="iconfont">&#xe652;</i>举报</a>
+        <div class="others" th:if="${currentUserMessage.id} ne ${session.userId}" style="display: flex">
+            <button class="concern" th:value="${currentUserMessage.id}"><i class="iconfont">&#xe60e;</i>添加关注</button>
+            <button class="report" th:value="${currentUserMessage.id}"><i class="iconfont">&#xe652;</i>举报</button>
         </div>
     </div>
     <div class="center">

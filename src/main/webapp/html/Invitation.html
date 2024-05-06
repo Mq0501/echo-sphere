@@ -23,7 +23,7 @@
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
         <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">
             <img class="HeadPortrait"  th:src="${Invitation.sendUserVatar}" th:id="${Invitation.id}">
-            <input type="text" class="id" th:value="${Invitation.userId}" name="userId" style="display: none">
+            <input type="text" class="id" th:value="${Invitation.userId}" name="userId" style="display: none" th:id="${Invitation.userId}">
             <input type="submit" class="putId" style="display: none">
         </form>
         <div class="InvitationText" th:id="${Invitation.userId}">

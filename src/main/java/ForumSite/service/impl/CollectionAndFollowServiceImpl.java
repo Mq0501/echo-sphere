@@ -62,6 +62,7 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
         return 0;
     }
 
+
     @Override
     public PageInfo<User> selectFollow(Integer userId,Integer pageNumber) {
         PageHelper.startPage(pageNumber,5);
@@ -81,5 +82,9 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
             return page;
         }
         return null;
+    }
+    @Override
+    public boolean selectFollowByUserIdAndFollowedUserId(Integer userId, Integer followedUserId) {
+        return followAndLikeMapper.selectFollowByUserIdAndFollowedUserId(userId,followedUserId) != null;
     }
 }
