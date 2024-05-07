@@ -60,23 +60,25 @@ body {
 
 .topicContent .postContainer .hotLink {
   width: 900px;
-  height: 70px;
+  height: 60px;
+  padding-top: 25px;
 }
 
-.topicContent .postContainer .hotLink li {
+.topicContent .postContainer .hotLink a{
+  text-decoration: none;
   list-style: none;
   width: 90px;
   height: 25px;
   text-align: center;
   padding: 7px;
-  margin: 20px 0 0 60px;
+  margin: 20px 15px 0 60px;
   color: white;
   border-radius: 4px;
   cursor: pointer;
   background-color: #f76544;
 }
 
-.topicContent .postContainer .hotLink li i {
+.topicContent .postContainer .hotLink a i {
   font-size: 17px;
   margin-right: 2px;
 }

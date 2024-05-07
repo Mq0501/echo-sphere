@@ -80,7 +80,7 @@ body {
 .noticeOut .notice .noticeNav .oneNotice .noticeFun {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess {
@@ -143,4 +143,39 @@ body {
 .noticeOut .notice .noticeNav .oneNotice .comments_Content {
     font-size: 14px;
     margin-left: 40px;
+}
+.pageQuery {
+    width: 200px;
+    height: 100px;
+    margin: 30px 0 0 265px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+.pageQuery i{
+    font-size: 40px;
+    color: gray;
+}
+.pageQuery i:hover{
+    color: black;
+}
+.pre,.next {
+    width: 50px;
+    height: 50px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.pageQuery .showPage {
+    width: 60PX;
+    height: 26px;
+    padding-top: 4px;
+    margin-right: 10px;
+    margin-top: 5px;
+    border: 1px solid #dadce0;
+}
+.pageQuery .showPage span {
+    width: 15px;
+    height: 10px;
+}
+.pageQuery .showPage .current {
+    margin-left: 18px;
 }

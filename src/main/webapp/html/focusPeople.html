@@ -7,11 +7,15 @@
     <link rel="stylesheet" type="text/css" href="../static/css/focusPeople.css"/>
     <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
     <script src="http://code.jquery.com/jquery-latest.js"></script>
 	<style>
 		@import url("../static/iconfont/iconfont.css");
 	</style>
 	<body>
+    <div class="waring" th:replace="~{alert :: waring}"></div>
+    <div class="confirm" th:replace="~{confilm :: confilm}"></div>
         <div class="navTop" th:replace="homePage::header"></div>
 		<div class="box"></div>
         <div class="navHeader">
@@ -35,7 +39,7 @@
                </div>
                <div class="focusPeople">
                 <div class="classify">
-                    <span>最新关注</span>
+                    <span>最新更新</span>
                 </div>
                 <div class="list">
                     <ul>
@@ -43,9 +47,12 @@
                             <a class="focusImg" ><img th:src="${follow.vatar}"/></a>
                             <div class="focusContent">
                                 <p class="name" th:text="${follow.nickname}">核桃蛋的博物馆</p>
-                                <span class="time" th:text="${follow.maxPutTime}">04/09 13:08更新</span>
+                                <div class="re">
+                                <span class="time" th:text="${follow.maxPutTime}" th:if="${follow.maxPutTime}!=null" >04/09 13:08</span>
+                                <span class="reCon" th:value="${follow.maxPutTime}">更新</span>
+                                </div>
                             </div>
-                            <div class="cancle"><i class="iconfont" title="取消关注">&#xe626;</i></div>
+                            <div class="cancle" th:value="${follow.id}"><i class="iconfont" title="取消关注">&#xe626;</i></div>
                         </li>
                     </ul>
                 </div>
@@ -65,6 +72,7 @@
                </div>
             </div>
         <script src="../static/js/focusPeople.js"></script>
+        <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
         <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 	</body>
 </html>
