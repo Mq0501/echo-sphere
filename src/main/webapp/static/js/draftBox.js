@@ -46,21 +46,52 @@ const draftDelete = document.getElementsByClassName("draftDelete")
 for (let i = 0; i < draftDelete.length; i++) {
     draftDelete[i].onclick = function (){
         let draftId = draftPublish[i].value
-        $.ajax({
-            url: `http://localhost:8080/option/deleteForumSite`,
-            type: "POST",
-            data: {
-                forumId: draftId,
-                HTMLname: 'draftBox',
-            },
-            success: function (result) {
-                prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
-            },
-            error: function (error) {
-                console.log(error);
-            },
+        confirm("确定删除该帖子吗?").then(() => {
+            $.ajax({
+                url: `http://localhost:8080/option/deleteForumSite`,
+                type: "POST",
+                 data: {
+                    forumId: draftId,
+                    HTMLname: 'draftBox',
+                },
+                success: function (result) {
+                    prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
         })
+            .catch(function () {})
+    }
+
+}
+
+// 取消定时发布
+const clearTime = document.getElementsByClassName("clearTime")
+
+for (let i = 0; i < clearTime.length; i++) {
+    clearTime[i].onclick = function (){
+        let draftId = clearTime[i].value
+        console.log(draftId)
+        confirm("确定取消定时发布吗?").then(() => {
+            $.ajax({
+                url: `http://localhost:8080/option/cancelTiming`,
+                type: "GET",
+                data: {
+                    forumId : draftId,
+                },
+                success: function (result) {
+                    prompt("取消成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
+        })
+            .catch(function () {})
     }
 
 }

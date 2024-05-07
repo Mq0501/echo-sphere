@@ -187,6 +187,7 @@ function PostUp(){
             success:function (data){
                 prompt('发布评论成功！',"#507a49", "#cfdcc3", "#e2efda");
                 document.getElementById("comments").value = ""
+                time()
             },
             error:function (data){
                 console.log(data)

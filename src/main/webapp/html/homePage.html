@@ -112,7 +112,7 @@
                     <div class="postText">
                         <p>用户名</p>
                         <div class="edit">
-                            <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return false">
+                            <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump()">
                                 <div class="editTitle">
                                     <input type="text" class="editFill textTitle" name="textTitle" autocomplete="off" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
@@ -153,7 +153,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post" onsubmit = "return false">
+                            <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post" onsubmit = "return judgment()">
                                 <div class="imgputstyle">
                                     <div class="chooseImgbtn">
                                         <p><i class="iconfont">&#xe627;</i></p>
@@ -189,7 +189,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumVideo}" class="postVideo" enctype="multipart/form-data" method="post" onsubmit = "return false">
+                            <form th:action="@{/option/sendForumVideo}" class="postVideo" enctype="multipart/form-data" method="post" onsubmit = "return jumping()">
                                 <div class="imgputstyle">
                                     <div class="chooseVideobtn">
                                         <p><i class="iconfont">&#xe632;</i></p>
@@ -230,7 +230,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post" onsubmit = "return false">
+                            <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post" onsubmit = "return judg()">
                                 <div class="editTitle">
                                     <input autocomplete="off" name="textTitle" type="text" class="editFill longTitle" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>

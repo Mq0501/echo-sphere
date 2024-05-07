@@ -37,10 +37,11 @@
                     <td class="courseName" th:text="${post.userNickname}">用户名</td>
                     <td class="postTime" th:text="${post.putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
                     <td class="postContent">
-                        <span class="kind" th:if="${post.textVideoPath}">视频</span>
-                        <span class="kind" th:if="${post.text}" th:unless="${post.textImgPath}">文字</span>
+                        <span class="kind" th:if="${post.textVideoPath}" th:unless="${post.text}">视频</span>
+                        <span class="kind" th:if="${post.text}" th:unless="${post.textImgPath} or ${post.textVideoPath}">文字</span>
                         <span class="kind" th:if="${post.textImgPath}"  th:unless="${post.text}">图片</span>
-                        <span class="kind" th:if="${post.text} and ${post.textImgPath}">图文</span>
+                        <span class="kind" th:if="${post.text} and ${post.textImgPath}">长文</span>
+                        <span class="kind" th:if="${post.text} and ${post.textVideoPath}">长文</span>
                         <button class="original" th:value="${post.id}"><i class="iconfont">&#xe65c;</i>查看</button>
                     </td>
                     <td class="operate">

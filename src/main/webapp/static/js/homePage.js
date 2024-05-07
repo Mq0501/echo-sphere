@@ -149,44 +149,48 @@ function jump(){
     const truebtn = document.getElementsByClassName("truebtn")[0]
     if(bodyInput == ""){
         prompt("请输入文章内容！！", "#a94442", "#ebccd1", "#f2dede");
-        editText.onsubmit = "return false"
+        return false
     } else if(truebtn.value == "存为草稿"){
         document.getElementsByClassName("isOnlyMe")[0].value = "0"
         document.getElementsByClassName("isDraft")[0].value = "1"
-        editText.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     } else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[0].value = "1"
         document.getElementsByClassName("isDraft")[0].value = "0"
-        editText.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }
     else{
         document.getElementsByClassName("isOnlyMe")[0].value = "0"
         document.getElementsByClassName("isDraft")[0].value = "0"
-        editText.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }
 }
 // 图片
 function judgment(){
     let chooseImage = document.getElementById("chooseImage").value
     const truebtn = document.getElementsByClassName("truebtn")[1]
-    console.log(truebtn)
     if(chooseImage == ""){
         prompt("请选择照片！！", "#a94442", "#ebccd1", "#f2dede");
-        postImg.onsubmit = "return false"
+        return false
     }else if(truebtn.value == "存为草稿"){
-        console.log(111)
         document.getElementsByClassName("isOnlyMe")[1].value = "0"
         document.getElementsByClassName("isDraft")[1].value = "1"
-        postImg.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     } else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[1].value = "1"
         document.getElementsByClassName("isDraft")[1].value = "0"
-        postImg.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }
     else{
         document.getElementsByClassName("isOnlyMe")[1].value = "0"
         document.getElementsByClassName("isDraft")[1].value = "0"
-        postImg.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }
 }
 // 视频
@@ -195,19 +199,22 @@ function jumping(){
     const truebtn = document.getElementsByClassName("truebtn")[2]
     if(chooseVideo == ""){
         prompt("请选择视频！！", "#a94442", "#ebccd1", "#f2dede");
-        postVideo.onsubmit = "return false"
+        return false
     }else if(truebtn.value == "存为草稿"){
         document.getElementsByClassName("isOnlyMe")[2].value = "0"
         document.getElementsByClassName("isDraft")[2].value = "1"
-        postVideo.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     } else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[2].value = "1"
         document.getElementsByClassName("isDraft")[2].value = "0"
-        postVideo.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }else{
         document.getElementsByClassName("isOnlyMe")[2].value = "0"
         document.getElementsByClassName("isDraft")[2].value = "0"
-        postVideo.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }
 }
 // 长文章
@@ -215,29 +222,60 @@ function judg(){
     let chooseImg = document.getElementById("chooseImg").value
     let textInput = document.getElementById("textInput").value
     const truebtn = document.getElementsByClassName("truebtn")[3]
-    console.log(truebtn)
     if(textInput == "" && chooseImg == ""){
-        prompt("请输入文章内容或选择图片！！", "#a94442", "#ebccd1", "#f2dede");
-        longText.onsubmit = "return false"
+        prompt("请输入文章内容或选择文件！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
     }else if(truebtn.value == "存为草稿") {
         document.getElementsByClassName("isOnlyMe")[3].value = "0"
         document.getElementsByClassName("isDraft")[3].value = "1"
-        longText.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }else if(truebtn.value == "仅自己可见"){
         document.getElementsByClassName("isOnlyMe")[3].value = "1"
         document.getElementsByClassName("isDraft")[3].value = "0"
-        longText.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }else if(truebtn.value == "定时发布"){
         document.getElementsByClassName("isOnlyMe")[3].value = "0"
         document.getElementsByClassName("isDraft")[3].value = "0"
-        longText.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }
     else{
         document.getElementsByClassName("isOnlyMe")[3].value = "0"
         document.getElementsByClassName("isDraft")[3].value = "0"
-        longText.onsubmit = "return true"
+        dosubmit(truebtn)
+        return true
     }
 }
+
+function dosubmit(btn){
+    //将表单提交按钮设置为不可用，这样就可以避免用户再次点击提交按钮
+    btn.disabled = true;
+}
+
+// 防抖
+// function debounce(fn, delay = 3000) {
+//     let timer = null;
+//     // 这里返回的函数是每次用户实际调用的防抖函数
+//     return function(...args) {
+//         // 如果已经设定过定时器了就清空上一次的定时器
+//         if(timer) {
+//             clearTimeout(timer);
+//         }
+//         // 开始一个新的定时器，延迟执行用户传入的方法，这里必须是箭头函数，要让this指向fn的调用者
+//         timer = setTimeout(() => {
+//             fn.apply(this, args);
+//         }, delay)
+//     }
+// }
+//
+// truebtn[0].addEventListener('click',debounce(jump, 300))
+// truebtn[1].addEventListener('click', debounce(judgment, 300))
+// truebtn[2].addEventListener('click', debounce(jumping, 300))
+// truebtn[3].addEventListener('click', debounce(judg, 300))
+
+
 
 // 选中
 function selected(btn,text,trueBtn){
@@ -593,24 +631,3 @@ longtextTab.onfocus = function (){
 longtextTab.addEventListener('blur',function (){
     tabWords[0].style.display = "none"
 })
-
-// 防抖
-function debounce(fn, delay = 3000) {
-    let timer = null;
-    // 这里返回的函数是每次用户实际调用的防抖函数
-    return function(...args) {
-        // 如果已经设定过定时器了就清空上一次的定时器
-        if(timer) {
-            clearTimeout(timer);
-        }
-        // 开始一个新的定时器，延迟执行用户传入的方法，这里必须是箭头函数，要让this指向fn的调用者
-        timer = setTimeout(() => {
-            fn.apply(this, args);
-        }, delay)
-    }
-}
-
-truebtn[0].addEventListener('click',debounce(jump, 300))
-truebtn[1].addEventListener('click', debounce(judgment, 300))
-truebtn[2].addEventListener('click', debounce(jumping, 300))
-truebtn[3].addEventListener('click', debounce(judg, 300))

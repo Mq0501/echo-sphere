@@ -98,6 +98,11 @@ a {
     height: auto;
 }
 
+#showVideo{
+    width: 100%;
+    height: auto;
+}
+
 .anArticle .articleCen .articleTag {
     padding-top: 20px;
     height: 100px;

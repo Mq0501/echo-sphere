@@ -116,6 +116,7 @@ body {
     height: 120px;
     width: 120px;
     margin-right: 20px;
+    margin-bottom: 15px;
     object-fit: cover;
 }
 

@@ -62,6 +62,9 @@
                     <div th:if="${forum.textImgPath}">
                         <img src="../static/img/推荐1.jpg" th:src="${forum.textImgPath}" alt="文章图片">
                     </div>
+                    <video id="showVideo" th:if="${forum.textVideoPath}" th:src="${forum.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
                 </div>
                 <div class="articleTag" th:if="${forum.kindOfForumText}">
                     <i class="iconfont">&#xeb47;</i><span th:text="${forum.kindOfForumText}">标签</span>

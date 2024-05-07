@@ -753,11 +753,11 @@ public class UserContorller {
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null) {
             List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
-            //List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
+            List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
             List<ForumText> list = selectForumService.selectOwnWillPutForum(userId);
             model.addAttribute("ownWillForum",list);
             model.addAttribute("draftForum",draftForum);
-            //model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
+            model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");

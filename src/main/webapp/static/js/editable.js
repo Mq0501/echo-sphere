@@ -95,8 +95,11 @@ function residualFigure(txt, residue, max){
 }
 
 const textNum = document.getElementsByClassName("textNum")
+const titleNum = document.getElementsByClassName("titleNum")
 const bodyInput = document.getElementById("bodyInput")
+const titleInp = document.getElementsByClassName("titleInp")[0]
 residualFigure(bodyInput, textNum[0], 1000)
+residualFigure(titleInp, titleNum[0], 10)
 
 // 出现草稿
 const userDraft = document.getElementsByClassName("userDraft")[0]
@@ -114,22 +117,39 @@ userDraft.onclick = function (){
 }
 
 // 渲染显示图片或视频
-const img2 = document.getElementById("img2")
-const longVi = document.getElementById("longVideo")
-console.log(img2.src)
-console.log(longVi.src)
-if(img2.src != ""){
+const img = document.getElementById("img")
+const video = document.getElementById("video")
+console.log(img.value)
+console.log(video.value)
+if(img.value != ""){
     chooseFileInp.style.display = "none"
     photo.style.display = "block"
     longVideo.style.display = "none"
-} else if(longVi.src != ""){
+}
+if(video.value != ""){
     chooseFileInp.style.display = "none"
     longVideo.style.display = "block"
     photo.style.display = "none"
-} else if(img2.src == "" && longVi == ""){
+}
+if(img.value == "" && video.value == ""){
     chooseFileInp.style.display = "block"
     longVideo.style.display = "none"
     photo.style.display = "none"
+}
+
+// 发布
+function jump(){
+    let file = document.getElementById("file").value
+    let bodyInput = document.getElementById("bodyInput").value
+    const pub = document.getElementById("pub")
+    if(bodyInput == "" && file == ""){
+        prompt("请输入正文内容或选择文件！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
+    } else{
+        pub.disabled = true
+        console.log(111)
+        return true
+    }
 }
 
 

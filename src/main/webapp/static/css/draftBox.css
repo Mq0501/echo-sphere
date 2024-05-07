@@ -103,7 +103,14 @@ body {
 
 .draftBtn{
     position: relative;
+}
+
+.draftFun {
     left: 460px;
+}
+
+.draftTime{
+    left: 390px;
 }
 
 
