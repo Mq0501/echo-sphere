@@ -81,3 +81,105 @@ document.addEventListener("click", function(event) {
 });
 }
 inputClick()
+
+//暂无发布帖子
+function noPost(){
+    const timeElement = document.getElementsByClassName('time');
+    const reConElement = document.getElementsByClassName('reCon');
+    for(let i=0;i<reConElement.length;i++){
+        const value = reConElement[i].getAttribute('value');
+
+        if (value === '') {
+            reConElement[i].textContent = '暂无贴子发布';
+        }
+    }
+
+}noPost()
+
+//取消关注
+function cancleFocus(){
+    const followedUser=document.getElementsByClassName('cancle')
+    for(let i=0;i<followedUser.length;i++){
+        followedUser[i].onclick = function (){
+            confirm("确定取消关注吗?").then(() => {
+                const followedUserId=followedUser[i].getAttribute('value');
+                console.log(followedUserId)
+                $.ajax({
+                    type:"GET",
+                    url:'http://localhost:8080/follow/deleteFollow',
+                    data:{
+                        followedUserId:followedUserId
+                    },
+                    success:function (){
+                        prompt("已取消关注！！", "#507a49", "#cfdcc3", "#e2efda");
+                        time()
+                    },
+                    error:function(){
+
+                    }
+                })
+            })
+                .catch(function () {})
+
+        }
+    }
+
+}cancleFocus()
+
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },1000)
+}
+function prompt(part, color, borColor, bacColor) {
+    let waring = document.getElementsByClassName("waring")[0];
+    let alert = document.getElementsByClassName("alert")[0];
+    waring.style.display='block';
+    let timer;
+    let time = 50;
+    timer = setInterval(function () {
+        time--;
+        let waring = document.getElementsByClassName("waring")[0];
+        let alert = document.getElementsByClassName("alert")[0];
+        alert.innerHTML = part;
+        alert.style.color = color;
+        alert.style.borderColor = borColor;
+        alert.style.backgroundColor = bacColor;
+        waring.style.opacity = "1";
+        waring.style.top = "5%";
+        if (time == 0) {
+            clearInterval(timer);
+            waring.style.opacity = "0";
+            waring.style.top = "0";
+        }
+    }, 20)
+}
+function confirm(part) {
+    let pickOut = document.getElementsByClassName("pickOut")[0];
+    let pickCen = document.getElementsByClassName("pickCen")[0];
+    pickOut.style.display = "flex";
+    let pickText = document.getElementsByClassName("pickText")[0];
+    pickText.innerHTML = part;
+    let timer = setInterval(function () {
+        pickCen.style.opacity = "1";
+        pickCen.style.top = "50px";
+    }, 50)
+    let p = new Promise((resolve, reject) => {
+        let pickbtn = document.getElementsByClassName("pickbtn");
+        pickbtn[0].onclick = function () {
+            resolve();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+        pickbtn[1].onclick = function () {
+            reject();
+            clearInterval(timer);
+            pickCen.style.opacity = "0";
+            pickCen.style.top = "0";
+            pickOut.style.display = "none";
+        };
+    });
+    return p;
+}
