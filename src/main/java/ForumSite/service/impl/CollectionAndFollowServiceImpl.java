@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class CollectionAndFollowServiceImpl implements CollectionAndFollowService {
@@ -86,5 +87,16 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
     @Override
     public boolean selectFollowByUserIdAndFollowedUserId(Integer userId, Integer followedUserId) {
         return followAndLikeMapper.selectFollowByUserIdAndFollowedUserId(userId,followedUserId) != null;
+    }
+
+    @Override
+    public PageInfo<User> queryFuzzyMyFollowUser(Integer pageNumber,Integer userId, String centont) {
+        if(centont != null && userId != null && !Objects.equals(centont, "")){
+            PageHelper.startPage(pageNumber,6);
+            PageInfo<User> page = new PageInfo<>(followAndLikeMapper.fuzzyQueryFollow(userId,centont));
+            return page;
+        } else {
+            return null;
+        }
     }
 }
