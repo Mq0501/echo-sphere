@@ -280,12 +280,17 @@ public class UserContorller {
     @ApiOperation("登录用户发私信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
-            @ApiImplicitParam(value = "发私信的内容",name = "content",required = true)
+            @ApiImplicitParam(value = "发私信的内容",name = "content",required = true),
+            @ApiImplicitParam(value = "1：通知，没有值：私信",name = "isNotice")
     })
     @PostMapping("/message/sendPersonMessage")
-    public String sendPersonMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(content.length() <= 200){
-            Integer sendId = (Integer)session.getAttribute("userId");
+            Integer sendId = null;
+            if(isNotice != null)
+                sendId = 1;
+            else
+                sendId = (Integer)session.getAttribute("userId");
             User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
@@ -447,6 +452,9 @@ public class UserContorller {
                 model.addAttribute("ownId",ownId);
                 model.addAttribute("otherPersonId",otherPersonId);
                 response.setStatus(200);
+                if(sendId == 1){
+                    return "notice";
+                }
                 return "dialogue";
             } else {
                 return "redirect:/message/selectPrivateMessage?pageNumber=1";
@@ -739,7 +747,7 @@ public class UserContorller {
     }
 
 
-    @ApiOperation("查询登录用户的草稿和定时发布和待审核的贴子")
+    @ApiOperation("查询登录用户的草稿、定时发布、待审核、审核不通过的贴子")
     @GetMapping("/select/selectOwnDraftForum")
     public String selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");

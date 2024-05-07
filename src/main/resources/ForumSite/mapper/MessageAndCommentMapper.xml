@@ -92,7 +92,7 @@
         where receiveId = #{reciveId} and flag = #{flag}
         group by sendId
         ) sub on m.sendId = sub.sendId and m.time = sub.maxTime
-        where m.receiveId = #{reciveId} and m.flag = #{flag}
+        where m.receiveId = #{reciveId} and m.flag = #{flag} and m.sendId != 1
         order by m.time desc
     </select>
 
