@@ -260,21 +260,33 @@ public class UserContorller {
 
     @ApiOperation("退出登录")
     @GetMapping("/Login/LoginOut")
-    public String LoginOut(@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
+    public String LoginOut(@ApiIgnore("session") HttpSession session){
         login.deleteUserMessage(session);
         return "Login";
     }
 
-    @ApiOperation("内部跳转")
+    @ApiOperation("内部跳转到找回密码")
     @GetMapping("/Login/FindPasswordHTML")
-    public String FindPasswordHTML( @ApiIgnore("model") Model model){
+    public String FindPasswordHTML(){
         return "FindPassword";
     }
 
-    @ApiOperation("内部跳转")
+    @ApiOperation("内部跳转到首页")
     @GetMapping("/Login/HomePage")
-    public String HomePage( @ApiIgnore("model") Model model){
+    public String HomePage(){
         return "homePage";
+    }
+
+    @ApiOperation("内部跳转到个人中心")
+    @GetMapping("/editable/PCenter")
+    public String PCenter(){
+        return "redirect:/personalCenter/PCenter";
+    }
+
+    @ApiOperation("内部跳转个人草稿箱")
+    @GetMapping("/editable/Draft")
+    public String Draft(){
+        return "redirect:/select/selectOwnDraftForum";
     }
 
     @ApiOperation("登录用户发私信")
@@ -933,14 +945,21 @@ public class UserContorller {
     }
     @ApiOperation("修改自己的作品")
     @PostMapping("/update/updateForum")
-    public void updateForum(@Param("必须有：贴子的id，和作者id") ForumText forum, @Param("图片或视频/可有可无") MultipartFile file, @ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
-        Integer userId = (Integer) session.getAttribute("userId");
-        if(Objects.equals(forum.getUserId(), userId)) {
-            sendForum.updateForum(forum, file, session);
-            response.setStatus(200);
-            return;
+    public String updateForum(Integer isToHTML,@Param("必须有：贴子的id，和作者id") ForumText forum, @Param("图片或视频/可有可无") MultipartFile file, @ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        if(isToHTML != null){
+            Integer userId = (Integer) session.getAttribute("userId");
+            if(Objects.equals(forum.getUserId(), userId)) {
+                sendForum.updateForum(forum, file, session);
+                response.setStatus(200);
+                if(isToHTML == 0)
+                    return "redirect:/personalCenter/PCenter";
+                else if (isToHTML == 1)
+                    return "redirect:/select/selectOwnDraftForum";
+            }
+            response.setStatus(204);
         }
-        response.setStatus(204);
+        response.setStatus(404);
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation("用户添加关注")

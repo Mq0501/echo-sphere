@@ -448,6 +448,7 @@ public class SendForumImpl implements SendForumService {
     @Override
     public void updateForum(ForumText forum,MultipartFile file,HttpSession session) {
         ForumText oldForum = forumTextMapper.selectForumById(forum.getId(),-1);
+        oldForum.setIsIllegal("2"); //设为待审核
         String textTitle = forum.getTextTitle();
         String text = forum.getText();
         String kindOfForumText = forum.getKindOfForumText();
