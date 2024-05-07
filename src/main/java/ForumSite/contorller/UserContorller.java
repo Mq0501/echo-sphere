@@ -989,6 +989,23 @@ public class UserContorller {
         return "focusPeople";
     }
 
+    @ApiOperation("根据昵称模糊查询我关注的用户")
+    @ApiImplicitParams(value = {
+        @ApiImplicitParam(value = "搜索内容",name = "content"),
+        @ApiImplicitParam(value = "查看第几页，页码",name = "pageNumber"),
+    })
+    @PostMapping("/follow/queryFuzzyMyFollowUser")
+    public String queryFuzzyMyFollowUser(Integer pageNumber,String content,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null && content != null){
+            model.addAttribute("myFollow",collectionService.queryFuzzyMyFollowUser(pageNumber,userId,content));
+            response.setStatus(200);
+        } else {
+            response.setStatus(404);
+        }
+        return "focusPeople";
+    }
+
     @ApiOperation("查询关注我的人")
     @ApiImplicitParam(value = "要查询的页码",name = "pageNumber")
     @GetMapping("/follow/selectFollowMe")

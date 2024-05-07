@@ -118,4 +118,12 @@ public interface FollowAndLikeMapper {
      * @return Map集合
      */
     Map<String,Object> selectFollowByUserIdAndFollowedUserId(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);
+
+    /**
+     * 根据用户的昵称查询
+     * @param content 内容
+     * @param userId 当前登录用户id
+     * @return 返回该用户关注的人的集合
+     */
+    List<User> fuzzyQueryFollow(@Param("userId") Integer userId,@Param("count") String content);
 }

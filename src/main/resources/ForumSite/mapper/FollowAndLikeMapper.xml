@@ -98,4 +98,24 @@
     <select id="selectFollowByUserIdAndFollowedUserId" resultType="map">
         select * from follow where userId = #{userId} and followedUserId = #{followedUserId}
     </select>
+
+
+    <!--List<User> fuzzyQueryFollow(@Param("userId") Integer userId,@Param("count") String content);-->
+    <resultMap id="fuzzyQueryFollowMap" type="User">
+        <result column="id" property="id"></result>
+        <result column="nickname" property="nickname"></result>
+        <result column="email" property="email"></result>
+        <result column="password" property="password"></result>
+        <result column="gender" property="gender"></result>
+        <result column="vatar" property="vatar"></result>
+        <result column="introduce" property="introduce"></result>
+        <result column="maxPutTime" property="maxPutTime"></result>
+    </resultMap>
+    <select id="fuzzyQueryFollow" resultMap="fuzzyQueryFollowMap">
+        select user.*,(select max(putTime) from forumtext where userId = user.id) maxPutTime
+        from follow
+        join user
+        on user.id = follow.followedUserId
+        where follow.userId = #{userId} and nickname like "%"#{count}"%" order by maxPutTime
+    </select>
 </mapper>
