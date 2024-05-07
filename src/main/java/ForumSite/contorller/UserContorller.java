@@ -949,7 +949,7 @@ public class UserContorller {
         if(isToHTML != null){
             Integer userId = (Integer) session.getAttribute("userId");
             if(Objects.equals(forum.getUserId(), userId)) {
-                sendForum.updateForum(forum, file, session);
+                sendForum.updateForum(forum, file, session,isToHTML);
                 response.setStatus(200);
                 if(isToHTML == 0)
                     return "redirect:/personalCenter/PCenter";

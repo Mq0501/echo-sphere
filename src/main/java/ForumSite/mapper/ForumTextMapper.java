@@ -238,4 +238,11 @@ public interface ForumTextMapper {
      * @return 影响数据库的行数
      */
     int updataIsDraft(@Param("forumId") Integer forumId,@Param("status") String status);
+
+    /**
+     * 修改贴子的所有信息
+     * @param forumText 贴子
+     * @return 影响数据库的行数
+     */
+    int updateForumTextAllMessage(@Param("forumText") ForumText forumText);
 }

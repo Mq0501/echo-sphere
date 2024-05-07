@@ -242,4 +242,10 @@ where collection.userId = #{userId}
     <update id="updataIsDraft">
         update forumtext set isDraft = #{status} where id = #{forumId}
     </update>
+
+    <!--int updateForumTextAllMessage(@Param("forumText") ForumText forumText);-->
+    <update id="updateForumTextAllMessage" parameterType="ForumText">
+        update forumtext set textTitle = #{forumText.textTitle},text = #{forumText.text},kindOfForumText = #{forumText.kindOfForumText},textImgPath = #{forumText.textImgPath},textVideoPath = #{forumText.textVideoPath},
+        isDraft = #{forumText.isDraft},isIllegal = #{forumText.isIllegal} where id = #{forumText.id};
+    </update>
 </mapper>
