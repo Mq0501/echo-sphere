@@ -161,7 +161,7 @@ function searchPeople(){
                     for(let i=0;i<peopleArr.length;i++){
                         let str=''
                         str+=` <div class="user">
-                           <img src="${peopleArr[i].vatar}" alt=""/>
+                           <a href="/personalCenter/getSpecialUserMessage?userId=${peopleArr[i].id}"><img src="${peopleArr[i].vatar}" alt="" /></a>
                            <div class="nickName">${peopleArr[i].nickname}</div>
                            <div class="cancleFocus"><i class="iconfont" title="取消关注">&#xe626;</i></div>
                        </div>`

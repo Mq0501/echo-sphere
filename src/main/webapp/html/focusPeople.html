@@ -44,7 +44,7 @@
                 <div class="list">
                     <ul>
                         <li th:each="follow,status :${myFollow.list}">
-                            <a class="focusImg" ><img th:src="${follow.vatar}"/></a>
+                            <a class="focusImg" th:href="@{/personalCenter/getSpecialUserMessage(userId=${follow.id})}"><img th:src="${follow.vatar}"/></a>
                             <div class="focusContent">
                                 <p class="name" th:text="${follow.nickname}">核桃蛋的博物馆</p>
                                 <div class="re">
