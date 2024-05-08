@@ -126,6 +126,33 @@ function cancleFocus(){
 
 }cancleFocus()
 
+//模糊查询我关注的人
+function searchPeople(){
+    //获取输入框的内容和搜索按钮
+    const searchInput = document.querySelector('.searchInput');
+    const searchButton=document.querySelector('.searchIcon')
+    searchButton.onclick = function (){
+        const content = searchInput.value.trim();
+        console.log(content)
+        let peopleArr=[]
+        let str=''
+        $.ajax({
+            type:"POST",
+            url:'http://localhost:8080/follow/queryFuzzyMyFollowUser',
+            data:{
+                content:content
+            },
+            success:function (data){
+                peopleArr=data.list
+                console.log(peopleArr)
+            },
+            error:function (){
+
+            }
+        })
+    }
+
+}searchPeople()
 function time(){
     setTimeout(function (){
         window.location.reload();

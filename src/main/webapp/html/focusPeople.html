@@ -9,10 +9,10 @@
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
     <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
-    <script src="http://code.jquery.com/jquery-latest.js"></script>
 	<style>
 		@import url("../static/iconfont/iconfont.css");
 	</style>
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
 	<body>
     <div class="waring" th:replace="~{alert :: waring}"></div>
     <div class="confirm" th:replace="~{confilm :: confilm}"></div>
@@ -68,6 +68,13 @@
                <div class="search">
                 <input type="text" placeholder="输入用户名称，查找关注的人" class="searchInput">
                 <button class="searchIcon"><i class="iconfont">&#xe641;</i></button>
+                   <div class="showUser">
+                       <div class="user">
+                           <img src="/static/img/ig3.jpg" alt=""/>
+                           <div class="nickName">Han</div>
+                           <div class="cancleFocus"><i class="iconfont" title="取消关注">&#xe626;</i></div>
+                       </div>
+                   </div>
                </div>
                </div>
             </div>
