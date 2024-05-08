@@ -82,5 +82,5 @@ public interface CollectionAndFollowService {
      * @param centont 查询的内容
      * @return 昵称符合的所有我关注的用户信息
      */
-    PageInfo<User> queryFuzzyMyFollowUser(Integer pageNumber,Integer userId,String centont);
+    List<User> queryFuzzyMyFollowUser(Integer userId,String centont);
 }

@@ -98,6 +98,11 @@ public class ManagerServiceImpl implements ManagerService {
     }
 
     @Override
+    public List<User> fuzzyQuery(String nickName) {
+        return userMapper.fuzzySelect(nickName);
+    }
+
+    @Override
     public int updateUserMessage(Integer id,User userMessage, HttpSession session,MultipartFile photo) {
         User user = selectUserById(id);
         String nickname = userMessage.getNickname();

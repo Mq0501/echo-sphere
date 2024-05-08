@@ -734,6 +734,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "重新设置的发送时间",name = "time",required = true),
     })
     @GetMapping("/option/overSetTimingTask")
+    @ResponseBody
     public void overSetTimingTask(Integer forumId,String time,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null && time != null && !time.isEmpty()) {
             managerMap.get(forumId).cancel();  //取消原来的定时任务
@@ -863,10 +864,9 @@ public class UserContorller {
         //创建map集合
         Map<String,Object> map = new HashMap<>();
         //模糊查询用户
-        List<User> users = managerService.fuzzyQuery(1,content).getList();
+        List<User> users = managerService.fuzzyQuery(content);
         //模糊查询贴子
-        PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(1,content, content);
-        List<ForumText> list = forumList.getList();
+        List<ForumText> list = selectForumService.fuzzyQueryForum(content,content);
         map.put("users",users);
         map.put("forums",list);
         response.setStatus(200);
@@ -1009,20 +1009,19 @@ public class UserContorller {
     }
 
     @ApiOperation("根据昵称模糊查询我关注的用户")
-    @ApiImplicitParams(value = {
-        @ApiImplicitParam(value = "搜索内容",name = "content"),
-        @ApiImplicitParam(value = "查看第几页，页码",name = "pageNumber"),
-    })
+    @ApiImplicitParam(value = "搜索内容",name = "content")
+    @ResponseBody
     @PostMapping("/follow/queryFuzzyMyFollowUser")
-    public String queryFuzzyMyFollowUser(Integer pageNumber,String content,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+    public List<User> queryFuzzyMyFollowUser(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
+        List<User> myFollowUser = null;
         if(userId != null && content != null){
-            model.addAttribute("myFollow",collectionService.queryFuzzyMyFollowUser(pageNumber,userId,content));
+            myFollowUser = collectionService.queryFuzzyMyFollowUser(userId, content);
             response.setStatus(200);
         } else {
             response.setStatus(404);
         }
-        return "focusPeople";
+        return myFollowUser;
     }
 
     @ApiOperation("查询关注我的人")

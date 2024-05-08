@@ -76,7 +76,7 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
     }
     @Override
     public PageInfo<User> selectFollowMe(Integer userId, Integer pageNumber) {
-        PageHelper.startPage(pageNumber,5);
+        PageHelper.startPage(pageNumber,6);
         if(userId != null){
             List<User> users = followAndLikeMapper.selectFollowMe(userId);
             PageInfo<User> page = new PageInfo<>(users);
@@ -90,11 +90,10 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
     }
 
     @Override
-    public PageInfo<User> queryFuzzyMyFollowUser(Integer pageNumber,Integer userId, String centont) {
+    public List<User> queryFuzzyMyFollowUser(Integer userId, String centont) {
         if(centont != null && userId != null && !Objects.equals(centont, "")){
-            PageHelper.startPage(pageNumber,6);
-            PageInfo<User> page = new PageInfo<>(followAndLikeMapper.fuzzyQueryFollow(userId,centont));
-            return page;
+            List<User> users = followAndLikeMapper.fuzzyQueryFollow(userId, centont);
+            return users;
         } else {
             return null;
         }
