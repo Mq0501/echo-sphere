@@ -131,28 +131,91 @@ function searchPeople(){
     //获取输入框的内容和搜索按钮
     const searchInput = document.querySelector('.searchInput');
     const searchButton=document.querySelector('.searchIcon')
+    let peopleArr=[]
     searchButton.onclick = function (){
-        const content = searchInput.value.trim();
-        console.log(content)
-        let peopleArr=[]
-        let str=''
-        $.ajax({
-            type:"POST",
-            url:'http://localhost:8080/follow/queryFuzzyMyFollowUser',
-            data:{
-                content:content
-            },
-            success:function (data){
-                peopleArr=data.list
-                console.log(peopleArr)
-            },
-            error:function (){
+        const showUser=document.querySelector('.showUser')
+        if (searchInput.value.trim() === '') {
+            // 如果输入为空，显示错误信息
+            showUser.style.display = 'block';
+            showUser.textContent = '用户昵称不能为空，请重新输入';
+            showUser.style.border = '0'; // 设置边框为0
+            // showUser.style.padding = '10px'; // 添加内边距以增加可读性
+            showUser.textContent = '用户昵称不能为空，请重新输入';
+            showUser.style.fontSize = '14px'; // 设置字体大小
+            showUser.style.color = 'red'; // 设置字体颜色
+        } else {
+            // 如果输入不为空，执行其他逻辑
+            // 这里可以是AJAX请求或其他操作
+            showUser.style.display = 'block';
+            const content = searchInput.value.trim();
+            console.log(content)
+            $.ajax({
+                type:"POST",
+                url:'http://localhost:8080/follow/queryFuzzyMyFollowUser',
+                data:{
+                    content:content
+                },
+                success:function (data){
+                    peopleArr=data
+                    console.log(peopleArr)
+                    for(let i=0;i<peopleArr.length;i++){
+                        let str=''
+                        str+=` <div class="user">
+                           <img src="${peopleArr[i].vatar}" alt=""/>
+                           <div class="nickName">${peopleArr[i].nickname}</div>
+                           <div class="cancleFocus"><i class="iconfont" title="取消关注">&#xe626;</i></div>
+                       </div>`
+                        $('.showUser').append(str);
+                    }
+                    function cancleFocus(){
+                        const followedUser=document.getElementsByClassName('cancleFocus')
+                        for(let i=0;i<followedUser.length;i++){
+                            followedUser[i].onclick = function (){
+                                confirm("确定取消关注吗?").then(() => {
+                                    const followedUserId=followedUser[i].getAttribute('value');
+                                    console.log(followedUserId)
+                                    $.ajax({
+                                        type:"GET",
+                                        url:'http://localhost:8080/follow/deleteFollow',
+                                        data:{
+                                            followedUserId:followedUserId
+                                        },
+                                        success:function (){
+                                            prompt("已取消关注！！", "#507a49", "#cfdcc3", "#e2efda");
+                                            time()
+                                        },
+                                        error:function(){
 
-            }
-        })
+                                        }
+                                    })
+                                })
+                                    .catch(function () {})
+
+                            }
+                        }
+
+                    }cancleFocus()
+                    if (showUser.textContent.trim() === '') {
+                        showUser.textContent = '未搜索到该关注用户';
+                        showUser.style.border = '0'; // 设置边框为0
+                        showUser.style.fontSize = '14px';
+                        showUser.style.color = 'red';
+                    }
+                },
+                error:function (){
+
+                }
+            })
+            // 清空输入框内容
+            searchInput.value = '';
+            showUser.textContent =''
+            showUser.style.border ='0.5px solid #b0afaf'
+        }
+
     }
 
 }searchPeople()
+
 function time(){
     setTimeout(function (){
         window.location.reload();
