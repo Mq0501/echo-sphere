@@ -35,6 +35,8 @@ public class UserContorller {
     SendForumService sendForum;
     @Autowired
     CollectionAndFollowService collectionService;
+    @Autowired
+    TopicService topicService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
 
     /**
@@ -1032,5 +1034,36 @@ public class UserContorller {
         PageInfo<User> followMe = collectionService.selectFollowMe(userId,pageNumber);
         model.addAttribute("followMe",followMe);
         response.setStatus(200);
+    }
+
+    @ApiOperation("添加话题")
+    @ApiImplicitParam(value = "话题标题",name = "title")
+    @PostMapping("/topic/addTopic")
+    public void addTopic(String title,@ApiIgnore("model") Model model){
+        if(topicService.createTopic(title) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("参与话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题id",name = "title"),
+            @ApiImplicitParam(value = "用户id",name = "title"),
+    })
+    @PostMapping("/topic/participateTopic")
+    public void participateTopic(Integer topicId,Integer userId,@ApiIgnore("model") Model model){
+        if(topicService.participateTopic(topicId,userId) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("展示所有话题")
+    @PostMapping("/topic/selectAllTopic")
+    public void selectAllTopic(@ApiIgnore("model") Model model){
+        model.addAttribute("allTopic",topicService.selectAllTopic());
     }
 }

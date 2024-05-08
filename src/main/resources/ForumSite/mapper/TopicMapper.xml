@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
+<mapper namespace="ForumSite.mapper.TopicMapper">
+    <!--int createTopic(@Param("title") String title);-->
+    <insert id="createTopic">
+        insert into topic values (null,#{title},0,0)
+    </insert>
+
+    <!--int participateTopic(@Param("topicId") Integer topicId,@Param("userId")Integer userId);-->
+    <insert id="participateTopic">
+        insert into topic_user values (null,#{topicId},#{userId})
+    </insert>
+
+    <!--int addTopicParticipate(@Param("topicId")Integer topicId);-->
+    <update id="addTopicParticipate">
+        update topic set participate = participate + 1 where id = #{topicId}
+    </update>
+
+    <!--int reduceTopicParticipate(@Param("topicId")Integer topicId);-->
+    <update id="reduceTopicParticipate">
+        update topic set participate = participate + 1 where id = #{topicId}
+    </update>
+
+    <!--int addTopicViewCount(@Param("topicId")Integer topicId);-->
+    <update id="addTopicViewCount">
+        update topic set viewVolume = viewVolume + 1 where id = #{topicId}
+    </update>
+
+    <!--int reduceTopicViewCount(@Param("topicId")Integer topicId);-->
+    <update id="reduceTopicViewCount">
+        update topic set viewVolume = viewVolume -1 where id = #{topicId}
+    </update>
+
+    <!--int removeUserOfThisTopic(@Param("userId")Integer userId,@Param("topicId")Integer topicId);-->
+    <delete id="removeUserOfThisTopic">
+        delete from topic_user where userId = 47;
+        create temporary table temp as select forumtext.id from forumtext where id in
+        (select topic_forumText.forumId from topic_forumText where topicId = 1) and userId = 47;
+        delete from topic_forumText where topic_forumText.forumId in (select id from temp);
+        delete from forumtext where forumtext.id in (select id from temp);
+        drop temporary table temp;
+    </delete>
+
+    <!--int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId);-->
+    <insert id="addForumToTopic">
+        insert into topic_forumText values (null,#{topicId},#{forumId})
+    </insert>
+
+    <!--int reomveForumFromTopic(@Param("forumId")Integer forumId);-->
+    <delete id="reomveForumFromTopic">
+        delete from topic_forumText where forumId = #{forumId}
+        delete from forumtext where id = #{forumId}
+    </delete>
+
+    <!--int deleteTopic(@Param("topicId")Integer topicId);-->
+    <delete id="deleteTopic">
+        delete from topic where id = #{topicId}
+        delete from forumtext where id in (select forumId from topic_forumText where topicId = #{topicId})
+        delete from topic_forumText where topicId = #{topicId}
+        delete from topic_user where topicId = #{topicId}
+    </delete>
+
+    <!--List<Topic> selectAllTopic();-->
+    <select id="selectAllTopic">
+        select * from topic;
+    </select>
+
+    <!--List<Topic> selectThisTopic(@Param("topicId")Integer topicId);-->
+    <select id="">
+        select *,(select max(putTime) from forumtext where id in
+        (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
+        from forumtext
+        where id in
+        (select forumId from topic_forumText t where topicId = #{topicId})
+    </select>
+
+    <!--List<Topic> selectHighPartAndView();-->
+    <select id="selectHighPartAndView">
+        select * from topic order by participate or viewVolume desc
+    </select>
+</mapper>

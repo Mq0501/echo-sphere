@@ -1,0 +1,90 @@
+package ForumSite.service;
+
+
+import ForumSite.pojo.Topic;
+import org.apache.ibatis.annotations.Param;
+import java.util.List;
+
+public interface TopicService {
+    /**
+     * 创建话题
+     * @param title 题目
+     * @return 影响数据库的行数
+     */
+    //创建话题
+    int createTopic(@Param("title") String title);
+
+    /**
+     * 用户参与话题
+     * @param topicId 话题id
+     * @param userId 用户id
+     * @return 影响数据据库的行数
+     */
+    //用户参与话题
+    int participateTopic(@Param("topicId") Integer topicId,@Param("userId")Integer userId);
+
+    /**
+     * 改变话题的浏览量 或 参与量
+     * @param topicId 话题id
+     * @param type 改变的类型 0 浏览量 ， 1 参与量
+     * @param isAdd 是否 + 1
+     * @return 影响数据库的行数
+     */
+    int changeParticipateAndViewCount(Integer topicId,Integer type,boolean isAdd);
+
+    /**
+     * 用户退出话题
+     * @param userId 用户id
+     * @param topicId 话题id
+     * @return 影响数据库的行数
+     */
+    //用户退出话题 --- 删除该用户在该话题下发布的贴子id 并 删除 forumText 里的 真正的 贴子
+    int removeUserOfThisTopic(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
+
+    /**
+     * 用户将贴子发布为该话题
+     * @param topicId 话题id
+     * @param forumId 贴子id
+     * @return 影响数据库的行数
+     */
+    //用户发布贴子到指定的话题能在首页展示
+    int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId);
+
+    /**
+     * 将指定的贴子移除该话题
+     * @param forumId 贴子id
+     * @return 影响数据库的行数
+     */
+    //用户将指定的贴子移除该话题删除 forumText里的 真正的 贴子
+    int reomveForumFromTopic(@Param("forumId")Integer forumId);
+
+    /**
+     * 删除话题
+     * @param topicId 话题id
+     * @return 影响数据库的行数
+     */
+    //删除话题 --- 删除对应 连表的用户 和 连表贴子删除 forumText里的 真正的 贴子
+    int deleteTopic(@Param("topicId")Integer topicId);
+
+    /**
+     * 查询所有话题的信息
+     * @return
+     */
+    //查询所有话题的所有信息 和 用户信息 该话题下三个点赞量高的贴子
+    List<Topic> selectAllTopic();
+
+    /**
+     * 查询该话题下所有贴子的信息 和 该话题最新的贴子的发布时间
+     * @param topicId 话题id
+     * @return 该话题下所有贴子的集合
+     */
+    //查询该话题下的所有贴子信息 最新一条参与该话题的贴子的发布时间
+    List<Topic> selectThisTopic(@Param("topicId")Integer topicId);
+
+    /**
+     * 按 参与度和浏览量 降序排列话题
+     * @return 话题的集合
+     */
+    //查询热门话题，参与度 或 浏览量最高
+    List<Topic> selectHighPartAndView();
+}

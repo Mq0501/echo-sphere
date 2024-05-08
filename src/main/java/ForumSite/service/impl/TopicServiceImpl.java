@@ -1,0 +1,97 @@
+package ForumSite.service.impl;
+
+import ForumSite.mapper.TopicMapper;
+import ForumSite.pojo.Topic;
+import ForumSite.service.TopicService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class TopicServiceImpl implements TopicService {
+    @Autowired
+    TopicMapper topicMapper;
+
+    @Override
+    public int createTopic(String title) {
+        if(title != null && !title.isEmpty())
+            return topicMapper.createTopic(title);
+        else
+            return 0;
+    }
+
+    @Override
+    public int participateTopic(Integer topicId, Integer userId) {
+        if (topicId != null && userId != null) {
+            return topicMapper.participateTopic(topicId,userId);
+        }
+        return 0;
+    }
+
+    @Override
+    public int changeParticipateAndViewCount(Integer topicId, Integer type, boolean isAdd) {
+        if(topicId != null){
+            if(topicId == 0 && isAdd){
+                return topicMapper.addTopicParticipate(topicId);
+            } else if (topicId == 0) {
+                return topicMapper.reduceTopicParticipate(topicId);
+            } else if(topicId == 1 && isAdd){
+                return topicMapper.addTopicViewCount(topicId);
+            } else if(topicId == 1){
+                return topicMapper.reduceTopicViewCount(topicId);
+            }
+        }
+        return 0;
+    }
+
+    @Override
+    public int removeUserOfThisTopic(Integer userId, Integer topicId) {
+        if(userId != null && topicId != null){
+            return topicMapper.removeUserOfThisTopic(userId,topicId);
+        }
+        return 0;
+    }
+
+    @Override
+    public int addForumToTopic(Integer topicId, Integer forumId) {
+        if(topicId != null && forumId != null){
+            return topicMapper.addForumToTopic(topicId,forumId);
+        }
+        return 0;
+    }
+
+    @Override
+    public int reomveForumFromTopic(Integer forumId) {
+        if(forumId != null){
+            return topicMapper.reomveForumFromTopic(forumId);
+        }
+        return 0;
+    }
+
+    @Override
+    public int deleteTopic(Integer topicId) {
+        if(topicId != null){
+            topicMapper.deleteTopic(topicId);
+        }
+        return 0;
+    }
+
+    @Override
+    public List<Topic> selectAllTopic() {
+        return topicMapper.selectAllTopic();
+    }
+
+    @Override
+    public List<Topic> selectThisTopic(Integer topicId) {
+        if(topicId != null){
+            topicMapper.selectThisTopic(topicId);
+        }
+        return null;
+    }
+
+    @Override
+    public List<Topic> selectHighPartAndView() {
+        return topicMapper.selectHighPartAndView();
+    }
+}
