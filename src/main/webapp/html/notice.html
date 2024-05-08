@@ -24,19 +24,25 @@
                 <p class="date" th:text="${notice.time}">今天</p>
                 <div class="oneNotice">
                     <div class="noticeFun">
+                        <div class="content">
                         <div class="user_Mess">
                             <img src="../static/img/avatar.jpg" th:src="${notice.sendVatar}" alt="评论者头像">
                             <i class="iconfont">&#xe623;</i>
                             <span class="user_name" th:text="${notice.sendNickname}">hann</span>
-                            <span>评论了您的</span>
-                            <span class="noticeDetail">帖子</span>
+<!--                            <span class="noticeDetail">帖子</span>-->
+                        </div>
+                            <div class="inform">
+                                <img src="../static/img/avatar.jpg" th:src="${notice.sendVatar}" alt="评论者头像">
+                                <span class="name">mq</span>
+                                <span>评论了您的帖子</span>
+                            </div>
+                        <p class="comments_Content" th:text="${notice.context}">评论内容</p>
                         </div>
                         <div class="own">
                             <img src="../static/img/推荐1.jpg" th:src="${session.userVatar}" alt="文章照片" class="ownImg">
                             <span class="reply">回复</span>
                         </div>
                     </div>
-                    <p class="comments_Content" th:text="${notice.context}">评论内容</p>
                 </div>
             </div>
             <!-- 分页 -->
