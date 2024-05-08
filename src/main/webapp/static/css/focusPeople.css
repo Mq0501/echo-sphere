@@ -322,6 +322,7 @@ a{
 .cancleFocus{
   width: 30px;
   height: 30px;
+  cursor: pointer;
   margin-top: 8px;
 }
 .cancleFocus i{
@@ -330,4 +331,7 @@ a{
 }
 .cancleFocus i:hover{
   color: black;
+}
+a{
+  text-decoration: none;
 }
