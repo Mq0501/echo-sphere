@@ -26,8 +26,9 @@
         <button class="collection" th:value="${forum.id}"><i class="iconfont">&#xe60f;</i></button>
     </div>
     <div class="others">
+        <a class="returnCenter" th:href="@{/personalCenter/getSpecialUserMessage(userId=${forum.userId})}"><i class="iconfont">&#xe75d;</i>返回</a>
         <button class="delete" th:value="${forum.id}"><i class="iconfont">&#xe622;</i></button>
-        <button class="edit"><i class="iconfont">&#xe60b;</i></button>
+        <a class="edit" th:href="@{/update/toEditable(forumId=${forum.id})}"><i class="iconfont">&#xe60b;</i></a>
     </div>
 </div>
 <div class="center">

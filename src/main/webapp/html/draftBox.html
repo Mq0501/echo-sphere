@@ -43,8 +43,11 @@
                     <p class="draftTag" th:if="${draftTime.kindOfForumText}" th:text="${draftTime.kindOfForumText}"></p>
                     <div class="draftBtn draftTime">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draftTime.id})}">编辑</a>
-                        <button class="anew" th:value="${draftTime.id}">重新定时</button>
-                        <button class="clearTime" th:value="${draftTime.id}">取消定时发布</button>
+                        <div class="timeBox">
+                            <button class="anew" th:value="${draftTime.id}">重新定时</button>
+                            <input class="chooseTime" name="time" th:value="${draftTime.time}" type="datetime-local" />
+                        </div>
+                            <button class="clearTime" th:value="${draftTime.id}">取消定时发布</button>
                     </div>
                 </div>
                 <div class="draftText" th:if="${draftForum}" th:each="draft,status :${draftForum}">

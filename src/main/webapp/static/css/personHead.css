@@ -130,7 +130,7 @@
     flex-direction: row-reverse;
 }
 
-.centerFun .returnHome {
+.centerFun a{
     display: block;
     margin-right: 10px;
     background-color: #464545;
@@ -141,10 +141,13 @@
     height: 22px;
     border-radius: 3px;
     text-decoration: none;
+}
+
+.centerFun .returnHome {
     width: 80px;
 }
 
-.centerFun .returnHome:hover {
+.centerFun a:hover {
     background-color: #716f6f;
     cursor: pointer;
 }
@@ -172,6 +175,8 @@
 
 .centerFun .edit{
     width: 24px;
+    height: 19px;
+    padding-top: 5px;
 }
 
 .centerFun .delete{

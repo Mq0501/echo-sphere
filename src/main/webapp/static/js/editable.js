@@ -147,9 +147,16 @@ function jump(){
         return false
     } else{
         pub.disabled = true
-        console.log(111)
         return true
     }
+}
+
+// 跳转回页面
+const isHTML = document.getElementsByClassName("isHTML")[0]
+if(isHTML.value == "0"){
+    document.getElementById("isToHTML").value = "0"
+}else{
+    document.getElementById("isToHTML").value = "1"
 }
 
 
