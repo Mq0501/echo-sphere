@@ -471,7 +471,7 @@ public class SendForumImpl implements SendForumService {
                 String fileName = UUID.randomUUID().toString() + houzui;
                 String finalPath = IP + "/img/" + fileName;
                 try {
-                    FtpUtil.uploadFile(finalPath,fileName,file.getInputStream());
+                    FtpUtil.uploadFile("/img",fileName,file.getInputStream());
                 } catch (IOException e) {
                     System.out.println("有异常");
                 }
@@ -484,7 +484,7 @@ public class SendForumImpl implements SendForumService {
                 String fileName = UUID.randomUUID().toString() + houzui;
                 String finalPath = IP + "/video/" + fileName;
                 try {
-                    FtpUtil.uploadFile(finalPath,fileName,file.getInputStream());
+                    FtpUtil.uploadFile("/video",fileName,file.getInputStream());
                 } catch (IOException e) {
                     System.out.println("有异常");
                 }
