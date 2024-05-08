@@ -25,7 +25,7 @@ searchVal.onclick= function(){
             const relatedArt = document.getElementsByClassName("relatedArt")[0]
             const searchName = document.getElementsByClassName("searchName")
             const peopleNav = document.getElementsByClassName("peopleNav")[0]
-            const artNav = document.getElementsByClassName("artNav")[0]
+            const artNavOut = document.getElementsByClassName("artNavOut")[0]
             searchName[0].innerHTML = `${content}`
             searchName[1].innerHTML = `${content}`
             $.ajax({
@@ -39,17 +39,19 @@ searchVal.onclick= function(){
                     let resultForums = []
                     resultUser = date.users
                     resultForums = date.forums
-                    peopleNav.innerHtml = ""
-                    artNav.innerHTML = ""
+                    peopleNav.innerHTML = ""
+                    artNavOut.innerHTML = ""
                     console.log(date)
                     console.log(resultUser)
                     console.log(resultForums)
                     if(resultUser.length == ""){
-                        peopleNav.innerHtml = "暂无搜索用户"
+                        peopleNav.innerHTML = "暂无搜索用户"
                     }else{
+                        console.log(resultUser.length)
                         for(let i = 0; i < resultUser.length; i++){
-                            peopleNav.innerHtml =peopleNav.innerHtml + `<div class="aPeople">
-                                <img alt="${resultUser[i].vatar}">
+                            console.log(resultUser[i].vatar)
+                            peopleNav.innerHTML =peopleNav.innerHTML + `<div class="aPeople">
+                                <a class="peopleVat" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${resultUser[i].id}"><img src="${resultUser[i].vatar}"></a>
                                 <div class="peopleInform">
                                     <p class="peopleName">${resultUser[i].nickname}</p>
                                     <p class="peopleId">${resultUser[i].introduce}</p>
@@ -58,34 +60,33 @@ searchVal.onclick= function(){
                         }
                     }
                     if(resultForums == ""){
-                        artNav.innerHTML = "暂无搜索文章"
+                        artNavOut.innerHTML = "暂无搜索文章"
                     }else{
                        for(let i = 0; i < resultForums.length; i++){
-                           console.log(resultForums[i].textImgPath)
                            if(resultForums[i].textVideoPath != null){
-                               artNav.innerHTML = artNav.innerHTML + `<div class="artNav">
+                               artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav"  href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
                                 <div class="peopleInform">
-                                    <video class="peopleVideo" src="${resultForums[i].textVideoPath}"></video>
+                                    <div class="peovideo"><video class="peopleVideo" src="${resultForums[i].textVideoPath}"></video></div>
                                     <p class="putTime">${resultForums[i].putTime}</p>
                                 </div>
-                            </div>`
+                            </a>`
                            }else if(resultForums[i].textImgPath != null){
-                                   artNav.innerHTML = artNav.innerHTML + `<div class="artNav">
-                                <img class="resultImg" src="${resultForums[i].textImgPath}">
+                               artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav"  href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
+                                <div class="peopleImg"><img class="resultImg" src="${resultForums[i].textImgPath}"></div>
                                 <div class="peopleInform">
                                     <p class="resultText">${resultForums[i].text}</p>
                                     <p class="kindOftext">${resultForums[i].kindOfForumText}</p>
                                     <p class="putTime">${resultForums[i].putTime}</p>
                                 </div>
-                            </div>`
+                            </a>`
                            }else if(resultForums[i].textImgPath == null){
-                               artNav.innerHTML = artNav.innerHTML + `<div class="artNav">
+                               artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav" href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
                                 <div class="peopleInform">
                                     <p class="resultText">${resultForums[i].text}</p>
                                     <p class="kindOftext">${resultForums[i].kindOfForumText}</p>
                                     <p class="putTime">${resultForums[i].putTime}</p>
                                 </div>
-                            </div>`
+                            </a>`
                            }
                        }
                     }

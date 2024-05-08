@@ -1029,11 +1029,12 @@ public class UserContorller {
     @ApiOperation("查询关注我的人")
     @ApiImplicitParam(value = "要查询的页码",name = "pageNumber")
     @GetMapping("/follow/selectFollowMe")
-    public void selectFollowMe(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String selectFollowMe(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         PageInfo<User> followMe = collectionService.selectFollowMe(userId,pageNumber);
         model.addAttribute("followMe",followMe);
         response.setStatus(200);
+        return "fans";
     }
 
     @ApiOperation("添加话题")

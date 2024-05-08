@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>editable</title>
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/editable.css" th:href="@{/static/css/editable.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
 </head>
 <body>
+    <div class="waring" th:replace="~{alert :: waring}"></div>
+    <div class="confirm" th:replace="~{confilm :: confilm}"></div>
     <div class="editHead">
         <a class="returnHome" th:href="@{/select/selectAllAllowForumsFirst}"><img src="../static/img/微信图片_20240504085505.jpg" th:src="@{/static/img/微信图片_20240504085505.jpg}"></a>
         <span class="editTitle">编辑文章</span>
@@ -21,7 +25,7 @@
         </div>
     </div>
     <div class="editCenter">
-        <form class="editContent" th:action="@{/update/updateForum}" method="POST" onsubmit = "return jump()">
+        <form class="editContent" th:action="@{/update/updateForum}" enctype="multipart/form-data" method="POST" onsubmit = "return jump()">
             <div class="postTitle">
                 <input type="text" autocomplete="off" name="textTitle" class="titleInp" placeholder="请填写标题（选填）" th:value="${forum.textTitle}">
                 <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
@@ -44,7 +48,7 @@
                 <input id="video" th:value="${forum.textVideoPath}" style="display: none">
                 <span id="longVideoDelete"><i class="iconfont">&#xe613;</i></span>
             </div>
-            <input id="file" class="chooseFile" type="file" name="file" accept="image/jpeg,video/*" value="">
+            <input id="file" name="file" class="chooseFile" type="file" accept="image/jpeg,video/*" value="">
             <div class="postCenter">
                 <textarea name="text" id="bodyInput" cols="" rows="" th:text="${forum.text}"></textarea>
                 <span class="textWords">还可输入<span class="textNum num">1000</span>个字</span>
@@ -60,5 +64,7 @@
     </div>
 </body>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/editable.js" th:src="@{/static/js/editable.js}" ></script>
 </html>

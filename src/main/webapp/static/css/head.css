@@ -161,7 +161,8 @@
     transition: all ease 0.5s;
     width: 0;
     display: none;
-    overflow-Y:scroll;
+    overflow-Y: auto;
+    overflow-x: hidden;
 }
 
 .searchResult .resultH1 {
@@ -224,18 +225,36 @@
 
 .searchResult .relatedPeople .peopleNav .aPeople {
     display: flex;
+    margin-bottom: 20px;
+    width: 375px;
+}
+
+.peopleVat{
+    height: 40px;
+    width: 40px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-right: 10px;
 }
 
 .searchResult .relatedPeople .peopleNav .aPeople img {
-    height: 40px;
+    height: auto;
     width: 40px;
     border-radius: 20px;
     margin-right: 15px;
 }
 
+.peopleName{
+    margin-bottom: 5px;
+}
+
 .searchResult .relatedPeople .peopleNav .aPeople .peopleId {
     color: #adacac;
+    width: 258px;
     font-size: 13px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;
 }
 
 .searchResult .relatedArt {
@@ -244,8 +263,31 @@
 }
 
 .searchResult .relatedArt .artNav {
+    position: relative;
     margin-top: 20px;
+    display: flex;
+    color: black;
 }
+
+.peopleImg{
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+
+
+.peopleVideo{
+    height: 100%;
+    width: auto;
+}
+
+.peovideo{
+    width: 100px;
+    height: 100px;
+}
+
 
 .searchResult .aaa {
     display: block;
@@ -260,20 +302,27 @@
 }
 
 .resultImg{
-    height: auto;
-    width: 100px;
+    height: 100%;
+    width: auto;
+    margin-right: 20px;
+}
+
+.kindOftext{
+    position: absolute;
+    bottom: 24px;
 }
 
 .resultText{
     font-size: 14px;
+    width: 300px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
 }
 
 .putTime{
-    position: relative;
-    left: 270px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
     font-size: 12px;
-}
-
-.peopleInform{
-    margin-bottom: 20px;
 }

@@ -1,0 +1,81 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ededef;
+}
+
+.center {
+    width: 900px;
+    height: 100%;
+    margin: 0 auto;
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+}
+
+.fansHead{
+    display: flex;
+    height: 48px;
+    width: 610px;
+    padding: 11px 20px 10px 20px;
+    background-color: white;
+    color: black;
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.fansCenter{
+    width: 575px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 30px;
+    color: #999;
+    background: white;
+    padding: 43px 40px 0 35px;
+}
+
+.fansVatar{
+    width: 45px;
+    height: 45px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+.fansVatar img{
+    width: 100%;
+    height: auto;
+}
+
+.fansAll{
+    color: black;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 300px 300px;
+
+}
+
+.fansNav{
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px 20px;
+    background: #ececec;
+    margin: 0 10px 10px 0;
+
+}
+
+.fansText{
+    font-size: 15px;
+}
+
+.fansName{
+    margin-bottom: 8px;
+}
+
+.fansUpdate{
+    font-size: 13px;
+}

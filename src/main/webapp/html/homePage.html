@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
     <link rel="stylesheet"  th:href="@{/static/css/InvitationReport.css}">
     <link rel="stylesheet" th:href="@{/static/css/Invitation.css}" href="../static/css/Invitation.css">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
 </head>
 <script type="text/javascript" th:inline="javascript">
     let userId = [[${session.userId}]]
@@ -25,6 +26,7 @@
 <body>
 <!--alert-->
 <div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <!-- 首页导航栏 -->
 <div class="headOut" th:fragment="header">
     <div class="head">
@@ -48,14 +50,12 @@
                     <div class="relatedPeople resultNav">
                         <p class="resultH1"><i class="iconfont">&#xe64c;</i><span class="searchName">123</span>相关的人</p>
                         <div class="peopleNav">
-                            <div class="aPeople">
-                                暂无相关用户
-                            </div>
+                            暂无相关用户
                         </div>
                     </div>
                     <div class="relatedArt resultNav">
                         <p class="resultH1"><i class="iconfont">&#xe61e;</i><span class="searchName">123</span>相关的文章</p>
-                        <div class="artNav">
+                        <div class="artNavOut">
                             暂无相关文章
                         </div>
                     </div>
@@ -361,6 +361,7 @@
 </script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
 <script th:src="@{/static/js/Invitation.js}" src="../static/js/Invitation.js"></script>
