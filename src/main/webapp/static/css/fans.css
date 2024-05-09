@@ -74,8 +74,119 @@ body {
 
 .fansName{
     margin-bottom: 8px;
+    color: black;
+    text-decoration:none;
+    margin-right: 10px;
+}
+
+.fansName:hover{
+    color: #999;
 }
 
 .fansUpdate{
+    width: 175px;
     font-size: 13px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: normal;
+}
+
+.noFans{
+    background-color: white;
+}
+
+.removeFans{
+    background: none;
+    border: none;
+    color: #999;
+    display: none;
+}
+
+.fansText:hover .removeFans{
+    display: inline-flex;
+}
+
+/*分页*/
+.cxbox {
+    margin: 0 auto;
+    position: relative;
+    width: 320px;
+    height: 50px;
+    font-size: 18px;
+    margin-top: 36px;
+}
+
+.specialstyle {
+    line-height: 20px;
+    text-align: center;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 1.2em;
+    width: 20px;
+    height: 20px;
+}
+
+.cxtext {
+    display: inline-block;
+    float: left;
+    display: flex;
+    justify-content: space-around;
+    width: 70px;
+    color: #606266;
+    font-size: 1em;
+}
+
+.FristPage,
+.LastPage {
+    display: inline-block;
+    width: 40px;
+}
+
+.FristPage {
+    position: absolute;
+    left: 80px;
+    float: left;
+}
+
+#rightcx {
+    position: absolute;
+    right: 45px;
+    float: left;
+}
+
+.LastPage {
+    float: right;
+}
+
+#leftcx,
+#rightcx {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+
+#leftcx {
+    position: absolute;
+    left: 125px;
+    float: left;
+}
+
+.pagesbox {
+    z-index: 55;
+    display: inline-block;
+    position: absolute;
+    left: 153px;
+    width: 95px;
+}
+
+.cxbox a{
+    text-decoration: none;
+    color: black;
+}
+
+.tavpicture {
+    position: relative;
+    top: 2px;
+    width: 15px;
+    height: 15px;
 }
