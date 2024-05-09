@@ -48,7 +48,7 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     //用户发布贴子到指定的话题能在首页展示
-    int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId);
+    int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId,Integer userId);
 
     /**
      * 将指定的贴子移除该话题

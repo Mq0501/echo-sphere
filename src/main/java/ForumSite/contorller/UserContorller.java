@@ -296,17 +296,16 @@ public class UserContorller {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
             @ApiImplicitParam(value = "发私信的内容",name = "content",required = true),
             @ApiImplicitParam(value = "1：通知，没有值：私信",name = "isNotice"),
-            @ApiImplicitParam(value = "(正常私信不用)发评论的人的id",name = "commentUserId"),
     })
     @PostMapping("/message/sendPersonMessage")
-    public String sendPersonMessage(Integer commentUserId,Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(content.length() <= 200){
             Integer sendId = null;
             User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
             if(isNotice != null){
                 sendId = 1;
-                User commentUser = managerService.selectUserById(commentUserId);
+                User commentUser = managerService.selectUserById((Integer)session.getAttribute("userId"));
                 receiveUser.setVatar(commentUser.getVatar());
                 receiveUser.setNickname(commentUser.getNickname());
             }
@@ -452,19 +451,21 @@ public class UserContorller {
     public String selectPrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(sendId != null){
             Integer userId = (Integer)session.getAttribute("userId");
-            String otherPersonName;
-            Integer ownId,otherPersonId;
+            String otherPersonName = null;
+            Integer ownId = null,otherPersonId = null;
             if(userId != null){
                 messageService.updateCheckTime(sendId,userId);
                 PageInfo<MessageAndComment> Message = messageService.selectReceiveMessageTwo(1,userId,sendId);
-                if(!userId.equals(Message.getList().get(0).getSendId())){
-                    otherPersonName = Message.getList().get(0).getSendNickname();
-                    otherPersonId = Message.getList().get(0).getSendId();
-                    ownId = Message.getList().get(0).getReceiveId();
-                } else {
-                    otherPersonName = Message.getList().get(0).getReceiveNickname();
-                    otherPersonId = Message.getList().get(0).getReceiveId();
-                    ownId = Message.getList().get(0).getSendId();
+                if(!Message.getList().isEmpty()){
+                    if(!userId.equals(Message.getList().get(0).getSendId())){
+                        otherPersonName = Message.getList().get(0).getSendNickname();
+                        otherPersonId = Message.getList().get(0).getSendId();
+                        ownId = Message.getList().get(0).getReceiveId();
+                    } else {
+                        otherPersonName = Message.getList().get(0).getReceiveNickname();
+                        otherPersonId = Message.getList().get(0).getReceiveId();
+                        ownId = Message.getList().get(0).getSendId();
+                    }
                 }
                 model.addAttribute("Message",Message);
                 model.addAttribute("otherPersonName",otherPersonName);
@@ -1111,12 +1112,26 @@ public class UserContorller {
 
     @ApiOperation("参与话题")
     @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "话题id",name = "title"),
-            @ApiImplicitParam(value = "用户id",name = "title"),
+            @ApiImplicitParam(value = "话题id",name = "topicId")
     })
     @PostMapping("/topic/participateTopic")
-    public void participateTopic(Integer topicId,Integer userId,@ApiIgnore("model") Model model){
+    public void participateTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
         if(topicService.participateTopic(topicId,userId) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("用户退出话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题id",name = "topicId")
+    })
+    @PostMapping("/topic/participateOutTopic")
+    public void participateOutTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(topicService.removeUserOfThisTopic(userId,topicId) != 0){
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");

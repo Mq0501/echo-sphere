@@ -48,15 +48,18 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public int removeUserOfThisTopic(Integer userId, Integer topicId) {
         if(userId != null && topicId != null){
-            return topicMapper.removeUserOfThisTopic(userId,topicId);
+            topicMapper.removeUserOfThisTopicOne(userId,topicId);
+            topicMapper.removeUserOfThisTopicTwo(userId,topicId);
+            topicMapper.removeUserOfThisTopicThree(userId);
+            return 1;
         }
         return 0;
     }
 
     @Override
-    public int addForumToTopic(Integer topicId, Integer forumId) {
+    public int addForumToTopic(Integer topicId, Integer forumId,Integer userId) {
         if(topicId != null && forumId != null){
-            return topicMapper.addForumToTopic(topicId,forumId);
+            return topicMapper.addForumToTopic(topicId,forumId,userId);
         }
         return 0;
     }

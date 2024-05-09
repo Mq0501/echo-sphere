@@ -62,7 +62,10 @@ public interface TopicMapper {
      * @return 影响数据库的行数
      */
     //用户退出话题 --- 删除该用户在该话题下发布的贴子id 并 删除 forumText 里的 真正的 贴子
-    int removeUserOfThisTopic(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
+    int removeUserOfThisTopicOne(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
+    int removeUserOfThisTopicTwo(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
+    int removeUserOfThisTopicThree(@Param("userId")Integer userId);
+
 
     /**
      * 用户将贴子发布为该话题
@@ -71,7 +74,7 @@ public interface TopicMapper {
      * @return 影响数据库的行数
      */
     //用户发布贴子到指定的话题能在首页展示
-    int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId);
+    int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId,@Param("userId")Integer userId);
 
     /**
      * 将指定的贴子移除该话题

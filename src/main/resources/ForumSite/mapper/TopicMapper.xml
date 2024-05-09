@@ -35,19 +35,26 @@
         update topic set viewVolume = viewVolume -1 where id = #{topicId}
     </update>
 
-    <!--int removeUserOfThisTopic(@Param("userId")Integer userId,@Param("topicId")Integer topicId);-->
-    <delete id="removeUserOfThisTopic">
-        delete from topic_user where userId = 47;
-        create temporary table temp as select forumtext.id from forumtext where id in
-        (select topic_forumText.forumId from topic_forumText where topicId = 1) and userId = 47;
-        delete from topic_forumText where topic_forumText.forumId in (select id from temp);
-        delete from forumtext where forumtext.id in (select id from temp);
-        drop temporary table temp;
+    <!--
+    int removeUserOfThisTopicOne(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
+    int removeUserOfThisTopicTwo(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
+    int removeUserOfThisTopicThree(@Param("userId")Integer userId);
+    -->
+    <delete id="removeUserOfThisTopicOne">
+        delete from forumtext where forumtext.id in
+        (select t.forumId from topic_forumText t where t.topicId = #{topicId} and t.userId = #{userId})
+    </delete>
+    <delete id="removeUserOfThisTopicTwo">
+        delete from topic_forumText where userId = #{userId} and topicId = #{topicId}
+    </delete>
+    <delete id="removeUserOfThisTopicThree">
+        delete from topic_user where userId = #{userId}
     </delete>
 
-    <!--int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId);-->
+
+    <!--int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId @Param("userId")Integer userId);-->
     <insert id="addForumToTopic">
-        insert into topic_forumText values (null,#{topicId},#{forumId})
+        insert into topic_forumText values (null,#{topicId},#{forumId},#{userId})
     </insert>
 
     <!--int reomveForumFromTopic(@Param("forumId")Integer forumId);-->
