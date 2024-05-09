@@ -67,7 +67,9 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public int reomveForumFromTopic(Integer forumId) {
         if(forumId != null){
-            return topicMapper.reomveForumFromTopic(forumId);
+            topicMapper.reomveForumFromTopicOne(forumId);
+            topicMapper.reomveForumFromTopicTwo(forumId);
+            return 1;
         }
         return 0;
     }
@@ -75,7 +77,10 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public int deleteTopic(Integer topicId) {
         if(topicId != null){
-            topicMapper.deleteTopic(topicId);
+            topicMapper.deleteTopic1(topicId);
+            topicMapper.deleteTopic2(topicId);
+            topicMapper.deleteTopic3(topicId);
+            topicMapper.deleteTopic4(topicId);
         }
         return 0;
     }

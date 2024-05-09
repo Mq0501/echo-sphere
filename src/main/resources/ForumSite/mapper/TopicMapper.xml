@@ -57,17 +57,29 @@
         insert into topic_forumText values (null,#{topicId},#{forumId},#{userId})
     </insert>
 
-    <!--int reomveForumFromTopic(@Param("forumId")Integer forumId);-->
-    <delete id="reomveForumFromTopic">
+    <!--int reomveForumFromTopicOne(@Param("forumId")Integer forumId);-->
+    <!--int reomveForumFromTopicTwo(@Param("forumId")Integer forumId);-->
+    <delete id="reomveForumFromTopicOne">
         delete from topic_forumText where forumId = #{forumId}
+    </delete>
+    <delete id="reomveForumFromTopicTwo">
         delete from forumtext where id = #{forumId}
     </delete>
 
-    <!--int deleteTopic(@Param("topicId")Integer topicId);-->
-    <delete id="deleteTopic">
+    <!--int deleteTopic1(@Param("topicId")Integer topicId);-->
+    <!--int deleteTopic2(@Param("topicId")Integer topicId);-->
+    <!--int deleteTopic3(@Param("topicId")Integer topicId);-->
+    <!--int deleteTopic4(@Param("topicId")Integer topicId);-->
+    <delete id="deleteTopic1">
         delete from topic where id = #{topicId}
+    </delete>
+    <delete id="deleteTopic2">
         delete from forumtext where id in (select forumId from topic_forumText where topicId = #{topicId})
+    </delete>
+    <delete id="deleteTopic3">
         delete from topic_forumText where topicId = #{topicId}
+    </delete>
+    <delete id="deleteTopic4">
         delete from topic_user where topicId = #{topicId}
     </delete>
 

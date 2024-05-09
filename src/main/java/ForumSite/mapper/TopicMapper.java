@@ -82,7 +82,8 @@ public interface TopicMapper {
      * @return 影响数据库的行数
      */
     //用户将指定的贴子移除该话题删除 forumText里的 真正的 贴子
-    int reomveForumFromTopic(@Param("forumId")Integer forumId);
+    int reomveForumFromTopicOne(@Param("forumId")Integer forumId);
+    int reomveForumFromTopicTwo(@Param("forumId")Integer forumId);
 
     /**
      * 删除话题
@@ -90,7 +91,10 @@ public interface TopicMapper {
      * @return 影响数据库的行数
      */
     //删除话题 --- 删除对应 连表的用户 和 连表贴子删除 forumText里的 真正的 贴子
-    int deleteTopic(@Param("topicId")Integer topicId);
+    int deleteTopic1(@Param("topicId")Integer topicId);
+    int deleteTopic2(@Param("topicId")Integer topicId);
+    int deleteTopic3(@Param("topicId")Integer topicId);
+    int deleteTopic4(@Param("topicId")Integer topicId);
 
     /**
      * 查询所有话题的信息

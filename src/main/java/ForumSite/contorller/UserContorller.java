@@ -4,6 +4,7 @@ import ForumSite.Util.Encryption;
 import ForumSite.Util.ResponUtil;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
+import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import ForumSite.service.*;
 import com.github.pagehelper.PageInfo;
@@ -301,7 +302,6 @@ public class UserContorller {
     public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(content.length() <= 200){
             Integer sendId = null;
-            User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
             if(isNotice != null){
                 sendId = 1;
@@ -311,6 +311,7 @@ public class UserContorller {
             }
             else
                 sendId = (Integer)session.getAttribute("userId");
+            User sendUser = managerService.selectUserById(sendId);
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
                     null,"0");
@@ -772,9 +773,11 @@ public class UserContorller {
                     managerMap.put(forumId,task);  //加入新的管理定时时间
                     //将数据库中的时间改为新的时间
                     sendForum.setNewTime(forumId, time);
+                    response.setStatus(200);
+                    return;
                 }
             }
-            response.setStatus(200);
+            response.setStatus(404);
         }
     }
 
@@ -1099,8 +1102,9 @@ public class UserContorller {
         return myFollowUser;
     }
 
-    @ApiOperation("添加话题")
+    @ApiOperation("创建话题")
     @ApiImplicitParam(value = "话题标题",name = "title")
+    @ResponseBody
     @PostMapping("/topic/addTopic")
     public void addTopic(String title,@ApiIgnore("model") Model model){
         if(topicService.createTopic(title) != 0){
@@ -1114,6 +1118,7 @@ public class UserContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "话题id",name = "topicId")
     })
+    @ResponseBody
     @PostMapping("/topic/participateTopic")
     public void participateTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
         Integer userId = (Integer) session.getAttribute("userId");
@@ -1128,6 +1133,7 @@ public class UserContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "话题id",name = "topicId")
     })
+    @ResponseBody
     @PostMapping("/topic/participateOutTopic")
     public void participateOutTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
         Integer userId = (Integer) session.getAttribute("userId");
@@ -1139,8 +1145,11 @@ public class UserContorller {
     }
 
     @ApiOperation("展示所有话题")
+    @ResponseBody
     @PostMapping("/topic/selectAllTopic")
-    public void selectAllTopic(@ApiIgnore("model") Model model){
-        model.addAttribute("allTopic",topicService.selectAllTopic());
+    public List<Topic> selectAllTopic(@ApiIgnore("model") Model model){
+        List<Topic> topics = topicService.selectAllTopic();
+        model.addAttribute("allTopic",topics);
+        return topics;
     }
 }
