@@ -98,4 +98,13 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
             return null;
         }
     }
+
+    @Override
+    public List<User> queryFuzzyMyFollowMe(Integer userId, String centont) {
+        if(centont != null && userId != null && !Objects.equals(centont, "")){
+            return followAndLikeMapper.fuzzyQueryFollowMe(userId,centont);
+        } else {
+            return null;
+        }
+    }
 }

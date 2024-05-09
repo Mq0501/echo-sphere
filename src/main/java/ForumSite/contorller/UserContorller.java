@@ -295,18 +295,23 @@ public class UserContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
             @ApiImplicitParam(value = "发私信的内容",name = "content",required = true),
-            @ApiImplicitParam(value = "1：通知，没有值：私信",name = "isNotice")
+            @ApiImplicitParam(value = "1：通知，没有值：私信",name = "isNotice"),
+            @ApiImplicitParam(value = "(正常私信不用)发评论的人的id",name = "commentUserId"),
     })
     @PostMapping("/message/sendPersonMessage")
-    public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public String sendPersonMessage(Integer commentUserId,Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(content.length() <= 200){
             Integer sendId = null;
-            if(isNotice != null)
-                sendId = 1;
-            else
-                sendId = (Integer)session.getAttribute("userId");
             User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
+            if(isNotice != null){
+                sendId = 1;
+                User commentUser = managerService.selectUserById(commentUserId);
+                receiveUser.setVatar(commentUser.getVatar());
+                receiveUser.setNickname(commentUser.getNickname());
+            }
+            else
+                sendId = (Integer)session.getAttribute("userId");
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
                     null,"0");
@@ -1058,6 +1063,39 @@ public class UserContorller {
         model.addAttribute("followMe",followMe);
         response.setStatus(200);
         return "fans";
+    }
+
+    @ApiOperation("删除关注我的人")
+    @ApiImplicitParam(value = "关注人的id",name = "followedUserId")
+    @ResponseBody
+    @GetMapping("/follow/deleteFollowMe")
+    public void deleteFollowMe(Integer followedUserId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(collectionService.ddeleteFollow(followedUserId,userId) != 0){
+            //成功
+            model.addAttribute("isSuccess","true");
+            response.setStatus(200);
+        }else {
+            //失败
+            model.addAttribute("isSuccess","false");
+            response.setStatus(404);
+        }
+    }
+
+    @ApiOperation("模糊查询关注我的人")
+    @ApiImplicitParam(value = "搜索内容",name = "content")
+    @ResponseBody
+    @PostMapping("/follow/queryFuzzyFollowMe")
+    public List<User> queryFuzzyFollowMe(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<User> myFollowUser = null;
+        if(userId != null && content != null){
+            myFollowUser = collectionService.queryFuzzyMyFollowMe(userId, content);
+            response.setStatus(200);
+        } else {
+            response.setStatus(404);
+        }
+        return myFollowUser;
     }
 
     @ApiOperation("添加话题")

@@ -126,4 +126,12 @@ public interface FollowAndLikeMapper {
      * @return 返回该用户关注的人的集合
      */
     List<User> fuzzyQueryFollow(@Param("userId") Integer userId,@Param("count") String content);
+
+    /**
+     * 根据用户昵称模糊查询关注我的人
+     * @param userId 用户id
+     * @param content 内容
+     * @return 用户列表
+     */
+    List<User> fuzzyQueryFollowMe(@Param("userId") Integer userId,@Param("count") String content);
 }
