@@ -617,7 +617,11 @@ public class UserContorller {
         else
             session.setAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
-            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+            TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+            if(task != null)
+                managerMap.put(forumText.getId(),task);
+            else
+                sendForum.marketForumTimeToZero(forumText.getId());
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -632,7 +636,11 @@ public class UserContorller {
         else
             model.addAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
-            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+            TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+            if(task != null)
+                managerMap.put(forumText.getId(),task);
+            else
+                sendForum.marketForumTimeToZero(forumText.getId());
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -648,7 +656,11 @@ public class UserContorller {
         else
             model.addAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
-            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+            TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+            if(task != null)
+                managerMap.put(forumText.getId(),task);
+            else
+                sendForum.marketForumTimeToZero(forumText.getId());
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -676,7 +688,11 @@ public class UserContorller {
             else
                 model.addAttribute("isPut","false");
             if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
-                managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+                TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+                if(task != null)
+                    managerMap.put(forumText.getId(),task);
+                else
+                    sendForum.marketForumTimeToZero(forumText.getId());
             }
             response.setStatus(200);
         }
@@ -718,16 +734,18 @@ public class UserContorller {
     public void cancelTiming(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         //由于定时任务在设置了定时时间后，即被标记为草稿，定时执行时，有标记为非草稿
         //因此，在这里只需要将时间更改为
-        if(sendForum.marketForumTimeToZero(forumId)){
-            //TODO 成功 就真的取消定时任务
-            managerMap.get(forumId).cancel();  //取消定时
-            managerMap.remove(forumId);  //删除对该定时任务的管理
-            model.addAttribute("isSuccess","true");
-        } else {
-            //TODO 失败不取消定时任务
-            model.addAttribute("isSuccess","false");
+        if(managerMap.get(forumId) != null){
+            if(sendForum.marketForumTimeToZero(forumId)){
+                //TODO 成功 就真的取消定时任务
+                managerMap.get(forumId).cancel();  //取消定时
+                managerMap.remove(forumId);  //删除对该定时任务的管理
+                model.addAttribute("isSuccess","true");
+            } else {
+                //TODO 失败不取消定时任务
+                model.addAttribute("isSuccess","false");
+            }
+            response.setStatus(200);
         }
-        response.setStatus(200);
     }
 
     @ApiOperation(value = "重新设置定时发送")
@@ -739,14 +757,19 @@ public class UserContorller {
     @ResponseBody
     public void overSetTimingTask(Integer forumId,String time,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null && time != null && !time.isEmpty()) {
-            managerMap.get(forumId).cancel();  //取消原来的定时任务
-            managerMap.remove(forumId);  //从管理中删除
-            //将数据库中的时间改为新的时间
-            sendForum.setNewTime(forumId, time);
-            //添加新的定时时间
-            managerMap.put(forumId, sendForum.setTimeTask(time, forumId));
+            if(managerMap.get(forumId) != null){
+                //添加新的定时时间
+                TimerTask task = sendForum.setTimeTask(time, forumId);
+                if(task != null){
+                    managerMap.get(forumId).cancel();  //取消原来的定时任务
+                    managerMap.remove(forumId);  //从管理中删除
+                    managerMap.put(forumId,task);  //加入新的管理定时时间
+                    //将数据库中的时间改为新的时间
+                    sendForum.setNewTime(forumId, time);
+                }
+            }
+            response.setStatus(200);
         }
-        response.setStatus(200);
     }
 
     @ApiOperation(value = "发布草稿箱中的贴子")

@@ -387,15 +387,19 @@ public class SendForumImpl implements SendForumService {
     @Override
     public TimerTask setTimeTask(String userTime,Integer forumId) {
         long betweenNowTime = getValueOfMinutesBetweenNowTime(userTime) * 60 * 1000;
-        TimerTask task = new TimerTask() {
-            @Override
-            public void run() {
-                forumTextMapper.updataTimeAndisDraft(forumId,"0","0");
-            }
-        };
-        System.out.println(betweenNowTime);
-        time.schedule(task,betweenNowTime);
-        return task;
+        if(betweenNowTime > 0){
+            TimerTask task = new TimerTask() {
+                @Override
+                public void run() {
+                    forumTextMapper.updataTimeAndisDraft(forumId,"0","0");
+                }
+            };
+            System.out.println(betweenNowTime);
+            time.schedule(task,betweenNowTime);
+            return task;
+        } else {
+            return null;
+        }
     }
 
     @Override
