@@ -320,6 +320,7 @@ public class UserContorller {
                     null,"0");
             if(fotumId != null && forum != null){
                 messageAndComment.setForumImg(forum.getTextImgPath());
+                messageAndComment.setForumId(fotumId);
             }
             if(!messageAndComment.getContext().isEmpty()){
                 if(messageService.sendMessage(messageAndComment)!=0){
