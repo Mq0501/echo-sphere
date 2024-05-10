@@ -102,4 +102,9 @@ public class TopicServiceImpl implements TopicService {
     public List<Topic> selectHighPartAndView() {
         return topicMapper.selectHighPartAndView();
     }
+
+    @Override
+    public int updateTopic(Integer topicId, String newTitle) {
+        return topicMapper.updateTopicTitle(topicId,newTitle);
+    }
 }

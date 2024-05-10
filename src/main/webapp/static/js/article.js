@@ -188,13 +188,15 @@ function PostUp(){
                 console.log(290)
                 const context="评论了您的帖子"
                 const isNotice=1
+                const receive=document.querySelector('.userId').value
+                console.log(receive)
                 console.log(111)
                 $.ajax({
                     type:"POST",
                     url:`http://localhost:8080/message/sendPersonMessage`,
                     data:{
                         content:context,
-                        receiveId:id,
+                        receiveId:receive,
                         isNotice:isNotice
                     },
                     success:function(){

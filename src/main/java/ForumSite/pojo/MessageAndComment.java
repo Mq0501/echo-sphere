@@ -25,6 +25,8 @@ public class MessageAndComment {
     private String receiveNickname;
     @ApiModelProperty(value = "被举报的贴子id",name = "forumId")
     private Integer forumId;
+    @ApiModelProperty(value = "被举报的贴子的图片",name = "forumImg")
+    private String forumImg;
     @ApiModelProperty(value ="发送时间",name = "time")
     private String time;
     @ApiModelProperty(value ="标记 0 为私信 / 1 为评论 / 2 为举报信",name = "flag")
@@ -164,6 +166,14 @@ public class MessageAndComment {
         this.checkTime = checkTime;
     }
 
+    public String getForumImg() {
+        return forumImg;
+    }
+
+    public void setForumImg(String forumImg) {
+        this.forumImg = forumImg;
+    }
+
     @Override
     public String toString() {
         return "MessageAndComment{" +
@@ -176,6 +186,7 @@ public class MessageAndComment {
                 ", receiveVatar='" + receiveVatar + '\'' +
                 ", receiveNickname='" + receiveNickname + '\'' +
                 ", forumId=" + forumId +
+                ", forumImg='" + forumImg + '\'' +
                 ", time='" + time + '\'' +
                 ", flag='" + flag + '\'' +
                 ", forumText=" + forumText +

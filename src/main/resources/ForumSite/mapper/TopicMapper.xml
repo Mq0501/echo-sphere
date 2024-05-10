@@ -101,4 +101,9 @@
     <select id="selectHighPartAndView">
         select * from topic order by participate or viewVolume desc
     </select>
+
+    <!--int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newTitle") String newTitle);-->
+    <update id="updateTopicTitle">
+        update topic set title = #{newTitle} where id = #{topicId}
+    </update>
 </mapper>
