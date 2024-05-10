@@ -90,12 +90,22 @@ display: flex;
     width:100%;
 }
 .InvitationPicture{
+    float: left;
+    clear: both;
+    padding-right: 18px;
     display: inline-block;
-    width:200px;
+    width:180px;
     height:auto;
     background-color: #81ab00;
-    background-size: 100% 100%;
 
+}
+.Invitationsmall{
+    margin: 0 auto;
+    display: inline-block;
+    width:180px;
+    height:auto;
+    background-color: yellow;
+    background-size: 100% 100%;
 }
 .NonePicture{
     display: inline-block;
@@ -106,11 +116,15 @@ display: flex;
 .Textpicture{
     display: inline-block;
     width:290px;
-    height: 50px;
+    height: 30px;
     margin: 0 auto;
     font-weight: bold;
     font-size: 1.2em;
     text-align: center;
+
+}
+.Textpicturechange{
+    width:100%;
 
 }
 .Article{
@@ -183,20 +197,68 @@ display: flex;
 
 .ReportInvitation,
 .RemarkInvitation,
-.CollectInvitation,
-.RewardInvitation,
-.UpvoteInvitation {
+.RewardInvitation{
     cursor: pointer;
     text-align: center;
     line-height: 40px;
     width: 10%;
     height: 100%;
 }
-
-.CollectInvitation,
-.UpvoteInvitation {
+.CollectInvitation{
+    font-family: "iconfont" !important;
+    font-size: 16px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    cursor: pointer;
+    line-height: 40px;
+    width: 30%;
+    height: 100%;
     color: black;
+    font-size: 1.4em;
 }
+.CollectInvitationYellow{
+    font-family: "iconfont" !important;
+    font-size: 16px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    cursor: pointer;
+    line-height: 40px;
+    width: 30%;
+    height: 100%;
+    color: yellow;
+    font-size: 1.4em;
+}
+.UpvoteInvitation{
+    font-family: "iconfont" !important;
+    font-size: 16px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    cursor: pointer;
+    line-height: 40px;
+    width: 30%;
+    height: 100%;
+    color: black;
+    font-size: 1.4em;
+}
+.UpvoteInvitationRed{
+    font-family: "iconfont" !important;
+    font-size: 16px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    cursor: pointer;
+    line-height: 40px;
+    width: 30%;
+    height: 100%;
+    color: red;
+    font-size: 1.4em;
+}
+
+
+
 
 .CheckInvitation {
     cursor: pointer;
@@ -206,13 +268,7 @@ display: flex;
     height: 100%;
 }
 
-.UpvoteInvitation {
-    font-size: 1.4em;
-}
 
-.CollectInvitation {
-    font-size: 1.2em;
-}
 
 .none {
     display: none;
@@ -333,4 +389,27 @@ display: flex;
 .checkmore {
     font-size: 0.8em;
     color: gray;
+}
+
+.collectionBox{
+    width:15%;
+    /*background-color: #00e47e;*/
+    display: flex;
+    justify-content: space-evenly;
+    position: relative;
+    top: -3px;
+    font-size: 1em;
+}
+.likeBox {
+    width: 15%;
+    /*background-color: #00e47e;*/
+    display: flex;
+    justify-content: space-evenly;
+    position: relative;
+    top: -3px;
+
+}
+.Count{
+line-height: 40px;
+    display: flex;
 }
