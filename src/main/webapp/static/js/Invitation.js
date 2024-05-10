@@ -396,6 +396,7 @@ let Remarksize=10;
 let RemarkStr;
 let RemarkArr =[];
 function RemarkPage(a,b,c){
+
     let commentId=document.querySelector('.PostComments').id//b
     let pageNumber = document.querySelector('.HeadPortrait').id//c
     console.log(a,b,c)
@@ -511,7 +512,6 @@ function MoreRemark(event) {
 //发布评论
 function PostUp(event){
     let CommentsValue=event.previousElementSibling.value
-
     let receiveld= event.id
     $.ajax({
         url:"http://localhost:8080/message/sendCommentMessage",
@@ -521,29 +521,6 @@ function PostUp(event){
             receiveId :receiveld,
         },
         success:function (data){
-
-            const context="评论了您的帖子"
-            const isNotice=1
-            const receive=document.querySelector('.id').value
-            console.log(111)
-            console.log(receive)
-            $.ajax({
-                type:"POST",
-                url:`http://localhost:8080/message/sendPersonMessage`,
-                data:{
-                    content:context,
-                    receiveId:receive,
-                    isNotice:isNotice
-                },
-                success:function(){
-                    console.log(121)
-                    // prompt("发送成功","#07cd66","#07cd66","white")
-                    // time()
-                },
-                error:function(){
-                    console.log(122)
-                }
-            })
 
             event.previousElementSibling.value=''
             let b =event.id
@@ -566,6 +543,7 @@ function PostUp(event){
 
 //关闭举报页
 function guanbiReport(event) {
+
     Report.style.transition = 'all 2s linear';
     Report.style.display = 'none'
 
@@ -586,29 +564,34 @@ function openReport(event) {
     //确定举报
 function ReportOnclick(event){
  let ReportMassage = document.querySelector('.searchbox').value
+    if(!ReportMassage){
+        prompt( "请输入举报信息!","#a94442","#ebccd1","#f2dede")
+    }else{
+        $.ajax({
+            url:"http://localhost:8080//message/reportForum",
+            type:"post",
+            data:{
+                forumId:ForumId,
+                message:ReportMassage,
+                receiveId:Receiveld,
+            },
+            success:function (data){
+                let mas =document.querySelector('.searchbox')
+                mas.value=''
+                Report.style.transition = 'all 2s linear';
+                Report.style.display = 'none'
 
-    $.ajax({
-        url:"http://localhost:8080//message/reportForum",
-        type:"post",
-        data:{
-            forumId:ForumId,
-            message:ReportMassage,
-            receiveId:Receiveld,
-        },
-        success:function (data){
-            let mas =document.querySelector('.searchbox')
-            mas.value=''
-            Report.style.transition = 'all 2s linear';
-            Report.style.display = 'none'
-
-            prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
-        },
-        error:function(data){
-            console.log(data)
-        }
+                prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
+            },
+            error:function(data){
+                console.log(data)
+            }
 
 
-    })
+        })
+
+    }
+
 }
 
 // 点击头像跳转个人中心
