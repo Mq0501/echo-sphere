@@ -1,5 +1,4 @@
 ﻿
-
 //给其他人发私信
 function sendMessage(){
     const dialogBox = document.getElementById('dialogBox');

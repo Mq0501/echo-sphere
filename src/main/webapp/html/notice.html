@@ -32,11 +32,11 @@
 <!--                            <span class="noticeDetail">帖子</span>-->
                         </div>
                             <div class="inform">
-                                <img src="../static/img/avatar.jpg" th:src="${notice.sendVatar}" alt="评论者头像">
-                                <span class="name">mq</span>
-                                <span>评论了您的帖子</span>
+                                <img src="../static/img/avatar.jpg" th:src="${notice.receiveVatar}" alt="评论者头像">
+                                <span class="name" th:text="${notice.receiveNickname}">mq</span>
+                                <span th:text="${notice.context}">评论了您的帖子</span>
                             </div>
-                        <p class="comments_Content" th:text="${notice.context}">评论内容</p>
+                        <p class="comments_Content"></p>
                         </div>
                         <div class="own">
                             <img src="../static/img/推荐1.jpg" th:src="${session.userVatar}" alt="文章照片" class="ownImg">
