@@ -25,7 +25,7 @@ public class MessageAndComment {
     private String receiveNickname;
     @ApiModelProperty(value = "被举报的贴子id",name = "forumId")
     private Integer forumId;
-    @ApiModelProperty(value = "被举报的贴子的图片",name = "forumImg")
+    @ApiModelProperty(value = "贴子的图片",name = "forumImg")
     private String forumImg;
     @ApiModelProperty(value ="发送时间",name = "time")
     private String time;

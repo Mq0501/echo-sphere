@@ -8,11 +8,13 @@ import java.util.List;
 public interface TopicService {
     /**
      * 创建话题
-     * @param title 题目
+     *
+     * @param title     题目
+     * @param introduce
      * @return 影响数据库的行数
      */
     //创建话题
-    int createTopic(@Param("title") String title);
+    int createTopic(@Param("title") String title, String introduce);
 
     /**
      * 用户参与话题

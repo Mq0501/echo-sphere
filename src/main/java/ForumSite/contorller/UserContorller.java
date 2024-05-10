@@ -1110,11 +1110,14 @@ public class UserContorller {
     }
 
     @ApiOperation("创建话题")
-    @ApiImplicitParam(value = "话题标题",name = "title")
+    @ApiImplicitParams(value = {
+        @ApiImplicitParam(value = "话题标题",name = "title"),
+        @ApiImplicitParam(value = "话题简介",name = "introduce"),
+    })
     @ResponseBody
     @PostMapping("/topic/addTopic")
-    public void addTopic(String title,@ApiIgnore("model") Model model){
-        if(topicService.createTopic(title) != 0){
+    public void addTopic(String title,String introduce,@ApiIgnore("model") Model model){
+        if(topicService.createTopic(title,introduce) != 0){
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");
