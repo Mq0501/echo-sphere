@@ -127,5 +127,5 @@ residualFigure(feedbackNotice, wordsNum, 100)
 function time(){
     setTimeout(function (){
         window.location.reload();
-    },1000)
+    },2000)
 }

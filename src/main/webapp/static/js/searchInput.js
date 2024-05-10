@@ -43,15 +43,19 @@ searchText.onclick = function () {
                     <button class="deleteId" value="${personResult[i].id}" style="display: none"></button>
                 </div>
                 <div class="postPart">
+                    <h3>${personResult[i].textTitle}</h3>
+                    <div>
+                        <span>${personResult[i].text}</span>
+                    </div>
                     <div>
                         <video id="showVideo" src="${personResult[i].textVideoPath}" controls style="width: 300px; height: auto">
                             <source type="video/mp4">
                         </video>
                     </div>
                 </div>
-                <a class="postTime"><span>${personResult[i].putTime}</span></a>
+                <a class="postTime" href="http://localhost:8080/select/getForumById?forumId=${personResult[i].id}"><span>${personResult[i].putTime}</span></a>
             </div>`
-                        } else if (personResult[i].text == null && personResult[i].textImgPath != null) {
+                        } else if (personResult[i].textImgPath != null) {
                             personEssays.innerHTML =personEssays.innerHTML + `<div class="personPost">
                 <div class="category">
                     <div class="imgPost postCate"><i class="iconfont">&#xe694;</i></div>
@@ -59,13 +63,17 @@ searchText.onclick = function () {
                     <button class="deleteId" value="${personResult[i].id}" style="display: none"></button>
                 </div>
                 <div class="postPart">
+                    <h3>${personResult[i].textTitle}</h3>
+                    <div>
+                        <span>${personResult[i].text}</span>
+                    </div>
                     <div>
                         <img src="${personResult[i].textImgPath}" alt="帖子">
                     </div>
                 </div>
-                <a class="postTime"><span>${personResult[i].putTime}</span></a>
+                <a class="postTime" href="http://localhost:8080/select/getForumById?forumId=${personResult[i].id}"><span>${personResult[i].putTime}</span></a>
             </div>`
-                        } else if (personResult[i].text != null && personResult[i].textsImgPath == null) {
+                        } else if (personResult[i].text != null && personResult[i].textsImgPath == null && personResult[i].textVideoPath == null) {
                             personEssays.innerHTML =personEssays.innerHTML + `<div class="personPost">
                 <div class="category">
                     <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
@@ -78,23 +86,7 @@ searchText.onclick = function () {
                         <span>${personResult[i].text}</span>
                     </div>
                 </div>
-                <a class="postTime"><span>${personResult[i]}</span></a>
-            </div>`
-                        } else if (personResult[i].text == null && personResult[i].textsImgPath == null) {
-                            personEssays.innerHTML =personEssays.innerHTML + `<div class="personPost">
-                <div class="category">
-                    <div class="textPost postCate"><i class="iconfont">&#xe60b;</i></div>
-                    <div class="textDelete"><i class="iconfont">&#xe6a0;</i></div>
-                    <button class="deleteId" value="${personResult[i].id}" style="display: none"></button>
-                </div>
-                <div class="postPart">
-                    <h3>${personResult[i].textTitle}</h3>
-                    <div>
-                        <imgsrc="${personResult[i].textImgPath}" alt="帖子">
-                        <span>${personResult[i].text}</span>
-                    </div>
-                </div>
-                <a class="postTime"><span>${personResult[i]}</span></a>
+                <a class="postTime" href="http://localhost:8080/select/getForumById?forumId=${personResult[i].id}"><span>${personResult[i].putTime}</span></a>
             </div>`
                         }
                     }

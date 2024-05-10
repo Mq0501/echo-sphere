@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/fans.css" th:href="@{/static/css/fans.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
+    <title>fans</title>
+</head>
+<script type="text/javascript" th:inline="javascript">
+</script>
+
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<!-- 首页导航栏 -->
+<div class="head" th:replace="~{homePage :: header}">
+</div>
+<div class="center">
+    <div class="fansOut">
+        <div class="fansHead">我的粉丝（<span class="fansNum" th:text="${session.countOfFollowMe}">2</span>）</div>
+        <div class="fansCenter">
+        <!--暂无粉丝-->
+            <div class="fansAll">
+                <div class="fansNav" th:if="${session.countOfFollowMe eq 0}">暂无粉丝</div>
+                <div class="fansNav" th:if="${session.countOfFollowMe ne 0}" th:each="fans,status:${followMe.list}">
+                    <a class="fansVatar" th:href="@{/personalCenter/getSpecialUserMessage(userId=${fans.id})}"><img th:src="${fans.vatar}" alt="粉丝用户头像"></a>
+                    <div class="fansText">
+                        <a th:href="@{/personalCenter/getSpecialUserMessage(userId=${fans.id})}" class="fansName" th:text="${fans.nickname}"></a>
+                        <button class="removeFans" th:value="${fans.id}">移除粉丝</button>
+                        <p class="fansUpdate" th:text="${fans.introduce}"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="cxbox">
+                <a class="cxtext">共<div id="cxtextcontent" th:text="${followMe.list.pages}"></div>页</a>
+                <a class="FristPage" th:if="${followMe.hasPreviousPage}" th:href="@{/follow/selectFollowMe?pageNumber=1}">首页</a>
+                <!-- 向前翻页 -->
+                <a id="leftcx" th:if="${followMe.hasPreviousPage}" th:href="@{'/follow/selectFollowMe?pageNumber=' + ${followMe.prePage}}">
+                    <svg t="1709815002856" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6005" width="200" height="200">
+                        <path
+                                d="M125.09866701 512l202.75199998 0L898.901333 0 696.149333 0 125.09866701 512zM898.901333 1024L696.149333 1024 125.09866701 512l202.75199998 0 571.05066601 512z"
+                                fill="#8a8a8a" p-id="6006"></path>
+                    </svg>
+                </a>
+                <div class="pagesbox" >
+                    <div  th:each="num : ${followMe.navigatepageNums}" style="display: inline-block">
+                        <a class="specialstyle" th:if="${followMe.pageNum == num }"  th:href="@{'/follow/selectFollowMe?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                        <a class="style" th:if="${followMe.pageNum != num }"  th:href="@{'/follow/selectFollowMe?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                    </div>
+                </div>
+                <!-- 向后翻页 -->
+                <a id="rightcx" th:if="${followMe.hasNextPage}" th:href="@{'/follow/selectFollowMe?pageNumber=' + ${followMe.nextPage}}">
+                    <svg t="1709815042278" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6203" width="200" height="200">
+                        <path
+                                d="M898.90133299 512l-202.75199998 0L125.098667 1024 327.850667 1024 898.90133299 512zM125.098667 0L327.850667 0 898.90133299 512l-202.75199998 0-571.05066601-512z"
+                                fill="#8a8a8a" p-id="6204"></path>
+                    </svg>
+                </a>
+                <a class="LastPage" th:if="${followMe.hasNextPage}" th:href="@{'/follow/selectFollowMe?pageNumber=' + ${followMe.list.pages}}">末页</a>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar" th:replace="~{homePage :: sidebar}">
+    </div>
+    <div class="return" th:include="~{homePage :: return}"></div>
+</div>
+
+</body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
+<script type="text/javascript" src="../static/js/fans.js" th:src="@{/static/js/fans.js}"></script>
+</html>

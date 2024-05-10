@@ -396,7 +396,6 @@ let Remarksize=10;
 let RemarkStr;
 let RemarkArr =[];
 function RemarkPage(a,b,c){
-
     let commentId=document.querySelector('.PostComments').id//b
     let pageNumber = document.querySelector('.HeadPortrait').id//c
     console.log(a,b,c)
@@ -522,6 +521,29 @@ function PostUp(event){
             receiveId :receiveld,
         },
         success:function (data){
+
+            const context="评论了您的帖子"
+            const isNotice=1
+            const receive=document.querySelector('.id').value
+            console.log(111)
+            console.log(receive)
+            $.ajax({
+                type:"POST",
+                url:`http://localhost:8080/message/sendPersonMessage`,
+                data:{
+                    content:context,
+                    receiveId:receive,
+                    isNotice:isNotice
+                },
+                success:function(){
+                    console.log(121)
+                    // prompt("发送成功","#07cd66","#07cd66","white")
+                    // time()
+                },
+                error:function(){
+                    console.log(122)
+                }
+            })
 
             event.previousElementSibling.value=''
             let b =event.id

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>话题社区</title>
+</head>
+<link rel="stylesheet" type="text/css" href="../static/css/allTopic.css"/>
+<link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
+<link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
+<style>
+    @import url("../static/iconfont/iconfont.css");
+</style>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<body>
+<div class="navTop" th:replace="homePage::header"></div>
+<div class="box"></div>
+<div class="navHeader">
+    <ul>
+        <li onclick="clickShow(this)">话题</li>
+        <li onclick="clickShow(this)">标签</li>
+        <li onclick="clickShow(this)">达人</li>
+    </ul>
+</div>
+<div class="allTopicBox">
+
+</div>
+<script src="../static/js/allTopic.js"></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
+</body>
+</html>

@@ -75,4 +75,20 @@ public interface CollectionAndFollowService {
      * @return true 关注过，false 没关注过
      */
     boolean selectFollowByUserIdAndFollowedUserId(Integer userId, Integer followedUserId);
+
+    /**
+     * 根据用户昵称模糊查询当前登录用户关注的人
+     * @param userId 当前用户登录的id
+     * @param centont 查询的内容
+     * @return 昵称符合的所有我关注的用户信息
+     */
+    List<User> queryFuzzyMyFollowUser(Integer userId,String centont);
+
+    /**
+     * 根据用户昵称模糊查询关注当前登录用户的人
+     * @param userId 当前用户登录的id
+     * @param centont 查询的内容
+     * @return 昵称符合的所有我关注的用户信息
+     */
+    List<User> queryFuzzyMyFollowMe(Integer userId,String centont);
 }

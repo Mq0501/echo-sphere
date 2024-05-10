@@ -46,24 +46,93 @@ const draftDelete = document.getElementsByClassName("draftDelete")
 for (let i = 0; i < draftDelete.length; i++) {
     draftDelete[i].onclick = function (){
         let draftId = draftPublish[i].value
-        $.ajax({
-            url: `http://localhost:8080/option/deleteForumSite`,
-            type: "POST",
-            data: {
-                forumId: draftId,
-                HTMLname: 'draftBox',
-            },
-            success: function (result) {
-                prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
-            },
-            error: function (error) {
-                console.log(error);
-            },
+        confirm("确定删除该帖子吗?").then(() => {
+            $.ajax({
+                url: `http://localhost:8080/option/deleteForumSite`,
+                type: "POST",
+                 data: {
+                    forumId: draftId,
+                    HTMLname: 'draftBox',
+                },
+                success: function (result) {
+                    prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
         })
+            .catch(function () {})
     }
 
 }
+
+// 取消定时发布
+const clearTime = document.getElementsByClassName("clearTime")
+for (let i = 0; i < clearTime.length; i++) {
+    clearTime[i].onclick = function (){
+        let draftId = clearTime[i].value
+        console.log(draftId)
+        confirm("确定取消定时发布吗?").then(() => {
+            $.ajax({
+                url: `http://localhost:8080/option/cancelTiming`,
+                type: "GET",
+                data: {
+                    forumId : draftId,
+                },
+                success: function (result) {
+                    prompt("取消成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
+        })
+            .catch(function () {})
+    }
+
+}
+
+// 重新设置定时发布
+const anew = document.getElementsByClassName("anew")
+const chooseTime = document.getElementsByClassName("chooseTime")
+for(let i = 0; i < anew.length; i++){
+    anew[i].onclick = function (){
+        let forumId = anew[i].value
+        chooseTime[i].style.display = "block"
+        const timeBox = document.getElementsByClassName("timeBox")
+        let all = document.getElementsByTagName('body')[0]
+        all.onclick = function (e) {
+            let elem = e.target
+            if (all && !timeBox[i].contains(elem)) {
+                // confirm("确定取消定时发布吗?").then(() => {
+                    let timing = chooseTime[i].value
+                chooseTime[i].style.display = "none"
+                $.ajax({
+                    url: `http://localhost:8080/option/overSetTimingTask`,
+                    type: "GET",
+                    data: {
+                        forumId : forumId,
+                        time : timing,
+                    },
+                    success: function (result) {
+                        prompt("修改定时时间成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    },
+                    error: function (error) {
+                        console.log(error);
+                    },
+                })
+                // })
+                    // .catch(function () {
+                    //     window.location.reload();
+                    // })
+            }
+        }
+    }
+}
+
 
 // 刷新页面
 function time(){
@@ -71,3 +140,5 @@ function time(){
         window.location.reload();
     },1000)
 }
+
+

@@ -387,15 +387,19 @@ public class SendForumImpl implements SendForumService {
     @Override
     public TimerTask setTimeTask(String userTime,Integer forumId) {
         long betweenNowTime = getValueOfMinutesBetweenNowTime(userTime) * 60 * 1000;
-        TimerTask task = new TimerTask() {
-            @Override
-            public void run() {
-                forumTextMapper.updataTimeAndisDraft(forumId,"0","0");
-            }
-        };
-        System.out.println(betweenNowTime);
-        time.schedule(task,betweenNowTime);
-        return task;
+        if(betweenNowTime > 0){
+            TimerTask task = new TimerTask() {
+                @Override
+                public void run() {
+                    forumTextMapper.updataTimeAndisDraft(forumId,"0","0");
+                }
+            };
+            System.out.println(betweenNowTime);
+            time.schedule(task,betweenNowTime);
+            return task;
+        } else {
+            return null;
+        }
     }
 
     @Override
@@ -446,56 +450,52 @@ public class SendForumImpl implements SendForumService {
     }
 
     @Override
-    public void updateForum(ForumText forum,MultipartFile file,HttpSession session) {
+    public void updateForum(ForumText forum,MultipartFile file,HttpSession session,Integer isToHTML) {
         ForumText oldForum = forumTextMapper.selectForumById(forum.getId(),-1);
-        String textTitle = forum.getTextTitle();
-        String text = forum.getText();
-        String kindOfForumText = forum.getKindOfForumText();
-        String textImgPath = oldForum.getTextImgPath();
-        String textVideoPath = oldForum.getTextVideoPath();
-        if(textTitle != null && !textTitle.isEmpty()){
-            oldForum.setTextTitle(textTitle);
+        oldForum.setIsIllegal("2");
+        if(isToHTML == 1){
+            oldForum.setIsDraft("0");
         }
-        if(text != null && !text.isEmpty()){
-            oldForum.setText(text);
+        if(forum.getText() != null && !Objects.equals(forum.getText(), "")){
+            oldForum.setText(forum.getText());
         }
-        if(kindOfForumText != null && !kindOfForumText.isEmpty()){
-            oldForum.setKindOfForumText(kindOfForumText);
+        if(forum.getTextTitle() != null && !Objects.equals(forum.getTextTitle(), "")){
+            oldForum.setTextTitle(forum.getTextTitle());
         }
-
-        //文本 + 图片
-        if(text != null && !text.isEmpty() && textImgPath != null && !textImgPath.isEmpty()){
-            //删除原来的图片
-            FtpUtil.deleteFile("/img",textImgPath);
-            //删除数据库的作品
-            managerService.deleteForum(new Integer[]{oldForum.getId()});
-            //重新发送一个作品
-            putForumTextAndPhoto(oldForum,file,session);
+        if(forum.getKindOfForumText() != null && !Objects.equals(forum.getKindOfForumText(), "")){
+            oldForum.setKindOfForumText(forum.getKindOfForumText());
         }
-        //修改图片
-        else if(textImgPath != null && !textImgPath.isEmpty()){
-            //删除原来的图片
-            FtpUtil.deleteFile("/img",textImgPath);
-            //删除数据库的作品
-            managerService.deleteForum(new Integer[]{oldForum.getId()});
-            //重新发布一个作品
-            putForumPhoto(oldForum,file,session);
+        if(file != null){
+            String houzui = file.getOriginalFilename().substring(file.getOriginalFilename().lastIndexOf(".")).toLowerCase();
+            if(houzui.equals(".jpg") || houzui.equals(".png")){
+                //更新图片  --- 删除以前的 并 将图片发到网上
+                if(oldForum.getTextImgPath() != null && !Objects.equals(oldForum.getTextImgPath(), ""))
+                   FtpUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
+               //增加照片向网络中
+                String fileName = UUID.randomUUID().toString() + houzui;
+                String finalPath = IP + "/img/" + fileName;
+                try {
+                    FtpUtil.uploadFile("/img",fileName,file.getInputStream());
+                } catch (IOException e) {
+                    System.out.println("有异常");
+                }
+                oldForum.setTextImgPath(finalPath);
+            } else if(houzui.equals(".mp4")) {
+                //更新视频  --- 删除以前的 并 将视频发到网上
+                if(oldForum.getTextVideoPath() != null && !Objects.equals(oldForum.getTextVideoPath(), ""))
+                    FtpUtil.deleteFile("/video",oldForum.getTextVideoPath().substring(oldForum.getTextVideoPath().lastIndexOf("/") + 1));
+                //增加照片向网络中
+                String fileName = UUID.randomUUID().toString() + houzui;
+                String finalPath = IP + "/video/" + fileName;
+                try {
+                    FtpUtil.uploadFile("/video",fileName,file.getInputStream());
+                } catch (IOException e) {
+                    System.out.println("有异常");
+                }
+                oldForum.setTextVideoPath(finalPath);
+            }
         }
-        //修改视频
-        else if(textVideoPath != null && !textVideoPath.isEmpty()){
-            //删除原来的视频
-            FtpUtil.deleteFile("/video",textVideoPath);
-            //删除数据库的作品
-            managerService.deleteForum(new Integer[]{oldForum.getId()});
-            //重新发布一个作品
-            putForumPhoto(oldForum,file,session);
-        }
-        //修改文本
-        else if(text != null && !text.isEmpty()){
-            //删除数据库的作品
-            managerService.deleteForum(new Integer[]{oldForum.getId()});
-            //重新发布一个作品
-            putForumText(oldForum);
-        }
+        //数据库修改此贴子的信息
+        forumTextMapper.updateForumTextAllMessage(oldForum);
     }
 }

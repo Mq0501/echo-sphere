@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class CollectionAndFollowServiceImpl implements CollectionAndFollowService {
@@ -65,7 +66,7 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
 
     @Override
     public PageInfo<User> selectFollow(Integer userId,Integer pageNumber) {
-        PageHelper.startPage(pageNumber,5);
+        PageHelper.startPage(pageNumber,6);
         if(userId != null){
             List<User> users = followAndLikeMapper.selectFollow(userId);
             PageInfo<User> page = new PageInfo<>(users);
@@ -75,7 +76,7 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
     }
     @Override
     public PageInfo<User> selectFollowMe(Integer userId, Integer pageNumber) {
-        PageHelper.startPage(pageNumber,5);
+        PageHelper.startPage(pageNumber,8);
         if(userId != null){
             List<User> users = followAndLikeMapper.selectFollowMe(userId);
             PageInfo<User> page = new PageInfo<>(users);
@@ -86,5 +87,24 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
     @Override
     public boolean selectFollowByUserIdAndFollowedUserId(Integer userId, Integer followedUserId) {
         return followAndLikeMapper.selectFollowByUserIdAndFollowedUserId(userId,followedUserId) != null;
+    }
+
+    @Override
+    public List<User> queryFuzzyMyFollowUser(Integer userId, String centont) {
+        if(centont != null && userId != null && !Objects.equals(centont, "")){
+            List<User> users = followAndLikeMapper.fuzzyQueryFollow(userId, centont);
+            return users;
+        } else {
+            return null;
+        }
+    }
+
+    @Override
+    public List<User> queryFuzzyMyFollowMe(Integer userId, String centont) {
+        if(centont != null && userId != null && !Objects.equals(centont, "")){
+            return followAndLikeMapper.fuzzyQueryFollowMe(userId,centont);
+        } else {
+            return null;
+        }
     }
 }

@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
     <link rel="stylesheet"  th:href="@{/static/css/InvitationReport.css}">
     <link rel="stylesheet" th:href="@{/static/css/Invitation.css}" href="../static/css/Invitation.css">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
 </head>
 <script type="text/javascript" th:inline="javascript">
     let userId = [[${session.userId}]]
@@ -25,6 +26,7 @@
 <body>
 <!--alert-->
 <div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <!-- 首页导航栏 -->
 <div class="headOut" th:fragment="header">
     <div class="head">
@@ -48,14 +50,12 @@
                     <div class="relatedPeople resultNav">
                         <p class="resultH1"><i class="iconfont">&#xe64c;</i><span class="searchName">123</span>相关的人</p>
                         <div class="peopleNav">
-                            <div class="aPeople">
-                                暂无相关用户
-                            </div>
+                            暂无相关用户
                         </div>
                     </div>
                     <div class="relatedArt resultNav">
                         <p class="resultH1"><i class="iconfont">&#xe61e;</i><span class="searchName">123</span>相关的文章</p>
-                        <div class="artNav">
+                        <div class="artNavOut">
                             暂无相关文章
                         </div>
                     </div>
@@ -63,7 +63,7 @@
             </div>
             <!--通知-->
             <div class="notice headNav">
-                <a th:href="@{/open/notice}"><i class="iconfont">&#xe759;</i></a>
+                <a th:href="@{'/message/selectPrivateMessageTwo?sendId=1'}"><i class="iconfont">&#xe759;</i></a>
             </div>
             <!--私信-->
             <div class="privateMess headNav"><a class="sendMessage" th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
@@ -112,7 +112,7 @@
                     <div class="postText">
                         <p>用户名</p>
                         <div class="edit">
-                            <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return false">
+                            <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump()">
                                 <div class="editTitle">
                                     <input type="text" class="editFill textTitle" name="textTitle" autocomplete="off" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
@@ -153,7 +153,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post" onsubmit = "return false">
+                            <form th:action="@{/option/sendForumPhoto}" class="postImg" enctype="multipart/form-data" method="post" onsubmit = "return judgment()">
                                 <div class="imgputstyle">
                                     <div class="chooseImgbtn">
                                         <p><i class="iconfont">&#xe627;</i></p>
@@ -189,7 +189,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumVideo}" class="postVideo" enctype="multipart/form-data" method="post" onsubmit = "return false">
+                            <form th:action="@{/option/sendForumVideo}" class="postVideo" enctype="multipart/form-data" method="post" onsubmit = "return jumping()">
                                 <div class="imgputstyle">
                                     <div class="chooseVideobtn">
                                         <p><i class="iconfont">&#xe632;</i></p>
@@ -230,7 +230,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post" onsubmit = "return false">
+                            <form th:action="@{/option/sendForumTextAndPhoto}" class="longText" enctype="multipart/form-data" method="post" onsubmit = "return judg()">
                                 <div class="editTitle">
                                     <input autocomplete="off" name="textTitle" type="text" class="editFill longTitle" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
@@ -313,7 +313,7 @@
                             <p>关注</p>
                             <p class="focousNum" th:text="${session.countOfMyFollow}">2</p>
                         </a>
-                        <a class="fans" th:href="@{/open/fans}">
+                        <a class="fans" th:href="@{/follow/selectFollowMe?pageNumber=1}">
                             <p>粉丝</p>
                             <p class="focousNum" th:text="${session.countOfFollowMe}">3</p>
                         </a>
@@ -361,6 +361,7 @@
 </script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>
 <script th:src="@{/static/js/Invitation.js}" src="../static/js/Invitation.js"></script>

@@ -163,7 +163,7 @@ body {
 }
 
 .focusPeople .list ul li .focusContent {
-  width: 170px;
+  width: 180px;
   height: 45px;
   margin: 16px 25px 0 0;
 }
@@ -210,10 +210,36 @@ body {
 
 .search {
   width: 235px;
-  height: 50px;
   margin: 70px 0 0 13px;
   float: left;
   position: relative;
+}
+.showUser{
+  width: 218px;
+  margin-top: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 0px 0 16px;
+  justify-content: center;
+}
+.user{
+  width: 200px;
+  height: 45px;
+  display: flex;
+  border-bottom:0.7px solid gray;
+}
+.user img{
+  width: 35px;
+  height: 35px;
+  margin-right: 10px;
+  margin-top: 5px;
+}
+.user .nickName{
+  width: 125px;
+  font-size: 13px;
+  color: grey;
+  height: 25px;
+  margin-top: 14px;
 }
 
 .search button {
@@ -278,6 +304,32 @@ body {
 }
 .pageQuery .showPage .current {
   margin-left: 18px;
+}
+a{
+  text-decoration: none;
+}
+.re{
+  display: flex;
+  flex-wrap: nowrap;
+  font-size: 12px;
+  color: #716d6d;
+}
+.reCon{
+  height: 15px;
+}
+
+.cancleFocus{
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.cancleFocus i{
+  font-size: 27px;
+  color: #716d6d;
+}
+.cancleFocus i:hover{
+  color: black;
 }
 a{
   text-decoration: none;

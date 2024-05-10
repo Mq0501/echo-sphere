@@ -41,11 +41,13 @@ $(function() {
             const photo = document.getElementsByClassName("photo")[0]
             photo.style.display = "block"
             img2.src = `${imageUrl}`
+            document.getElementById("img").value = `${imageUrl}`
         }else if(fileName == "mp4"){
             const longVideo = document.getElementsByClassName("longVideo")[0]
             const longVi = document.getElementById("longVideo")
             longVideo.style.display = "block"
             longVi.src = `${imageUrl}`
+            document.getElementById("video").value = `${imageUrl}`
         }
 
     })
@@ -57,6 +59,8 @@ const longVideoDelete = document.getElementById("longVideoDelete")
 const chooseFileInp = document.getElementsByClassName("chooseFileInp")[0]
 const photo = document.getElementsByClassName("photo")[0]
 const longVideo = document.getElementsByClassName("longVideo")[0]
+const img = document.getElementById("img")
+const video = document.getElementById("video")
 function a(btn){
     btn.onclick = function (){
         const file = document.getElementById("file")
@@ -66,15 +70,34 @@ function a(btn){
             const img2 = document.getElementById("img2")
             photo.style.display = "none"
             img2.src = ``
+            document.getElementById("img").value = ""
         }else if(btn == longVideoDelete){
             const longVi = document.getElementById("longVideo")
             longVideo.style.display = "none"
             longVi.src = ``
+            document.getElementById("video").value = ""
         }
     }
 }
 a(longImgDelete)
 a(longVideoDelete)
+
+// 渲染显示图片或视频
+if(img.value != ""){
+    chooseFileInp.style.display = "none"
+    photo.style.display = "block"
+    longVideo.style.display = "none"
+}
+if(video.value != ""){
+    chooseFileInp.style.display = "none"
+    longVideo.style.display = "block"
+    photo.style.display = "none"
+}
+if(img.value == "" && video.value == ""){
+    chooseFileInp.style.display = "block"
+    longVideo.style.display = "none"
+    photo.style.display = "none"
+}
 
 // 限制字数
 function residualFigure(txt, residue, max){
@@ -95,8 +118,11 @@ function residualFigure(txt, residue, max){
 }
 
 const textNum = document.getElementsByClassName("textNum")
+const titleNum = document.getElementsByClassName("titleNum")
 const bodyInput = document.getElementById("bodyInput")
+const titleInp = document.getElementsByClassName("titleInp")[0]
 residualFigure(bodyInput, textNum[0], 1000)
+residualFigure(titleInp, titleNum[0], 10)
 
 // 出现草稿
 const userDraft = document.getElementsByClassName("userDraft")[0]
@@ -113,23 +139,26 @@ userDraft.onclick = function (){
     }
 }
 
-// 渲染显示图片或视频
-const img2 = document.getElementById("img2")
-const longVi = document.getElementById("longVideo")
-console.log(img2.src)
-console.log(longVi.src)
-if(img2.src != ""){
-    chooseFileInp.style.display = "none"
-    photo.style.display = "block"
-    longVideo.style.display = "none"
-} else if(longVi.src != ""){
-    chooseFileInp.style.display = "none"
-    longVideo.style.display = "block"
-    photo.style.display = "none"
-} else if(img2.src == "" && longVi == ""){
-    chooseFileInp.style.display = "block"
-    longVideo.style.display = "none"
-    photo.style.display = "none"
+// 发布
+function jump(){
+    let file = document.getElementById("file").value
+    let bodyInput = document.getElementById("bodyInput").value
+    const pub = document.getElementById("pub")
+    if(bodyInput == "" && video.value == "" && img.value == ""){
+        prompt("请输入正文内容或选择文件！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
+    } else{
+        pub.disabled = true
+        return true
+    }
+}
+
+// 跳转回页面
+const isHTML = document.getElementsByClassName("isHTML")[0]
+if(isHTML.value == "0"){
+    document.getElementById("isToHTML").value = "0"
+}else{
+    document.getElementById("isToHTML").value = "1"
 }
 
 

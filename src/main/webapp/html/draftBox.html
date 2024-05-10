@@ -8,15 +8,16 @@
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
-<style>
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
+    <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
 <script type="text/javascript" th:inline="javascript">
-    let draftForum = [[${draftForum}]]
-    let a = typeof(draftForum)
+    let draftWilhTimeLimit = [[${draftWilhTimeLimit}]]
 </script>
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <!-- 首页导航栏 -->
 <div class="head" th:replace="~{homePage :: header}">
 </div>
@@ -30,6 +31,25 @@
             </div>
             <div class="draftPost">
                 <p th:if="${draftForum}">暂无草稿</p>
+                <div class="draftText" th:if="${draftWilhTimeLimit}" th:each="draftTime,status :${draftWilhTimeLimit}">
+                    <p class="draftTitle" th:text="${draftTime.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${draftTime.textImgPath}" th:src="${draftTime.textImgPath}">
+                        <span class="text" th:if="${draftTime.text}" th:text="${draftTime.text}"></span>
+                    </div>
+                    <video id="draftTimeVideo" class="video" th:if="${draftTime.textVideoPath}" th:src="${draftTime.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <p class="draftTag" th:if="${draftTime.kindOfForumText}" th:text="${draftTime.kindOfForumText}"></p>
+                    <div class="draftBtn draftTime">
+                        <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draftTime.id})}">编辑</a>
+                        <div class="timeBox">
+                            <button class="anew" th:value="${draftTime.id}">重新定时</button>
+                            <input class="chooseTime" name="time" th:value="${draftTime.time}" type="datetime-local" />
+                        </div>
+                            <button class="clearTime" th:value="${draftTime.id}">取消定时发布</button>
+                    </div>
+                </div>
                 <div class="draftText" th:if="${draftForum}" th:each="draft,status :${draftForum}">
                     <p class="draftTitle" th:text="${draft.textTitle}"></p>
                     <div class="textBody">
@@ -40,7 +60,7 @@
                         <source type="video/mp4">
                     </video>
                     <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
-                    <div class="draftBtn">
+                    <div class="draftBtn draftFun">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draft.id})}">编辑</a>
                         <button class="draftPublish" th:value="${draft.id}">发布</button>
                         <button class="draftDelete" th:value="${draft.id}">删除</button>
@@ -69,6 +89,7 @@
 </div>
 </body>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>

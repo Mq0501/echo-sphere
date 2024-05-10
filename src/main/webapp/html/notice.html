@@ -20,27 +20,33 @@
                 <span class="comments_Notice">评论(1)</span>
                 <span class="home_Notice">主页(1)</span>
             </div>
-            <div class="noticeNav">
-                <p class="date">今天</p>
+            <div class="noticeNav"  th:each="notice :${Message.list}">
+                <p class="date" th:text="${notice.time}">今天</p>
                 <div class="oneNotice">
                     <div class="noticeFun">
+                        <div class="content">
                         <div class="user_Mess">
-                            <img src="../static/img/avatar.jpg" th:src="@{/static/img/avatar.jpg}" alt="评论者头像">
+                            <img src="../static/img/avatar.jpg" th:src="${notice.sendVatar}" alt="评论者头像">
                             <i class="iconfont">&#xe623;</i>
-                            <span class="user_name">hann</span>
-                            <span>评论了您的</span>
-                            <span class="noticeDetail">类型</span>
+                            <span class="user_name" th:text="${notice.sendNickname}">hann</span>
+<!--                            <span class="noticeDetail">帖子</span>-->
+                        </div>
+                            <div class="inform">
+                                <img src="../static/img/avatar.jpg" th:src="${notice.receiveVatar}" alt="评论者头像">
+                                <span class="name" th:text="${notice.receiveNickname}">mq</span>
+                                <span th:text="${notice.context}">评论了您的帖子</span>
+                            </div>
+                        <p class="comments_Content"></p>
                         </div>
                         <div class="own">
-                            <img src="../static/img/推荐1.jpg" th:src="@{/static/img/推荐1.jpg}" alt="文章照片" class="ownImg">
+                            <img src="../static/img/推荐1.jpg" th:src="${session.userVatar}" alt="文章照片" class="ownImg">
                             <span class="reply">回复</span>
                         </div>
                     </div>
-                    <p class="comments_Content">评论内容</p>
                 </div>
             </div>
             <!-- 分页 -->
-            <div class=""></div>
+
         </div>
     </div>
     <div class="sidebar" th:replace="~{homePage :: sidebar}">

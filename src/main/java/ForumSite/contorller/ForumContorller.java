@@ -1,5 +1,6 @@
 package ForumSite.contorller;
 
+import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
 import ForumSite.service.MessageService;
@@ -11,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
@@ -30,13 +32,21 @@ public class ForumContorller {
     MessageService messageService;
     @Autowired
     SelectForumService selectForumService;
+    @Autowired
+    FollowAndLikeMapper followAndLikeMapper;
 
     @ApiOperation("无限滚动 ---- 前章")
     @GetMapping("/select/selectAllAllowForumsFirst")
-    public String selectAllAllowForumsFirst(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+    public String selectAllAllowForumsFirst(@ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         //实现无限滚动 ---- 前章
+        String isPut = (String) session.getAttribute("isPut");
         PageInfo<ForumText> page = selectForumService.selectAllAllowForum(1,session);
         model.addAttribute("page",page);
+        model.addAttribute("isPut",isPut);
+        //粉丝的数量
+        session.setAttribute("countOfFollowMe",followAndLikeMapper.selectCountOfFollowMe((Integer)session.getAttribute("userId")));
+        //关注数
+        session.setAttribute("countOfMyFollow",followAndLikeMapper.selectCountOfMyFollow((Integer)session.getAttribute("userId")));
         response.setStatus(200);
         return "homePage";
     }

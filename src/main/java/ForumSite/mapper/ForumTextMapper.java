@@ -109,6 +109,7 @@ public interface ForumTextMapper {
      *               0 表示可以发布
      *               1 表示判定违规
      *               2 表示待审核
+     *               3 审核不通过
      * @return 影响数据库的行数
      */
     int updateForumIllegalStatus(@Param("id") Integer id,@Param("status")String status);
@@ -229,4 +230,19 @@ public interface ForumTextMapper {
      * @return 贴子集合
      */
     List<ForumText> selectAllForumByUserId(@Param("userId")Integer userId);
+
+    /**
+     * 修改贴子的是否为草稿的状态
+     * @param forumId 贴子id
+     * @param status 状态 0 非草稿 1 草稿
+     * @return 影响数据库的行数
+     */
+    int updataIsDraft(@Param("forumId") Integer forumId,@Param("status") String status);
+
+    /**
+     * 修改贴子的所有信息
+     * @param forumText 贴子
+     * @return 影响数据库的行数
+     */
+    int updateForumTextAllMessage(@Param("forumText") ForumText forumText);
 }

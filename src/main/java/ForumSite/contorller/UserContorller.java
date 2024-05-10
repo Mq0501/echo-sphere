@@ -4,6 +4,7 @@ import ForumSite.Util.Encryption;
 import ForumSite.Util.ResponUtil;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
+import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import ForumSite.service.*;
 import com.github.pagehelper.PageInfo;
@@ -35,6 +36,8 @@ public class UserContorller {
     SendForumService sendForum;
     @Autowired
     CollectionAndFollowService collectionService;
+    @Autowired
+    TopicService topicService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
 
     /**
@@ -260,34 +263,55 @@ public class UserContorller {
 
     @ApiOperation("退出登录")
     @GetMapping("/Login/LoginOut")
-    public String LoginOut(@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
+    public String LoginOut(@ApiIgnore("session") HttpSession session){
         login.deleteUserMessage(session);
         return "Login";
     }
 
-    @ApiOperation("内部跳转")
+    @ApiOperation("内部跳转到找回密码")
     @GetMapping("/Login/FindPasswordHTML")
-    public String FindPasswordHTML( @ApiIgnore("model") Model model){
+    public String FindPasswordHTML(){
         return "FindPassword";
     }
 
-    @ApiOperation("内部跳转")
+    @ApiOperation("内部跳转到首页")
     @GetMapping("/Login/HomePage")
-    public String HomePage( @ApiIgnore("model") Model model){
+    public String HomePage(){
         return "homePage";
+    }
+
+    @ApiOperation("内部跳转到个人中心")
+    @GetMapping("/editable/PCenter")
+    public String PCenter(){
+        return "redirect:/personalCenter/PCenter";
+    }
+
+    @ApiOperation("内部跳转个人草稿箱")
+    @GetMapping("/editable/Draft")
+    public String Draft(){
+        return "redirect:/select/selectOwnDraftForum";
     }
 
     @ApiOperation("登录用户发私信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
-            @ApiImplicitParam(value = "发私信的内容",name = "content",required = true)
+            @ApiImplicitParam(value = "发私信的内容",name = "content",required = true),
+            @ApiImplicitParam(value = "1：通知，没有值：私信",name = "isNotice"),
     })
     @PostMapping("/message/sendPersonMessage")
-    public String sendPersonMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(content.length() <= 200){
-            Integer sendId = (Integer)session.getAttribute("userId");
-            User sendUser = managerService.selectUserById(sendId);
+            Integer sendId = null;
             User receiveUser = managerService.selectUserById(receiveId);
+            if(isNotice != null){
+                sendId = 1;
+                User commentUser = managerService.selectUserById((Integer)session.getAttribute("userId"));
+                receiveUser.setVatar(commentUser.getVatar());
+                receiveUser.setNickname(commentUser.getNickname());
+            }
+            else
+                sendId = (Integer)session.getAttribute("userId");
+            User sendUser = managerService.selectUserById(sendId);
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
                     null,"0");
@@ -428,25 +452,30 @@ public class UserContorller {
     public String selectPrivateMessageTwo(Integer sendId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(sendId != null){
             Integer userId = (Integer)session.getAttribute("userId");
-            String otherPersonName;
-            Integer ownId,otherPersonId;
+            String otherPersonName = null;
+            Integer ownId = null,otherPersonId = null;
             if(userId != null){
                 messageService.updateCheckTime(sendId,userId);
                 PageInfo<MessageAndComment> Message = messageService.selectReceiveMessageTwo(1,userId,sendId);
-                if(!userId.equals(Message.getList().get(0).getSendId())){
-                    otherPersonName = Message.getList().get(0).getSendNickname();
-                    otherPersonId = Message.getList().get(0).getSendId();
-                    ownId = Message.getList().get(0).getReceiveId();
-                } else {
-                    otherPersonName = Message.getList().get(0).getReceiveNickname();
-                    otherPersonId = Message.getList().get(0).getReceiveId();
-                    ownId = Message.getList().get(0).getSendId();
+                if(!Message.getList().isEmpty()){
+                    if(!userId.equals(Message.getList().get(0).getSendId())){
+                        otherPersonName = Message.getList().get(0).getSendNickname();
+                        otherPersonId = Message.getList().get(0).getSendId();
+                        ownId = Message.getList().get(0).getReceiveId();
+                    } else {
+                        otherPersonName = Message.getList().get(0).getReceiveNickname();
+                        otherPersonId = Message.getList().get(0).getReceiveId();
+                        ownId = Message.getList().get(0).getSendId();
+                    }
                 }
                 model.addAttribute("Message",Message);
                 model.addAttribute("otherPersonName",otherPersonName);
                 model.addAttribute("ownId",ownId);
                 model.addAttribute("otherPersonId",otherPersonId);
                 response.setStatus(200);
+                if(sendId == 1){
+                    return "notice";
+                }
                 return "dialogue";
             } else {
                 return "redirect:/message/selectPrivateMessage?pageNumber=1";
@@ -589,56 +618,64 @@ public class UserContorller {
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
     public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText, @ApiParam(value = "图片文件") MultipartFile photo, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
-        String isPut = null;
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumPhoto(forumText,photo,session))  //上传图片
-            isPut = "true";  //成功
+            session.setAttribute("isPut","true");
         else
-            isPut = "true";  //失败
+            session.setAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
-            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+            TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+            if(task != null)
+                managerMap.put(forumText.getId(),task);
+            else
+                sendForum.marketForumTimeToZero(forumText.getId());
         }
         response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation(value = "登录用户发送视频")
     @PostMapping("/option/sendForumVideo")
     public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        String isPut = null;
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumVideo(forumText,video,session))//上传视频
-            isPut = "true";  //成功
+            model.addAttribute("isPut","true");
         else
-            isPut = "true";  //失败
+            model.addAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
-            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+            TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+            if(task != null)
+                managerMap.put(forumText.getId(),task);
+            else
+                sendForum.marketForumTimeToZero(forumText.getId());
         }
         response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
 
     }
 
     @ApiOperation(value = "登录用户发送文本")
     @PostMapping("/option/sendForumText")
     public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
-        String isPut = null;
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumText(forumText))  //上传文本
-            isPut = "true";  //成功
+            model.addAttribute("isPut","true");
         else
-            isPut = "true";  //失败
+            model.addAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
-            managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+            TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+            if(task != null)
+                managerMap.put(forumText.getId(),task);
+            else
+                sendForum.marketForumTimeToZero(forumText.getId());
         }
         response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation(value = "登录用户发送图片 + 文本，或视频 + 文本")
     @PostMapping("/option/sendForumTextAndPhoto")
     public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        String isPut = null;
         Integer flag = null;
         if(file != null){
             forumText.setUserId((Integer)session.getAttribute("userId"));
@@ -653,16 +690,20 @@ public class UserContorller {
                     sendForum.putForumTextAndPhoto(forumText,file,session);
                 if(flag == 1)
                     sendForum.putForumTextAndVideo(forumText,file,session);
-                isPut = "true";  //成功
+                model.addAttribute("isPut","true");
             }
             else
-                isPut = "true";  //失败
+                model.addAttribute("isPut","false");
             if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
-                managerMap.put(forumText.getId(),sendForum.setTimeTask(forumText.getTime(),forumText.getId()));
+                TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+                if(task != null)
+                    managerMap.put(forumText.getId(),task);
+                else
+                    sendForum.marketForumTimeToZero(forumText.getId());
             }
             response.setStatus(200);
         }
-        return "redirect:/select/selectAllAllowForumsFirst?isPut"+isPut;
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation(value = "登录用户删除贴子")
@@ -700,16 +741,18 @@ public class UserContorller {
     public void cancelTiming(Integer forumId,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         //由于定时任务在设置了定时时间后，即被标记为草稿，定时执行时，有标记为非草稿
         //因此，在这里只需要将时间更改为
-        if(sendForum.marketForumTimeToZero(forumId)){
-            //TODO 成功 就真的取消定时任务
-            managerMap.get(forumId).cancel();  //取消定时
-            managerMap.remove(forumId);  //删除对该定时任务的管理
-            model.addAttribute("isSuccess","true");
-        } else {
-            //TODO 失败不取消定时任务
-            model.addAttribute("isSuccess","false");
+        if(managerMap.get(forumId) != null){
+            if(sendForum.marketForumTimeToZero(forumId)){
+                //TODO 成功 就真的取消定时任务
+                managerMap.get(forumId).cancel();  //取消定时
+                managerMap.remove(forumId);  //删除对该定时任务的管理
+                model.addAttribute("isSuccess","true");
+            } else {
+                //TODO 失败不取消定时任务
+                model.addAttribute("isSuccess","false");
+            }
+            response.setStatus(200);
         }
-        response.setStatus(200);
     }
 
     @ApiOperation(value = "重新设置定时发送")
@@ -718,16 +761,24 @@ public class UserContorller {
             @ApiImplicitParam(value = "重新设置的发送时间",name = "time",required = true),
     })
     @GetMapping("/option/overSetTimingTask")
+    @ResponseBody
     public void overSetTimingTask(Integer forumId,String time,@ApiIgnore("response")HttpServletResponse response){
         if(forumId != null && time != null && !time.isEmpty()) {
-            managerMap.get(forumId).cancel();  //取消原来的定时任务
-            managerMap.remove(forumId);  //从管理中删除
-            //将数据库中的时间改为新的时间
-            sendForum.setNewTime(forumId, time);
-            //添加新的定时时间
-            managerMap.put(forumId, sendForum.setTimeTask(time, forumId));
+            if(managerMap.get(forumId) != null){
+                //添加新的定时时间
+                TimerTask task = sendForum.setTimeTask(time, forumId);
+                if(task != null){
+                    managerMap.get(forumId).cancel();  //取消原来的定时任务
+                    managerMap.remove(forumId);  //从管理中删除
+                    managerMap.put(forumId,task);  //加入新的管理定时时间
+                    //将数据库中的时间改为新的时间
+                    sendForum.setNewTime(forumId, time);
+                    response.setStatus(200);
+                    return;
+                }
+            }
+            response.setStatus(404);
         }
-        response.setStatus(200);
     }
 
     @ApiOperation(value = "发布草稿箱中的贴子")
@@ -743,7 +794,7 @@ public class UserContorller {
     }
 
 
-    @ApiOperation("查询登录用户的草稿和定时发布和待审核的贴子")
+    @ApiOperation("查询登录用户的草稿、定时发布、待审核、审核不通过的贴子")
     @GetMapping("/select/selectOwnDraftForum")
     public String selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
@@ -847,10 +898,9 @@ public class UserContorller {
         //创建map集合
         Map<String,Object> map = new HashMap<>();
         //模糊查询用户
-        List<User> users = managerService.fuzzyQuery(1,content).getList();
+        List<User> users = managerService.fuzzyQuery(content);
         //模糊查询贴子
-        PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(1,content, content);
-        List<ForumText> list = forumList.getList();
+        List<ForumText> list = selectForumService.fuzzyQueryForum(content,content);
         map.put("users",users);
         map.put("forums",list);
         response.setStatus(200);
@@ -929,14 +979,21 @@ public class UserContorller {
     }
     @ApiOperation("修改自己的作品")
     @PostMapping("/update/updateForum")
-    public void updateForum(@Param("必须有：贴子的id，和作者id") ForumText forum, @Param("图片或视频/可有可无") MultipartFile file, @ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
-        Integer userId = (Integer) session.getAttribute("userId");
-        if(Objects.equals(forum.getUserId(), userId)) {
-            sendForum.updateForum(forum, file, session);
-            response.setStatus(200);
-            return;
+    public String updateForum(Integer isToHTML,@Param("必须有：贴子的id，和作者id") ForumText forum, @Param("图片或视频/可有可无") MultipartFile file, @ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        if(isToHTML != null){
+            Integer userId = (Integer) session.getAttribute("userId");
+            if(Objects.equals(forum.getUserId(), userId)) {
+                sendForum.updateForum(forum, file, session,isToHTML);
+                response.setStatus(200);
+                if(isToHTML == 0)
+                    return "redirect:/personalCenter/PCenter";
+                else if (isToHTML == 1)
+                    return "redirect:/select/selectOwnDraftForum";
+            }
+            response.setStatus(204);
         }
-        response.setStatus(204);
+        response.setStatus(404);
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation("用户添加关注")
@@ -985,13 +1042,114 @@ public class UserContorller {
         return "focusPeople";
     }
 
+    @ApiOperation("根据昵称模糊查询我关注的用户")
+    @ApiImplicitParam(value = "搜索内容",name = "content")
+    @ResponseBody
+    @PostMapping("/follow/queryFuzzyMyFollowUser")
+    public List<User> queryFuzzyMyFollowUser(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<User> myFollowUser = null;
+        if(userId != null && content != null){
+            myFollowUser = collectionService.queryFuzzyMyFollowUser(userId, content);
+            response.setStatus(200);
+        } else {
+            response.setStatus(404);
+        }
+        return myFollowUser;
+    }
+
     @ApiOperation("查询关注我的人")
     @ApiImplicitParam(value = "要查询的页码",name = "pageNumber")
     @GetMapping("/follow/selectFollowMe")
-    public void selectFollowMe(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String selectFollowMe(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         PageInfo<User> followMe = collectionService.selectFollowMe(userId,pageNumber);
         model.addAttribute("followMe",followMe);
         response.setStatus(200);
+        return "fans";
+    }
+
+    @ApiOperation("删除关注我的人")
+    @ApiImplicitParam(value = "关注人的id",name = "followedUserId")
+    @ResponseBody
+    @GetMapping("/follow/deleteFollowMe")
+    public void deleteFollowMe(Integer followedUserId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(collectionService.ddeleteFollow(followedUserId,userId) != 0){
+            //成功
+            model.addAttribute("isSuccess","true");
+            response.setStatus(200);
+        }else {
+            //失败
+            model.addAttribute("isSuccess","false");
+            response.setStatus(404);
+        }
+    }
+
+    @ApiOperation("模糊查询关注我的人")
+    @ApiImplicitParam(value = "搜索内容",name = "content")
+    @ResponseBody
+    @PostMapping("/follow/queryFuzzyFollowMe")
+    public List<User> queryFuzzyFollowMe(String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<User> myFollowUser = null;
+        if(userId != null && content != null){
+            myFollowUser = collectionService.queryFuzzyMyFollowMe(userId, content);
+            response.setStatus(200);
+        } else {
+            response.setStatus(404);
+        }
+        return myFollowUser;
+    }
+
+    @ApiOperation("创建话题")
+    @ApiImplicitParam(value = "话题标题",name = "title")
+    @ResponseBody
+    @PostMapping("/topic/addTopic")
+    public void addTopic(String title,@ApiIgnore("model") Model model){
+        if(topicService.createTopic(title) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("参与话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题id",name = "topicId")
+    })
+    @ResponseBody
+    @PostMapping("/topic/participateTopic")
+    public void participateTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(topicService.participateTopic(topicId,userId) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("用户退出话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题id",name = "topicId")
+    })
+    @ResponseBody
+    @PostMapping("/topic/participateOutTopic")
+    public void participateOutTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(topicService.removeUserOfThisTopic(userId,topicId) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("展示所有话题")
+    @ResponseBody
+    @PostMapping("/topic/selectAllTopic")
+    public List<Topic> selectAllTopic(@ApiIgnore("model") Model model){
+        List<Topic> topics = topicService.selectAllTopic();
+        model.addAttribute("allTopic",topics);
+        return topics;
     }
 }

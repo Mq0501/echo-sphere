@@ -49,6 +49,13 @@ public interface ManagerService {
     PageInfo<User> fuzzyQuery(Integer pageNumber,String nickName);
 
     /**
+     * 模糊查询
+     * @param nickName 昵称
+     * @return 所有符合条件的用户集合
+     */
+    List<User> fuzzyQuery(String nickName);
+
+    /**
      * 修改用户的信息
      * @param userMessage 新的用户的信息
      * @return 影响数据哭的行数
