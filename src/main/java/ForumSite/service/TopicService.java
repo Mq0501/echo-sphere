@@ -8,11 +8,13 @@ import java.util.List;
 public interface TopicService {
     /**
      * 创建话题
-     * @param title 题目
+     *
+     * @param title     题目
+     * @param introduce
      * @return 影响数据库的行数
      */
     //创建话题
-    int createTopic(@Param("title") String title);
+    int createTopic(@Param("title") String title, String introduce);
 
     /**
      * 用户参与话题
@@ -87,4 +89,13 @@ public interface TopicService {
      */
     //查询热门话题，参与度 或 浏览量最高
     List<Topic> selectHighPartAndView();
+
+    /**
+     * 更改话题的标题
+     *
+     * @param topicId  话题id
+     * @param newTitle 新话题的标题
+     * @return 影响数据库的行数
+     */
+    int updateTopic(Integer topicId, String newTitle);
 }

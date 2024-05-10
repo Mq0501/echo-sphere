@@ -8,11 +8,13 @@ import java.util.List;
 public interface TopicMapper {
     /**
      * 创建话题
-     * @param title 题目
+     *
+     * @param title     题目
+     * @param introduce 简介
      * @return 影响数据库的行数
      */
     //创建话题
-    int createTopic(@Param("title") String title);
+    int createTopic(@Param("title") String title, @Param("introduce") String introduce);
 
     /**
      * 用户参与话题
@@ -118,4 +120,12 @@ public interface TopicMapper {
     //查询热门话题，参与度 或 浏览量最高
     List<Topic> selectHighPartAndView();
 
+    /**
+     * 修改话题的标题
+     *
+     * @param topicId  话题id
+     * @param newTitle 新话题的标题
+     * @return 影响数据库的行数
+     */
+    int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newTitle") String newTitle);
 }

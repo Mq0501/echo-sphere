@@ -35,28 +35,60 @@ window.addEventListener('scroll',function (){
                 pagesize = data.pages;
                 pageMassageArr = data.list;
                 for(var  i = 0; i < pageMassageArr.length;i ++) {
-                    let img;
-                    let video;
+                    let Article;
+                    let Textpicture;
                     let conent;
-
+                    let collect;
+                    let like;
+                    //判断是否有标题内容
+                    if(pageMassageArr[i].textTitle){
+                        Textpicture = `<div class="Textpicture">${pageMassageArr[i].textTitle}</div>`
+                    }
+                    //判断是否有文章内容
+                    if(pageMassageArr[i].text){
+                        Article = `<div class="Article">${pageMassageArr[i].text}</div>`
+                    }
+                    //判断有没有视频与图片传过来
                     if(pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath ){
-                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2" controls> </video>
-                                         <img  class='InvitationPicture' align="left" hspace="4" vspace="4" src ="${pageMassageArr[i].textImgPath}" id="3">`
+                        conent=` <div class="InvitationPicture" align="center">
+                        <video class="Invitationsmall" src=" ${pageMassageArr[i].textVideoPath}" id="2" controls></video>
+                    </div>
+                   <div class="InvitationPicture" align="center">
+                       <img  class="Invitationsmall"  src="${pageMassageArr[i].textImgPath}" id="3">
+                   </div>`
 
 
                     }else if(pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
-                        conent=` 
-                                         <img  class='InvitationPicture' align="left" hspace="4" vspace="4" src ="${pageMassageArr[i].textImgPath}" id="3">`
+                        conent=` <div class="InvitationPicture" align="center">
+                       <img  class="Invitationsmall" src="${pageMassageArr[i].textImgPath}" id="3">
+                   </div>`
 
 
                     }else if(!pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath){
-                        conent=` <video class='InvitationPicture'  src="${pageMassageArr[i].textVideoPath}" id="2" controls> </video>
-                                         `
+                        conent=`<div class="InvitationPicture" align="center">
+                        <video class="Invitationsmall" src=" ${pageMassageArr[i].textVideoPath}" id="2" controls></video>
+                    </div>`
                     }else if(!pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
                         conent=``
                     }
 
+                    //判断用户是否点赞或收藏
+                    if(pageMassageArr[i].collectionForum != null){
+                        collect=`<div class="CollectInvitationYellow" onClick="Hoarding(this)" >&#xe644;</div>`
 
+                    }else{
+                        collect=`<div class="CollectInvitation" onClick="Hoarding(this)" >&#xe644;</div>`
+
+                    }
+                    if(pageMassageArr[i].likeForumId != null){
+
+                        like=`    <div class="UpvoteInvitationRed" onClick="Like(this)">&#xec7f;</div>`
+
+
+                    }else{
+                        like=`    <div class="UpvoteInvitation" onClick="Like(this)">&#xec7f;</div>`
+
+                    }
 
 
                     strs += ` <div class="InvitationBox" >
@@ -68,15 +100,14 @@ window.addEventListener('scroll',function (){
             <div class="InvitationText" id='${pageMassageArr[i].userId}'>
             <div class="SmallTriangle" ></div>
             <!-- 正文 -->
-            <div class="MainText" >
+            <div class="MainText" id='${pageMassageArr[i].id}'>
                 <!-- 用户名字 -->
-                <div class="UserName" ></div>
+                <div class="UserName" >${pageMassageArr[i].kindOfForumText}</div>
                 <!-- 正文 -->
                 <div class="WriteText">
                    ${conent}
-                           
-                    <div class="Textpicture">${pageMassageArr[i].textTitle}</div>
-                    <div class="Article">${pageMassageArr[i].text}</div>
+                    ${Textpicture}
+                    ${Article}
                 </div>
                 <!-- 展开 -->
                 <div class="Unfold" onclick="Spread(this)">
@@ -98,9 +129,18 @@ window.addEventListener('scroll',function (){
                         <div class="ReportInvitation"  onclick="openReport(this)" >举报</div>
                         <div class="RemarkInvitation" onclick="OpenRemark(this)">评论</div>
                         <div class="CheckInvitation">查看全文</div>
-                        <div class="CollectInvitation iconfont" onclick="Hoarding(this)">&#xe644;</div>
+                      <div class="collectionBox">
+                               ${collect}
+                            
+                          <div class="Count">(<div >${pageMassageArr[i].collectionCount}</div>)</div>
+                        </div>
                         <div class="RewardInvitation">打赏</div>
-                        <div class="UpvoteInvitation iconfont" onclick="Like(this)">&#xec7f;</div>
+                       <div class="likeBox">
+                               ${like}
+                       
+                       
+                         <div class="Count">(<div >${pageMassageArr[i].likeCount}</div>)</div>
+                        </div>
                     </div>
                 </div>
                 <!-- 评论页 -->
@@ -181,8 +221,11 @@ function PutAway(event) {
 }
 //收藏
 function Hoarding(event) {
-    let forumId =event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-    if (event.style.color == 'yellow') {
+    let forumId =event.closest('.MainText').id
+    let collectCount = event.nextElementSibling.firstElementChild.innerHTML
+    let count = collectCount
+    console.log(event)
+    if (event.className == 'CollectInvitationYellow') {
         $.ajax({
             url:"http://localhost:8080/collection/deleteCollectionForumSite",
             type:"post",
@@ -190,8 +233,15 @@ function Hoarding(event) {
                 id:forumId,
             },
             success:function (data){
+
+                count--;
+                if(count < 0){
+                    count =0;
+                }
+                event.nextElementSibling.firstElementChild.innerHTML=count;
                 prompt('取消收藏成功',"#507a49", "#cfdcc3", "#e2efda");
-                event.style.color = 'black'
+                event.className='CollectInvitation'
+
 
             },
             error:function (data){
@@ -200,6 +250,7 @@ function Hoarding(event) {
         })
 
     } else {
+        console.log('put')
 
         $.ajax({
             url:"http://localhost:8080/collection/addCollectionForumSite",
@@ -208,8 +259,11 @@ function Hoarding(event) {
                 forumId:forumId,
             },
             success:function (data){
+                count ++
+                event.nextElementSibling.firstElementChild.innerHTML=count;
                 prompt('收藏成功！',"#507a49", "#cfdcc3", "#e2efda");
-                event.style.color = 'yellow'
+                event.className='CollectInvitationYellow'
+
 
             },
             error:function (data){
@@ -220,8 +274,12 @@ function Hoarding(event) {
 }
 //点赞
 function Like(event) {
-    let forumId =event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-    if (event.style.color == 'red') {
+    let forumId =event.closest('.MainText').id
+    let likeCount =  event.nextElementSibling.firstElementChild.innerHTML
+    let count = likeCount
+    console.log(event.className)
+
+    if (event.className=='UpvoteInvitationRed') {
 
         $.ajax({
             url:"http://localhost:8080/forum/downUserLikeForum",
@@ -230,8 +288,15 @@ function Like(event) {
                 id:forumId,
             },
             success:function (data){
+                count--
+                if(count < 0){
+                    count =0;
+                }
+                event.nextElementSibling.firstElementChild.innerHTML=count
                 prompt('取消点赞成功',"#507a49", "#cfdcc3", "#e2efda");
-                event.style.color = 'black'
+
+                event.className='UpvoteInvitation'
+
 
             },
             error:function (data){
@@ -248,8 +313,11 @@ function Like(event) {
                 id:forumId,
             },
             success:function (data){
+                count++
+                event.nextElementSibling.firstElementChild.innerHTML=count
                 prompt('点赞成功！',"#507a49", "#cfdcc3", "#e2efda");
-                event.style.color = 'red'
+                event.className='UpvoteInvitationRed'
+
 
             },
             error:function (data){
@@ -328,6 +396,7 @@ let Remarksize=10;
 let RemarkStr;
 let RemarkArr =[];
 function RemarkPage(a,b,c){
+
     let commentId=document.querySelector('.PostComments').id//b
     let pageNumber = document.querySelector('.HeadPortrait').id//c
     console.log(a,b,c)
@@ -443,7 +512,6 @@ function MoreRemark(event) {
 //发布评论
 function PostUp(event){
     let CommentsValue=event.previousElementSibling.value
-
     let receiveld= event.id
     $.ajax({
         url:"http://localhost:8080/message/sendCommentMessage",
@@ -456,7 +524,7 @@ function PostUp(event){
 
             const context="评论了您的帖子"
             const isNotice=1
-            const receive=document.querySelector('.id').value
+            const receive=event.closest('.InvitationText').id
             console.log(111)
             console.log(receive)
             $.ajax({
@@ -465,7 +533,8 @@ function PostUp(event){
                 data:{
                     content:context,
                     receiveId:receive,
-                    isNotice:isNotice
+                    isNotice:isNotice,
+                    fotumId:receiveld
                 },
                 success:function(){
                     console.log(121)
@@ -498,6 +567,7 @@ function PostUp(event){
 
 //关闭举报页
 function guanbiReport(event) {
+
     Report.style.transition = 'all 2s linear';
     Report.style.display = 'none'
 
@@ -505,7 +575,11 @@ function guanbiReport(event) {
 }
 // 打开举报页
 let Report = document.querySelector('.xiugai')
+let ForumId ;
+let Receiveld;
 function openReport(event) {
+    ForumId= event.closest(".MainText").id
+    Receiveld= event.closest(".InvitationText").id
     Report.style.transition = 'all 2s linear';
     Report.style.display = 'block'
 
@@ -514,30 +588,34 @@ function openReport(event) {
     //确定举报
 function ReportOnclick(event){
  let ReportMassage = document.querySelector('.searchbox').value
-    let forumId= event.parentNode.parentNode.parentNode.previousElementSibling.firstElementChild.nextElementSibling.id
-    let receiveld= event.parentNode.parentNode.parentNode.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-    $.ajax({
-        url:"http://localhost:8080//message/reportForum",
-        type:"post",
-        data:{
-            forumId:forumId,
-            message:ReportMassage,
-            receiveId:receiveld,
-        },
-        success:function (data){
-            let mas =document.querySelector('.searchbox')
-            mas.value=''
-            Report.style.transition = 'all 2s linear';
-            Report.style.display = 'none'
+    if(!ReportMassage){
+        prompt( "请输入举报信息!","#a94442","#ebccd1","#f2dede")
+    }else{
+        $.ajax({
+            url:"http://localhost:8080//message/reportForum",
+            type:"post",
+            data:{
+                forumId:ForumId,
+                message:ReportMassage,
+                receiveId:Receiveld,
+            },
+            success:function (data){
+                let mas =document.querySelector('.searchbox')
+                mas.value=''
+                Report.style.transition = 'all 2s linear';
+                Report.style.display = 'none'
 
-            prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
-        },
-        error:function(data){
-            console.log(data)
-        }
+                prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
+            },
+            error:function(data){
+                console.log(data)
+            }
 
 
-    })
+        })
+
+    }
+
 }
 
 // 点击头像跳转个人中心

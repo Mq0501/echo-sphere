@@ -14,9 +14,9 @@ public class TopicServiceImpl implements TopicService {
     TopicMapper topicMapper;
 
     @Override
-    public int createTopic(String title) {
+    public int createTopic(String title, String introduce) {
         if(title != null && !title.isEmpty())
-            return topicMapper.createTopic(title);
+            return topicMapper.createTopic(title,introduce);
         else
             return 0;
     }
@@ -101,5 +101,10 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public List<Topic> selectHighPartAndView() {
         return topicMapper.selectHighPartAndView();
+    }
+
+    @Override
+    public int updateTopic(Integer topicId, String newTitle) {
+        return topicMapper.updateTopicTitle(topicId,newTitle);
     }
 }
