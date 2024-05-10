@@ -456,7 +456,7 @@ function PostUp(event){
 
             const context="评论了您的帖子"
             const isNotice=1
-            const receive=document.querySelector('.id').value
+            const receive=event.closest('.InvitationText').id
             console.log(111)
             console.log(receive)
             $.ajax({
