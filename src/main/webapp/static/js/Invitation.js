@@ -522,7 +522,7 @@ function PostUp(event){
         },
         success:function (data){
 
-       const context="评论了您的帖子"
+            const context="评论了您的帖子"
             const isNotice=1
             const receive=event.closest('.InvitationText').id
             console.log(111)
@@ -533,7 +533,8 @@ function PostUp(event){
                 data:{
                     content:context,
                     receiveId:receive,
-                    isNotice:isNotice
+                    isNotice:isNotice,
+                    fotumId:receiveld
                 },
                 success:function(){
                     console.log(121)
@@ -544,7 +545,6 @@ function PostUp(event){
                     console.log(122)
                 }
             })
-
 
             event.previousElementSibling.value=''
             let b =event.id
