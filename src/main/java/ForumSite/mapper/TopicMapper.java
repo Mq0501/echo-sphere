@@ -118,4 +118,12 @@ public interface TopicMapper {
     //查询热门话题，参与度 或 浏览量最高
     List<Topic> selectHighPartAndView();
 
+    /**
+     * 修改话题的标题
+     *
+     * @param topicId  话题id
+     * @param newTitle 新话题的标题
+     * @return 影响数据库的行数
+     */
+    int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newTitle") String newTitle);
 }

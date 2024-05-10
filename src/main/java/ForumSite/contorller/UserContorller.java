@@ -297,17 +297,20 @@ public class UserContorller {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
             @ApiImplicitParam(value = "发私信的内容",name = "content",required = true),
             @ApiImplicitParam(value = "1：通知，没有值：私信",name = "isNotice"),
+            @ApiImplicitParam(value = "通知，评论帖子时，传递的贴子id",name = "fotumId"),
     })
     @PostMapping("/message/sendPersonMessage")
-    public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,Integer fotumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(content.length() <= 200){
             Integer sendId = null;
+            ForumText forum = null;
             User receiveUser = managerService.selectUserById(receiveId);
             if(isNotice != null){
                 sendId = 1;
                 User commentUser = managerService.selectUserById((Integer)session.getAttribute("userId"));
                 receiveUser.setVatar(commentUser.getVatar());
                 receiveUser.setNickname(commentUser.getNickname());
+                forum = selectForumService.selectForumById(fotumId, receiveId);
             }
             else
                 sendId = (Integer)session.getAttribute("userId");
@@ -315,6 +318,9 @@ public class UserContorller {
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
                     null,"0");
+            if(fotumId != null && forum != null){
+                messageAndComment.setForumImg(forum.getTextImgPath());
+            }
             if(!messageAndComment.getContext().isEmpty()){
                 if(messageService.sendMessage(messageAndComment)!=0){
                     //TODO 发送成功
@@ -1114,6 +1120,33 @@ public class UserContorller {
         }
     }
 
+    @ApiOperation("删除话题")
+    @ApiImplicitParam(value = "话题id",name = "topicId")
+    @ResponseBody
+    @PostMapping("/topic/deleteTopic")
+    public void deleteTopic(Integer topicId,@ApiIgnore("model") Model model){
+        if(topicService.deleteTopic(topicId) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("更改话题的标题")
+    @ApiImplicitParams(value = {
+        @ApiImplicitParam(value = "话题id",name = "topicId"),
+        @ApiImplicitParam(value = "话题的新的内容",name = "newTitle"),
+    })
+    @ResponseBody
+    @PostMapping("/topic/updateTopic")
+    public void updateTopic(Integer topicId,String newTitle,@ApiIgnore("model") Model model){
+        if(topicService.updateTopic(topicId,newTitle) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
     @ApiOperation("参与话题")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "话题id",name = "topicId")
@@ -1144,7 +1177,7 @@ public class UserContorller {
         }
     }
 
-    @ApiOperation("展示所有话题")
+    @ApiOperation("查找所有话题")
     @ResponseBody
     @PostMapping("/topic/selectAllTopic")
     public List<Topic> selectAllTopic(@ApiIgnore("model") Model model){
