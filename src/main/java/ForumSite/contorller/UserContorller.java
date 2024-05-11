@@ -7,6 +7,7 @@ import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import ForumSite.service.*;
+import com.github.pagehelper.Page;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
 import org.apache.ibatis.annotations.Param;
@@ -1128,7 +1129,7 @@ public class UserContorller {
     @ApiImplicitParam(value = "话题id",name = "topicId")
     @ResponseBody
     @PostMapping("/topic/deleteTopic")
-    public void deleteTopic(Integer topicId,@ApiIgnore("model") Model model){
+    public void deleteTopic(Integer[] topicId,@ApiIgnore("model") Model model){
         if(topicService.deleteTopic(topicId) != 0){
             model.addAttribute("isSuccess","true");
         } else {
@@ -1145,6 +1146,23 @@ public class UserContorller {
     @PostMapping("/topic/updateTopic")
     public void updateTopic(Integer topicId,String newTitle,@ApiIgnore("model") Model model){
         if(topicService.updateTopic(topicId,newTitle) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("通过话题的标题模糊查找话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "输入框内容",name = "content"),
+            @ApiImplicitParam(value = "要查看的页码",name = "pageNumber"),
+    })
+    @ResponseBody
+    @PostMapping("/topic/fuzzySelectTopic")
+    public void fuzzySelectTopic(Integer pageNumber,String content,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topic = topicService.fuzzySelectTopic(content,pageNumber);
+        if(topic != null && topic.getSize() != 0){
+            model.addAttribute("topic",topic);
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");
@@ -1184,8 +1202,8 @@ public class UserContorller {
     @ApiOperation("查找所有话题")
     @ResponseBody
     @PostMapping("/topic/selectAllTopic")
-    public List<Topic> selectAllTopic(@ApiIgnore("model") Model model){
-        List<Topic> topics = topicService.selectAllTopic();
+    public PageInfo<Topic> selectAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
         model.addAttribute("allTopic",topics);
         return topics;
     }

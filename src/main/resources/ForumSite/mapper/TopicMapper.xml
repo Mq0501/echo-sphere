@@ -66,21 +66,33 @@
         delete from forumtext where id = #{forumId}
     </delete>
 
-    <!--int deleteTopic1(@Param("topicId")Integer topicId);-->
-    <!--int deleteTopic2(@Param("topicId")Integer topicId);-->
-    <!--int deleteTopic3(@Param("topicId")Integer topicId);-->
-    <!--int deleteTopic4(@Param("topicId")Integer topicId);-->
+    <!--int deleteTopic1(@Param("topicId")Integer[] topicId);-->
+    <!--int deleteTopic2(@Param("topicId")Integer[] topicId);-->
+    <!--int deleteTopic3(@Param("topicId")Integer[] topicId);-->
+    <!--int deleteTopic4(@Param("topicId")Integer[] topicId);-->
     <delete id="deleteTopic1">
-        delete from topic where id = #{topicId}
+        delete from topic where id in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
     <delete id="deleteTopic2">
-        delete from forumtext where id in (select forumId from topic_forumText where topicId = #{topicId})
+        delete from forumtext where id in (select forumId from topic_forumText where topicId in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
     <delete id="deleteTopic3">
-        delete from topic_forumText where topicId = #{topicId}
+        delete from topic_forumText where topicId in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
     <delete id="deleteTopic4">
-        delete from topic_user where topicId = #{topicId}
+        delete from topic_user where topicId in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
 
     <!--List<Topic> selectAllTopic();-->
@@ -106,4 +118,9 @@
     <update id="updateTopicTitle">
         update topic set title = #{newTitle} where id = #{topicId}
     </update>
+
+    <!--List<Topic> fuzzyqurty(@Param("content") String content);-->
+    <select id="fuzzyqurty" resultType="Topic">
+        select * from topic where title like "%"#{content}"%"
+    </select>
 </mapper>
