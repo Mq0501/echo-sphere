@@ -74,6 +74,7 @@ body {
 
 .topicChartOut td {
     word-break: break-all;
+    padding-right: 10px;
 }
 
 .topicChartOut #topic_Head {
@@ -85,7 +86,7 @@ body {
 
 .topicChartOut #topic_Head .pick {
     margin-left: 50px;
-    width: 70px;
+    width: 10%;
 }
 
 .topicChartOut #topic_Head .pick input {
@@ -97,27 +98,23 @@ body {
 }
 
 .topicChartOut #topic_Head .name {
-    width: 140px;
-}
-
-.topicChartOut #topic_Head .time {
-    width: 120px;
+    width: 18%;
 }
 
 .topicChartOut #topic_Head .content {
-    width: 166px;
+    width: 30%;
 }
 
 .topicChartOut #topic_Head .participation {
-    width: 100px;
+    width: 15%;
 }
 
 .topicChartOut #topic_Head .browse {
-    width: 100px;
+    width: 15%;
 }
 
 .topicChartOut #topic_Head .operate {
-    width: 110px;
+    width: 20%;
 }
 
 .topicHead{

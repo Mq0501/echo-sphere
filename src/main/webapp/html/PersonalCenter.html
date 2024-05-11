@@ -116,6 +116,27 @@
                 </div>
                 <a class="postTime" th:href="@{/select/getForumById(forumId=${post.id})}"><span th:text="${post.putTime}">4.6.2024</span></a>
             </div>
+            <div class="personPost" th:if="${currentUserMessage.id} eq ${session.userId}" th:each="onlyMe,status : ${onyMe}">
+                <span class="onlyMe"><i class="iconfont">&#xe66d;</i></span>
+                <div class="category">
+                    <div class="textPost postCate" th:if="${onlyMe.text}"><i class="iconfont">&#xe60b;</i></div>
+                    <div class="imgPost postCate" th:if="${onlyMe.textImgPath}" th:unless="${onlyMe.text}"><i class="iconfont">&#xe694;</i></div>
+                    <div class="videoPost postCate" th:if="${onlyMe.textVideoPath}" th:unless="${onlyMe.text}"><i class="iconfont">&#xe62a;</i></div>
+                    <div class="textDelete"><i class="iconfont">&#xe6a0;</i></div>
+                    <button class="deleteId" th:value="${onlyMe.id}" style="display: none"></button>
+                </div>
+                <div class="postPart">
+                    <h3 th:if="${onlyMe.textTitle}" th:text="${onlyMe.textTitle}"></h3>
+                    <div>
+                        <img th:if="${onlyMe.textImgPath}" th:src="${onlyMe.textImgPath}" alt="帖子">
+                        <video id="onlyMeVideo" th:if="${onlyMe.textVideoPath}" th:src="${onlyMe.textVideoPath}" controls style="width: 300px; height: auto">
+                            <source type="video/mp4">
+                        </video>
+                        <span th:if="${onlyMe.text}" th:text="${onlyMe.text}">有没有那么一件单品，一张照片，一幅美景或一杯暖饮，让你流连忘返，回味无穷？FUTURE的视觉设计，希望悄悄的留住你的视线，带给你唯一却熟悉的感觉...</span>
+                    </div>
+                </div>
+                <a class="postTime" th:href="@{/select/getForumById(forumId=${onlyMe.id})}"><span th:text="${onlyMe.putTime}">4.6.2024</span></a>
+            </div>
         </div>
         <!-- 版权 -->
         <div class="copyright" th:fragment="copyright">

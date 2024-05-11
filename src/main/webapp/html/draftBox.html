@@ -60,6 +60,8 @@
                         <source type="video/mp4">
                     </video>
                     <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
+                    <div class="postWaring" th:if="${draft.isIllegal eq '3'}"><a><i class="iconfont">&#xe89c;</i>该文章因违规被打回，请修改后重新发布</a></div>
+                    <input th:value="${draft.isIllegal}" style="display: none">
                     <div class="draftBtn draftFun">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draft.id})}">编辑</a>
                         <button class="draftPublish" th:value="${draft.id}">发布</button>

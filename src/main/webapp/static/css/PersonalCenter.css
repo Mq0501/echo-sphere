@@ -76,6 +76,7 @@ body {
     padding: 40px 60px;
     /* 用户无法选中 */
     user-select: none;
+    position: relative;
 }
 
 .personPost .category .postCate {
@@ -313,4 +314,18 @@ body {
 
 .reviseInform .cancel:hover {
     background-color: #cecbcb;
+}
+
+/*.onlyMe{*/
+/*    display: flex;*/
+/*    width: 200px;*/
+/*    margin: 20px 0px;*/
+/*    position: relative;*/
+/*    left: 50px;*/
+/*}*/
+
+.onlyMe{
+    position: absolute;
+    left: 34px;
+    top: 54px;
 }
