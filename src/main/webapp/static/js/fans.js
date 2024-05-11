@@ -89,3 +89,5 @@ searchBtn.onclick = function (){
         prompt("请输入搜索内容！", "#a94442", "#ebccd1", "#f2dede");
     }
 }
+
+// 添加关注

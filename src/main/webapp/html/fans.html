@@ -38,7 +38,7 @@
                         <button class="removeFans" th:value="${fans.id}">移除粉丝</button>
                         <p class="fansUpdate" th:text="${fans.introduce}"></p>
                     </div>
-                    <div class="concern" th:if="${fans.isFollowHe eq 'null'}"><i class="iconfont">&#xe712;</i></div>
+                    <div class="concern" th:if="${fans.isFollowHe eq undefined}"><i class="iconfont">&#xe712;</i></div>
                 </div>
             </div>
             <div class="cxbox">

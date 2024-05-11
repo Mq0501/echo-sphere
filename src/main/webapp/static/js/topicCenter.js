@@ -94,6 +94,36 @@ function del(btn){
 }
 
 
+// 搜索
+const searchBtn = document.getElementById("search")
+searchBtn.onkeyup = function (event) {
+    let e = event || window.event;
+    if (e && e.keyCode == 13) { //回车键的键值为13
+        let content = searchBtn.value
+        $.ajax({
+            url: `http://localhost:8080/topic/fuzzySelectTopic`,
+            type: "POST",
+            data: {
+                content: content,
+                pageNumber: 1,
+            },
+            success: function (date) {
+                let topicResult = [];
+                topicResult = date
+                console.log(date)
+                for(let i = 0; i < topicResult.length; i++) {
+
+                }
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
+
+
+
 // 多选
 //全选
 function select() {
