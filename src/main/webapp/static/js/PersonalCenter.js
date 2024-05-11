@@ -99,24 +99,6 @@ $(function() {
     })
 })
 
-// 限制字数
-function residualFigure(txt, residue, max){
-    $(txt).on("keyup",function(){
-        var content = $(txt).val().replace(/\s/g,''),//获取输入内容容器中的值
-            len = content.length,//获取输入容器中值的长度
-            residual_number = max - len;//最大输入限制的数值-获取输入容器中值的长度，得到改变剩余数字的值
-        if(residual_number < 0){
-            residual_number = 0;//防止剩余数字的值出现负数情况
-        }
-        //判断 若输入框里的内容长度大于给定限制的数值，则只保留给定限制的数值长度的内容
-        if(len > max){
-            $(txt).val(content.substring(0,max));
-        }
-        //更改剩余数字数值
-        $(residue).text(residual_number);
-    });
-}
-
 const limitNum = document.getElementsByClassName("limitNum")[0]
 const introduce = document.getElementById("introduce")
 residualFigure(introduce, limitNum, 100)
