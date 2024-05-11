@@ -1,3 +1,14 @@
+//过滤标签，空格
+function setText(val) {
+    if (val != null && val != "") {
+        let re1 = new RegExp("<.+?>|&.+?;", "g"); //匹配html标签的正则表达式，"g"是搜索匹配多个符合的内容
+        let msg = val.replace(re1, ""); //执行替换成空字符
+        msg = msg.replace(/\s/g, ""); //去掉所有的空格（中文空格、英文空格都会被替换）
+        msg = msg.replace(/[\r\n]/g, ""); //去掉所有的换行符
+        return msg //获文本文字内容的前100个字符
+    }
+}
+
 // 添加话题
 const add = document.getElementById("add")
 const  addCenterOut = document.getElementsByClassName("addCenterOut")[0]
@@ -18,4 +29,65 @@ function hide(btn){
             .catch(function () {})
     }
 }
+// 确认添加
+const addTrue = document.getElementById("addTrue")
+addTrue.onclick = function (){
+    let addTitle = setText(document.getElementById("addTitle").value)
+    let addBriefly = setText(document.getElementById("addBriefly").value)
+    console.log(addTitle)
+    console.log(addBriefly)
+    if(addTitle == "" || addTitle == undefined){
+        prompt("请输入话题标题！！", "#084298", "#b6d4fe", "#cfe2ff");
+    }else if(addBriefly == "" || addBriefly == undefined){
+        prompt("请输入话题简介！！", "#084298", "#b6d4fe", "#cfe2ff");
+    }else{
+        $.ajax({
+            url: "http://localhost:8080/topic/addTopic",
+            type: "POST",
+            data: {
+                title: addTitle,
+                introduce: addBriefly,
+            },
+            success: function (result) {
+                console.log(111)
+                prompt("添加话题成功！！", "#507a49", "#cfdcc3", "#e2efda");
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
+
+// 多选
+//全选
+function select() {
+    let pickbtn = document.querySelector("#pickbtn");
+    //获取所有多选按钮
+    let tbody = document.querySelector('tbody');
+    let trs = tbody.querySelectorAll('input');
+    pickbtn.onclick = function () {
+        //遍历tbody中的每个多选框并把checked（默认选中属性）赋值为true
+        for (let i = 0; i < trs.length; i++) {
+            trs[i].checked = this.checked;
+        }
+    }
+    for (let i = 0; i < trs.length; i++) {
+        trs[i].onclick = function () {
+            let count = 0;
+            for (let j = 0; j < trs.length; j++) {
+                if (trs[j].checked) {
+                    count++;
+                }
+            }
+            if (count == trs.length) {
+                pickbtn.checked = true;
+            } else {
+                pickbtn.checked = false;
+            }
+        }
+    }
+}
+select()
+
 

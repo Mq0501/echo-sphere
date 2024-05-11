@@ -281,18 +281,11 @@ public class UserContorller {
         return "homePage";
     }
 
-    @ApiOperation("内部跳转到个人中心")
-    @GetMapping("/editable/PCenter")
-    public String PCenter(){
-        return "redirect:/personalCenter/PCenter";
+    @ApiOperation("内部跳转到首页")
+    @GetMapping("/topic/gotoManagerTopic")
+    public String gotoManagerTopic(){
+        return "redirect:/topic/selectAllTopic?pageNumber=1";
     }
-
-    @ApiOperation("内部跳转个人草稿箱")
-    @GetMapping("/editable/Draft")
-    public String Draft(){
-        return "redirect:/select/selectOwnDraftForum";
-    }
-
     @ApiOperation("登录用户发私信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
@@ -1200,11 +1193,10 @@ public class UserContorller {
     }
 
     @ApiOperation("查找所有话题")
-    @ResponseBody
-    @PostMapping("/topic/selectAllTopic")
-    public PageInfo<Topic> selectAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
+    @GetMapping("/topic/selectAllTopic")
+    public String selectAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
         PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
         model.addAttribute("allTopic",topics);
-        return topics;
+        return "topicCenter";
     }
 }

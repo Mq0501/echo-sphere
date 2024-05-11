@@ -325,3 +325,11 @@ function prompt(part, color, borColor, bacColor) {
         }
     }, 20)
 }
+
+// 返回
+const returnCenter = document.getElementsByClassName("returnCenter")
+for(let i = 0;i < returnCenter.length;i++){
+    returnCenter[i].onclick = function (){
+        window.history.back()
+    }
+}

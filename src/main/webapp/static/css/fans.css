@@ -27,6 +27,11 @@ body {
     font-size: 30px;
 }
 
+.fansHead a{
+    text-decoration: none;
+    color: black;
+}
+
 .fansOut{
     position: relative;
 }
@@ -131,6 +136,18 @@ body {
 
 .fansText:hover .removeFans{
     display: inline-flex;
+}
+
+.concern{
+    color: white;
+}
+
+.concern:hover{
+    color: #cbcbcb;
+}
+
+.concern i{
+    font-size: 20px;
 }
 
 /*分页*/

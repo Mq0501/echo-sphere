@@ -6,6 +6,13 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "2302011",
+      "name": "私密",
+      "font_class": "simi",
+      "unicode": "e66d",
+      "unicode_decimal": 58989
+    },
+    {
       "icon_id": "4406935",
       "name": "话题",
       "font_class": "huati",

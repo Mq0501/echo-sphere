@@ -96,12 +96,12 @@
     </delete>
 
     <!--List<Topic> selectAllTopic();-->
-    <select id="selectAllTopic">
-        select * from topic;
+    <select id="selectAllTopic" resultType="Topic">
+        select * from topic
     </select>
 
     <!--List<Topic> selectThisTopic(@Param("topicId")Integer topicId);-->
-    <select id="">
+    <select id="selectThisTopic" resultType="Topic">
         select *,(select max(putTime) from forumtext where id in
         (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
         from forumtext
@@ -110,7 +110,7 @@
     </select>
 
     <!--List<Topic> selectHighPartAndView();-->
-    <select id="selectHighPartAndView">
+    <select id="selectHighPartAndView" resultType="Topic">
         select * from topic order by participate or viewVolume desc
     </select>
 
