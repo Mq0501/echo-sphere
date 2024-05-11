@@ -1105,8 +1105,8 @@ public class UserContorller {
 
     @ApiOperation("创建话题")
     @ApiImplicitParams(value = {
-        @ApiImplicitParam(value = "话题标题",name = "title"),
-        @ApiImplicitParam(value = "话题简介",name = "introduce"),
+            @ApiImplicitParam(value = "话题标题",name = "title"),
+            @ApiImplicitParam(value = "话题简介",name = "introduce"),
     })
     @ResponseBody
     @PostMapping("/topic/addTopic")
@@ -1121,9 +1121,10 @@ public class UserContorller {
     @ApiOperation("删除话题")
     @ApiImplicitParam(value = "话题id",name = "topicId")
     @ResponseBody
-    @PostMapping("/topic/deleteTopic")
-    public void deleteTopic(Integer[] topicId,@ApiIgnore("model") Model model){
-        if(topicService.deleteTopic(topicId) != 0){
+    @DeleteMapping("/topic/deleteTopic")
+    public void deleteTopic(@RequestBody String topicId,@ApiIgnore("model") Model model){
+        Integer[] integetArrays = managerService.getIntegetArrays(topicId);
+        if(topicService.deleteTopic(integetArrays) != 0){
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");
@@ -1132,8 +1133,8 @@ public class UserContorller {
 
     @ApiOperation("更改话题的标题")
     @ApiImplicitParams(value = {
-        @ApiImplicitParam(value = "话题id",name = "topicId"),
-        @ApiImplicitParam(value = "话题的新的内容",name = "newTitle"),
+            @ApiImplicitParam(value = "话题id",name = "topicId"),
+            @ApiImplicitParam(value = "话题的新的内容",name = "newTitle"),
     })
     @ResponseBody
     @PostMapping("/topic/updateTopic")
@@ -1148,13 +1149,12 @@ public class UserContorller {
     @ApiOperation("通过话题的标题模糊查找话题")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "输入框内容",name = "content"),
-            @ApiImplicitParam(value = "要查看的页码",name = "pageNumber"),
     })
     @ResponseBody
     @PostMapping("/topic/fuzzySelectTopic")
-    public void fuzzySelectTopic(Integer pageNumber,String content,@ApiIgnore("model") Model model){
-        PageInfo<Topic> topic = topicService.fuzzySelectTopic(content,pageNumber);
-        if(topic != null && topic.getSize() != 0){
+    public void fuzzySelectTopic(String content,@ApiIgnore("model") Model model){
+        List<Topic> topic = topicService.fuzzySelectTopic(content);
+        if(topic != null){
             model.addAttribute("topic",topic);
             model.addAttribute("isSuccess","true");
         } else {

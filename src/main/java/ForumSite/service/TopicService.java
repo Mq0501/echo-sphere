@@ -104,8 +104,7 @@ public interface TopicService {
      * 模糊查找话题
      *
      * @param content    搜索框内容
-     * @param pageNumber
      * @return 返回符合的所有话题
      */
-    PageInfo<Topic> fuzzySelectTopic(String content, Integer pageNumber);
+    List<Topic> fuzzySelectTopic(String content);
 }
