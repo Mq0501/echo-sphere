@@ -74,7 +74,7 @@ function del(btn){
         confirm("确定删除该话题吗?删除后话题内所有帖子将会被删除").then(() => {
             $.ajax({
                 url: `http://localhost:8080/topic/deleteTopic`,
-                type: "POST",
+                type: "DELETE",
                 data: {
                     topicId: idonearr,
                 },
