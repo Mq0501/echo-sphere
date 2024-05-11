@@ -197,7 +197,8 @@ function PostUp(){
                     data:{
                         content:context,
                         receiveId:receive,
-                        isNotice:isNotice
+                        isNotice:isNotice,
+                        fotumId:receiveId
                     },
                     success:function(){
                         console.log(121)

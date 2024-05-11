@@ -7,8 +7,13 @@
     <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/static/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/static/css/confilm.css}">
 </head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <div class="head" th:replace="~{homePage :: header}">
 </div>
 <!-- 通知 -->
@@ -20,12 +25,13 @@
                 <span class="comments_Notice">评论(1)</span>
                 <span class="home_Notice">主页(1)</span>
             </div>
+            <div class="noticeBox">
             <div class="noticeNav"  th:each="notice :${Message.list}">
                 <p class="date" th:text="${notice.time}">今天</p>
                 <div class="oneNotice">
                     <div class="noticeFun">
                         <div class="content">
-                        <div class="user_Mess">
+                        <div class="user_Mess" style="display: block">
                             <img src="../static/img/avatar.jpg" th:src="${notice.sendVatar}" alt="评论者头像">
                             <i class="iconfont">&#xe623;</i>
                             <span class="user_name" th:text="${notice.sendNickname}">hann</span>
@@ -34,18 +40,20 @@
                             <div class="inform">
                                 <img src="../static/img/avatar.jpg" th:src="${notice.receiveVatar}" alt="评论者头像">
                                 <span class="name" th:text="${notice.receiveNickname}">mq</span>
-                                <span th:text="${notice.context}">评论了您的帖子</span>
+                                <span th:text="${notice.context}" class="con">评论了您的帖子</span>
                             </div>
-                        <p class="comments_Content"></p>
+                        <p class="comments_Content" th:text="${notice.context}" style="display: block"></p>
                         </div>
                         <div class="own">
-                            <img src="../static/img/推荐1.jpg" th:src="${session.userVatar}" alt="文章照片" class="ownImg">
-                            <span class="reply">回复</span>
+                            <a th:href="@{/select/getForumById(forumId=${notice.forumId})}"><img th:src="${notice.forumImg}"  alt="文章照片" class="ownImg"></a>
+                            <span class="reply" th:value="${notice.id}">删除</span>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- 分页 -->
+            </div>
+            <div class="more">查看更多</div>
+            <div class="packUp"></div>
 
         </div>
     </div>
@@ -57,4 +65,5 @@
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}"></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>
 <script type="text/javascript" src="../static/js/notice.js" th:src="@{/static/js/notice.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 </html>
