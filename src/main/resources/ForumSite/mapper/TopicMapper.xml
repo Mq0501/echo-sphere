@@ -81,6 +81,7 @@
         <foreach collection="topicId" item="id" open="(" close=")" separator=",">
             #{id}
         </foreach>
+        )
     </delete>
     <delete id="deleteTopic3">
         delete from topic_forumText where topicId in

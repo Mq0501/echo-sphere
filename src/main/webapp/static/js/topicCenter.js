@@ -49,8 +49,10 @@ addTrue.onclick = function (){
                 introduce: addBriefly,
             },
             success: function (result) {
-                console.log(111)
+
                 prompt("添加话题成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                addCenterOut.style.display = "none"
+                time()
             },
             error: function (error) {
                 console.log(error);
@@ -58,6 +60,69 @@ addTrue.onclick = function (){
         })
     }
 }
+
+// 删除话题
+// 单个删除
+const deleteBtn = document.getElementsByClassName("delete")
+for(let i = 0;i < deleteBtn.length; i++){
+    del(deleteBtn[i])
+}
+function del(btn){
+    btn.onclick = function (){
+        let idonearr =[1];
+        idonearr[0] = btn.value
+        confirm("确定删除该话题吗?删除后话题内所有帖子将会被删除").then(() => {
+            $.ajax({
+                url: `http://localhost:8080/topic/deleteTopic`,
+                type: "DELETE",
+                data: {
+                    topicId: idonearr,
+                },
+                success: function (result) {
+                    prompt("已删除该话题！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
+        })
+            .catch(function () {})
+
+    }
+
+}
+
+
+// 搜索
+const searchBtn = document.getElementById("search")
+searchBtn.onkeyup = function (event) {
+    let e = event || window.event;
+    if (e && e.keyCode == 13) { //回车键的键值为13
+        let content = searchBtn.value
+        $.ajax({
+            url: `http://localhost:8080/topic/fuzzySelectTopic`,
+            type: "POST",
+            data: {
+                content: content,
+                pageNumber: 1,
+            },
+            success: function (date) {
+                let topicResult = [];
+                topicResult = date
+                console.log(date)
+                for(let i = 0; i < topicResult.length; i++) {
+
+                }
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
+
+
 
 // 多选
 //全选
@@ -90,4 +155,9 @@ function select() {
 }
 select()
 
+function time(){
+    setTimeout(function (){
+        window.location.reload();
+    },2000)
+}
 

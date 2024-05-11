@@ -31,7 +31,7 @@
             <button class="button" id="erase">删除</button>
             <div class="searchform">
                 <i class="iconfont">&#xe61a;</i>
-                <input type="text" placeholder="请输入要查询的话题标题" class="sreach" id="search" autofocus autocomplete="off">
+                <input type="text" placeholder="请输入要查询的话题标题" class="search" id="search" autofocus autocomplete="off">
             </div>
         </div>
         <div class="topicChartOut">
@@ -58,7 +58,7 @@
                         <td class="userParticipation" th:text="${topic.participate}">11110</td>
                         <td class="userBrowse" th:text="${topic.viewVolume}">123</td>
                         <td class="operate">
-                            <button type="button" th:value="${topic.id}" class="revise"><i class="iconfont">&#xe60b;</i></button>
+<!--                            <button type="button" th:value="${topic.id}" class="revise"><i class="iconfont">&#xe60b;</i></button>-->
                             <button type="button" th:value="${topic.id}" class="delete"><i class="iconfont">&#xe659;</i></button>
                         </td>
                     </tr>
@@ -139,5 +139,5 @@
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/static/js/backStageHead.js}"></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
-<script type="text/javascript" src="../static/js/topicCenter.js" th:src="/static/js/topicCenter.js"></script>
+<script type="text/javascript" src="../static/js/topicCenter.js" th:src="@{/static/js/topicCenter.js}"></script>
 </html>

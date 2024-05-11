@@ -112,6 +112,15 @@ public class User {
         this.maxPutTime = maxPutTime;
     }
 
+    public String getIsFollowHe() {
+        return isFollowHe;
+    }
+
+    public void setIsFollowHe(String isFollowHe) {
+        this.isFollowHe = isFollowHe;
+    }
+
+
     @Override
     public String toString() {
         return "User{" +
@@ -124,6 +133,7 @@ public class User {
                 ", introduce='" + introduce + '\'' +
                 ", isIllegal='" + isIllegal + '\'' +
                 ", maxPutTime='" + maxPutTime + '\'' +
+                ", isFollowHe='" + isFollowHe + '\'' +
                 '}';
     }
 }

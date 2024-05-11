@@ -113,10 +113,9 @@ public class TopicServiceImpl implements TopicService {
     }
 
     @Override
-    public PageInfo<Topic> fuzzySelectTopic(String content, Integer pageNumber) {
+    public List<Topic> fuzzySelectTopic(String content) {
         if(content != null && !content.isEmpty()){
-            PageHelper.startPage(pageNumber,6);
-            PageInfo<Topic> page = new PageInfo<>(topicMapper.fuzzyqurty(content));
+            List<Topic> page = topicMapper.fuzzyqurty(content);
             return page;
         } else {
             return null;
