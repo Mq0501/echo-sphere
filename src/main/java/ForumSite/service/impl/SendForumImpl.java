@@ -498,4 +498,18 @@ public class SendForumImpl implements SendForumService {
         //数据库修改此贴子的信息
         forumTextMapper.updateForumTextAllMessage(oldForum);
     }
+
+    public String isPut(ForumText forumText){
+        String isPut = "";
+        if(forumText.getIsDraft().equals("0") && forumText.getTime().equals("0") && forumText.getIsOnlyMe().equals("0") && forumText.getIsIllegal().equals("2")){
+            isPut = "isPut";
+        } else if(forumText.getIsDraft().equals("0") && forumText.getTime().equals("0") && forumText.getIsOnlyMe().equals("1") && forumText.getIsIllegal().equals("2")){
+            isPut = "isOnlyMeViewPut";
+        } else if(forumText.getIsDraft().equals("1") && forumText.getTime().equals("0") && forumText.getIsOnlyMe().equals("0") && forumText.getIsIllegal().equals("2")){
+            isPut = "draftPut";
+        } else if(forumText.getIsDraft().equals("1") && !forumText.getTime().equals("0") && forumText.getIsOnlyMe().equals("0") && forumText.getIsIllegal().equals("2")){
+            isPut = "limitTimePut";
+        }
+        return isPut;
+    }
 }

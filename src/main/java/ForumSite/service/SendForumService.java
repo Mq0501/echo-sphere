@@ -101,4 +101,6 @@ public interface SendForumService {
      * @return 影响数据库的行数
      */
     void updateForum(ForumText forum,MultipartFile file,HttpSession session,Integer isToHTML);
+
+    String isPut(ForumText forumText);
 }

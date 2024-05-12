@@ -117,7 +117,8 @@ public class UserContorller {
                     return "FindPassword";
                 }
                 //登录验证码错误
-                login.getCSS(model,0);
+//                login.getCSS(model,0);
+                model.addAttribute("isCodeSuccess","false");
                 model.addAttribute("email",email);
                 return "Login";
             }
@@ -159,7 +160,8 @@ public class UserContorller {
             }
         } else {
             //TODO 密码或邮箱不对
-            login.getCSS(model,1);
+//            login.getCSS(model,1);
+            model.addAttribute("isEmailAndPasswordSuccess","false");
             model.addAttribute("email",email);
             return "SetNewUserPassword";
 
@@ -247,17 +249,20 @@ public class UserContorller {
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
-                    login.getCSS(model,2);
+//                    login.getCSS(model,2);
+                    model.addAttribute("isEmailCorrect","false");
                     model.addAttribute("email",email);
                     return "Login";
                 } else {
-                    login.getCSS(model,3);
+//                    login.getCSS(model,3);
+                    model.addAttribute("isPasswordCorrect","false");
                     //密码错误  userByEmail != null
                     return "Login";
                 }
             }
         } else {
-            login.getCSS(model,4);
+//            login.getCSS(model,4);
+            model.addAttribute("isEmailAndPasswordNotEmpty","false");
             return "Login";
         }
     }
@@ -620,8 +625,10 @@ public class UserContorller {
     //这里的photo就是文件的属性的 name
     public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText, @ApiParam(value = "图片文件") MultipartFile photo, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
         forumText.setUserId((Integer)session.getAttribute("userId"));
-        if(sendForum.putForumPhoto(forumText,photo,session))  //上传图片
-            session.setAttribute("isPut","true");
+        if(sendForum.putForumPhoto(forumText,photo,session)) {  //上传图片
+            String isPut = sendForum.isPut(forumText);
+            session.setAttribute("isPut", isPut);
+        }
         else
             session.setAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
@@ -639,10 +646,12 @@ public class UserContorller {
     @PostMapping("/option/sendForumVideo")
     public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
         forumText.setUserId((Integer)session.getAttribute("userId"));
-        if(sendForum.putForumVideo(forumText,video,session))//上传视频
-            model.addAttribute("isPut","true");
+        if(sendForum.putForumVideo(forumText,video,session)) {//上传视频
+            String isPut = sendForum.isPut(forumText);
+            session.setAttribute("isPut", isPut);
+        }
         else
-            model.addAttribute("isPut","false");
+            session.setAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
             if(task != null)
@@ -659,10 +668,12 @@ public class UserContorller {
     @PostMapping("/option/sendForumText")
     public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
         forumText.setUserId((Integer)session.getAttribute("userId"));
-        if(sendForum.putForumText(forumText))  //上传文本
-            model.addAttribute("isPut","true");
+        if(sendForum.putForumText(forumText)){  //上传文本
+            String isPut = sendForum.isPut(forumText);
+            session.setAttribute("isPut", isPut);
+        }
         else
-            model.addAttribute("isPut","false");
+            session.setAttribute("isPut","false");
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
             if(task != null)
@@ -691,10 +702,11 @@ public class UserContorller {
                     sendForum.putForumTextAndPhoto(forumText,file,session);
                 if(flag == 1)
                     sendForum.putForumTextAndVideo(forumText,file,session);
-                model.addAttribute("isPut","true");
+                String isPut = sendForum.isPut(forumText);
+                session.setAttribute("isPut", isPut);
             }
             else
-                model.addAttribute("isPut","false");
+                session.setAttribute("isPut","false");
             if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
                 TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
                 if(task != null)
