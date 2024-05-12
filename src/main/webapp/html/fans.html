@@ -22,7 +22,11 @@
 </div>
 <div class="center">
     <div class="fansOut">
-        <div class="fansHead">我的粉丝（<span class="fansNum" th:text="${session.countOfFollowMe}">2</span>）</div>
+        <div class="fansHead"><a th:href="@{/follow/selectFollowMe?pageNumber=1}">我的粉丝（<span class="fansNum" th:text="${session.countOfFollowMe}">2</span>）</a></div>
+        <div class="searchFansOut">
+            <input type="text" id="searchFans" placeholder="请输入用户名称">
+            <button class="searchBtn">搜索</button>
+        </div>
         <div class="fansCenter">
         <!--暂无粉丝-->
             <div class="fansAll">
@@ -34,6 +38,8 @@
                         <button class="removeFans" th:value="${fans.id}">移除粉丝</button>
                         <p class="fansUpdate" th:text="${fans.introduce}"></p>
                     </div>
+                    <div class="concernBtn" th:if="${fans.isFollowHe eq undefined}"><i class="iconfont">&#xe712;</i></div>
+                    <input th:if="${fans.isFollowHe eq undefined}" class="followedUserId" th:value="${fans.id}" style="display: none">
                 </div>
             </div>
             <div class="cxbox">

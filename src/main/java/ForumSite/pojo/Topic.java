@@ -5,15 +5,17 @@ import java.util.Objects;
 public class Topic {
     private Integer id;  //话题id
     private String title;  //话题标题
+    private String introduce; //话题简介
     private Integer participate;  //话题的参与度 就是参与该话题的用户的数量
     private Integer viewVolume;  //话题的浏览量
 
     public Topic() {
     }
 
-    public Topic(Integer id, String title, Integer participate, Integer viewVolume) {
+    public Topic(Integer id, String title, String introduce, Integer participate, Integer viewVolume) {
         this.id = id;
         this.title = title;
+        this.introduce = introduce;
         this.participate = participate;
         this.viewVolume = viewVolume;
     }
@@ -50,11 +52,20 @@ public class Topic {
         this.viewVolume = viewVolume;
     }
 
+    public String getIntroduce() {
+        return introduce;
+    }
+
+    public void setIntroduce(String introduce) {
+        this.introduce = introduce;
+    }
+
     @Override
     public String toString() {
-        return "topic{" +
+        return "Topic{" +
                 "id=" + id +
                 ", title='" + title + '\'' +
+                ", introduce='" + introduce + '\'' +
                 ", participate=" + participate +
                 ", viewVolume=" + viewVolume +
                 '}';

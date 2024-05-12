@@ -22,7 +22,6 @@ body {
 
 .noticeOut .notice {
     width: 662px;
-    height: 550px;
     background-color: white;
     border: #d3d3d5 solid 1px;
 }
@@ -87,10 +86,10 @@ body {
     display: flex;
 }
 
-.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess span {
-    margin-top: 2px;
-    font-size: 14px;
-}
+/*.noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess span {*/
+/*    margin-top: 2px;*/
+/*    font-size: 14px;*/
+/*}*/
 
 .noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess img {
     height: 25px;
@@ -100,8 +99,7 @@ body {
 
 .noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess i {
     position: relative;
-    left: -10px;
-    top: 15px;
+    left: -11px;
     color: yellowgreen;
     background-color: white;
     border-radius: 10px;
@@ -134,6 +132,7 @@ body {
 .noticeOut .notice .noticeNav .oneNotice .noticeFun .own .reply {
     cursor: pointer;
     font-size: 14px;
+    width: 30px;
 }
 
 .noticeOut .notice .noticeNav .oneNotice .noticeFun .own .reply:hover {
@@ -184,6 +183,9 @@ body {
 }
 .content{
     word-wrap: break-word;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
 }
 .inform{
     display: flex;
@@ -194,4 +196,19 @@ body {
     height: 25px;
     width: 25px;
     margin-right: 5px;
+}
+
+.more,.packUp{
+    width: 100px;
+    height: 20px;
+    color: gray;
+    text-align: center;
+    font-size: 13px;
+    padding-top: 25px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+.con {
+    margin-left: 4px;
+    font-size: 15px;
 }

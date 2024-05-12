@@ -7,6 +7,7 @@ import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import ForumSite.service.*;
+import com.github.pagehelper.Page;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
 import org.apache.ibatis.annotations.Param;
@@ -280,18 +281,11 @@ public class UserContorller {
         return "homePage";
     }
 
-    @ApiOperation("内部跳转到个人中心")
-    @GetMapping("/editable/PCenter")
-    public String PCenter(){
-        return "redirect:/personalCenter/PCenter";
+    @ApiOperation("内部跳转到首页")
+    @GetMapping("/topic/gotoManagerTopic")
+    public String gotoManagerTopic(){
+        return "redirect:/topic/selectAllTopic?pageNumber=1";
     }
-
-    @ApiOperation("内部跳转个人草稿箱")
-    @GetMapping("/editable/Draft")
-    public String Draft(){
-        return "redirect:/select/selectOwnDraftForum";
-    }
-
     @ApiOperation("登录用户发私信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
@@ -1109,43 +1103,20 @@ public class UserContorller {
         return myFollowUser;
     }
 
-    @ApiOperation("创建话题")
-    @ApiImplicitParam(value = "话题标题",name = "title")
-    @ResponseBody
-    @PostMapping("/topic/addTopic")
-    public void addTopic(String title,@ApiIgnore("model") Model model){
-        if(topicService.createTopic(title) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
+    @ApiOperation("查找所有话题 --- 其一")
+    @GetMapping("/UserTopic/selectAllTopicOne")
+    public String selectAllTopicOne(Integer pageNumber,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
+        model.addAttribute("allTopic",topics);
+        return "allTopic";
     }
 
-    @ApiOperation("删除话题")
-    @ApiImplicitParam(value = "话题id",name = "topicId")
+    @ApiOperation("查找所有话题 --- 其二")
+    @GetMapping("/UserTopic/selectAllTopicTwo")
     @ResponseBody
-    @PostMapping("/topic/deleteTopic")
-    public void deleteTopic(Integer topicId,@ApiIgnore("model") Model model){
-        if(topicService.deleteTopic(topicId) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
-    }
-
-    @ApiOperation("更改话题的标题")
-    @ApiImplicitParams(value = {
-        @ApiImplicitParam(value = "话题id",name = "topicId"),
-        @ApiImplicitParam(value = "话题的新的内容",name = "newTitle"),
-    })
-    @ResponseBody
-    @PostMapping("/topic/updateTopic")
-    public void updateTopic(Integer topicId,String newTitle,@ApiIgnore("model") Model model){
-        if(topicService.updateTopic(topicId,newTitle) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
+    public PageInfo<Topic> selectAllTopicTwo(Integer pageNumber,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
+        return topics;
     }
 
     @ApiOperation("参与话题")
@@ -1178,12 +1149,5 @@ public class UserContorller {
         }
     }
 
-    @ApiOperation("查找所有话题")
-    @ResponseBody
-    @PostMapping("/topic/selectAllTopic")
-    public List<Topic> selectAllTopic(@ApiIgnore("model") Model model){
-        List<Topic> topics = topicService.selectAllTopic();
-        model.addAttribute("allTopic",topics);
-        return topics;
-    }
+
 }

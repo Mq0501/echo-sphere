@@ -8,7 +8,11 @@
     /* display: flex; */
     justify-content: center;
     display: none;
-    z-index: 99;
+    z-index: 100;
+}
+
+.pickBtn{
+    margin-bottom: 20px;
 }
 
 .pickOut .pickCen {
@@ -18,7 +22,6 @@
     transition: all 0.5s ease;
     font-size: 25px;
     opacity: 0;
-    height: 200px;
     width: 400px;
     display: flex;
     flex-direction: column;
@@ -28,6 +31,10 @@
     background-color: white;
 }
 
+.pickCenter{
+   font-size: 18px;
+}
+
 .pickOut .pickCen h4 {
     margin-top: 10px;
     margin-bottom: 10px;
@@ -35,6 +42,7 @@
 
 .pickOut .pickCen .pickPart {
     display: flex;
+    flex-direction: column;
 }
 
 .pickOut .pickCen .pickPart i {

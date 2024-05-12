@@ -147,3 +147,13 @@ body {
 .draftBtn button:hover{
     color: #565454;
 }
+.postWaring{
+    position: absolute;
+    font-size: 12px;
+}
+
+.postWaring i{
+    font-size: 13px;
+    color: red;
+    margin-right: 5px;
+}

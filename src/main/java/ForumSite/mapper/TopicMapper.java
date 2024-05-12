@@ -8,11 +8,13 @@ import java.util.List;
 public interface TopicMapper {
     /**
      * 创建话题
-     * @param title 题目
+     *
+     * @param title     题目
+     * @param introduce 简介
      * @return 影响数据库的行数
      */
     //创建话题
-    int createTopic(@Param("title") String title);
+    int createTopic(@Param("title") String title, @Param("introduce") String introduce);
 
     /**
      * 用户参与话题
@@ -91,10 +93,10 @@ public interface TopicMapper {
      * @return 影响数据库的行数
      */
     //删除话题 --- 删除对应 连表的用户 和 连表贴子删除 forumText里的 真正的 贴子
-    int deleteTopic1(@Param("topicId")Integer topicId);
-    int deleteTopic2(@Param("topicId")Integer topicId);
-    int deleteTopic3(@Param("topicId")Integer topicId);
-    int deleteTopic4(@Param("topicId")Integer topicId);
+    int deleteTopic1(@Param("topicId") Integer[] topicId);
+    int deleteTopic2(@Param("topicId") Integer[] topicId);
+    int deleteTopic3(@Param("topicId") Integer[] topicId);
+    int deleteTopic4(@Param("topicId") Integer[] topicId);
 
     /**
      * 查询所有话题的信息
@@ -126,4 +128,11 @@ public interface TopicMapper {
      * @return 影响数据库的行数
      */
     int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newTitle") String newTitle);
+
+    /**
+     * 根据话题标题，模糊查找话题
+     * @param content 搜索框内容
+     * @return 返回符合条件的所有话题
+     */
+    List<Topic> fuzzyqurty(@Param("content") String content);
 }

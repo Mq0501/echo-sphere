@@ -15,7 +15,9 @@
     <ul>
         <li><img src="../static/img/img5.jpg"  th:src="${session.userVatar}"/><span>欢迎回来！</span></li>
         <li>
+            <a th:href="@{/Login/loginByEmailAndPassword}">
             <i class="iconfont">&#xe6a7;</i><span>后台首页</span>
+            </a>
         </li>
         <li>
             <a class="navA" th:href="@{/forumManager/selectAllUser?pageNumber=1}">
@@ -35,6 +37,11 @@
         <li>
             <a class="navA" th:href="@{/forumManager/selectReportMessage?pageNumber=1}">
                 <i class="iconfont">&#xe89c;</i><span>举报反馈</span>
+            </a>
+        </li>
+        <li>
+            <a class="navA" th:href="@{/topic/gotoManagerTopic?pageNumber=1}">
+                <i class="iconfont">&#xe8b1;</i><span>话题中心</span>
             </a>
         </li>
     </ul>

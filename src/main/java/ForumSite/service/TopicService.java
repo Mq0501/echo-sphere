@@ -2,17 +2,20 @@ package ForumSite.service;
 
 
 import ForumSite.pojo.Topic;
+import com.github.pagehelper.PageInfo;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
 
 public interface TopicService {
     /**
      * 创建话题
-     * @param title 题目
+     *
+     * @param title     题目
+     * @param introduce
      * @return 影响数据库的行数
      */
     //创建话题
-    int createTopic(@Param("title") String title);
+    int createTopic(@Param("title") String title, String introduce);
 
     /**
      * 用户参与话题
@@ -64,14 +67,14 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     //删除话题 --- 删除对应 连表的用户 和 连表贴子删除 forumText里的 真正的 贴子
-    int deleteTopic(@Param("topicId")Integer topicId);
+    int deleteTopic(@Param("topicId") Integer[] topicId);
 
     /**
      * 查询所有话题的信息
      * @return
      */
     //查询所有话题的所有信息 和 用户信息 该话题下三个点赞量高的贴子
-    List<Topic> selectAllTopic();
+    PageInfo<Topic> selectAllTopic(Integer pageNumber);
 
     /**
      * 查询该话题下所有贴子的信息 和 该话题最新的贴子的发布时间
@@ -96,4 +99,12 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     int updateTopic(Integer topicId, String newTitle);
+
+    /**
+     * 模糊查找话题
+     *
+     * @param content    搜索框内容
+     * @return 返回符合的所有话题
+     */
+    List<Topic> fuzzySelectTopic(String content);
 }

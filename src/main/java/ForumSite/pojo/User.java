@@ -21,9 +21,11 @@ public class User {
     private String introduce;
     @ApiModelProperty(value = "是否被举报('0' 没有 '1' 有)",name = "isIllegal")
     private String isIllegal;
-    @ApiModelProperty(value = "是否被举报('0' 没有 '1' 有)",name = "isIllegal")
+    @ApiModelProperty(value = "最寻发布作品的时间",name = "maxPutTime")
     private String maxPutTime;
 
+    @ApiModelProperty(value = "我是否关注他",name = "isFollowHe")
+    private String isFollowHe;
     public User() {
     }
 
@@ -110,6 +112,15 @@ public class User {
         this.maxPutTime = maxPutTime;
     }
 
+    public String getIsFollowHe() {
+        return isFollowHe;
+    }
+
+    public void setIsFollowHe(String isFollowHe) {
+        this.isFollowHe = isFollowHe;
+    }
+
+
     @Override
     public String toString() {
         return "User{" +
@@ -122,6 +133,7 @@ public class User {
                 ", introduce='" + introduce + '\'' +
                 ", isIllegal='" + isIllegal + '\'' +
                 ", maxPutTime='" + maxPutTime + '\'' +
+                ", isFollowHe='" + isFollowHe + '\'' +
                 '}';
     }
 }

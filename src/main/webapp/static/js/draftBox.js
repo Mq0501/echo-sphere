@@ -108,7 +108,7 @@ for(let i = 0; i < anew.length; i++){
             let elem = e.target
             if (all && !timeBox[i].contains(elem)) {
                 // confirm("确定取消定时发布吗?").then(() => {
-                    let timing = chooseTime[i].value
+                let timing = chooseTime[i].value
                 chooseTime[i].style.display = "none"
                 $.ajax({
                     url: `http://localhost:8080/option/overSetTimingTask`,
@@ -125,9 +125,9 @@ for(let i = 0; i < anew.length; i++){
                     },
                 })
                 // })
-                    // .catch(function () {
-                    //     window.location.reload();
-                    // })
+                //     .catch(function () {
+                //         window.location.reload();
+                //     })
             }
         }
     }
@@ -138,7 +138,7 @@ for(let i = 0; i < anew.length; i++){
 function time(){
     setTimeout(function (){
         window.location.reload();
-    },1000)
+    },2000)
 }
 
 

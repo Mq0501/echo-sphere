@@ -32,7 +32,7 @@ body {
 }
 
 .content .firstPage .topTitle {
-    width: 150px;
+    width: 100%;
     height: 40px;
     margin: 10px 0 0 10px;
 }
@@ -55,7 +55,7 @@ body {
 }
 
 .content .firstPage .introduce .briefTitle, .content .firstPage .introduce .more .moreTitle {
-    width: 400px;
+    width: 100%;
     height: 30px;
     font-size: 18px;
     font-weight: bold;
@@ -82,7 +82,7 @@ body {
 }
 
 .content .firstPage .introduce .introContent .picture, .content .firstPage .introduce .introContent .pictureNext {
-    width: 350px;
+    width: 25%;
     height: 250px;
     overflow: hidden;
     margin-left: 30px;
@@ -102,7 +102,7 @@ body {
 }
 
 .content .firstPage .introduce .introContent .letter {
-    width: 500px;
+    width: 41%;
     height: 250px;
     margin-left: 25px;
     text-indent: 2em;
@@ -128,12 +128,12 @@ body {
 }
 
 .content .firstPage .introduce .more .morePic {
-    width: 1100px;
+    width: 78%;
     height: 390px;
 }
 
 .content .firstPage .introduce .more .morePic .moreTop, .content .firstPage .introduce .more .morePic .moreBottom {
-    width: 1100px;
+    width: 100%;
     height: 190px;
     display: flex;
     flex-wrap: nowrap;
@@ -141,7 +141,7 @@ body {
 }
 
 .content .firstPage .introduce .more .morePic .moreTop .item, .content .firstPage .introduce .more .morePic .moreBottom .item {
-    width: 320px;
+    width: 30%;
     height: 160px;
     margin-left: 15px;
     border-color: white;
@@ -167,7 +167,7 @@ body {
 }
 
 .content .firstPage .introduce .more .moreLetter {
-    width: 220px;
+    width: 19%;
     height: 390px;
     text-indent: 2em;
     font-size: 16px;

@@ -1,10 +1,15 @@
 ﻿//confirm
-function confirm(part) {
+function confirm(part,cue) {
     let pickOut = document.getElementsByClassName("pickOut")[0];
     let pickCen = document.getElementsByClassName("pickCen")[0];
     pickOut.style.display = "flex";
     let pickText = document.getElementsByClassName("pickText")[0];
+    let pickCenter = document.getElementsByClassName("pickCenter")[0]
     pickText.innerHTML = part;
+    if(cue == undefined){
+        cue = ""
+    }
+    pickCenter.innerHTML = cue
     let timer = setInterval(function () {
         pickCen.style.opacity = "1";
         pickCen.style.top = "50px";
@@ -30,7 +35,7 @@ function confirm(part) {
 }
 // let btn = document.getElementsByClassName("btn")[0];
 // btn.onclick = function(){
-//     confirm("请选择?").then(() => {
+//     confirm("请选择?","一些提示").then(() => {
 //         console.log(true)
 //     })
 //         .catch(function () {})

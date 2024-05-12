@@ -38,7 +38,7 @@
                 </a>
             </div>
             <div class="firPage headNav"><a th:href="@{/select/selectAllAllowForumsFirst}">首页</a></div>
-            <div class="fount headNav"><a th:href="@{/open/topic}">发现</a></div>
+            <div class="fount headNav"><a th:href="@{/UserTopic/selectAllTopicOne?pageNumber=1}">发现</a></div>
             <div class="searchBox">
                 <form action="" class="headSearch headNav">
                     <i class="iconfont">&#xe8b9;</i>
@@ -359,6 +359,7 @@
 <script type="text/javascript" th:inline="javascript">
     let isPut = [[${isPut}]]
 </script>
+<script type="text/javascript" src="../static/js/limitNumber.js" th:src="@{/static/js/limitNumber.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>

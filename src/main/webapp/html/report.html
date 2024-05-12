@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
     <title>举报反馈</title>
     <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/static/css/backStageHead.css}">
     <link rel="stylesheet" type="text/css" href="../static/css/report.css" th:href="@{/static/css/report.css}">
@@ -40,6 +40,8 @@
                                 <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
                                 <button class="reject" th:value="${message.id}"><i class="iconfont">&#xe66b;</i>拒收</button>
                                 <input type="text" name="pageNumber" class="paNum" th:value="${page.pageNum}" hidden>
+                                <input type="text" name="forumId" class="forumId" th:value="${message.forumId}" hidden>
+                                <input type="text" name="sendId" class="sendId" th:value="${message.sendId}" hidden>
                                 <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
                             </div>
                             <div class="modal" style="display: none">
@@ -62,7 +64,7 @@
                                         </div>
                                         <div class="reportedPost">
                                             <span class="posted">被举报帖子</span>
-                                            <p class="postTitle" th:if="${message.forumText.textTitle}">标题</p>
+                                            <p class="postTitle" th:if="${message.forumText.textTitle}"></p>
                                             <p th:text="${message.forumText.textTitle}"></p>
                                             <div class="postDetails">
                                                 <img th:if="${message.forumText.textImgPath}" th:src="${message.forumText.textImgPath}" width="100%" height="auto"/>
@@ -75,7 +77,7 @@
                                             <div class="letter" th:if="${message.forumText.text}" th:text="${message.forumText.text}">
                                             </div>
                                             <div class="tag">
-                                                <p class="tagTitle" th:if="${message.forumText.kindOfForumText}">标签</p>
+                                                <p class="tagTitle" th:if="${message.forumText.kindOfForumText}"></p>
                                                 <div class="tags"  th:text="${message.forumText.kindOfForumText}">
                                                 </div>
                                             </div>

@@ -3,10 +3,12 @@ package ForumSite.contorller;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
+import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
 import ForumSite.service.MessageService;
 import ForumSite.service.SelectForumService;
+import ForumSite.service.TopicService;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
 import org.apache.ibatis.annotations.Delete;
@@ -35,7 +37,8 @@ public class ManagerContorller {
     SelectForumService selectForumService;
     @Autowired
     ForumTextMapper forumTextMapper;
-
+    @Autowired
+    TopicService topicService;
     /**
      * 对用户的管理
      */
@@ -274,5 +277,74 @@ public class ManagerContorller {
         PageInfo<ForumText> forumList = selectForumService.fuzzyQueryForum(pageNumber,content,"??@%^%??@$??!@#%$##^$@%#");
         response.setStatus(200);
         return forumList;
+    }
+
+    @ApiOperation("创建话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题标题",name = "title"),
+            @ApiImplicitParam(value = "话题简介",name = "introduce"),
+    })
+    @ResponseBody
+    @PostMapping("/topic/addTopic")
+    public void addTopic(String title,String introduce,@ApiIgnore("model") Model model){
+        if(topicService.createTopic(title,introduce) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("删除话题")
+    @ApiImplicitParam(value = "话题id",name = "topicId")
+    @ResponseBody
+    @DeleteMapping("/topic/deleteTopic")
+    public void deleteTopic(@RequestBody String topicId,@ApiIgnore("model") Model model){
+        Integer[] integetArrays = managerService.getIntegetArrays(topicId);
+        if(topicService.deleteTopic(integetArrays) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("更改话题的标题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题id",name = "topicId"),
+            @ApiImplicitParam(value = "话题的新的内容",name = "newTitle"),
+    })
+    @ResponseBody
+    @PostMapping("/topic/updateTopic")
+    public void updateTopic(Integer topicId,String newTitle,@ApiIgnore("model") Model model){
+        if(topicService.updateTopic(topicId,newTitle) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("查找所有话题")
+    @GetMapping("/topic/selectAllTopic")
+    public String selectAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
+        model.addAttribute("allTopic",topics);
+        return "topicCenter";
+    }
+
+    @ApiOperation("通过话题的标题模糊查找话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "输入框内容",name = "content"),
+    })
+    @ResponseBody
+    @PostMapping("/topic/fuzzySelectTopic")
+    public List<Topic> fuzzySelectTopic(String content,@ApiIgnore("model") Model model){
+        List<Topic> topic = null;
+             topic = topicService.fuzzySelectTopic(content);
+        if(topic != null){
+            model.addAttribute("isSuccess","true");
+           return topic;
+        } else {
+            model.addAttribute("isSuccess","false");
+            return topic;
+        }
     }
 }

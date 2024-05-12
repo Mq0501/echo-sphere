@@ -5,9 +5,9 @@
 
 <!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
 <mapper namespace="ForumSite.mapper.TopicMapper">
-    <!--int createTopic(@Param("title") String title);-->
+    <!--int createTopic(@Param("title") String title, @Param("introduce") String introduce);-->
     <insert id="createTopic">
-        insert into topic values (null,#{title},0,0)
+        insert into topic values (null,#{title},0,0,#{introduce})
     </insert>
 
     <!--int participateTopic(@Param("topicId") Integer topicId,@Param("userId")Integer userId);-->
@@ -66,30 +66,43 @@
         delete from forumtext where id = #{forumId}
     </delete>
 
-    <!--int deleteTopic1(@Param("topicId")Integer topicId);-->
-    <!--int deleteTopic2(@Param("topicId")Integer topicId);-->
-    <!--int deleteTopic3(@Param("topicId")Integer topicId);-->
-    <!--int deleteTopic4(@Param("topicId")Integer topicId);-->
+    <!--int deleteTopic1(@Param("topicId")Integer[] topicId);-->
+    <!--int deleteTopic2(@Param("topicId")Integer[] topicId);-->
+    <!--int deleteTopic3(@Param("topicId")Integer[] topicId);-->
+    <!--int deleteTopic4(@Param("topicId")Integer[] topicId);-->
     <delete id="deleteTopic1">
-        delete from topic where id = #{topicId}
+        delete from topic where id in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
     <delete id="deleteTopic2">
-        delete from forumtext where id in (select forumId from topic_forumText where topicId = #{topicId})
+        delete from forumtext where id in (select forumId from topic_forumText where topicId in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+        )
     </delete>
     <delete id="deleteTopic3">
-        delete from topic_forumText where topicId = #{topicId}
+        delete from topic_forumText where topicId in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
     <delete id="deleteTopic4">
-        delete from topic_user where topicId = #{topicId}
+        delete from topic_user where topicId in
+        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
     </delete>
 
     <!--List<Topic> selectAllTopic();-->
-    <select id="selectAllTopic">
-        select * from topic;
+    <select id="selectAllTopic" resultType="Topic">
+        select * from topic
     </select>
 
     <!--List<Topic> selectThisTopic(@Param("topicId")Integer topicId);-->
-    <select id="">
+    <select id="selectThisTopic" resultType="Topic">
         select *,(select max(putTime) from forumtext where id in
         (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
         from forumtext
@@ -98,7 +111,7 @@
     </select>
 
     <!--List<Topic> selectHighPartAndView();-->
-    <select id="selectHighPartAndView">
+    <select id="selectHighPartAndView" resultType="Topic">
         select * from topic order by participate or viewVolume desc
     </select>
 
@@ -106,4 +119,9 @@
     <update id="updateTopicTitle">
         update topic set title = #{newTitle} where id = #{topicId}
     </update>
+
+    <!--List<Topic> fuzzyqurty(@Param("content") String content);-->
+    <select id="fuzzyqurty" resultType="Topic">
+        select * from topic where title like "%"#{content}"%"
+    </select>
 </mapper>

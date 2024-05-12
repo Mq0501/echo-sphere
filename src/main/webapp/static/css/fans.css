@@ -23,8 +23,40 @@ body {
     padding: 11px 20px 10px 20px;
     background-color: white;
     color: black;
-    margin-bottom: 30px;
+    margin-bottom: 50px;
     font-size: 30px;
+}
+
+.fansHead a{
+    text-decoration: none;
+    color: black;
+}
+
+.fansOut{
+    position: relative;
+}
+
+.searchFansOut{
+    position: absolute;
+    right: 0;
+    top: 75px;
+    display: flex;
+}
+
+#searchFans{
+    outline: none;
+    height: 40px;
+    width: 150px;
+    padding: 0 10px;
+    border: none;
+}
+
+.searchBtn{
+    border: none;
+    background: #364152;
+    color: white;
+    height: 40px;
+    width: 57px;
 }
 
 .fansCenter{
@@ -104,6 +136,18 @@ body {
 
 .fansText:hover .removeFans{
     display: inline-flex;
+}
+
+.concernBtn{
+    color: white;
+}
+
+.concernBtn:hover{
+    color: #cbcbcb;
+}
+
+.concernBtn i{
+    font-size: 20px;
 }
 
 /*分页*/

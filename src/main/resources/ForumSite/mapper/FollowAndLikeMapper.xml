@@ -71,11 +71,21 @@
     </select>
 
     <!--List<User> selectFollowMe(@Param("userId")Integer userId);-->
-    <select id="selectFollowMe" resultType="User">
-        select user.* from follow
+    <resultMap id="selectFollowMeMapper" type="User">
+        <result column="id" property="id"></result>
+        <result column="nickname" property="nickname"></result>
+        <result column="email" property="email"></result>
+        <result column="password" property="password"></result>
+        <result column="gender" property="gender"></result>
+        <result column="vatar" property="vatar"></result>
+        <result column="introduce" property="introduce"></result>
+        <result column="isFollowHe" property="isFollowHe"></result>
+    </resultMap>
+    <select id="selectFollowMe" resultMap="selectFollowMeMapper">
+        select u.*,(select userId from follow where followedUserId = u.id  and userId = #{userId}) isFollowHe from follow
         join
-        user
-        on follow.userId = user.id
+        user u
+        on follow.userId = u.id
         where follow.followedUserId = #{userId}
     </select>
 

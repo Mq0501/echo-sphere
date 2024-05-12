@@ -268,6 +268,28 @@ function Hoarding(event) {
                 forumId:forumId,
             },
             success:function (data){
+                const context="收藏了您的帖子"
+                const isNotice=1
+                const receive=event.closest('.InvitationText').id
+                console.log(receive)
+                $.ajax({
+                    type:"POST",
+                    url:`http://localhost:8080/message/sendPersonMessage`,
+                    data:{
+                        content:context,
+                        receiveId:receive,
+                        isNotice:isNotice,
+                        fotumId:forumId
+                    },
+                    success:function(){
+                        console.log(121)
+                        // prompt("发送成功","#07cd66","#07cd66","white")
+                        // time()
+                    },
+                    error:function(){
+                        console.log(122)
+                    }
+                })
                 count ++
                 event.nextElementSibling.firstElementChild.innerHTML=count;
                 prompt('收藏成功！',"#507a49", "#cfdcc3", "#e2efda");
@@ -297,6 +319,7 @@ function Like(event) {
                 id:forumId,
             },
             success:function (data){
+
                 count--
                 if(count < 0){
                     count =0;
@@ -322,6 +345,28 @@ function Like(event) {
                 id:forumId,
             },
             success:function (data){
+                const context="点赞了您的帖子"
+                const isNotice=1
+                const receive=event.closest('.InvitationText').id
+                console.log(receive)
+                $.ajax({
+                    type:"POST",
+                    url:`http://localhost:8080/message/sendPersonMessage`,
+                    data:{
+                        content:context,
+                        receiveId:receive,
+                        isNotice:isNotice,
+                        fotumId:forumId
+                    },
+                    success:function(){
+                        console.log(121)
+                        // prompt("发送成功","#07cd66","#07cd66","white")
+                        // time()
+                    },
+                    error:function(){
+                        console.log(122)
+                    }
+                })
                 count++
                 event.nextElementSibling.firstElementChild.innerHTML=count
                 prompt('点赞成功！',"#507a49", "#cfdcc3", "#e2efda");
@@ -534,7 +579,6 @@ function PostUp(event){
             const context="评论了您的帖子"
             const isNotice=1
             const receive=event.closest('.InvitationText').id
-            console.log(111)
             console.log(receive)
             $.ajax({
                 type:"POST",
@@ -546,12 +590,10 @@ function PostUp(event){
                     fotumId:receiveld
                 },
                 success:function(){
-                    console.log(121)
                     // prompt("发送成功","#07cd66","#07cd66","white")
                     // time()
                 },
                 error:function(){
-                    console.log(122)
                 }
             })
 
@@ -612,6 +654,27 @@ function ReportOnclick(event){
                 receiveId:Receiveld,
             },
             success:function (data){
+
+                const context="您的帖子可能存在某种不合理原因而被他人举报，请耐心等待管理员的处理结果"
+                const isNotice=1
+                $.ajax({
+                    type:"POST",
+                    url:`http://localhost:8080/message/sendPersonMessage`,
+                    data:{
+                        content:context,
+                        receiveId:Receiveld,
+                        isNotice:isNotice,
+                        fotumId:ForumId
+                    },
+                    success:function(){
+                        console.log(121)
+                        // prompt("发送成功","#07cd66","#07cd66","white")
+                        // time()
+                    },
+                    error:function(){
+                        console.log(122)
+                    }
+                })
                 let mas =document.querySelector('.searchbox')
                 mas.value=''
                 Report.style.transition = 'all 2s linear';

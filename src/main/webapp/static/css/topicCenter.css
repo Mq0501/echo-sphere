@@ -1,0 +1,437 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    background-color: #d9dee4;
+}
+
+.right {
+    width: 100%;
+    height: 100vh;
+    background-color: #d9dee4;
+}
+
+.rightBox {
+    width: 100%;
+    height: 100vh;
+    background-color: #d9dee4;
+}
+
+.center {
+    height: 590px;
+    margin: 10px;
+    background-color: white;
+    border-radius: 3px;
+    padding: 10px;
+}
+
+.center .centerTitle {
+    font-size: 18px;
+    color: #2c84fb;
+    margin-bottom: 30px;
+}
+
+.center .centerTitle i {
+    font-size: 25px;
+    position: relative;
+    top: 3px;
+}
+
+.center .count {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.center .count .countNum {
+    color: red;
+}
+
+.center .notProcessed {
+    font-size: 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid green;
+}
+.topicChartOut {
+    margin-top: 20px;
+    height: 400px;
+    background-color: white;
+}
+
+.topicChartOut .topicTab {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.topicChartOut .topicTab tr {
+    border-bottom: 1px solid #d9dee4;
+    height: 50px;
+}
+
+.topicChartOut td {
+    word-break: break-all;
+    padding-right: 10px;
+}
+
+.topicChartOut #topic_Head {
+    height: 50px;
+    font-size: 18px;
+    background-color: #f6f7fb;
+    border-top: 1px solid #d9dee4;
+}
+
+.topicChartOut #topic_Head .pick {
+    margin-left: 50px;
+    width: 10%;
+}
+
+.topicChartOut #topic_Head .pick input {
+    margin-left: 50px;
+}
+
+.choose{
+    padding-left: 50px;
+}
+
+.topicChartOut #topic_Head .name {
+    width: 18%;
+}
+
+.topicChartOut #topic_Head .content {
+    width: 30%;
+}
+
+.topicChartOut #topic_Head .participation {
+    width: 15%;
+}
+
+.topicChartOut #topic_Head .browse {
+    width: 15%;
+}
+
+.topicChartOut #topic_Head .operate {
+    width: 20%;
+}
+
+.topicHead{
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.searchform{
+    padding: 0 19px;
+    border: 1px solid black;
+    border-radius: 21px;
+    margin-right: 50px;
+}
+.search{
+    height: 40px;
+    border: none;
+    outline: none;
+}
+
+.topicHead .button{
+    width: 95px;
+    height: 38px;
+    margin-top: 3px;
+    margin-right: 50px;
+    border-radius: 20px;
+    border: none;
+}
+
+#add{
+    background-color: #60a4f8;
+    color: white;
+}
+
+#erase{
+    background-color: #e15959;
+    color: white;
+}
+
+.operate button{
+    height: 30px;
+    width: 40px;
+    border: none;
+    color: white;
+}
+
+.operate button i{
+    font-size: 18px;
+}
+
+.revise{
+    background-color: #65d85b;
+}
+
+.delete{
+    background-color: #ea716b;
+}
+
+/*分页*/
+.cxbox {
+    margin: 0 auto;
+    position: relative;
+    width: 320px;
+    height: 50px;
+    font-size: 18px;
+    margin-top: 36px;
+}
+
+.specialstyle {
+    line-height: 20px;
+    text-align: center;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 1.2em;
+    width: 20px;
+    height: 20px;
+}
+
+.cxtext {
+    display: inline-block;
+    float: left;
+    display: flex;
+    justify-content: space-around;
+    width: 70px;
+    color: #606266;
+    font-size: 1em;
+}
+
+.FristPage,
+.LastPage {
+    display: inline-block;
+    width: 40px;
+}
+
+.FristPage {
+    position: absolute;
+    left: 80px;
+    float: left;
+}
+
+#rightcx {
+    position: absolute;
+    right: 45px;
+    float: left;
+}
+
+.LastPage {
+    float: right;
+}
+
+#leftcx,
+#rightcx {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+}
+
+#leftcx {
+    position: absolute;
+    left: 125px;
+    float: left;
+}
+
+.pagesbox {
+    z-index: 55;
+    display: inline-block;
+    position: absolute;
+    left: 153px;
+    width: 95px;
+}
+
+.cxbox a{
+    text-decoration: none;
+    color: black;
+}
+
+.tavpicture {
+    position: relative;
+    top: 2px;
+    width: 15px;
+    height: 15px;
+}
+
+/*弹窗*/
+
+.modalBox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    /* 允许滚动 */
+    overflow-x: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modalBox .modalHandle {
+    background-color: #fefefe;
+    /* 白色背景 */
+    margin: 8% auto;
+    /* 将弹窗内容框置于视口中央 */
+    padding: 20px 20px 50px 20px;
+    border: 1px solid #888;
+    width: 40%;
+    /* 弹窗内容框宽度 */
+}
+
+.addContent{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.modalBox .modalHandle .closeHandle {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.modalBox .modalHandle .closeHandle:hover {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/*反馈弹窗X*/
+.cancel{
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+}
+
+.cancel:hover{
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modalBox .modalHandle .toReport {
+    width: 100%;
+}
+
+.modalBox .modalHandle .toReport .toReporter {
+    font-size: 25px;
+}
+
+/*弹窗帖子*/
+.post {
+    padding: 20px 30px;
+}
+
+.post .postTitle {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.post .postText {
+    font-size: 14px;
+    margin-bottom: 20px;
+    word-wrap: break-word;
+}
+
+.post .postImg {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 20px;
+}
+
+.post .postImg img {
+    width: 100%;
+    height: auto;
+}
+
+.post .postVideo {
+    width: 100%;
+    height: 100%;
+    margin-bottom: 20px;
+}
+
+.post .postVideo video {
+    width: 100%;
+    height: auto;
+}
+
+
+/*反馈弹窗form*/
+.toReport{
+    position: relative;
+}
+.words{
+    position: absolute;
+    top: 2px;
+    right: 20px;
+    font-size: 12px;
+}
+#wordsNum{
+    margin: 0 3px;
+    color: red;
+}
+.addTitleHead{
+    margin-right: 10px;
+}
+
+.addBrieflyTit{
+    margin-right: 10px;
+}
+
+.addTitle{
+    height: 24px;
+    padding: 5px 10px;
+    border: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+    width: 79%;
+}
+
+#addBriefly{
+    height: 70px;
+    padding: 10px 20px;
+    border: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+    width: 79%;
+}
+.addBtn{
+    border: none;
+    margin-top: 20px;
+    color: white;
+    position: absolute;
+    bottom: -40px;
+    width: 100px;
+    height: 30px;
+
+}
+
+.addCancel{
+    right: 130px;
+    background-color: #d5d2d2;
+}
+
+.addTrue{
+    right: 0;
+    background-color: #1d7dd4;
+}
+
+.addBox{
+    display: flex;
+    margin: 20px 0;
+}

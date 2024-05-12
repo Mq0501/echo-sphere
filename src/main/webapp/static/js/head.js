@@ -20,58 +20,63 @@ searchVal.onclick= function(){
     searchVal.onkeyup = function (event) {
         let e = event || window.event;
         if (e && e.keyCode == 13) { //回车键的键值为13
-            let content = searchVal.value
-            const relatedPeople = document.getElementsByClassName("relatedPeople")[0]
-            const relatedArt = document.getElementsByClassName("relatedArt")[0]
-            const searchName = document.getElementsByClassName("searchName")
-            const peopleNav = document.getElementsByClassName("peopleNav")[0]
-            const artNavOut = document.getElementsByClassName("artNavOut")[0]
-            searchName[0].innerHTML = `${content}`
-            searchName[1].innerHTML = `${content}`
-            $.ajax({
-                url: `http://localhost:8080/select/selectForumSiteAndUser`,
-                type: "POST",
-                data: {
-                    content: content,
-                },
-                success: function (date) {
-                    let resultUser = []
-                    let resultForums = []
-                    resultUser = date.users
-                    resultForums = date.forums
-                    peopleNav.innerHTML = ""
-                    artNavOut.innerHTML = ""
-                    console.log(date)
-                    console.log(resultUser)
-                    console.log(resultForums)
-                    if(resultUser.length == ""){
-                        peopleNav.innerHTML = "暂无搜索用户"
-                    }else{
-                        console.log(resultUser.length)
-                        for(let i = 0; i < resultUser.length; i++){
-                            console.log(resultUser[i].vatar)
-                            peopleNav.innerHTML =peopleNav.innerHTML + `<div class="aPeople">
+            let content = setText(searchVal.value)
+            if(content == "" || content == undefined){
+                prompt("请输入搜索内容！！", "#a94442", "#ebccd1", "#f2dede");
+            }else{
+                const relatedPeople = document.getElementsByClassName("relatedPeople")[0]
+                const relatedArt = document.getElementsByClassName("relatedArt")[0]
+                const searchName = document.getElementsByClassName("searchName")
+                const peopleNav = document.getElementsByClassName("peopleNav")[0]
+                const artNavOut = document.getElementsByClassName("artNavOut")[0]
+                searchName[0].innerHTML = `${content}`
+                searchName[1].innerHTML = `${content}`
+                $.ajax({
+                    url: `http://localhost:8080/select/selectForumSiteAndUser`,
+                    type: "POST",
+                    data: {
+                        content: content,
+                    },
+                    success: function (date) {
+                        let resultUser = []
+                        let resultForums = []
+                        resultUser = date.users
+                        resultForums = date.forums
+                        peopleNav.innerHTML = ""
+                        artNavOut.innerHTML = ""
+                        console.log(date)
+                        console.log(resultUser)
+                        console.log(resultForums)
+                        if(resultUser.length == ""){
+                            peopleNav.innerHTML = "暂无搜索用户"
+                        }else{
+                            for(let i = 0; i < resultUser.length; i++){
+                                let introduce = resultUser[i].introduce
+                                if(introduce == null){
+                                    introduce = ""
+                                }
+                                peopleNav.innerHTML =peopleNav.innerHTML + `<div class="aPeople">
                                 <a class="peopleVat" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${resultUser[i].id}"><img src="${resultUser[i].vatar}"></a>
                                 <div class="peopleInform">
                                     <p class="peopleName">${resultUser[i].nickname}</p>
-                                    <p class="peopleId">${resultUser[i].introduce}</p>
+                                    <p class="peopleId">${introduce}</p>
                                 </div>
                             </div>`
+                            }
                         }
-                    }
-                    if(resultForums == ""){
-                        artNavOut.innerHTML = "暂无搜索文章"
-                    }else{
-                       for(let i = 0; i < resultForums.length; i++){
-                           if(resultForums[i].textVideoPath != null){
-                               artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav"  href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
+                        if(resultForums == ""){
+                            artNavOut.innerHTML = "暂无搜索文章"
+                        }else{
+                            for(let i = 0; i < resultForums.length; i++){
+                                if(resultForums[i].textVideoPath != null){
+                                    artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav"  href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
                                 <div class="peopleInform">
                                     <div class="peovideo"><video class="peopleVideo" src="${resultForums[i].textVideoPath}"></video></div>
                                     <p class="putTime">${resultForums[i].putTime}</p>
                                 </div>
                             </a>`
-                           }else if(resultForums[i].textImgPath != null){
-                               artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav"  href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
+                                }else if(resultForums[i].textImgPath != null){
+                                    artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav"  href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
                                 <div class="peopleImg"><img class="resultImg" src="${resultForums[i].textImgPath}"></div>
                                 <div class="peopleInform">
                                     <p class="resultText">${resultForums[i].text}</p>
@@ -79,24 +84,26 @@ searchVal.onclick= function(){
                                     <p class="putTime">${resultForums[i].putTime}</p>
                                 </div>
                             </a>`
-                           }else if(resultForums[i].textImgPath == null){
-                               artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav" href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
+                                }else if(resultForums[i].textImgPath == null){
+                                    artNavOut.innerHTML = artNavOut.innerHTML + `<a class="artNav" href="http://localhost:8080/select/getForumById?forumId=${resultForums[i].id}">
                                 <div class="peopleInform">
                                     <p class="resultText">${resultForums[i].text}</p>
                                     <p class="kindOftext">${resultForums[i].kindOfForumText}</p>
                                     <p class="putTime">${resultForums[i].putTime}</p>
                                 </div>
                             </a>`
-                           }
-                       }
-                    }
+                                }
+                            }
+                        }
 
 
-                },
-                error: function (error) {
-                    console.log(error);
-                },
-            })
+                    },
+                    error: function (error) {
+                        console.log(error);
+                    },
+                })
+            }
+
         }
     }
 }

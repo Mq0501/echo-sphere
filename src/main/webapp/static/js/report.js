@@ -114,6 +114,8 @@ function backResult(){
 //拒收举报处理
 function rejectReport() {
     const rejectBtns = document.getElementsByClassName("reject");
+    const fourmIds=document.getElementsByClassName('.forumId')
+    const sendIds=document.getElementsByClassName('.sendId')
     for(let i=0;i<rejectBtns.length;i++){
         rejectBtns[i].onclick = function() {
             confirm("确定拒收这条举报吗？").then(() => {
@@ -129,6 +131,26 @@ function rejectReport() {
                     success: function (result) {
                         const listItem = rejectBtns[i].closest("li");
                         listItem.remove();
+                        const sendId= sendIds[i].getAttribute('value')
+                        const fourmId=fourmIds[i].getAttribute('value')
+                        const context="现判定您的举报内容不合理，管理员将不予处理"
+                        const isNotice=1
+                        $.ajax({
+                            type:"POST",
+                            url:`http://localhost:8080/message/sendPersonMessage`,
+                            data:{
+                                content:context,
+                                receiveId:sendId,
+                                isNotice:isNotice,
+                                fotumId:fourmId
+                            },
+                            success:function(){
+                                console.log(121)
+                            },
+                            error:function(){
+                                console.log(122)
+                            }
+                        })
                         prompt("拒收完成","red","red","white")
                         time()
                     },
@@ -277,11 +299,4 @@ function confirm(part) {
         };
     });
     return p;
-}
-let btn = document.getElementsByClassName("btn")[0];
-btn.onclick = function(){
-    confirm("请选择?").then(() => {
-        console.log(true)
-    })
-        .catch(function () {})
 }

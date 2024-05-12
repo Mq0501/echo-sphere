@@ -3,6 +3,8 @@ package ForumSite.service.impl;
 import ForumSite.mapper.TopicMapper;
 import ForumSite.pojo.Topic;
 import ForumSite.service.TopicService;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,9 +16,9 @@ public class TopicServiceImpl implements TopicService {
     TopicMapper topicMapper;
 
     @Override
-    public int createTopic(String title) {
-        if(title != null && !title.isEmpty())
-            return topicMapper.createTopic(title);
+    public int createTopic(String title, String introduce) {
+        if(title != null && !title.isEmpty() && !introduce.isEmpty() && title.length() <= 10 && introduce.length() < 100)
+            return topicMapper.createTopic(title,introduce);
         else
             return 0;
     }
@@ -75,7 +77,7 @@ public class TopicServiceImpl implements TopicService {
     }
 
     @Override
-    public int deleteTopic(Integer topicId) {
+    public int deleteTopic(Integer[] topicId) {
         if(topicId != null){
             topicMapper.deleteTopic1(topicId);
             topicMapper.deleteTopic2(topicId);
@@ -86,8 +88,10 @@ public class TopicServiceImpl implements TopicService {
     }
 
     @Override
-    public List<Topic> selectAllTopic() {
-        return topicMapper.selectAllTopic();
+    public PageInfo<Topic> selectAllTopic(Integer pageNumber) {
+        PageHelper.startPage(pageNumber,6);
+        PageInfo<Topic> page = new PageInfo<>(topicMapper.selectAllTopic());
+        return page;
     }
 
     @Override
@@ -106,5 +110,15 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public int updateTopic(Integer topicId, String newTitle) {
         return topicMapper.updateTopicTitle(topicId,newTitle);
+    }
+
+    @Override
+    public List<Topic> fuzzySelectTopic(String content) {
+        if(content != null && !content.isEmpty()){
+            List<Topic> page = topicMapper.fuzzyqurty(content);
+            return page;
+        } else {
+            return null;
+        }
     }
 }

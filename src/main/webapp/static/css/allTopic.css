@@ -42,3 +42,186 @@ body {
 .navHeader ul li:first-child {
     border-bottom: 3px solid #1b9c35;
 }
+
+.allTopic {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+}
+
+.allTopic .allTopicBox {
+    width: 700px;
+    margin-top: 50px;
+    background-color: white;
+}
+
+.allTopic .allTopicBox .alltitle {
+    font-size: 20px;
+    font-weight: bold;
+    height: 30px;
+    width: 150px;
+    margin: 15px 0 20px 20px;
+}
+
+.allTopic .allTopicBox .Topic {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic {
+    width: 650px;
+    border-bottom: 1px solid #aba9a9;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .sendPeople {
+    width: 650px;
+    height: 55px;
+    margin-top: 3px;
+    margin-bottom: 10px;
+    display: flex;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .sendPeople .creatorVatar {
+    width: 55px;
+    height: 55px;
+    margin-right: 10px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .sendPeople .creatorName {
+    height: 30px;
+    font-size: 16px;
+    margin-top: 17px;
+    color: #716d6d;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails {
+    width: 650px;
+    height: 230px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails .topictitle {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails .letter {
+    width: 650px;
+    text-indent: 2em;
+    word-break: break-all;
+    margin-bottom: 5px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails .imgThree {
+    width: 650px;
+    height: 150px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails .imgThree a {
+    text-decoration: none;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails .imgThree img {
+    width: 213px;
+    height: 150px;
+    object-fit: cover;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .show {
+    width: 100%;
+    display: flex;
+    padding-bottom: 15px;
+    flex-wrap: nowrap;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .show .join {
+    font-size: 13px;
+    margin-left: 360px;
+    color: gray;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .show .join i {
+    font-size: 13px;
+    color: gray;
+    margin-right: 3px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .show .view {
+    margin: 0 15px;
+    font-size: 13px;
+    color: gray;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .show .view i {
+    font-size: 13px;
+    color: gray;
+    margin-right: 3px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .show .look {
+    font-size: 13px;
+    color: gray;
+    cursor: pointer;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .show .look:hover {
+    color: #b1cd32;
+}
+
+.allTopic .leftList {
+    width: 200px;
+    height: 400px;
+    margin-top: 50px;
+    margin-right: 20px;
+    border: 0.5px solid #d1cfcf;
+}
+
+.allTopic .leftList .session {
+    width: 100%;
+    height: 50px;
+    border-bottom: 0.5px solid #d1cfcf;
+    background-color: #f3f3f3;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.allTopic .leftList .session img {
+    width: 50px;
+    height: 100%;
+    margin-right: 15px;
+}
+
+.allTopic .leftList .session .sessionName {
+    height: 25px;
+    margin-top: 15px;
+}
+
+.allTopic .leftList .Hot {
+    width: 100%;
+    height: 37px;
+    cursor: pointer;
+    background-color: #f3f3f3;
+    border-bottom: 0.5px solid #d1cfcf;
+    text-align: center;
+    padding-top: 13px;
+}
+
+.allTopic .leftList .Hot:hover {
+    background-color: white;
+}
+
+.allTopic .leftList .takeIn {
+    width: 100%;
+    height: 37px;
+    cursor: pointer;
+    background-color: #f3f3f3;
+    border-bottom: 0.5px solid #d1cfcf;
+    text-align: center;
+    padding-top: 13px;
+}
+
+.allTopic .leftList .takeIn:hover {
+    background-color: white;
+}
