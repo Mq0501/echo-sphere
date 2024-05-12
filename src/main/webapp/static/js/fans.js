@@ -89,3 +89,26 @@ searchBtn.onclick = function (){
         prompt("请输入搜索内容！", "#a94442", "#ebccd1", "#f2dede");
     }
 }
+
+// 添加关注
+const concern = document.getElementsByClassName("concern")
+for(let i = 0; i < concern.length; i++){
+    let followedUserId = removeFansBtn[i].value
+    concern[i].onclick = function (){
+
+        $.ajax({
+            url: `http://localhost:8080/follow/addFollow`,
+            type: "GET",
+            data: {
+                followedUserId: followedUserId,
+            },
+            success: function (result) {
+                prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                time()
+            },
+            error: function (error) {
+                console.log(error);
+            },
+        })
+    }
+}
