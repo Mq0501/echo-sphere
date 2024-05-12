@@ -117,7 +117,6 @@
 .navTop .autor {
     display: flex;
     flex-wrap: nowrap;
-    width: 7%;
     height: 40px;
     margin-right: 20px;
 }

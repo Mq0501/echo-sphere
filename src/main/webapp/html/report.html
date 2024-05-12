@@ -40,6 +40,8 @@
                                 <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
                                 <button class="reject" th:value="${message.id}"><i class="iconfont">&#xe66b;</i>拒收</button>
                                 <input type="text" name="pageNumber" class="paNum" th:value="${page.pageNum}" hidden>
+                                <input type="text" name="forumId" class="forumId" th:value="${message.forumId}" hidden>
+                                <input type="text" name="sendId" class="sendId" th:value="${message.sendId}" hidden>
                                 <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
                             </div>
                             <div class="modal" style="display: none">

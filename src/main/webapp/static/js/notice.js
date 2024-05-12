@@ -31,16 +31,18 @@ function hideUserMessIfContainsKeyword(contentElements, hideClass, keywords) {
 hideUserMessIfContainsKeyword(contentElements, hideClass, keywords);
 
 function hideReportBox() {
-    const commentsContent = document.querySelector('.comments_Content');
-    if (commentsContent.textContent.includes('举报')) {
-        const informBox = document.querySelector('.inform');
-        const user_MessBox = document.querySelector('.user_Mess');
-        informBox.style.display = 'none';
-        user_MessBox.style.display = 'block';
-        commentsContent.style.display = 'block';
+    const commentsContents = document.querySelectorAll('.comments_Content');
+    const informBoxes = document.querySelectorAll('.inform');
+    const userMessBoxes = document.querySelectorAll('.user_Mess');
+
+    for (let i = 0; i < commentsContents.length; i++) {
+        if (commentsContents[i].textContent.includes('举报')) {
+            informBoxes[i].style.display = 'none';
+            userMessBoxes[i].style.display = 'block';
+            commentsContents[i].style.display = 'block';
+        }
     }
 }hideReportBox()
-
 function checkImages() {
     // 选择所有类名为 'ownImg' 的图片元素
     const images = document.querySelectorAll('.ownImg');
@@ -160,6 +162,7 @@ function allNotice(){
                 </div>
             </div>`
                         checkImages();
+                        hideReportBox()
                     }
 
                     $('.noticeBox').append(str);
@@ -178,6 +181,7 @@ function allNotice(){
                     // 如果值为true，保持more盒子里的文字不变
                 } else {
                     // 如果值为false，替换more盒子里的文字为"没有更多消息了"
+                    hideReportBox()
                     document.querySelector('.more').innerText = '没有更多了';
                     document.querySelector('.packUp').innerText = '收起';
                     // 添加点击事件
