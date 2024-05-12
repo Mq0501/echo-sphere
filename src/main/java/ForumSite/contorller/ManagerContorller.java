@@ -336,13 +336,15 @@ public class ManagerContorller {
     })
     @ResponseBody
     @PostMapping("/topic/fuzzySelectTopic")
-    public void fuzzySelectTopic(String content,@ApiIgnore("model") Model model){
-        List<Topic> topic = topicService.fuzzySelectTopic(content);
+    public List<Topic> fuzzySelectTopic(String content,@ApiIgnore("model") Model model){
+        List<Topic> topic = null;
+             topic = topicService.fuzzySelectTopic(content);
         if(topic != null){
-            model.addAttribute("topic",topic);
             model.addAttribute("isSuccess","true");
+           return topic;
         } else {
             model.addAttribute("isSuccess","false");
+            return topic;
         }
     }
 }

@@ -1111,28 +1111,12 @@ public class UserContorller {
         return "allTopic";
     }
 
-    @ApiOperation("查找所有话题 --- 其一")
+    @ApiOperation("查找所有话题 --- 其二")
     @GetMapping("/UserTopic/selectAllTopicTwo")
     @ResponseBody
     public PageInfo<Topic> selectAllTopicTwo(Integer pageNumber,@ApiIgnore("model") Model model){
         PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
         return topics;
-    }
-
-    @ApiOperation("通过话题的标题模糊查找话题")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "输入框内容",name = "content"),
-    })
-    @ResponseBody
-    @PostMapping("/userTopic/fuzzySelectTopic")
-    public void fuzzySelectTopic(String content,@ApiIgnore("model") Model model){
-        List<Topic> topic = topicService.fuzzySelectTopic(content);
-        if(topic != null){
-            model.addAttribute("topic",topic);
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
     }
 
     @ApiOperation("参与话题")
