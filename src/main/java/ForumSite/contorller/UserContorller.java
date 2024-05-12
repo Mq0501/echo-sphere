@@ -1103,47 +1103,20 @@ public class UserContorller {
         return myFollowUser;
     }
 
-    @ApiOperation("创建话题")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "话题标题",name = "title"),
-            @ApiImplicitParam(value = "话题简介",name = "introduce"),
-    })
-    @ResponseBody
-    @PostMapping("/topic/addTopic")
-    public void addTopic(String title,String introduce,@ApiIgnore("model") Model model){
-        if(topicService.createTopic(title,introduce) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
+    @ApiOperation("查找所有话题 --- 其一")
+    @GetMapping("/UserTopic/selectAllTopicOne")
+    public String selectAllTopicOne(Integer pageNumber,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
+        model.addAttribute("allTopic",topics);
+        return "allTopic";
     }
 
-    @ApiOperation("删除话题")
-    @ApiImplicitParam(value = "话题id",name = "topicId")
+    @ApiOperation("查找所有话题 --- 其一")
+    @GetMapping("/UserTopic/selectAllTopicTwo")
     @ResponseBody
-    @DeleteMapping("/topic/deleteTopic")
-    public void deleteTopic(@RequestBody String topicId,@ApiIgnore("model") Model model){
-        Integer[] integetArrays = managerService.getIntegetArrays(topicId);
-        if(topicService.deleteTopic(integetArrays) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
-    }
-
-    @ApiOperation("更改话题的标题")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "话题id",name = "topicId"),
-            @ApiImplicitParam(value = "话题的新的内容",name = "newTitle"),
-    })
-    @ResponseBody
-    @PostMapping("/topic/updateTopic")
-    public void updateTopic(Integer topicId,String newTitle,@ApiIgnore("model") Model model){
-        if(topicService.updateTopic(topicId,newTitle) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
+    public PageInfo<Topic> selectAllTopicTwo(Integer pageNumber,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
+        return topics;
     }
 
     @ApiOperation("通过话题的标题模糊查找话题")
@@ -1151,7 +1124,7 @@ public class UserContorller {
             @ApiImplicitParam(value = "输入框内容",name = "content"),
     })
     @ResponseBody
-    @PostMapping("/topic/fuzzySelectTopic")
+    @PostMapping("/userTopic/fuzzySelectTopic")
     public void fuzzySelectTopic(String content,@ApiIgnore("model") Model model){
         List<Topic> topic = topicService.fuzzySelectTopic(content);
         if(topic != null){
@@ -1192,11 +1165,5 @@ public class UserContorller {
         }
     }
 
-    @ApiOperation("查找所有话题")
-    @GetMapping("/topic/selectAllTopic")
-    public String selectAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
-        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
-        model.addAttribute("allTopic",topics);
-        return "topicCenter";
-    }
+
 }
