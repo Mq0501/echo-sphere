@@ -52,6 +52,7 @@
                     <tr class="audit_Head" th:each="topic,status :${allTopic.list}">
                         <td class="choose">
                             <input type="checkbox" name="dx">
+                            <inPut th:value="${topic.id}" class="delChoose" style="display: none">
                         </td>
                         <td class="courseName" th:text="${topic.title}">马达加斯加的企鹅</td>
                         <td class="content" th:text="${topic.introduce}">超长的话题简介</td>

@@ -91,11 +91,12 @@ searchBtn.onclick = function (){
 }
 
 // 添加关注
-const concern = document.getElementsByClassName("concern")
-for(let i = 0; i < concern.length; i++){
-    let followedUserId = removeFansBtn[i].value
-    concern[i].onclick = function (){
-
+const concernBtn = document.getElementsByClassName("concernBtn")
+const fansUserId = document.getElementsByClassName("followedUserId")
+for(let i = 0; i < concernBtn.length; i++){
+    concernBtn[i].onclick = function (){
+        let followedUserId = fansUserId[i].value
+        console.log(followedUserId)
         $.ajax({
             url: `http://localhost:8080/follow/addFollow`,
             type: "GET",

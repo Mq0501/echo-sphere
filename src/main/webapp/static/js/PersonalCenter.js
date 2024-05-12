@@ -3,35 +3,18 @@ const concernBtn = document.getElementsByClassName("concern")[0]
 if(isFollow == "true"){
     concernBtn.innerHTML = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
 }
-function confirm(part) {
-    let pickOut = document.getElementsByClassName("pickOut")[0];
-    let pickCen = document.getElementsByClassName("pickCen")[0];
-    pickOut.style.display = "flex";
-    let pickText = document.getElementsByClassName("pickText")[0];
-    pickText.innerHTML = part;
-    let timer = setInterval(function () {
-        pickCen.style.opacity = "1";
-        pickCen.style.top = "50px";
-    }, 50)
-    let p = new Promise((resolve, reject) => {
-        let pickbtn = document.getElementsByClassName("pickbtn");
-        pickbtn[0].onclick = function () {
-            resolve();
-            clearInterval(timer);
-            pickCen.style.opacity = "0";
-            pickCen.style.top = "0";
-            pickOut.style.display = "none";
-        };
-        pickbtn[1].onclick = function () {
-            reject();
-            clearInterval(timer);
-            pickCen.style.opacity = "0";
-            pickCen.style.top = "0";
-            pickOut.style.display = "none";
-        };
-    });
-    return p;
+
+//过滤标签，空格
+function setText(val) {
+    if (val != null && val != "") {
+        let re1 = new RegExp("<.+?>|&.+?;", "g"); //匹配html标签的正则表达式，"g"是搜索匹配多个符合的内容
+        let msg = val.replace(re1, ""); //执行替换成空字符
+        msg = msg.replace(/\s/g, ""); //去掉所有的空格（中文空格、英文空格都会被替换）
+        msg = msg.replace(/[\r\n]/g, ""); //去掉所有的换行符
+        return msg //获文本文字内容的前100个字符
+    }
 }
+
 //修改个人信息弹窗
 const perInformation = document.getElementById("perInformation")
 let information = document.getElementsByClassName("information")[0];
@@ -105,13 +88,20 @@ residualFigure(introduce, limitNum, 100)
 
 // 提交修改信息
 function jump(){
-    const nickname = document.getElementById("nickname").value
-    if(nickname == ""){
+    const nickname = setText(document.getElementById("nickname").value)
+    if(nickname == "" || nickname == undefined){
         prompt("用户昵称不得为空！！", "#a94442", "#ebccd1", "#f2dede");
         return false
     }else{
         return true
     }
+}
+
+// 提交信息时标签过滤
+const save = document.getElementsByClassName("save")[0]
+save.onclick = function (){
+    document.getElementById("introduce").value = setText(document.getElementById("introduce").value)
+    document.getElementById("nickname").value = setText(document.getElementById("nickname").value)
 }
 
 function postDelete(){
@@ -204,4 +194,5 @@ function time(){
         window.location.reload();
     },2000)
 }
+
 
