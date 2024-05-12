@@ -78,7 +78,7 @@
 }
 
 .navTop .flex {
-    width: 45px;
+    width: 15%;
     height: 40px;
     cursor: pointer;
 }
@@ -94,10 +94,8 @@
 }
 
 .navTop .logo {
-    width: 295px;
+    width:70%;
     height: 100%;
-    margin-left: 500px;
-    margin-right: 205px;
     display: flex;
     justify-content: center;
 }
@@ -119,7 +117,7 @@
 .navTop .autor {
     display: flex;
     flex-wrap: nowrap;
-    width: 100px;
+    width: 7%;
     height: 40px;
     margin-right: 20px;
 }
@@ -138,7 +136,7 @@
 }
 
 .navTop .notice {
-    width: 40px;
+    width: 2%;
     height: 40px;
     margin-right: 10px;
     margin-top: 3px;
@@ -155,7 +153,7 @@
 }
 
 .navTop .jump {
-    width: 40px;
+    width: 2%;
     height: 40px;
     margin-right: 10px;
     margin-top: 3px;
@@ -172,7 +170,7 @@
 }
 
 .navTop .logOut {
-    width: 40px;
+    width: 2%;
     height: 40px;
     margin-right: 30px;
     margin-top: 5px;

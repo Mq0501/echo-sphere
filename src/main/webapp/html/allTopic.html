@@ -34,14 +34,14 @@
         <div class="allTopicBox">
             <p class="alltitle">话题社区</p>
             <div class="Topic">
-                <div class="everyTopic">
+                <div class="everyTopic" th:each="all,status :${allTopic.list}">
                     <div class="sendPeople">
                         <img src="/static/img/logo.jpg" class="creatorVatar"/>
                         <div class="creatorName">论坛F4</div>
                     </div>
                     <div class="topicDetails">
                         <p class="topictitle">秀秀你的手写字体</p>
-                        <div class="letter">111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</div>
+                        <div class="letter" th:text="${all}">111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</div>
                         <div class="imgThree">
                             <a href=""><img src="/static/img/ig2.jpg"></a>
                             <a href=""><img src="/static/img/ig3.jpg" class="mid"></a>
