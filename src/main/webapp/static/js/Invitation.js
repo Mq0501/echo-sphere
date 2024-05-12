@@ -40,13 +40,23 @@ window.addEventListener('scroll',function (){
                     let conent;
                     let collect;
                     let like;
+                    let kind;
                     //判断是否有标题内容
                     if(pageMassageArr[i].textTitle){
-                        Textpicture = `<div class="Textpicture">${pageMassageArr[i].textTitle}</div>`
+                        if(!pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
+                            Textpicture = `<div class="Textpicturechange">${pageMassageArr[i].textTitle}</div>`
+                        }else{
+                            Textpicture = `<div class="Textpicture">${pageMassageArr[i].textTitle}</div>`
+                        }
+
+                    }else{
+                        Textpicture=''
                     }
                     //判断是否有文章内容
                     if(pageMassageArr[i].text){
                         Article = `<div class="Article">${pageMassageArr[i].text}</div>`
+                    }else{
+                        Article=''
                     }
                     //判断有没有视频与图片传过来
                     if(pageMassageArr[i].textImgPath && pageMassageArr[i].textVideoPath ){
@@ -70,6 +80,7 @@ window.addEventListener('scroll',function (){
                     </div>`
                     }else if(!pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
                         conent=``
+
                     }
 
                     //判断用户是否点赞或收藏
@@ -89,8 +100,12 @@ window.addEventListener('scroll',function (){
                         like=`    <div class="UpvoteInvitation" onClick="Like(this)">&#xec7f;</div>`
 
                     }
-
-
+                    //判断是否有标签内容
+                    if(pageMassageArr[i].kindOfForumText){
+                        kind=`<div class="LableText" >${pageMassageArr[i].kindOfForumText}</div>`
+                    }else{
+                        kind=``
+                    }
                     strs += ` <div class="InvitationBox" >
         <form class="UserCenter" action="/personalCenter/getSpecialUserMessage" enctype="multipart/form-data" method="GET" onsubmit = "return true">
             <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
@@ -102,7 +117,7 @@ window.addEventListener('scroll',function (){
             <!-- 正文 -->
             <div class="MainText" id='${pageMassageArr[i].id}'>
                 <!-- 用户名字 -->
-                <div class="UserName" >${pageMassageArr[i].kindOfForumText}</div>
+                <div class="UserName" >${pageMassageArr[i].userNickname}</div>
                 <!-- 正文 -->
                 <div class="WriteText">
                    ${conent}
@@ -123,7 +138,8 @@ window.addEventListener('scroll',function (){
                 <div class="InvitationFunctionBox">
                     <div class="InvitationLable">
                         <div id="LableIconfont" class="iconfont">&#xeb47;</div>
-                        <div class="LableText">${pageMassageArr[i].kindOfForumText}</div>
+                        ${kind}
+                        
                     </div>
                     <div class="Function">
                         <div class="ReportInvitation"  onclick="openReport(this)" >举报</div>
@@ -187,37 +203,32 @@ window.addEventListener('scroll',function (){
 
 
 //帖子展开按钮
+
 function Spread(event) {
-    if( event.previousElementSibling.firstChild.nextElementSibling.id=='2'|| event. previousElementSibling.firstChild.nextElementSibling.id=='3'){
-        event. previousElementSibling.firstChild.nextElementSibling.style.height='auto'
-        event. previousElementSibling.firstChild.nextElementSibling.style.width='100%'
-
-
-    }
-
-    event.parentNode.parentNode.parentNode.style.height = "auto";//+500
-    event.parentNode.parentNode.style.height = 'auto'
-    event.parentNode.style.height = "auto";//+500
-    event. previousElementSibling .style.height = 'auto'//+480
+    //调整盒子高度为内容撑开
+    let InvitationText = event.closest('.InvitationText')
+    let InvitationBox = event.closest('.InvitationBox')
+    InvitationText.classList.add('height')
+    InvitationBox.classList.add('height')
+    event.closest('.MainText').classList.add('height')
+    event. previousElementSibling .classList.add('height')
+    //展开隐藏
     event.classList.add('none');
     event.nextElementSibling.classList.remove('none');
+
 }
 //帖子收起按钮
 function PutAway(event) {
-    if( event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='2'||event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id=='3'){
-        event. previousElementSibling.previousElementSibling.firstChild.nextElementSibling.style.height='auto'
-        event.previousElementSibling. previousElementSibling.firstChild.nextElementSibling.style.width='200px'
-
-    }
-
-
-
-    event.parentNode.parentNode.parentNode.style.height = "500px";
-    event.parentNode.parentNode.style.height = '500px'
-    event.parentNode.style.height= "450px";
-    event. previousElementSibling.previousElementSibling .style.height = '360px'//+480
+    let InvitationText = event.closest('.InvitationText')
+    let InvitationBox = event.closest('.InvitationBox')
+    InvitationText.classList.remove('height')
+    InvitationBox.classList.remove('height')
+    event.closest('.MainText').classList.remove('height')
+    event. previousElementSibling .previousElementSibling.classList.remove('height')
+    //展开隐藏
     event.classList.add('none');
     event.previousElementSibling.classList.remove('none');
+
 }
 //收藏
 function Hoarding(event) {
@@ -250,8 +261,6 @@ function Hoarding(event) {
         })
 
     } else {
-        console.log('put')
-
         $.ajax({
             url:"http://localhost:8080/collection/addCollectionForumSite",
             type:"get",
@@ -329,62 +338,63 @@ function Like(event) {
 }
 //打开评论页
 function OpenRemark(event) {
-    event.parentNode.parentNode.parentNode.nextElementSibling.classList.remove('none');
-    event.parentNode.parentNode.parentNode.nextElementSibling.classList.add('block');
-    if( event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight==0 || event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight == "0px"){
 
-        setTimeout(function(){
-            event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
-            event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
-
-        },50)
-
-
-        setTimeout(function () {
-            event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
-        }, 100)
-        setTimeout(function () {
-            event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
-        }, 110)
-        let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
-        let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-        let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
-        if(event.title==''){
-        event.title='1'
-        RemarkPage(a,b,1);
-
-}
-
-
-
-
-
-
-        }else {
-//             setTimeout(function(){
-//                 event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
-//                 event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
+//     event.parentNode.parentNode.parentNode.nextElementSibling.classList.remove('none');
+//     event.parentNode.parentNode.parentNode.nextElementSibling.classList.add('block');
+//     if( event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight==0 || event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight == "0px"){
 //
-//             },50)
+//         setTimeout(function(){
+//             event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
+//             event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
 //
-//             setTimeout(function () {
-//                 event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
-//             }, 100)
+//         },50)
+//
+//
+//         setTimeout(function () {
+//             event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
+//         }, 100)
 //         setTimeout(function () {
 //             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
 //         }, 110)
 //         let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
-// let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+//         let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
 //         let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
-//
 //         if(event.title==''){
-//             event.title='1'
-//             RemarkPage(a,b,1);
+//         event.title='1'
+//         RemarkPage(a,b,1);
+//
+// }
+//
+//
+//
+//
+//
+//
+//         }else {
+// //             setTimeout(function(){
+// //                 event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
+// //                 event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
+// //
+// //             },50)
+// //
+// //             setTimeout(function () {
+// //                 event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
+// //             }, 100)
+// //         setTimeout(function () {
+// //             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
+// //         }, 110)
+// //         let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
+// // let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
+// //         let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
+// //
+// //         if(event.title==''){
+// //             event.title='1'
+// //             RemarkPage(a,b,1);
+//
+//         // }
 
-        // }
 
-
-    }
+    // }
 
 
 
@@ -395,19 +405,18 @@ function OpenRemark(event) {
 let Remarksize=10;
 let RemarkStr;
 let RemarkArr =[];
-function RemarkPage(a,b,c){
+function RemarkPage(AddFather,InvitationId,AddSize){
 
     let commentId=document.querySelector('.PostComments').id//b
     let pageNumber = document.querySelector('.HeadPortrait').id//c
-    console.log(a,b,c)
 
     $.ajax({
         url:"http://localhost:8080/message/selectCommentMessage",
         type:'post',
         data:{
             commentCount:Remarksize,
-            commentId:b,
-            pageNumber:c,
+            commentId:InvitationId,
+            pageNumber:AddSize,
         },
     success:function (data){
         RemarkStr=''
@@ -426,7 +435,7 @@ function RemarkPage(a,b,c){
 
             }
 
-        $(a).append(RemarkStr);
+        $(AddFather).append(RemarkStr);
 
 
 
@@ -567,7 +576,7 @@ function PostUp(event){
 
 //关闭举报页
 function guanbiReport(event) {
-
+    html.classList.remove('hidenn')
     Report.style.transition = 'all 2s linear';
     Report.style.display = 'none'
 
@@ -575,13 +584,16 @@ function guanbiReport(event) {
 }
 // 打开举报页
 let Report = document.querySelector('.xiugai')
+let html = document.getElementsByTagName('html')[0]
 let ForumId ;
 let Receiveld;
 function openReport(event) {
+    html.classList.add('hidenn')
     ForumId= event.closest(".MainText").id
     Receiveld= event.closest(".InvitationText").id
     Report.style.transition = 'all 2s linear';
     Report.style.display = 'block'
+
 
 
     }
@@ -604,7 +616,6 @@ function ReportOnclick(event){
                 mas.value=''
                 Report.style.transition = 'all 2s linear';
                 Report.style.display = 'none'
-
                 prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
             },
             error:function(data){
@@ -630,3 +641,15 @@ function personalCenter(){
     }
 }
 personalCenter()
+
+//举报理由限制字数
+function Wordlimit(){
+    let maxWorld = 100;
+    let searchboxInner = document.querySelector('.searchbox').value.length
+    if(searchboxInner >maxWorld)
+    {
+        prompt( "输入字数超过限制!","#a94442","#ebccd1","#f2dede")
+        document.querySelector(('.searchbox')).value = document.querySelector(('.searchbox')).value.substring(1,101)
+    }
+
+}

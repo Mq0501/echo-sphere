@@ -13,15 +13,16 @@ display: flex;
 }
 
 .InvitationBox {
+    max-height: 500px;
     position: relative;
     right:10px;
-    transition: height 0.3s ease;
+    transition:  max-height 0.8s ease;
     margin-top: 30px;
     display: flex;
     justify-content: space-between;
     align-items: start;
     width: 670px;
-    height: 500px;
+    /*height: 500px;*/
 }
 
 .UserCenter{
@@ -42,12 +43,13 @@ display: flex;
 
 .InvitationText {
     flex-direction: column;
-    transition: height 0.3s ease;
+    transition:  max-height 0.8s ease;
     display: flex;
     background-color: whitesmoke;
     position: relative;
     width: 84%;
-    height: 500px;
+    max-height: 500px;
+    /*height: 500px;*/
 }
 
 .InvitationText:hover {
@@ -66,12 +68,13 @@ display: flex;
 }
 
 .MainText {
-    transition: height 0.3s ease;
+    transition: max-height 0.8s ease;
     margin: 0 auto;
     margin-top: 20px;
     position: relative;
     width: 90%;
-    height: 450px;
+    /*height: 450px;*/
+    max-height: 450px;
 }
 
 .UserName {
@@ -82,11 +85,11 @@ display: flex;
 }
 
 .WriteText{
-
-    height: 360px;
+max-height: 360px;
+    /*height: 360px;*/
     overflow: hidden;
     text-overflow: ellipsis;
-    transition: height 0.3s ease;
+    transition: max-height 0.8s ease;
     width:100%;
 }
 .InvitationPicture{
@@ -124,6 +127,12 @@ display: flex;
 
 }
 .Textpicturechange{
+    display: inline-block;
+    height: 30px;
+    margin: 0 auto;
+    font-weight: bold;
+    font-size: 1.2em;
+    text-align: center;
     width:100%;
 
 }
@@ -412,4 +421,11 @@ display: flex;
 .Count{
 line-height: 40px;
     display: flex;
+}
+
+.hidenn{
+    overflow: hidden;
+}
+.height{
+    max-height:2000px;
 }
