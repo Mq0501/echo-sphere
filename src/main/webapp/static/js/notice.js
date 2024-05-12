@@ -189,6 +189,7 @@ function allNotice(){
                 hideUserMessIfContainsKeyword(contentElements, hideClass, keywords)
                 if (data.hasNextPage) {
                     // 如果值为true，保持more盒子里的文字不变
+                    hideReportBox()
                 } else {
                     // 如果值为false，替换more盒子里的文字为"没有更多消息了"
                     hideReportBox()

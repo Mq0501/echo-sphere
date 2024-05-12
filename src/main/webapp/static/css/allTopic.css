@@ -107,11 +107,19 @@ body {
     margin-bottom: 5px;
 }
 
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails i{
+    font-weight: bold;
+    font-size: 21px;
+    margin-right: 3px;
+}
+
 .allTopic .allTopicBox .Topic .everyTopic .topicDetails .letter {
     width: 650px;
     text-indent: 2em;
     word-break: break-all;
     margin-bottom: 5px;
+    color: #4e4b4b;
+    font-size: 15px;
 }
 
 .allTopic .allTopicBox .Topic .everyTopic .topicDetails .imgThree {

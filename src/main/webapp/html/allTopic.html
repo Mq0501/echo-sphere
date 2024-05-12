@@ -7,6 +7,7 @@
 <link rel="stylesheet" type="text/css" href="../static/css/allTopic.css"/>
 <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
 <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
+<link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
@@ -35,12 +36,8 @@
             <p class="alltitle">话题社区</p>
             <div class="Topic">
                 <div class="everyTopic" th:each="all,status :${allTopic.list}">
-                    <div class="sendPeople">
-                        <img src="/static/img/logo.jpg" class="creatorVatar"/>
-                        <div class="creatorName">论坛F4</div>
-                    </div>
                     <div class="topicDetails">
-                        <p class="topictitle" th:text="${all.title}">秀秀你的手写字体</p>
+                        <p class="topictitle" ><i class="iconfont">&#xeb47;</i><span th:text="${all.title}">秀秀你的手写字体</span></p>
                         <div class="letter" th:text="${all.introduce}">111111111111111111111111111111</div>
                         <div class="imgThree">
                             <a href=""><img src="/static/img/ig2.jpg"></a>
@@ -78,7 +75,10 @@
         </div>
     </div>
 </div>
+<div class="return" th:replace="~{homePage :: return}"></div>
+</div>
 <script src="../static/js/allTopic.js"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
+<!--<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>-->
 </body>
 </html>
