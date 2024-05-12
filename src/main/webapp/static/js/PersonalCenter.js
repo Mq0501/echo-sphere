@@ -104,6 +104,7 @@ save.onclick = function (){
     document.getElementById("nickname").value = setText(document.getElementById("nickname").value)
 }
 
+// 删除帖子
 function postDelete(){
     // 删除帖子
     const textDelete = document.getElementsByClassName("textDelete")

@@ -143,6 +143,13 @@ body {
     border: none;
 }
 
+.content p{
+    width: 333px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap
+}
+
 #add{
     background-color: #60a4f8;
     color: white;
@@ -379,6 +386,15 @@ body {
     right: 20px;
     font-size: 12px;
 }
+
+.addBox .titleWords{
+    top: 36px;
+}
+
+#titleNum{
+    color: red;
+}
+
 #wordsNum{
     margin: 0 3px;
     color: red;

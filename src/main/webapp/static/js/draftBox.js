@@ -104,31 +104,35 @@ for(let i = 0; i < anew.length; i++){
         chooseTime[i].style.display = "block"
         const timeBox = document.getElementsByClassName("timeBox")
         let all = document.getElementsByTagName('body')[0]
-        all.onclick = function (e) {
-            let elem = e.target
-            if (all && !timeBox[i].contains(elem)) {
-                // confirm("确定取消定时发布吗?").then(() => {
-                let timing = chooseTime[i].value
-                chooseTime[i].style.display = "none"
-                $.ajax({
-                    url: `http://localhost:8080/option/overSetTimingTask`,
-                    type: "GET",
-                    data: {
-                        forumId : forumId,
-                        time : timing,
-                    },
-                    success: function (result) {
-                        prompt("修改定时时间成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                    },
-                    error: function (error) {
-                        console.log(error);
-                    },
-                })
-                // })
-                //     .catch(function () {
-                //         window.location.reload();
-                //     })
+        const pickOut = document.getElementsByClassName("pickOut")[0]
+        if(chooseTime[i].style.display == "block"){
+            all.onclick = function (e) {
+                let elem = e.target
+                if (all && !timeBox[i].contains(elem) && !pickOut.contains(elem)) {
+                    let timing = chooseTime[i].value
+                    chooseTime[i].style.display = "none"
+                    confirm("确定重新设置定时发布吗?").then(() => {
+                        $.ajax({
+                            url: `http://localhost:8080/option/overSetTimingTask`,
+                            type: "GET",
+                            data: {
+                                forumId : forumId,
+                                time : timing,
+                            },
+                            success: function (result) {
+                                prompt("修改定时时间成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                            },
+                            error: function (error) {
+                                console.log(error);
+                            },
+                        })
+                    })
+                        .catch(function () {
+                            window.location.reload();
+                        })
+                }
             }
+
         }
     }
 }

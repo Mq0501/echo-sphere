@@ -356,12 +356,22 @@
 <div class="mask">&nbsp;</div>
 </body>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" th:inline="javascript">
     let isPut = [[${isPut}]]
+    if(isPut == "isPut"){
+        prompt("发布成功，正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+    }else if(isPut == "isOnlyMeViewPut"){
+        prompt("发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
+    }else if(isPut == "draftPut"){
+        prompt("文章已存入草稿中！！", "#507a49", "#cfdcc3", "#e2efda");
+    }else if(isPut == "limitTimePut"){
+        prompt("文章发布成功,可在草稿箱中查看！！", "#507a49", "#cfdcc3", "#e2efda")
+    }
+
 </script>
 <script type="text/javascript" src="../static/js/limitNumber.js" th:src="@{/static/js/limitNumber.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
-<script type="text/javascript" src="../static/js/alert.js" th:src="@{/static/js/alert.js}"></script>
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/static/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/static/js/homePage.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}" ></script>

@@ -411,7 +411,7 @@ body {
     right: 20px;
     font-size: 12px;
 }
-#wordsNum{
+.wordsNum{
     margin: 0 3px;
     color: red;
 }

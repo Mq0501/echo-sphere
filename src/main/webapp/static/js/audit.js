@@ -49,19 +49,19 @@ for(let i = 0; i < revise.length; i++){
         let userId = revise[i].value
         confirm("确定通过该帖子的审核吗?").then(() => {
             $.ajax({
-                    url: `http://localhost:8080/forumManager/updateForumStatus?id=${userId}`,
-                    type: "GET",
-                    data: {
-                        id: userId,
-                    },
-                    success: function (result) {
-                        prompt("已通过审核！！", "#507a49", "#cfdcc3", "#e2efda");
-                        time()
-                    },
-                    error: function (error) {
-                        console.log(error);
-                    },
-                })
+                url: `http://localhost:8080/forumManager/updateForumStatus?id=${userId}`,
+                type: "GET",
+                data: {
+                    id: userId,
+                },
+                success: function (result) {
+                    prompt("已通过审核！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
         })
             .catch(function () {})
     }
@@ -102,9 +102,12 @@ for(let i = 0; i < feedbackTrue.length; i++){
     }
 }
 
-const feedbackNotice = document.getElementById("feedbackNotice")
-const wordsNum = document.getElementById("wordsNum")
-residualFigure(feedbackNotice, wordsNum, 100)
+const feedbackNotice = document.getElementsByClassName("feedbackNotice")
+const wordsNum = document.getElementsByClassName("wordsNum")
+for(let i = 0; i < feedbackNotice.length; i++){
+    residualFigure(feedbackNotice[i], wordsNum[i], 100)
+}
+
 
 function time(){
     setTimeout(function (){

@@ -55,7 +55,7 @@
                             <inPut th:value="${topic.id}" class="delChoose" style="display: none">
                         </td>
                         <td class="courseName" th:text="${topic.title}">马达加斯加的企鹅</td>
-                        <td class="content" th:text="${topic.introduce}">超长的话题简介</td>
+                        <td class="content"><p th:text="${topic.introduce}"></p></td>
                         <td class="userParticipation" th:text="${topic.participate}">11110</td>
                         <td class="userBrowse" th:text="${topic.viewVolume}">123</td>
                         <td class="operate">
@@ -86,6 +86,7 @@
                         <p class="toReporter">添加话题：</p>
                         <div class="addBox">
                             <p class="addTitleHead">话题标题</p>
+                            <p class="words titleWords">还可输入<span id="titleNum">100</span>字</p>
                             <input type="text" class="addTitle" id="addTitle">
                         </div>
                         <div class="addContent">

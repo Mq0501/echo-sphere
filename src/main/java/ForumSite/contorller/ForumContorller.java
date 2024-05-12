@@ -40,6 +40,7 @@ public class ForumContorller {
     public String selectAllAllowForumsFirst(@ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         //实现无限滚动 ---- 前章
         String isPut = (String) session.getAttribute("isPut");
+        session.removeAttribute("isPut");
         PageInfo<ForumText> page = selectForumService.selectAllAllowForum(1,session);
         model.addAttribute("page",page);
         model.addAttribute("isPut",isPut);

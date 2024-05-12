@@ -21,7 +21,7 @@ hide(cancel)
 hide(addCancel)
 function hide(btn){
     btn.onclick = function (){
-        confirm("确定退出吗?退出后数据将清空").then(() => {
+        confirm("确定退出吗?","退出后数据将清空").then(() => {
         addCenterOut.style.display = "none"
         document.getElementById("addTitle").value = ""
         document.getElementById("addBriefly").value = ""
@@ -58,6 +58,14 @@ addTrue.onclick = function (){
         })
     }
 }
+
+// 添加话题字数限制
+const addBriefly = document.getElementById("addBriefly")
+const wordsNum = document.getElementById("wordsNum")
+const addTitle = document.getElementById("addTitle")
+const titleNum = document.getElementById("titleNum")
+residualFigure(addBriefly, wordsNum, 100)
+residualFigure(addTitle, titleNum, 10)
 
 function allbtn(){
 
@@ -192,7 +200,7 @@ searchBtn.onkeyup = function (event) {
                             <input type="checkbox" name="dx">
                         </td>
                         <td class="courseName">${topic[i].title}</td>
-                        <td class="content">${topic[i].introduce}</td>
+                        <td class="content"><p>${topic[i].introduce}</p></td>
                         <td class="userParticipation">${topic[i].participate}</td>
                         <td class="userBrowse">${topic[i].viewVolume}</td>
                         <td class="operate">
