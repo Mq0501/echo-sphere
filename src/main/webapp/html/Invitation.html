@@ -8,7 +8,7 @@
     <title>Invitation</title>
     <link rel="stylesheet" th:href="@{/static/css/Invitation.css}" href="../static/css/Invitation.css">
     <link rel="stylesheet" th:href="@{/static/css/alert.css}" href="../static/css/alert.css">
-    <link rel="stylesheet" href="../couser.css/system.min.css" th:href="@{/static/css/InvitationReport.css}">
+    <link rel="stylesheet"  th:href="@{/static/css/InvitationReport.css}">
 
 
     <link rel="stylesheet" th:href="@{/static/iconfont/iconfont.css}">
@@ -17,8 +17,9 @@
 </head>
 
 <body>
-<div th:replace="alert ::  waring">
-</div>
+<!--提示框-->
+<div th:replace="alert ::  waring"></div>
+<!--帖子-->
 <div class="BigInvitationBox" th:fragment="Invitation">
     <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
         <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">
@@ -32,7 +33,7 @@
             <div class="MainText" th:id="${Invitation.id}">
 
                 <!-- 用户名字 -->
-                <div class="UserName" th:text="${Invitation.kindOfForumText}"></div>
+                <div class="UserName" th:text="${Invitation.userNickname}"></div>
                 <!-- 正文 -->
                 <div class="WriteText">
                     <div th:class="${Invitation.textVideoPath != null ? 'InvitationPicture' : 'none'}" align="center">
@@ -41,7 +42,11 @@
                    <div th:class="${Invitation.textImgPath != null ? 'InvitationPicture' : 'none'}" align="center">
                        <img th:if="${Invitation.textImgPath != null}"  th:class="'Invitationsmall'" hspace="4" vspace="4" th:src ="${Invitation.textImgPath}" id="3">
                    </div>
-                    <div th:if="${Invitation.textTitle != null}" th:class="${Invitation.textTitle != null ? 'Textpicture' : 'none'}"  th:text="${Invitation.textTitle}"></div>
+                    <div th:if="${Invitation.textTitle != null}" >
+                        <div th:if="${Invitation.textImgPath != null || Invitation.textVideoPath != null}" th:class="${'Textpicture'}"  th:text="${Invitation.textTitle}"></div>
+                        <div th:if="${Invitation.textImgPath == null && Invitation.textVideoPath == null}" th:class="${'Textpicturechange'}"  th:text="${Invitation.textTitle}"></div>
+
+                    </div>
                     <div th:class="${Invitation.text != null ? 'Article' : 'none'}" th:text="${Invitation.text}"></div>
                 </div>
                 <!-- 展开 -->
@@ -59,7 +64,7 @@
                 <div class="InvitationFunctionBox">
                     <div class="InvitationLable">
                         <div class="LableIconfont iconfont">&#xeb47;</div>
-                        <div if class="LableText" th:text="${Invitation.kindOfForumText}"></div>
+                        <div  th:class="${Invitation.kindOfForumText != null ? 'LableText' : 'none'}" th:text="${Invitation.kindOfForumText}"></div>
                     </div>
                     <div class="Function">
                         <div class="ReportInvitation" onclick="openReport(this)">举报</div>
@@ -122,15 +127,10 @@
             </div>
             <div class="box">
                 <div class="ctext">举报理由</div>
-                <textarea  class="searchbox" id="amendcoursename"></textarea>
+                <textarea  class="searchbox" id="amendcoursename" onkeyup="Wordlimit()" onkeydown="Wordlimit()"></textarea>
             </div>
-
-
-
-
             <div class="amenderror"></div>
             <div class="addbuttonbox">
-
                 <button class="searchbuttonupdate" style="width: 80px;"  onclick="ReportOnclick(this)">确定</button>
                 <button class="restbuttona " style="width: 80px;" onclick="guanbiReport()">取消</button>
             </div>
