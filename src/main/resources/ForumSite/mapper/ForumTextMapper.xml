@@ -248,4 +248,8 @@ where collection.userId = #{userId}
         update forumtext set textTitle = #{forumText.textTitle},text = #{forumText.text},kindOfForumText = #{forumText.kindOfForumText},textImgPath = #{forumText.textImgPath},textVideoPath = #{forumText.textVideoPath},
         isDraft = #{forumText.isDraft},isIllegal = #{forumText.isIllegal} where id = #{forumText.id};
     </update>
+    <!--ForumText selectForumByForumId(@Param("id") Integer forumId);-->
+    <select id="selectForumByForumId" resultType="ForumText">
+        select * from forumtext where id = #{id}
+    </select>
 </mapper>

@@ -870,7 +870,7 @@ public class UserContorller {
     }
 
     @ApiOperation("取消收藏")
-    @ApiImplicitParam(value = "收藏的id（collectionId）",name = "id")
+    @ApiImplicitParam(value = "收藏的id",name = "id")
     @ResponseBody
     @PostMapping("/collection/deleteCollectionForumSite")
     public void deleteCollectionForumSite(Integer id,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("model") Model model){
@@ -1119,6 +1119,8 @@ public class UserContorller {
     @GetMapping("/UserTopic/selectAllTopicOne")
     public String selectAllTopicOne(Integer pageNumber,@ApiIgnore("model") Model model){
         PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
+        List<Topic> topicForumImg = topicService.selectForumImgWithThreeForumImg();
+        model.addAttribute("topicForumImg",topicForumImg);
         model.addAttribute("allTopic",topics);
         return "allTopic";
     }

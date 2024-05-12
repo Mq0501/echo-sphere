@@ -122,6 +122,13 @@ public interface ForumTextMapper {
     ForumText selectForumById(@Param("id") Integer id,@Param("userId") Integer userId);
 
     /**
+     *
+     * @param forumId 帖子的id
+     * @return 帖子的实体类
+     */
+    ForumText selectForumByForumId(@Param("id") Integer forumId);
+
+    /**
      * 更新贴子的点赞数、收藏量、评论量、关注量
      * @param forumText 新的帖子的实例
      * @return 影响数据库的行数

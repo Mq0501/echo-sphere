@@ -6,7 +6,7 @@
 <!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
 <mapper namespace="ForumSite.mapper.TopicMapper">
     <!--int createTopic(@Param("title") String title, @Param("introduce") String introduce);-->
-    <insert id="createTopic">
+    <insert id="createTopic" useGeneratedKeys="true" keyProperty="id">
         insert into topic values (null,#{title},0,0,#{introduce})
     </insert>
 
@@ -123,5 +123,15 @@
     <!--List<Topic> fuzzyqurty(@Param("content") String content);-->
     <select id="fuzzyqurty" resultType="Topic">
         select * from topic where title like "%"#{content}"%"
+    </select>
+
+    <!--List<Topic> selectForumImgWithThreeForumImg();-->
+    <select id="selectForumImgWithThreeForumImg" resultType="Topic">
+        select f.id,f.forumImg,f.forumId from (select topic.id,
+        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId order by forumtext.likeCount) forumImg,
+        topic_forumText.forumId,row_number() over (partition by topic.id) groupId
+        from topic
+        left join
+        topic_forumText on topic_forumText.topicId = topic.id) f where f.groupId between 0 and 3
     </select>
 </mapper>
