@@ -90,6 +90,7 @@ body {
 .textBody .text{
     width: 300px;
     font-size: 16px;
+    text-indent: 2em;
 }
 
 .video{

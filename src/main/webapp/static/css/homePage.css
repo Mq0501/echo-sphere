@@ -30,7 +30,11 @@ html {
     position: relative;
 }
 
-.centerOut .center a {
+.centerOut{
+    text-decoration: none;
+}
+
+.cenPerOut a {
     text-decoration: none;
     color: black;
 }

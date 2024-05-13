@@ -80,7 +80,7 @@
         <!-- 首页中心的中心内容 -->
         <div class="cenCenter">
             <!-- 个人发布文章功能 -->
-            <div class="publishOut">
+            <div class="publishOut" th:fragment="publish">
                 <a class="cenAvatar" th:href="@{/personalCenter/PCenter}">
                     <div class="cenAvatarimg">
                         <img src="../static/img/avatar.jpg" th:src="${session.userVatar}" alt="默认头像">
@@ -294,7 +294,6 @@
                         </div>
                     </div>
                 </div>
-
             </div>
             <!-- 首页推荐帖子 -->
             <div class="post"   th:replace="Invitation :: Invitation">
@@ -322,7 +321,7 @@
                 <div class="perCreate">
                     <div class="creatorCen">创作者中心</div>
                     <div class="essay inside">
-                        <a th:href="@{/personalCenter/PCenter}"><i class="iconfont">&#xe61e;</i>
+                        <a th:href="@{/personalCenter/toMyContent}"><i class="iconfont">&#xe61e;</i>
                             <span>文章</span>
                         </a>
                     </div>
