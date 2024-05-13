@@ -116,7 +116,7 @@
 
     <!--int updataReceiveVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);-->
     <update id="updataReceiveVatar">
-        update messageAndComment set receiveVatar = #{vatar},receiveNickname = #{nickname} where receiveId = #{userId}
+        update messageAndComment set receiveVatar = #{vatar},receiveNickname = #{nickname} where receiveId = #{userId} and sendId != 1
     </update>
 
     <!--int deleteMessageByUserId(@Param("userId")Integer[] userId);-->

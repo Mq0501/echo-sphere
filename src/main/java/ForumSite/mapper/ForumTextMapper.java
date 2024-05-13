@@ -141,7 +141,7 @@ public interface ForumTextMapper {
      * @param newUserVatar 新的头像
      * @return 影响数据库的行数
      */
-    int updataForumTextUserVatar(@Param("userId") Integer userId,@Param("newUserVatar") String newUserVatar);
+    int updataForumTextUserVatar(@Param("userId") Integer userId,@Param("newUserVatar") String newUserVatar,@Param("userNickname") String userNickname);
 
     /**
      * 增加收藏的SQL语句
