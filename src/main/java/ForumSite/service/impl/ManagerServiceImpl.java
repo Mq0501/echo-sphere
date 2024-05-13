@@ -109,6 +109,7 @@ public class ManagerServiceImpl implements ManagerService {
         String sex = userMessage.getGender();
         String introduce = userMessage.getIntroduce();
         String isIllegal = userMessage.getIsIllegal();
+        String finalPath = user.getVatar();
         if(nickname != null && !nickname.isEmpty()){
             user.setNickname(nickname);
         }
@@ -117,12 +118,18 @@ public class ManagerServiceImpl implements ManagerService {
         if(introduce != null && !introduce.isEmpty())
             user.setIntroduce(introduce);
         if(photo != null) {
-            String v = updataUserVatar(photo,session,user.getVatar(),user.getId(),user.getNickname());
-            if(!v.isEmpty())
-                user.setVatar(v);
+            String vatar = updataUserVatar(photo,session,user.getVatar(),user.getId(),user.getNickname());
+            if(!vatar.isEmpty()){
+                finalPath = vatar;
+                user.setVatar(vatar);
+            }
         }
         if(isIllegal!=null && !isIllegal.isEmpty())
             user.setIsIllegal(isIllegal);
+        forumTextMapper.updataForumTextUserVatar(user.getId(),finalPath,nickname);
+        forumTextMapper.upadteUserVatar(user.getId(),finalPath,nickname);
+        messageAndCommentMapper.updataSnedVatar(user.getId(),finalPath,nickname);
+        messageAndCommentMapper.updataReceiveVatar(user.getId(),finalPath,nickname);
         return userMapper.updateUserMassage(user);
     }
 
@@ -197,10 +204,6 @@ public class ManagerServiceImpl implements ManagerService {
                     String fileName = oldPath.substring(oldPath.lastIndexOf("/") + 1);
                     if(!fileName.equals("defaultUserVatar.png"))  //保留默认头像
                         FtpUtil.deleteFile("/vatar",fileName);
-                    forumTextMapper.updataForumTextUserVatar(userId,finalPath);
-                    forumTextMapper.upadteUserVatar(userId,finalPath,nickname);
-                    messageAndCommentMapper.updataSnedVatar(userId,finalPath,nickname);
-                    messageAndCommentMapper.updataReceiveVatar(userId,finalPath,nickname);
                     session.setAttribute("userVatar",finalPath);
                 }
                 return finalPath;

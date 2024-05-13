@@ -135,9 +135,9 @@
         update forumText set likeCount = #{likeCount},viewCount = #{viewCount},collectionCount = #{collectionCount},commentCount = #{commentCount} where id = #{id}
     </update>
 
-    <!--int updataForumTextUserVatar(@Param("userId") Integer userId,@Param("newUserVatar") String newUserVatar);-->
+    <!--int updataForumTextUserVatar(@Param("userId") Integer userId,@Param("newUserVatar") String newUserVatar,@Param("userNickname") String userNickname);-->
     <update id="updataForumTextUserVatar">
-        update forumText set sendUserVatar = #{newUserVatar} where userId = #{userId}
+        update forumText set sendUserVatar = #{newUserVatar},userNickname=#{userNickname} where userId = #{userId}
     </update>
 
     <!--int addCollection(@Param("collectedUserId") Integer collectedUserId,@Param("collectedForumId") Integer collectedForumId);-->
