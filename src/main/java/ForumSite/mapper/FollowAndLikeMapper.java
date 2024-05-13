@@ -3,12 +3,13 @@ package ForumSite.mapper;
 
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.web.servlet.handler.UserRoleAuthorizationInterceptor;
 
 import java.util.List;
 import java.util.Map;
-
+@Mapper
 public interface FollowAndLikeMapper {
     /**
      * 对点赞的操作

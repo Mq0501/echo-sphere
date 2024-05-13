@@ -1,12 +1,13 @@
 package ForumSite.mapper;
 
 import ForumSite.pojo.ForumText;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-
+@Mapper
 public interface ForumTextMapper {
     /**
      * 向数据库中储存照片路径

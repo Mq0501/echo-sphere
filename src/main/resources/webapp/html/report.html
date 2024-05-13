@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>举报反馈</title>
+    <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/css/backStageHead.css}">
+    <link rel="stylesheet" type="text/css" href="../static/css/report.css" th:href="@{/css/report.css}">
+    <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+    <style>
+        @import url("iconfont.css");
+    </style>
+</head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<div class="head" th:replace="~{backStage :: stageHead}"></div>
+<div class="right">
+    <div class="top"  th:replace="~{backStage :: stageTop}"></div>
+    <div class="center">
+        <div class="reportBox">
+            <div class="reportTitle"><i class="iconfont">&#xe89c;</i><span>举报反馈</span></div>
+            <div class="process">
+                <div class="case">
+                    <span>用户举报情况</span>
+                    <div class="message">您目前一共收到了来自用户的<span th:text="${page.total}" th:value="${page.total}" class="totalMess"></span>条未处理状态的举报信息</div>
+                </div>
+                <div class="handle"><span class="noHandle">未处理</span></div>
+                <!-- 未处理显示框 -->
+                <div class="messageBox" >
+                    <ul>
+                        <li th:each="message,status: ${page.list}">
+                            <div class="number" th:text="${status.index+1}"></div>
+                            <div class="userImg"><img th:src="${message.sendVatar}"/></div>
+                            <span class="userId" th:text="${message.sendNickname}"></span>
+                            <div class="time" th:text="${message.time}"></div>
+                            <div class="btnBox">
+                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject" th:value="${message.id}"><i class="iconfont">&#xe66b;</i>拒收</button>
+                                <input type="text" name="pageNumber" class="paNum" th:value="${page.pageNum}" hidden>
+                                <input type="text" name="forumId" class="forumId" th:value="${message.forumId}" hidden>
+                                <input type="text" name="sendId" class="sendId" th:value="${message.sendId}" hidden>
+                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                            </div>
+                            <div class="modal" style="display: none">
+                                <div class="modalLook">
+                                    <span class="close">&times;</span>
+                                    <div class="rePeople">
+                                        <span class="reporter">举报用户</span>
+                                        <div class="reImg"><img th:src="${message.sendVatar}"/><span class="rename" th:text="${message.sendNickname}"></span>
+                                        </div>
+                                    </div>
+                                    <div class="reported">
+                                        <span class="reporteder">被举报对象</span>
+                                        <div class="imged"><img th:src="${message.receiveVatar}" src="/img/img4.jpg"/><span class="named" th:text="${message.receiveNickname}">1111</span>
+                                        </div>
+                                    </div>
+                                    <div class="reasonBox">
+                                        <span class="reason">举报原因</span>
+                                        <div class="cause" th:text="${message.context}">
+                                            <!-- 文本内容 -->
+                                        </div>
+                                        <div class="reportedPost">
+                                            <span class="posted">被举报帖子</span>
+                                            <p class="postTitle" th:if="${message.forumText.textTitle}"></p>
+                                            <p th:text="${message.forumText.textTitle}"></p>
+                                            <div class="postDetails">
+                                                <img th:if="${message.forumText.textImgPath}" th:src="${message.forumText.textImgPath}" width="100%" height="auto"/>
+                                            </div>
+                                            <div class="video" th:if="${message.forumText.textVideoPath}">
+                                                <video id="showVideo" th:src="${message.forumText.textVideoPath}" controls>
+                                                    <source type="video/mp4">
+                                                </video>
+                                            </div>
+                                            <div class="letter" th:if="${message.forumText.text}" th:text="${message.forumText.text}">
+                                            </div>
+                                            <div class="tag">
+                                                <p class="tagTitle" th:if="${message.forumText.kindOfForumText}"></p>
+                                                <div class="tags"  th:text="${message.forumText.kindOfForumText}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modalBox" style="display: none;">
+                                <div class="modalHandle">
+                                    <span class="closeHandle">&times;</span>
+                                    <div class="toReport">
+                                        <div class="toReporter">To:<div class="toReportImg"><img th:src="${message.sendVatar}"/></div><span class="reportPe" th:text="${message.sendNickname}">一格格</span></div>
+                                        <div class="back">反馈给举报者结果</div>
+                                        <textarea class="backLetter" id="back"  maxlength="200" οnchange="this.value=this.value.substring(0, 200)" οnkeydοwn="this.value=this.value.substring(0, 200)" οnkeyup="this.value=this.value.substring(0, 200)" ></textarea>
+                                        <div class="butn">
+                                            <button class="backBtn" th:value="${message.sendId}">反馈</button>
+                                            <button class="backCancle">取消反馈</button>
+                                        </div>
+                                    </div>
+                                    <div class="toReported">
+                                        <div class="toReportered">To:<div class="toReportedImg"><img th:src="${message.receiveVatar}" /></div><span class="reportedPe" th:text="${message.receiveNickname}">爱摸鱼的特</span></div>
+                                        <div class="feedback">反馈给被举报对象结果</div>
+                                        <textarea class="feedbackLetter" id="feedBack"  maxlength="200" οnchange="this.value=this.value.substring(0, 200)" οnkeydοwn="this.value=this.value.substring(0, 200)" οnkeyup="this.value=this.value.substring(0, 200)" ></textarea>
+                                        <div class="butn">
+                                            <button class="feedbackBtn"  th:value="${message.receiveId}">反馈</button>
+                                            <button class="feedbackCancle">取消反馈</button>
+                                        </div>
+                                    </div>
+                                    <button class="end" th:value="${message.id}">处理完成</button>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="pageQuery" th:if="${page.total} ne 0">
+                    <a class="pre" title="上一页" th:if="${page.hasPreviousPage}" th:href="@{'/forumManager/selectReportMessage?pageNumber=' + ${page.prePage}}"><i class="iconfont">&#xe764;</i></a>
+                    <div class="showPage">
+                        <span class="current" th:text="${page.pageNum}"></span>/<span class="allPage" th:text="${page.pages}"></span>
+                    </div>
+                    <input type="text" name="pageNumber" value="${page.pageNum}" hidden>
+                    <a class="next" title="下一页" th:if="${page.hasNextPage}" th:href="@{'/forumManager/selectReportMessage?pageNumber=' + ${page.nextPage}}"><i class="iconfont">&#xe765;</i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script src="../static/js/report.js"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+<script src="../static/js/backStageHead.js" th:src="@{/js/backStageHead.js}"></script>
+</html>

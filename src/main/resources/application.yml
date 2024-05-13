@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:mysql://123.57.144.143:3306/123_57_144_143?serverTimezone=UTC
+    username: '123_57_144_143'
+    password: 2xS7wCSSX3mf
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  thymeleaf:
+    prefix: classpath:\webapp\html\
+    suffix: .html
+    encoding: utf-8
+  resources:
+    static-locations: classpath:\webapp\static\
+
+mybatis:
+  mapper-locations: classpath:ForumSite\*.xml
+  type-aliases-package: ForumSite/pojo
+  config-location: classpath:mybatis-config.xml
+
+

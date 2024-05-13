@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitation</title>
+    <link rel="stylesheet" th:href="@{/css/Invitation.css}" href="../static/css/Invitation.css">
+    <link rel="stylesheet" th:href="@{/css/alert.css}" href="../static/css/alert.css">
+    <link rel="stylesheet"  th:href="@{/css/InvitationReport.css}">
+
+
+    <link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
+
+</head>
+
+<body>
+<!--提示框-->
+<div th:replace="alert ::  waring"></div>
+<!--帖子-->
+<div class="BigInvitationBox" th:fragment="Invitation">
+    <div class="InvitationBox" th:each="Invitation,status : ${page.list}" >
+        <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">
+            <img class="HeadPortrait"  th:src="${Invitation.sendUserVatar}" th:id="${Invitation.id}">
+            <input type="text" class="id" th:value="${Invitation.userId}" name="userId" style="display: none" >
+            <input type="submit" class="putId" style="display: none">
+        </form>
+        <div class="InvitationText" th:id="${Invitation.userId}">
+            <div class="SmallTriangle" ></div>
+            <!-- 正文 -->
+            <div class="MainText" th:id="${Invitation.id}">
+
+                <!-- 用户名字 -->
+                <div class="UserName" th:text="${Invitation.userNickname}"></div>
+                <!-- 正文 -->
+                <div class="WriteText">
+                    <div th:class="${Invitation.textVideoPath != null ? 'InvitationPicture' : 'none'}" align="center">
+                        <video th:if="${Invitation.textVideoPath != null}" th:class="'Invitationsmall'" th:src="${Invitation.textVideoPath}" id="2" controls></video>
+                    </div>
+                   <div th:class="${Invitation.textImgPath != null ? 'InvitationPicture' : 'none'}" align="center">
+                       <img th:if="${Invitation.textImgPath != null}"  th:class="'Invitationsmall'" hspace="4" vspace="4" th:src ="${Invitation.textImgPath}" id="3">
+                   </div>
+                    <div th:if="${Invitation.textTitle != null}" >
+                        <div th:if="${Invitation.textImgPath != null || Invitation.textVideoPath != null}" th:class="${'Textpicture'}"  th:text="${Invitation.textTitle}"></div>
+                        <div th:if="${Invitation.textImgPath == null && Invitation.textVideoPath == null}" th:class="${'Textpicturechange'}"  th:text="${Invitation.textTitle}"></div>
+
+                    </div>
+                    <div th:class="${Invitation.text != null ? 'Article' : 'none'}" th:text="${Invitation.text}"></div>
+                </div>
+                <!-- 展开 -->
+                <div class="Unfold" onclick="Spread(this)">
+                    <div class="UnfoldText">展开</div>
+                    <div class="UnfoldIconfont iconfont">&#xe8db;</div>
+                </div>
+                <!-- 收起 -->
+                <div class="Fewer none" onclick="PutAway(this)">
+                    <div class="FewerText">收起</div>
+                    <div class="FewerIconfont iconfont">&#xe8db;</div>
+
+                </div>
+                <!-- 标签,评论.... -->
+                <div class="InvitationFunctionBox">
+                    <div class="InvitationLable">
+                        <div class="LableIconfont iconfont">&#xeb47;</div>
+                        <div  th:class="${Invitation.kindOfForumText != null ? 'LableText' : 'none'}" th:text="${Invitation.kindOfForumText}"></div>
+                    </div>
+                    <div class="Function">
+                        <div class="ReportInvitation" onclick="openReport(this)">举报</div>
+                        <div class="RemarkInvitation" onclick="OpenRemark(this)" title="">评论</div>
+                        <div class="CheckInvitation">查看全文</div>
+<!--                        收藏-->
+                        <div class="collectionBox">
+                            <div   onclick="Hoarding(this)" th:class="${Invitation.collectionForum ==null? 'CollectInvitation':'CollectInvitationYellow'}">&#xe644;</div>
+                            <div class="Count">(<div th:text="${Invitation.collectionCount}" ></div>)</div>
+                        </div>
+
+                        <div class="RewardInvitation">打赏</div>
+<!--                        喜欢-->
+                        <div class="likeBox">
+                            <div  onclick="Like(this)" th:class="${Invitation.likeForumId ==null? 'UpvoteInvitation':'UpvoteInvitationRed'}">&#xec7f;</div>
+                            <div class="Count">(<div th:text="${Invitation.likeCount}"></div>)</div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- 评论页 -->
+            </div>
+            <div class="RemarkBox none">
+                <!-- <table></table> -->
+                <!-- 我发布评论 -->
+                <div class="Remark" >
+                    <div class="EnterCommentsBox">
+                        <input type="text" placeholder="请输入评论" class="inputRemark" th:id="${page.pageNum}">
+                        <button class="PostComments" onclick="PostUp(this)" th:id="${Invitation.id}">发布</button>
+                    </div>
+<!-- 别人的评论 -->
+<!--   第一条 -->
+                    <div class="OtherBig">
+                    </div>
+                    <!-- 查看更多 -->
+                    <div class="CheckMore" onclick="MoreRemark(this)" >查看更多&nbsp;&nbsp;
+                        <div class="iconfont checkmore">&#xe65a;</div>
+                    </div>
+                    <!-- 收起 -->
+                    <div class="RemarkPack" onclick="Retract(this)">
+                        <div class="Pack">收起</div>
+                        <div class="iconfont pack">&#xe8db;</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- 举报页功能 -->
+    <div class="xiugai" th:fragment="report">
+        <div class="addbigbox">
+            <div class="Htext">
+                <div class="htext">举报帖子</div>
+                <div class="divrest" onclick="guanbiReport()"><svg t="1709510988230" class="tavpicture"
+                                                                 viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="18748"
+                                                                 width="200" height="200">
+                    <path
+                            d="M103.34374999 866.46875001l354.65625001-354.65625001L103.34374999 157.0625c-14.90625001-14.90625001-14.90625001-39.09375001 2e-8-54 14.90625001-14.90625001 39.09375001-14.90625001 54 0L512 457.71874999 866.75 103.0625c14.90625001-14.90625001 39.09375001-14.90625001 54 0 14.90625001 14.90625001 14.90625001 39.09375001 0 54L566 511.71874999 920.75 866.46875001c14.90625001 14.90625001 14.90625001 39.09375001 0 53.99999998-7.50000001 7.40625001-17.25 11.15625001-27 11.15625001s-19.50000001-3.75-27-11.15625001L512.09375001 565.71875001 157.34374999 920.375c-7.50000001 7.40625001-17.25 11.15625001-26.99999998 11.15625001-9.75 0-19.50000001-3.75-27-11.15625001-14.90625001-14.90625001-14.90625001-39 0-53.90625001z"
+                            fill="#707070" p-id="18749"></path>
+                </svg></div>
+            </div>
+            <div class="box">
+                <div class="ctext">举报理由</div>
+                <textarea  class="searchbox" id="amendcoursename" onkeyup="Wordlimit()" onkeydown="Wordlimit()"></textarea>
+            </div>
+            <div class="amenderror"></div>
+            <div class="addbuttonbox">
+                <button class="searchbuttonupdate" style="width: 80px;"  onclick="ReportOnclick(this)">确定</button>
+                <button class="restbuttona " style="width: 80px;" onclick="guanbiReport()">取消</button>
+            </div>
+        </div>
+    </div>
+</div >
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script th:src="@{/js/Invitation.js}" src="../static/js/Invitation.js"></script>
+<script th:src="@{/js/alert.js}" src="../static/js/alert.js"></script>
+
+</body>
+
+</html>

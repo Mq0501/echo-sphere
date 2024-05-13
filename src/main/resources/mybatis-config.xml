@@ -8,18 +8,8 @@
         <setting name="mapUnderscoreToCamelCase" value="true"/>
     </settings>
 
-    <!--配置类型别名，就是在使用实体类时，直接类名，不用SsmTogether.pojo.类名-->
-    <typeAliases>
-        <package name="ForumSite.pojo"/>
-    </typeAliases>
-
     <plugins>
         <!--配置分页插件-->
         <plugin interceptor="com.github.pagehelper.PageInterceptor"></plugin>
     </plugins>
-
-    <!--配置接口的xml所在的包-->
-    <mappers>
-        <package name="ForumSite.mapper"/>
-    </mappers>
 </configuration>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MyPost</title>
+    <link rel="stylesheet" href="../static/css/homePage.css" th:href="@{/css/homePage.css}">
+    <link rel="stylesheet" href="../static/css/myPost.css" th:href="@{/css/myPost.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
+    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+    <style>
+        @import url("iconfont.css");
+    </style>
+    <script type="text/javascript" th:inline="javascript">
+    </script>
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<!-- 首页导航栏 -->
+<div class="head" th:replace="~{homePage :: header}">
+</div>
+<div class="centerOut">
+    <!-- 草稿箱 -->
+    <div class="center">
+        <div class="cenCenter">
+            <div class="publish" th:replace="~{homePage :: publish}"></div>
+            <div class="draftPost">
+                <p th:if="${OwnForumList}">暂无文章</p>
+                <div class="draftText" th:if="${OwnForumList}" th:each="post,status :${OwnForumList}">
+                    <p class="draftTitle" th:text="${post.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${post.textImgPath}" th:src="${post.textImgPath}">
+                        <span class="text" th:if="${post.text}" th:text="${post.text}"></span>
+                    </div>
+                    <video id="draftTimeVideo" class="video" th:if="${post.textVideoPath}" th:src="${post.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <p class="draftTag"><i class="iconfont">&#xeb47;</i><span th:if="${post.kindOfForumText}" th:text="${post.kindOfForumText}"></span></p>
+                    <div class="draftBtn draftTime">
+                        <a class="draftEdit" th:href="@{/update/toEditable(forumId=${post.id})}">编辑</a>
+                        <button class="draftDelete" th:value="${post.id}">删除</button>
+                        <button class="RemarkInvitation" th:value="${post.id}">评论</button>
+                        <a class="draftPublish" th:href="@{/select/getForumById(forumId=${post.id})}">查看原文</a>
+                    </div>
+                </div>
+                <div class="draftText" th:if="${onyMe}" th:each="onlyMe,status :${onyMe}">
+                    <p class="onlyMeTit">(仅自己可见)</p>
+                    <p class="draftTitle" th:text="${onlyMe.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${onlyMe.textImgPath}" th:src="${onlyMe.textImgPath}">
+                        <span class="text" th:if="${onlyMe.text}" th:text="${onlyMe.text}"></span>
+                    </div>
+                    <video id="draftVideo" class="video" th:if="${onlyMe.textVideoPath}" th:src="${onlyMe.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <p class="draftTag" th:if="${onlyMe.kindOfForumText}" th:text="${onlyMe.kindOfForumText}"></p>
+                    <input th:value="${onlyMe.isIllegal}" style="display: none">
+                    <div class="draftBtn draftFun">
+                        <a class="draftEdit" th:href="@{/update/toEditable(forumId=${onlyMe.id})}">编辑</a>
+                        <button class="draftDelete" th:value="${onlyMe.id}">删除</button>
+                        <a class="draftPublish" th:href="@{/select/getForumById(forumId=${onlyMe.id})}">查看原文</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar" th:replace="~{homePage :: sidebar}">
+        </div>
+    </div>
+    <div class="return" th:include="~{homePage :: return}"></div>
+</div>
+<!-- 遮罩层 -->
+<div class="mask">&nbsp;</div>
+</body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}"></script>
+<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>
+<script type="text/javascript" src="../static/js/homePage.js" th:src="@{/js/homePage.js}" ></script>
+<script type="text/javascript" src="../static/js/myPost.js" th:src="@{/js/myPost.js}"></script>
+</html>

@@ -3,10 +3,11 @@ package ForumSite.mapper;
 import ForumSite.pojo.User;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiOperation;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
-
+@Mapper
 public interface UserMapper {
     /**
      * 通过邮箱搜索用户的信息

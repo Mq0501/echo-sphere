@@ -41,6 +41,13 @@ public class UserContorller {
     TopicService topicService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
 
+
+    @ApiOperation("登录面板")
+    @GetMapping("/Login")
+    public String Login(){
+        return "Login";
+    }
+
     /**
      * 捕获 获取验证码 的请求
      * @param email 邮箱

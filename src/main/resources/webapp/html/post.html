@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帖子详情</title>
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/personHead.css" th:href="@{/css/personHead.css}">
+    <link rel="stylesheet" href="../static/css/article.css" th:href="@{/css/article.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+</head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<input class="userId" th:value="${forum.userId}" style="display:none">
+<div class="centerFun" th:fragment="centerFun">
+    <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
+    <!-- 查看别人页面时显示 -->
+    <div class="others">
+        <a class="returnCenter"><i class="iconfont">&#xe75d;</i>返回</a>
+        <button class="report" th:value="${forum.id}"><i class="iconfont">&#xe652;</i>举报</button>
+        <button class="tsan" th:value="${forum.id}"><i class="iconfont">&#xe651;</i></button>
+        <button class="collection" th:value="${forum.id}"><i class="iconfont">&#xe60f;</i></button>
+    </div>
+    <div class="others">
+        <a class="returnCenter"><i class="iconfont">&#xe75d;</i>返回</a>
+        <button class="delete" th:value="${forum.id}"><i class="iconfont">&#xe622;</i></button>
+        <a class="edit" th:href="@{/update/toEditable(forumId=${forum.id})}"><i class="iconfont">&#xe60b;</i></a>
+    </div>
+</div>
+<div class="center">
+    <div class="centerHead">
+        <ul class="funNav">
+            <li>
+                <a th:if="${forum.userId} ne ${session.userId}" th:href="@{/send/intoSendMessage(id=${forum.userId})}" class="mess">私信</a>
+                <a th:if="${forum.userId} eq ${session.userId}" th:href="@{/message/selectPrivateMessage?pageNumber=1}" class="mess">私信</a>
+            </li>
+            <li class="search">
+                <a href="#" class="searchText">搜索</a>
+                <input type="text" class="personSearch">
+            </li>
+        </ul>
+        <div class="avatar">
+            <a th:href="@{/personalCenter/getSpecialUserMessage(userId=${forum.userId})}"><img th:src="${forum.sendUserVatar}" alt="头像"></a>
+        </div>
+        <p class="personId" th:text="${forum.userNickname}">默认昵称</p>
+    </div>
+    <div class="article">
+        <!-- 文章详情 -->
+        <div class="anArticle">
+            <div class="category">
+                <div class="textPost postCate" th:if="${forum.text}"><i class="iconfont">&#xe60b;</i></div>
+                <div class="imgPost postCate" th:if="${forum.textImgPath}" th:unless="${forum.text}"><i class="iconfont">&#xe694;</i></div>
+                <div class="videoPost postCate" th:if="${forum.textVideoPath}" th:unless="${forum.text}"><i class="iconfont">&#xe62a;</i></div>
+            </div>
+            <div class="articleCen">
+                <div class="articleBody">
+                    <h3 th:if="${forum.textTitle}" th:text="${forum.textTitle}">标题</h3>
+                    <p th:if="${forum.text}" th:text="${forum.text}">文章内容</p>
+                    <div th:if="${forum.textImgPath}">
+                        <img src="../static/img/推荐1.jpg" th:src="${forum.textImgPath}" alt="文章图片">
+                    </div>
+                    <video id="showVideo" th:if="${forum.textVideoPath}" th:src="${forum.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                </div>
+                <div class="articleTag" th:if="${forum.kindOfForumText}">
+                    <i class="iconfont">&#xeb47;</i><span th:text="${forum.kindOfForumText}">标签</span>
+                </div>
+                <div class="postTime" th:text="${forum.putTime}">4.6.2024</div>
+                <div class="articleComments">
+                    <p>评论</p>
+                    <textarea name="" id="comments" cols="" rows=""></textarea>
+                    <button class="commentsPush" th:value="${forum.id}">发布</button>
+                </div>
+                <div class="commentsOut">
+                </div>
+                <div class="seeMore">查看更多<i class="iconfont">&#xe65a;</i></div>
+            </div>
+        </div>
+    </div>
+    <!-- 版权 -->
+    <div class="copyright" th:fragment="copyright">
+        <span>©</span><a th:href="@{/personalCenter/getSpecialUserMessage(userId=${forum.userId})}" class="copyId" th:text="${forum.userNickname}">默认昵称</a>
+        <span>Powered&nbsp;&nbsp;by</span><a th:href="@{/select/selectAllAllowForumsFirst}" class="copyApp">FUTURE</a>
+    </div>
+</div>
+<div class="reportOut">
+    <div class="report">
+        <div class="Htext">
+            <div class="htext">举报帖子</div>
+            <div class="divrest"><i class="iconfont">&#xe613;</i></div>
+        </div>
+        <div class="box">
+            <div class="ctext">举报理由</div>
+            <p class="limit">你还可以输入<span class="limitNum">200</span>字</p>
+            <textarea  class="searchbox" id="amendcoursename"></textarea>
+        </div>
+        <div class="addbuttonbox">
+            <button class="restbuttona" th:value="${forum.userId}">取消</button>
+            <button class="searchbuttonupdate" th:value="${forum.id}">确定</button>
+        </div>
+    </div>
+</div>
+</body>
+<script type="text/javascript" th:inline="javascript">
+    let id = [[${session.userId}]]
+    let userid = [[${forum.userId}]]
+    if(id == null){
+        window.location.replace("/Login/LoginOut");
+    }
+    if(id != userid){
+        const others = document.getElementsByClassName("others")
+        others[0].style.display = "flex"
+        others[1].style.display = "none"
+    }else{
+        const others = document.getElementsByClassName("others")
+        others[1].style.display = "flex"
+        others[0].style.display = "none"
+    }
+    let collectionForum = [[${forum.collectionForum}]]
+    let likeForumId = [[${forum.likeForumId}]]
+</script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/article.js" th:src="@{/js/article.js}"></script>
+<script type="text/javascript" src="../static/js/searchInput.js" th:src="@{/js/searchInput.js}"></script>
+</html>

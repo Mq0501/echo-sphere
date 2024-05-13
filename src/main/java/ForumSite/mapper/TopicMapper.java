@@ -2,10 +2,11 @@ package ForumSite.mapper;
 
 import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
-
+@Mapper
 public interface TopicMapper {
     /**
      * 创建话题
