@@ -35,7 +35,7 @@
         <div class="allTopicBox">
             <p class="alltitle">话题社区</p>
             <div class="Topic">
-                <div class="everyTopic" th:each="all,status :${allTopic.list}">
+                <div class="everyTopic" th:each="all :${allTopic.list}">
                     <div class="topicDetails">
                         <p class="topictitle" ><i class="iconfont">&#xeb47;</i><span th:text="${all.title}">秀秀你的手写字体</span></p>
                         <div class="letter" th:text="${all.introduce}">111111111111111111111111111111</div>
