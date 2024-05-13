@@ -1179,7 +1179,7 @@ public class UserContorller {
 
     @ApiOperation("单独查询摸一个和话题的所有信息以及用户信息")
     @ApiImplicitParam(value = "要查看的话题id",name = "topicId")
-    @PostMapping
+    @PostMapping("/topic/findOneTopic")
     public String findOneTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         //查询该话题贴子的所有信息 包括 该话题最新的一个贴子的发布时间
         List<Topic> topics = topicService.selectThisTopic(topicId);
