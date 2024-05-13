@@ -129,6 +129,7 @@ body {
 .personPost .postPart span {
     width: 400px;
     font-size: 14px;
+    text-indent: 2em;
 }
 
 .personPost .postTime {
