@@ -1,4 +1,4 @@
-function clickShow(clicked){
+﻿function clickShow(clicked){
     const li=document.querySelectorAll(".navHeader li");
     li.forEach(item => {
         item.style.borderBottom = "none"; // 清除所有li的边框样式
@@ -52,7 +52,7 @@ function scrollTopic(){
                             let str = '';
                             str+=` <div class="everyTopic">
                     <div class="topicDetails">
-                        <p class="topictitle">${topicArr[i].title}</p>
+                        <p class="topictitle"><i class="iconfont">&#xeb47;</i><span>${topicArr[i].title}</span></p>
                         <div class="letter">${topicArr[i].introduce}</div>
                         <div class="imgThree">
                             <a href=""><img src="/static/img/ig2.jpg"></a>
