@@ -220,6 +220,22 @@ searchBtn.onkeyup = function (event) {
     }
 }
 
+// 浮窗
+const contentBox = document.getElementsByClassName("content")
+const topicPopOut = document.getElementsByClassName("topicPopOut")
+for(let i = 1; i <= contentBox.length; i++){
+    contentBox[i].onmouseover = function (){
+        topicPopOut[i-1].style.display = "block"
+        setTimeout(function (){
+            topicPopOut[i-1].style.opacity = "1"
+        },1)
+    }
+    contentBox[i].onmouseout = function (){
+        topicPopOut[i-1].style.display = "none"
+            topicPopOut[i-1].style.opacity = "0"
+    }
+}
+
 function time(){
     setTimeout(function (){
         window.location.reload();

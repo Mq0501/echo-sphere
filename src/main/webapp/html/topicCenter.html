@@ -55,7 +55,23 @@
                             <inPut th:value="${topic.id}" class="delChoose" style="display: none">
                         </td>
                         <td class="courseName" th:text="${topic.title}">马达加斯加的企鹅</td>
-                        <td class="content"><p th:text="${topic.introduce}"></p></td>
+                        <td class="content">
+                            <p th:text="${topic.introduce}"></p>
+                            <div class="topicPopOut">
+                                <div class="popHead">
+                                    <span class="popImg"><i class="iconfont">&#xe8b1;</i></span>
+                                    <div class="topicCen">
+                                        <div class="topicTit" th:text="${topic.title}"></div>
+                                        <div class="topicHot">
+                                            <div class="topicParticipate">参与量<span th:text="${topic.participate}"></span></div>
+                                            <div class="viewVolume">浏览量<span th:text="${topic.viewVolume}"></span></div>
+                                        </div>
+                                    </div>
+                                    <a class="lookTopic">点击查看</a>
+                                </div>
+                                <div class="popCen" th:text="${topic.introduce}"></div>
+                            </div>
+                        </td>
                         <td class="userParticipation" th:text="${topic.participate}">11110</td>
                         <td class="userBrowse" th:text="${topic.viewVolume}">123</td>
                         <td class="operate">
@@ -65,19 +81,6 @@
                     </tr>
                 </tbody>
             </table>
-            <div class="detail modalBox" style="display: none">
-                <div class="modalHandle">
-                    <span class="closeHandle">&times;</span>
-                    <div class="toReport">
-                        <p class="toReporter">详情：</p>
-                        <div class="post">
-                            <p class="postTitle">标题</p>
-                            <div class="postText">正文内容1263456498754321654321346546132165461563654346874324</div>
-                            <div class="postTag">标签</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
             <!--反馈弹窗-->
             <div class="addCenterOut modalBox">
                 <div class="modalHandle">
