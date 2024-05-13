@@ -566,6 +566,20 @@ public class UserContorller {
         return "PersonalCenter";
     }
 
+    @ApiOperation("文章查询仅自己可见和已发布的贴子")
+    @GetMapping("/personalCenter/toMyContent")
+    public String toMyContent(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null){
+            List<ForumText> list = selectForumService.selectOwnForum(userId);
+            List<ForumText> onyMe = selectForumService.selectOnyMe(userId);
+            model.addAttribute("onyMe",onyMe);
+            model.addAttribute("OwnForumList",list);
+        }
+        response.setStatus(200);
+        return "myPost";
+    }
+
     @ApiOperation("查询指定用户个人中心")
     @ApiImplicitParam(value = "要查看的用户id",name = "userId")
     @GetMapping("/personalCenter/getSpecialUserMessage")
