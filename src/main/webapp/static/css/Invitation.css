@@ -74,7 +74,7 @@ display: flex;
     position: relative;
     width: 90%;
     /*height: 450px;*/
-    max-height: 450px;
+    max-height: 470px;
 }
 
 .UserName {
@@ -145,7 +145,7 @@ max-height: 360px;
     justify-content: space-between;
     display: flex;
     width: 48px;
-    height: 20px;
+    height: 40px;
 }
 
 .RemarkPack {
@@ -294,20 +294,19 @@ max-height: 360px;
 }
 
 .RemarkBox {
-    transition: all 0.5s ease;
+    transition: max-height 1s ease;
     font-size: 0.7em;
     width: 563px;
-    height: 0px;
+    max-height: 0px;
     background-color: #fafafa;
 }
 
 .Remark {
-    transition: opacity 0.5s ease;
-    opacity: 0;
+    transition: max-height 1s ease;
     margin: auto;
     margin-top: 30px;
     width: 524px;
-    height: 540px;
+    max-height:60px;
 }
 
 .EnterCommentsBox {

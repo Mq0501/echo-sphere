@@ -382,79 +382,32 @@ function Like(event) {
     }
 }
 //打开评论页
+let Remarksize;
 function OpenRemark(event) {
+    Remarksize=10;
+    event.closest('.MainText').nextElementSibling.classList.remove('none')
+    let InvitationText = event.closest('.InvitationText')
+    let InvitationBox = event.closest('.InvitationBox')
+    InvitationText.classList.add('height')
+    InvitationBox.classList.add('height')
+    event.closest('.MainText').nextElementSibling.classList.add('height')
+    event.closest('.MainText').nextElementSibling.firstElementChild.classList.add('height')
 
-//     event.parentNode.parentNode.parentNode.nextElementSibling.classList.remove('none');
-//     event.parentNode.parentNode.parentNode.nextElementSibling.classList.add('block');
-//     if( event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight==0 || event.parentNode.parentNode.parentNode.nextElementSibling.clientHeight == "0px"){
-//
-//         setTimeout(function(){
-//             event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
-//             event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
-//
-//         },50)
-//
-//
-//         setTimeout(function () {
-//             event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
-//         }, 100)
-//         setTimeout(function () {
-//             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
-//         }, 110)
-//         let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
-//         let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-//         let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
-//         if(event.title==''){
-//         event.title='1'
-//         RemarkPage(a,b,1);
-//
-// }
-//
-//
-//
-//
-//
-//
-//         }else {
-// //             setTimeout(function(){
-// //                 event.parentNode.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight +60+'px';//+500
-// //                 event.parentNode.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.parentNode.clientHeight + event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight + 60+'px'
-// //
-// //             },50)
-// //
-// //             setTimeout(function () {
-// //                 event.parentNode.parentNode.parentNode.nextElementSibling.style.height = event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.clientHeight+60+'px'
-// //             }, 100)
-// //         setTimeout(function () {
-// //             event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.style.opacity = '1'
-// //         }, 110)
-// //         let a=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling
-// // let b=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-// //         let c=event.parentNode.parentNode.parentNode.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.firstChild.nextElementSibling.id
-// //
-// //         if(event.title==''){
-// //             event.title='1'
-// //             RemarkPage(a,b,1);
-//
-//         // }
-
-
-    // }
-
+    //渲染评论
+    let AddFather =event.closest('.MainText').nextElementSibling.firstElementChild.firstElementChild.nextElementSibling
+    console.log(AddFather)
+    AddFather.innerHTML =''
+    let InvitationId=event.closest('.MainText').id
+    RemarkPage(AddFather,InvitationId,1)
 
 
 
 
 }
 // 渲染评论页函数
-let Remarksize=10;
 let RemarkStr;
 let RemarkArr =[];
 function RemarkPage(AddFather,InvitationId,AddSize){
-
-    let commentId=document.querySelector('.PostComments').id//b
-    let pageNumber = document.querySelector('.HeadPortrait').id//c
-
     $.ajax({
         url:"http://localhost:8080/message/selectCommentMessage",
         type:'post',
@@ -466,6 +419,9 @@ function RemarkPage(AddFather,InvitationId,AddSize){
     success:function (data){
         RemarkStr=''
         RemarkArr=data.list
+        if(RemarkArr.length == 0){
+            prompt( "暂无更多评论!","#a94442","#ebccd1","#f2dede")
+        }
             for(let i = 0; i<RemarkArr.length; i ++){
                 RemarkStr += `<div class="OtherRemarkBox">
                             <div class="flexbox">
@@ -481,83 +437,52 @@ function RemarkPage(AddFather,InvitationId,AddSize){
             }
 
         $(AddFather).append(RemarkStr);
-
-
-
     },
     error:function (data){
         console.log(data)
 
     }
     })
-
 }
 
 
 
 //关闭评论页
 function Retract(event){
-    console.log(event.parentNode.parentNode);
-
-    event.parentNode.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
-    event.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
-    event.parentNode.parentNode.classList.add('none');
-    event.parentNode.parentNode.classList.remove('block');
-    setTimeout(function () {
-        event.parentNode.parentNode.style.height = 0
-    }, 110)
-    setTimeout(function () {
-        event.parentNode.style.opacity = '0'
-    }, 100)
+    event.closest('.RemarkBox').classList.add('none')
+    let InvitationText = event.closest('.InvitationText')
+    let InvitationBox = event.closest('.InvitationBox')
+    InvitationText.classList.remove('height')
+    InvitationBox.classList.remove('height')
+    event.closest('.RemarkBox').classList.remove('height')
+    event.closest('.Remark').remove('height')
+    // event.parentNode.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
+    // event.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
+    // event.parentNode.parentNode.classList.add('none');
+    // event.parentNode.parentNode.classList.remove('block');
+    // setTimeout(function () {
+    //     event.parentNode.parentNode.style.height = 0
+    // }, 110)
+    // setTimeout(function () {
+    //     event.parentNode.style.opacity = '0'
+    // }, 100)
 
 }
 //查看更多评论
-let moreremark =3;
 
 function MoreRemark(event) {
-    event.parentNode.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.parentNode.clientHeight+200+'px'
-    let NewBoxHeight = event.parentNode.parentNode.clientHeight;
-    let NewRemarkHeight = event.parentNode.clientHeight;
-    event.parentNode.parentNode.style.height = NewBoxHeight + 200 + 'px'
-    event.parentNode.style.height = NewRemarkHeight + 200+ 'px'
-    event.parentNode.parentNode.parentNode.style.height =  event.parentNode.parentNode.parentNode.clientHeight+200+'px'
-        let page = event.previousElementSibling.previousElementSibling.firstChild.nextElementSibling.id
-        let id = event.previousElementSibling.previousElementSibling.firstChild.nextElementSibling.nextElementSibling.id
-    let moreremarkstr=''
-    let MoreRemarkArr=[]
-
-    $.ajax({
-        url:"http://localhost:8080/message/selectCommentMessage",
-        type:"post",
-        data:{
-            commentCount:5,
-            commentId:id,
-            pageNumber:moreremark,
-        },
-        success:function (data){
-            moreremarkstr=''
-            moreremark ++;
-            MoreRemarkArr=data.list
-            for(let i = 0; i < MoreRemarkArr.length;i ++){
-                moreremarkstr += `<div class="OtherRemarkBox">
-                            <div class="flexbox">
-                                <img class="OtherHeader" src="${MoreRemarkArr[i].sendVatar}">&nbsp;&nbsp;&nbsp;
-                                <div class="OtherName">${MoreRemarkArr[i].sendNickname}</div>&nbsp;&nbsp;&nbsp;
-                                <div class="OtherRemark">${MoreRemarkArr[i].context}</div>
-
-                            </div>
-
-                            <div class="Reply">回复</div>
-                        </div>`
-            }
-            let bigRemark = event.previousElementSibling
-            $(bigRemark).append(moreremarkstr);
-        },
-        error:function (data){
-            console.log(data)
-        }
-
-    })
+    Remarksize=5;
+    // let InvitationText = event.closest('.InvitationText')
+    // let InvitationBox = event.closest('.InvitationBox')
+    // InvitationText.classList.add('height')
+    // InvitationBox.classList.add('height')
+    // event.closest('.RemarkBox').classList.add('height')
+    // event.closest('.Remark').classList.add('height')
+    // event.closest('.RemarkBox').classList.remove('none');
+    //渲染评论
+    let InvitationId=event.closest('.RemarkBox').previousElementSibling.id
+    let AddFather =event.previousElementSibling
+    RemarkPage(AddFather,InvitationId,3)
 
 
 }
@@ -617,6 +542,8 @@ function PostUp(event){
 }
 
 //关闭举报页
+let html = document.getElementsByTagName('html')[0]
+
 function guanbiReport(event) {
     html.classList.remove('hidenn')
     Report.style.transition = 'all 2s linear';
@@ -626,7 +553,6 @@ function guanbiReport(event) {
 }
 // 打开举报页
 let Report = document.querySelector('.xiugai')
-let html = document.getElementsByTagName('html')[0]
 let ForumId ;
 let Receiveld;
 function openReport(event) {
@@ -675,6 +601,7 @@ function ReportOnclick(event){
                         console.log(122)
                     }
                 })
+                html.classList.remove('hidenn')
                 let mas =document.querySelector('.searchbox')
                 mas.value=''
                 Report.style.transition = 'all 2s linear';
