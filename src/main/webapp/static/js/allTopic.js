@@ -30,32 +30,49 @@ function scrollHandler() {
     }
 }
 
-// 绑定事件
-window.addEventListener('scroll', scrollTopic);
-
 //无限滚动渲染话题
+let pageNumber=2
 function scrollTopic(){
     window.addEventListener('scroll',function (){
-        let pageNumber=2
         let wScrollY = window.scrollY;//当前滚动条的位置
         let wInnerH = window.innerHeight;//设备窗口的高度
         let bScrollY = document.body.scrollHeight;//滚动条总高度
-        if (wScrollY + wInnerH >= bScrollY){
-            console.log(222)
-            $.ajax({
-                type:"GET",
-                url:'http://localhost:8080/UserTopic/selectAllTopicOne',
-                data:{
-                    pageNumber:pageNumber
-                },
-                success:function(data){
-                    const topicArr = data.list;
-                    console.log(topicArr)
-                },
-                error:function(){
+        if (wScrollY + wInnerH >= (bScrollY-0.5)){
+                $.ajax({
+                    type:"GET",
+                    url:'http://localhost:8080/UserTopic/selectAllTopicTwo',
+                    data:{
+                        pageNumber:pageNumber
+                    },
+                    success:function(data){
+                        const topicArr = data.list;
+                        pageNumber++;
+                        console.log(pageNumber)
+                        for(let i=0;i<topicArr.length;i++){
+                            let str = '';
+                            str+=` <div class="everyTopic">
+                    <div class="topicDetails">
+                        <p class="topictitle">${topicArr[i].title}</p>
+                        <div class="letter">${topicArr[i].introduce}</div>
+                        <div class="imgThree">
+                            <a href=""><img src="/static/img/ig2.jpg"></a>
+                            <a href=""><img src="/static/img/ig3.jpg" class="mid"></a>
+                            <a href=""><img src="/static/img/ig4.jpg"></a>
+                        </div>
+                    </div>
+                    <div class="show">
+                        <div class="join"><i class="iconfont icon-participant">&#xe620;</i><span class="joinNum">${topicArr[i].participate}</span>参与</div>
+                        <div class="view"><i class="iconfont">&#xe68d;</i><span class="viewNum">${topicArr[i].viewVolume}</span>浏览</div>
+                        <div class="look" value="${topicArr[i].id}">进入话题</div>
+                    </div>
+                </div>`
+                            $('.Topic').append(str);
+                        }
+                    },
+                    error:function(){
 
-                }
-            })
+                    }
+                })
         }
     })
 
