@@ -2,6 +2,7 @@ package ForumSite.service.impl;
 
 import ForumSite.mapper.TopicMapper;
 import ForumSite.pojo.Topic;
+import ForumSite.pojo.User;
 import ForumSite.service.TopicService;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -125,5 +126,13 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public List<Topic> selectForumImgWithThreeForumImg() {
         return topicMapper.selectForumImgWithThreeForumImg();
+    }
+
+    @Override
+    public List<User> selectAllUserOfThisTopic(Integer topicId) {
+        if(topicId != null){
+            return topicMapper.selectAllUserOfThisTopic(topicId);
+        }
+        return null;
     }
 }

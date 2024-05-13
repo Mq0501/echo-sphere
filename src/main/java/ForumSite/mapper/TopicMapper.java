@@ -1,6 +1,7 @@
 package ForumSite.mapper;
 
 import ForumSite.pojo.Topic;
+import ForumSite.pojo.User;
 import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
@@ -141,4 +142,10 @@ public interface TopicMapper {
      * @return 返回所有图片路径和话题的id和作品的id
      */
     List<Topic> selectForumImgWithThreeForumImg();
+
+    /**
+     * @param topicId 贴子id
+     * @return 参与该贴子的所有用户
+     */
+    List<User> selectAllUserOfThisTopic(@Param("topicId") Integer topicId);
 }

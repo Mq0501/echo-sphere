@@ -134,4 +134,9 @@
         left join
         topic_forumText on topic_forumText.topicId = topic.id) f where f.groupId between 0 and 3
     </select>
+
+    <!--List<User> selectAllUserOfThisTopic(@Param("topicId") Integer topicId);-->
+    <select id="selectAllUserOfThisTopic" resultType="User">
+        select * from user where id in (select topic_user.userId from topic_user where topicId = @{topicId})
+    </select>
 </mapper>
