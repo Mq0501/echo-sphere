@@ -124,7 +124,7 @@ public class UserContorller {
                     return "FindPassword";
                 }
                 //登录验证码错误
-//                login.getCSS(model,0);
+                login.getCSS(model,0);
                 model.addAttribute("isCodeSuccess","false");
                 model.addAttribute("email",email);
                 return "Login";
@@ -167,7 +167,7 @@ public class UserContorller {
             }
         } else {
             //TODO 密码或邮箱不对
-//            login.getCSS(model,1);
+            login.getCSS(model,1);
             model.addAttribute("isEmailAndPasswordSuccess","false");
             model.addAttribute("email",email);
             return "SetNewUserPassword";
@@ -256,19 +256,19 @@ public class UserContorller {
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
-//                    login.getCSS(model,2);
+                    login.getCSS(model,2);
                     model.addAttribute("isEmailCorrect","false");
                     model.addAttribute("email",email);
                     return "Login";
                 } else {
-//                    login.getCSS(model,3);
+                    login.getCSS(model,3);
                     model.addAttribute("isPasswordCorrect","false");
                     //密码错误  userByEmail != null
                     return "Login";
                 }
             }
         } else {
-//            login.getCSS(model,4);
+            login.getCSS(model,4);
             model.addAttribute("isEmailAndPasswordNotEmpty","false");
             return "Login";
         }
