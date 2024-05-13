@@ -234,3 +234,6 @@ body {
 .allTopic .leftList .takeIn:hover {
     background-color: white;
 }
+a{
+    text-decoration: none;
+}
