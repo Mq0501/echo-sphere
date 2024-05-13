@@ -287,7 +287,8 @@ public class ManagerContorller {
     @ResponseBody
     @PostMapping("/topic/addTopic")
     public void addTopic(String title,String introduce,@ApiIgnore("model") Model model){
-        if(topicService.createTopic(title,introduce) != 0){
+        int topicId = topicService.createTopic(title, introduce);
+        if(topicId != 0){
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");

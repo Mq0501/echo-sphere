@@ -48,7 +48,7 @@
                 <input id="video" th:value="${forum.textVideoPath}" style="display: none">
                 <span id="longVideoDelete"><i class="iconfont">&#xe613;</i></span>
             </div>
-            <input id="file" name="file" class="chooseFile" type="file" accept="image/jpeg,video/*" value="">
+            <input id="file" name="noFile" class="chooseFile" type="file" accept="image/jpeg,video/*" value="">
             <div class="postCenter">
                 <textarea name="text" id="bodyInput" cols="" rows="" th:text="${forum.text}"></textarea>
                 <span class="textWords">还可输入<span class="textNum num">1000</span>个字</span>
@@ -58,6 +58,7 @@
             <input th:value="${forum.userId}" name="userId" style="display: none">
             <input th:value="${forum.isOnlyMe}" name="isOnlyMe" style="display: none">
             <input th:value="${forum.isIllegal}" class="isHTML" style="display: none">
+            <input th:if="${forum.time ne '0'}" th:value="${forum.isDraft}" class="isDraft" style="display: none">
             <input name="isToHTML" style="display: none" value="" id="isToHTML">
             <input id="pub" type="submit" value="发布">
         </form>

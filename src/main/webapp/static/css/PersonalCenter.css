@@ -129,6 +129,7 @@ body {
 .personPost .postPart span {
     width: 400px;
     font-size: 14px;
+    text-indent: 2em;
 }
 
 .personPost .postTime {
@@ -193,16 +194,22 @@ body {
 
 .reviseInform .headImgOut{
     overflow: hidden;
-    height: 90px;
+    height: 70px;
+    width: 70px;
+    overflow: hidden;
+    margin-right: 30px;
+    margin-top: 20px;
 }
 
 .reviseInform .revisehead .headImg {
-    height: auto;
-    width: 80px;
-    margin-top: 10px;
-    margin-right: 20px;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
     outline: none;
 }
+
+
+
 
 .reviseInform .revisehead .reviseimg {
     position: absolute;

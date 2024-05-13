@@ -7,6 +7,7 @@
 <link rel="stylesheet" type="text/css" href="../static/css/allTopic.css"/>
 <link rel="stylesheet" href="../static/css/head.css" th:href="@{/static/css/head.css}">
 <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/static/iconfont/iconfont.css}">
+<link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/static/css/rightbar.css}">
 <style>
     @import url("../static/iconfont/iconfont.css");
 </style>
@@ -34,13 +35,9 @@
         <div class="allTopicBox">
             <p class="alltitle">话题社区</p>
             <div class="Topic">
-                <div class="everyTopic" th:each="all,status :${allTopic.list}">
-                    <div class="sendPeople">
-                        <img src="/static/img/logo.jpg" class="creatorVatar"/>
-                        <div class="creatorName">论坛F4</div>
-                    </div>
+                <div class="everyTopic" th:each="all :${allTopic.list}">
                     <div class="topicDetails">
-                        <p class="topictitle" th:text="${all.title}">秀秀你的手写字体</p>
+                        <p class="topictitle" ><i class="iconfont">&#xeb47;</i><span th:text="${all.title}">秀秀你的手写字体</span></p>
                         <div class="letter" th:text="${all.introduce}">111111111111111111111111111111</div>
                         <div class="imgThree">
                             <a href=""><img src="/static/img/ig2.jpg"></a>
@@ -51,34 +48,17 @@
                     <div class="show">
                         <div class="join"><i class="iconfont icon-participant">&#xe620;</i><span class="joinNum" th:text="${all.participate}">100222</span>参与</div>
                         <div class="view"><i class="iconfont">&#xe68d;</i><span class="viewNum" th:text="${all.viewVolume}">23551</span>浏览</div>
-                        <div class="look" th:value="${all.id}">进入话题</div>
+                        <a href=""><div class="look" th:value="${all.id}">进入话题</div></a>
                     </div>
                 </div>
-<!--                <div class="everyTopic">-->
-<!--                    <div class="sendPeople">-->
-<!--                        <img src="/static/img/logo.jpg" class="creatorVatar"/>-->
-<!--                        <div class="creatorName">论坛F4</div>-->
-<!--                    </div>-->
-<!--                    <div class="topicDetails">-->
-<!--                        <p class="topictitle">秀秀你的手写字体</p>-->
-<!--                        <div class="letter">111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111</div>-->
-<!--                        <div class="imgThree">-->
-<!--                            <a href=""><img src="/static/img/ig2.jpg"></a>-->
-<!--                            <a href=""><img src="/static/img/ig3.jpg" class="mid"></a>-->
-<!--                            <a href=""><img src="/static/img/ig4.jpg"></a>-->
-<!--                        </div>-->
-<!--                    </div>-->
-<!--                    <div class="show">-->
-<!--                        <div class="join"><i class="iconfont icon-participant">&#xe620;</i><span class="joinNum">100222</span>参与</div>-->
-<!--                        <div class="view"><i class="iconfont">&#xe68d;</i><span class="viewNum">23551</span>浏览</div>-->
-<!--                        <div class="look">进入话题</div>-->
-<!--                    </div>-->
-<!--                </div>-->
             </div>
         </div>
     </div>
 </div>
+<div class="return" th:replace="~{homePage :: return}"></div>
+</div>
 <script src="../static/js/allTopic.js"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/static/js/head.js}" ></script>
+<!--<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>-->
 </body>
 </html>

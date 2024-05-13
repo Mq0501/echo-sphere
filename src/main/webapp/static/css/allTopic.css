@@ -105,6 +105,13 @@ body {
     font-size: 16px;
     font-weight: bold;
     margin-bottom: 5px;
+    margin-top: 10px;
+}
+
+.allTopic .allTopicBox .Topic .everyTopic .topicDetails i{
+    font-weight: bold;
+    font-size: 21px;
+    margin-right: 3px;
 }
 
 .allTopic .allTopicBox .Topic .everyTopic .topicDetails .letter {
@@ -112,6 +119,8 @@ body {
     text-indent: 2em;
     word-break: break-all;
     margin-bottom: 5px;
+    color: #4e4b4b;
+    font-size: 14px;
 }
 
 .allTopic .allTopicBox .Topic .everyTopic .topicDetails .imgThree {

@@ -75,6 +75,7 @@ body {
 .topicChartOut td {
     word-break: break-all;
     padding-right: 10px;
+    position: relative;
 }
 
 .topicChartOut #topic_Head {
@@ -103,6 +104,7 @@ body {
 
 .topicChartOut #topic_Head .content {
     width: 30%;
+    position: relative;
 }
 
 .topicChartOut #topic_Head .participation {
@@ -141,6 +143,13 @@ body {
     margin-right: 50px;
     border-radius: 20px;
     border: none;
+}
+
+.content p{
+    width: 333px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap
 }
 
 #add{
@@ -379,6 +388,15 @@ body {
     right: 20px;
     font-size: 12px;
 }
+
+.addBox .titleWords{
+    top: 36px;
+}
+
+#titleNum{
+    color: red;
+}
+
 #wordsNum{
     margin: 0 3px;
     color: red;
@@ -434,4 +452,68 @@ body {
 .addBox{
     display: flex;
     margin: 20px 0;
+}
+
+/*浮窗*/
+.topicPopOut{
+    width: 500px;
+    display: none;
+    opacity: 0;
+    position: absolute;
+    bottom: 100%;
+    left: -225px;
+    padding: 20px;
+    background-color: black;
+    color: white;
+    transition: all ease 0.5s;
+    overflow: hidden;
+}
+
+/*.content:hover .topicPopOut{*/
+/*    display: block;*/
+/*}*/
+
+.popHead{
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.popImg{
+    width: 40px;
+    height: 40px;
+    margin-right: 15px;
+    background-color: yellowgreen;
+}
+
+.popImg i{
+    font-size: 40px;
+    color: white;
+}
+
+.topicCen{
+    display: flex;
+    flex-direction: column;
+}
+
+.topicHot{
+    display: flex;
+}
+
+.popCen{
+    text-indent:2em;
+}
+
+.topicParticipate{
+    margin-right: 20px;
+}
+
+.lookTopic{
+    position: absolute;
+    right: 30px;
+    top: 28px;
+    font-size: 17px;
+}
+
+.lookTopic:hover{
+    color: #cdcdcd;
 }

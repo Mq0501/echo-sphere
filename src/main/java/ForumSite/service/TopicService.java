@@ -107,4 +107,10 @@ public interface TopicService {
      * @return 返回符合的所有话题
      */
     List<Topic> fuzzySelectTopic(String content);
+
+    /**
+     * 查询所有话题对应的作品的图片路径
+     * @return 返回所有图片路径和话题的id和作品的id
+     */
+    List<Topic> selectForumImgWithThreeForumImg();
 }

@@ -135,4 +135,10 @@ public interface TopicMapper {
      * @return 返回符合条件的所有话题
      */
     List<Topic> fuzzyqurty(@Param("content") String content);
+
+    /**
+     * 查询所有话题对应的作品的图片路径
+     * @return 返回所有图片路径和话题的id和作品的id
+     */
+    List<Topic> selectForumImgWithThreeForumImg();
 }

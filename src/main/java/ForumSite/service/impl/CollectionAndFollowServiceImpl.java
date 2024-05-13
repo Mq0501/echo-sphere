@@ -5,6 +5,7 @@ import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
 import ForumSite.service.CollectionAndFollowService;
+import ForumSite.service.SendForumService;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,10 +21,13 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
     ForumTextMapper forumTextMapper;
     @Autowired
     FollowAndLikeMapper followAndLikeMapper;
+    @Autowired
+    SendForumService sendForumService;
     @Override
     public int addCollection(Integer collectUserId, Integer collectedForumId) {
         Map<String, Object> map = forumTextMapper.selectIsAlreadyCollection(collectUserId, collectedForumId);
         if(map == null || map.isEmpty()){
+            sendForumService.updateForumText(forumTextMapper.selectForumByForumId(collectedForumId),2,true,null);
             return forumTextMapper.addCollection(collectUserId,collectedForumId);
         }
         return 0;
@@ -31,6 +35,7 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
 
     @Override
     public int deleteCollection(Integer id,Integer userId) {
+        sendForumService.updateForumText(forumTextMapper.selectForumByForumId(id),2,false,null);
         return forumTextMapper.deleteCollection(id,userId);
     }
 

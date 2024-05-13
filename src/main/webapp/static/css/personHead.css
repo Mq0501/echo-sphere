@@ -55,8 +55,9 @@
 }
 
 .centerHead .avatar img {
-    width: 150px;
-    height: auto;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
 
 }
 

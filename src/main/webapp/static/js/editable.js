@@ -25,6 +25,7 @@ $(function() {
         }
         // 通过FileReader读取文件对象信息
         let reader = new FileReader()
+        console.log(reader)
         reader.onload = function(e) {
             let img = new Image()
             img.src = e.target.result //读取结果会转为base64数据格式
@@ -32,8 +33,6 @@ $(function() {
         reader.readAsDataURL(event.target.files[0])
 
         let imageUrl = URL.createObjectURL(event.target.files[0])
-        // const imgputstyle = document.getElementsByClassName("imgputstyle")[0]
-        // imgputstyle.innerHtml = ``
         const chooseFileInp = document.getElementsByClassName("chooseFileInp")[0]
         chooseFileInp.style.display = "none"
         if(fileName == "jpg" || fileName == "png"){
@@ -63,19 +62,20 @@ const img = document.getElementById("img")
 const video = document.getElementById("video")
 function a(btn){
     btn.onclick = function (){
-        const file = document.getElementById("file")
-        file.value = ""
         chooseFileInp.style.display = "block"
         if(btn == longImgDelete){
             const img2 = document.getElementById("img2")
             photo.style.display = "none"
             img2.src = ``
             document.getElementById("img").value = ""
+            document.getElementById("file").name = "file"
         }else if(btn == longVideoDelete){
             const longVi = document.getElementById("longVideo")
             longVideo.style.display = "none"
             longVi.src = ``
             document.getElementById("video").value = ""
+            document.getElementById("file").name = "file"
+
         }
     }
 }

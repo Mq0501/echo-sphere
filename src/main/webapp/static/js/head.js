@@ -111,10 +111,13 @@ searchVal.onclick= function(){
 // 退出登录
 const signOut = document.getElementsByClassName("signOut")[0]
 signOut.onclick = function (){
-    window.location.replace("/Login/LoginOut");
-    $.ajax({
-        url: `http://localhost:8080/Login/LoginOut`,
-        type: "GET",
+    confirm("确定退出登录吗?").then(() => {
+        window.location.replace("/Login/LoginOut");
+        $.ajax({
+            url: `http://localhost:8080/Login/LoginOut`,
+            type: "GET",
+        })
     })
+        .catch(function () {})
 }
 
