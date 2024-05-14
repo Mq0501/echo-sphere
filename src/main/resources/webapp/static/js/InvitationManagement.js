@@ -8,7 +8,7 @@ let xiugai = document.querySelector('.xiugai')
 
 //查询功能
 let seacgArr = []
-
+let none = '暂无数据'
 function search(event) {
     let tbody = document.querySelector('.tbody')
     tbody.innerHTML=''
@@ -31,8 +31,9 @@ function search(event) {
            if(seacgArr.length==0){
                let cxbox =document.querySelector('.cxbox')
                cxbox.innerHTML=''
-               tbody.className='InvNone'
-               tbody.innerHTML='暂无数据'
+
+               let strsa = `<div class="InvNone">${none}</div>`
+               $('.add').append(strsa)
            }else{
                console.log(seacgArr)
                for(let i =0; i <seacgArr.length;i ++){

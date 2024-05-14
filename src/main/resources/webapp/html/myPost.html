@@ -11,6 +11,10 @@
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
     <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
     <script type="text/javascript" th:inline="javascript">
+        let id = [[${session.userId}]]
+        if(id == null){
+            window.location.replace("/Login/LoginOut");
+        }
     </script>
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
@@ -38,7 +42,6 @@
                     <div class="draftBtn draftTime">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${post.id})}">编辑</a>
                         <button class="draftDelete" th:value="${post.id}">删除</button>
-                        <button class="RemarkInvitation" th:value="${post.id}">评论</button>
                         <a class="draftPublish" th:href="@{/select/getForumById(forumId=${post.id})}">查看原文</a>
                     </div>
                 </div>

@@ -10,6 +10,7 @@ import ForumSite.service.*;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
+import net.sf.jsqlparser.statement.values.ValuesStatement;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -409,6 +410,25 @@ public class UserContorller {
         return "redirect:/personalCenter/getSpecialUserMessage?userId=" + otherUserId;
     }
 
+    @ApiOperation("删除用户自己的评论")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "评论id",name = "commentId"),
+            @ApiImplicitParam(value = "当前评论用户的id（用于验证是否是本人删除的）",name = "commentUserId")
+    })
+    @ResponseBody
+    @PostMapping("/message/deleteCommentMessage")
+    public void deleteCommentMessage(Integer commentId,Integer commentUserId,@ApiIgnore("session")HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("UserId");
+        if(commentId != null && commentUserId != null && Objects.equals(userId, commentUserId)){
+            messageService.deleteMessageById(commentId,false);
+            model.addAttribute("isSuccess","true");
+            response.setStatus(200);
+            return;
+        }
+        response.setStatus(404);
+        model.addAttribute("isSuccess","true");
+    }
+
 
     @ApiOperation("登录用户发举报")
     @ApiImplicitParams(value = {
@@ -644,7 +664,7 @@ public class UserContorller {
     @ApiOperation(value = "登录用户发送图片")
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
-    public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText, @ApiParam(value = "图片文件") MultipartFile photo, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
+    public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText,@ApiParam(value = "话题id")Integer topicId,@ApiParam(value = "图片文件") MultipartFile photo,@ApiParam(value = "话题id")Integer topicid, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumPhoto(forumText,photo,session)) {  //上传图片
             String isPut = sendForum.isPut(forumText);
@@ -652,6 +672,13 @@ public class UserContorller {
         }
         else
             session.setAttribute("isPut","false");
+        //话题发送判断
+        if(topicId != null && topicService.selectOneTopicById(topicId) != null){
+            //将贴子放入该话题
+            topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
+        }
+
+        //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
             if(task != null)
@@ -665,7 +692,7 @@ public class UserContorller {
 
     @ApiOperation(value = "登录用户发送视频")
     @PostMapping("/option/sendForumVideo")
-    public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,@ApiParam(value = "话题id")Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumVideo(forumText,video,session)) {//上传视频
             String isPut = sendForum.isPut(forumText);
@@ -673,6 +700,14 @@ public class UserContorller {
         }
         else
             session.setAttribute("isPut","false");
+
+        //话题发送判断
+        if(topicId != null && topicService.selectOneTopicById(topicId) != null){
+            //将贴子放入该话题
+            topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
+        }
+
+        //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
             if(task != null)
@@ -687,7 +722,7 @@ public class UserContorller {
 
     @ApiOperation(value = "登录用户发送文本")
     @PostMapping("/option/sendForumText")
-    public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+    public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam(value = "话题id")Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumText(forumText)){  //上传文本
             String isPut = sendForum.isPut(forumText);
@@ -695,6 +730,13 @@ public class UserContorller {
         }
         else
             session.setAttribute("isPut","false");
+        //话题发送判断
+        if(topicId != null && topicService.selectOneTopicById(topicId) != null){
+            //将贴子放入该话题
+            topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
+        }
+
+        //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
             if(task != null)
@@ -708,7 +750,7 @@ public class UserContorller {
 
     @ApiOperation(value = "登录用户发送图片 + 文本，或视频 + 文本")
     @PostMapping("/option/sendForumTextAndPhoto")
-    public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,@ApiParam(value = "话题id")Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer flag = null;
         if(file != null){
             forumText.setUserId((Integer)session.getAttribute("userId"));
@@ -728,6 +770,14 @@ public class UserContorller {
             }
             else
                 session.setAttribute("isPut","false");
+
+            //话题发送判断
+            if(topicId != null && topicService.selectOneTopicById(topicId) != null){
+                //将贴子放入该话题
+                topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
+            }
+
+            //定时发送判断
             if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
                 TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
                 if(task != null)
@@ -991,15 +1041,21 @@ public class UserContorller {
     @ApiOperation("通过贴子id获取单独的一个贴子信息，返回值：贴子的所有信息")
     @ApiImplicitParam(value = "贴子id",name = "forumId")
     @GetMapping("/select/getForumById")
-    public String getForumById(Integer forumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String getForumById(Integer isToPostDetails,Integer forumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(forumId != null && userId != null){
             ForumText forum = selectForumService.selectForumById(forumId,userId);
             model.addAttribute("forum",forum);
             response.setStatus(200);
+            if(isToPostDetails != null){
+                return "PostDetails";
+            }
             return "post";
         } else {
             response.setStatus(404);
+            if(isToPostDetails != null){
+                return "PostDetails";
+            }
             return "post";
         }
     }

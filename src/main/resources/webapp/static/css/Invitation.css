@@ -297,7 +297,7 @@ max-height: 360px;
     transition: max-height 1s ease;
     font-size: 0.7em;
     width: 563px;
-    max-height: 0px;
+    max-height: 1px;
     background-color: #fafafa;
 }
 

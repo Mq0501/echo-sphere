@@ -174,7 +174,7 @@ window.addEventListener('scroll',function (){
                     <div class="OtherBig">
                     
                     </div>
-                <!-- 查看更多 -->
+                    <!-- 查看更多 -->
                     <div class="CheckMore" onclick="MoreRemark(this)">查看更多&nbsp;&nbsp;
                         <div class="iconfont checkmore">&#xe65a;</div>
                     </div>
@@ -182,8 +182,8 @@ window.addEventListener('scroll',function (){
                     <div class="RemarkPack" onclick="Retract(this)">
                         <div class="Pack">收起</div>
                         <div class="iconfont pack">&#xe8db;</div>
-                    </div>
-                </div>
+                    </div>   
+                  </div>            
             </div>
         </div>
     </div>`
@@ -385,20 +385,26 @@ function Like(event) {
 let Remarksize;
 function OpenRemark(event) {
     Remarksize=10;
-    event.closest('.MainText').nextElementSibling.classList.remove('none')
+    event.closest('.MainText').nextElementSibling.classList.add('height')
+    event.closest('.MainText').nextElementSibling.firstElementChild.classList.add('height')
     let InvitationText = event.closest('.InvitationText')
     let InvitationBox = event.closest('.InvitationBox')
     InvitationText.classList.add('height')
     InvitationBox.classList.add('height')
-    event.closest('.MainText').nextElementSibling.classList.add('height')
-    event.closest('.MainText').nextElementSibling.firstElementChild.classList.add('height')
 
+    event.closest('.MainText').nextElementSibling.classList.remove('none')
+    // console.log(  event.closest('.MainText').nextElementSibling,111)
+
+
+    // console.log(event.closest('.MainText').nextElementSibling.firstElementChild)
     //渲染评论
-    let AddFather =event.closest('.MainText').nextElementSibling.firstElementChild.firstElementChild.nextElementSibling
-    console.log(AddFather)
-    AddFather.innerHTML =''
-    let InvitationId=event.closest('.MainText').id
-    RemarkPage(AddFather,InvitationId,1)
+
+         let AddFather =event.closest('.MainText').nextElementSibling.firstElementChild.firstElementChild.nextElementSibling
+         AddFather.innerHTML =''
+         let InvitationId=event.closest('.MainText').id
+         RemarkPage(AddFather,InvitationId,1)
+
+
 
 
 
@@ -450,22 +456,17 @@ function RemarkPage(AddFather,InvitationId,AddSize){
 //关闭评论页
 function Retract(event){
     event.closest('.RemarkBox').classList.add('none')
+    event.closest('.RemarkBox').classList.remove('height')
+    // console.log( event.closest('.RemarkBox'))
     let InvitationText = event.closest('.InvitationText')
     let InvitationBox = event.closest('.InvitationBox')
     InvitationText.classList.remove('height')
     InvitationBox.classList.remove('height')
-    event.closest('.RemarkBox').classList.remove('height')
-    event.closest('.Remark').remove('height')
-    // event.parentNode.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
-    // event.parentNode.parentNode.parentNode.style.height = event.parentNode.parentNode.parentNode.clientHeight-event.parentNode.parentNode.clientHeight+'px'
-    // event.parentNode.parentNode.classList.add('none');
-    // event.parentNode.parentNode.classList.remove('block');
-    // setTimeout(function () {
-    //     event.parentNode.parentNode.style.height = 0
-    // }, 110)
-    // setTimeout(function () {
-    //     event.parentNode.style.opacity = '0'
-    // }, 100)
+    // console.log(InvitationText)
+    // console.log(InvitationBox)
+    // event.closest('.Remark').remove('height')
+    // console.log( event.closest('.RemarkBox'))
+    // console.log( event.closest('.Remark'),4444)
 
 }
 //查看更多评论

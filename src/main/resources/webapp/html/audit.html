@@ -10,6 +10,12 @@
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
     <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 </head>
+<script type="text/javascript" th:inline="javascript">
+    let id = [[${session.userId}]]
+    if(id == null){
+        window.location.replace("/Login/LoginOut");
+    }
+</script>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
@@ -63,7 +69,8 @@
                                               <source type="video/mp4">
                                           </video>
                                       </div>
-                                      <div class="postTag" th:if="${post.kindOfForumText}" th:text="${post.kindOfForumText}">标签</div>
+                                      <div class="postTag" th:if="${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${post.kindOfForumText}"></span></div>
+                                      <a class="postDetail" th:href="@{/select/getForumById(forumId=${post.id})}">查看原文</a>
                                   </div>
                               </div>
                           </div>
