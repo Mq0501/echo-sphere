@@ -112,7 +112,22 @@
 
     <!--List<Topic> selectHighPartAndView();-->
     <select id="selectHighPartAndView" resultType="Topic">
-        select * from topic order by participate or viewVolume desc
+        select * from topic order by participate desc
+    </select>
+
+    <!--List<Topic> selectHighViewAndParticipateForumImg();-->
+    <select id="selectHighViewAndParticipateForumImg" resultType="Topic">
+        select f.id,f.forumImg,f.forumId from (
+        select t.id as id,
+        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId) as forumImg,
+        topic_forumText.forumId as forumId,
+        t.participate as participate,
+        row_number() over (partition by t.id) groupId
+        from (select topic.id,topic.participate from topic) t
+        left join
+        topic_forumText
+        on t.id = topic_forumText.topicId order by participate desc
+        ) f where f.groupId between 0 and 7
     </select>
 
     <!--int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newTitle") String newTitle);-->

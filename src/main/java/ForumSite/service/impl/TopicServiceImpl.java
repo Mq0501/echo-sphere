@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class TopicServiceImpl implements TopicService {
@@ -135,5 +136,10 @@ public class TopicServiceImpl implements TopicService {
             return topicMapper.selectAllUserOfThisTopic(topicId);
         }
         return null;
+    }
+
+    @Override
+    public List<Topic> selectHighViewAndParticipateForumImg() {
+        return topicMapper.selectHighViewAndParticipateForumImg();
     }
 }

@@ -1199,4 +1199,11 @@ public class UserContorller {
         response.setStatus(200);
         return "topicContent";
     }
+
+    @ApiOperation("查询热门话题")
+    @GetMapping("/topic/selectHotTopic")
+    public void selectHotTopic(){
+        List<Topic> topics = topicService.selectHighPartAndView();
+        List<Topic> topicSixForumImg = topicService.selectHighViewAndParticipateForumImg();
+    }
 }

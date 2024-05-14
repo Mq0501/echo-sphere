@@ -7,6 +7,7 @@ import ForumSite.pojo.User;
 import com.github.pagehelper.PageInfo;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
+import java.util.Map;
 
 public interface TopicService {
     /**
@@ -121,4 +122,10 @@ public interface TopicService {
      * @return 参与该贴子的所有用户
      */
     List<User> selectAllUserOfThisTopic(@Param("topicId") Integer topicId);
+
+    /**
+     * 查询所有的热门话题的六条图片
+     * @return 返回话题 （包含六个图片）
+     */
+    List<Topic> selectHighViewAndParticipateForumImg();
 }

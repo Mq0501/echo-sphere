@@ -8,6 +8,8 @@ public class Topic {
     private String introduce; //话题简介
     private Integer participate;  //话题的参与度 就是参与该话题的用户的数量
     private Integer viewVolume;  //话题的浏览量
+    private Integer forumId;  // 该话题的贴子id
+    private String forumImg;  //该话题的贴子图片
 
     public Topic() {
     }
@@ -60,6 +62,22 @@ public class Topic {
         this.introduce = introduce;
     }
 
+    public Integer getForumId() {
+        return forumId;
+    }
+
+    public void setForumId(Integer forumId) {
+        this.forumId = forumId;
+    }
+
+    public String getForumImg() {
+        return forumImg;
+    }
+
+    public void setForumImg(String forumImg) {
+        this.forumImg = forumImg;
+    }
+
     @Override
     public String toString() {
         return "Topic{" +
@@ -68,6 +86,8 @@ public class Topic {
                 ", introduce='" + introduce + '\'' +
                 ", participate=" + participate +
                 ", viewVolume=" + viewVolume +
+                ", forumId=" + forumId +
+                ", forumImg='" + forumImg + '\'' +
                 '}';
     }
 
