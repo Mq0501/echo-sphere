@@ -107,7 +107,7 @@
                     <!-- 编辑页面 -->
                     <!-- 文字 -->
                     <div class="postText">
-                        <p>用户名</p>
+                        <p th:text="${session.nickname}">用户名</p>
                         <div class="edit">
                             <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump()">
                                 <div class="editTitle">
@@ -370,6 +370,7 @@
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/homePage.js" th:src="@{/js/homePage.js}" ></script>
+<script type="text/javascript" src="../static/js/publishFeatures.js" th:src="@{/js/publishFeatures.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}" ></script>
 <script th:src="@{/js/Invitation.js}" src="../static/js/Invitation.js"></script>
 </html>
