@@ -24,7 +24,7 @@
 </div>
 
 <div th:replace="backStage :: stageHead"></div>
-<div>
+<div style="width:100%">
 <div th:replace="backStage :: stageTop"></div>
     <div th:replace="comfire :: comfire"></div>
 
@@ -129,6 +129,7 @@
 
 
             </table>
+            <div class="add"></div>
         </div>
         <div class="cxbox">
             <a class="cxtext">共<div id="cxtextcontent" th:text="${page.list.pages}"></div>页</a>

@@ -12,6 +12,10 @@
     <title>fans</title>
 </head>
 <script type="text/javascript" th:inline="javascript">
+    let id = [[${session.userId}]]
+    if(id == null){
+        window.location.replace("/Login/LoginOut");
+    }
 </script>
 
 <body>

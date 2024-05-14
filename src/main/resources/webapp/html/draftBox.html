@@ -9,9 +9,7 @@
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
     <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
-    <style>
-    @import url("iconfont.css");
-</style>
+</head>
 <script type="text/javascript" th:inline="javascript">
     let draftWilhTimeLimit = [[${draftWilhTimeLimit}]]
 </script>
@@ -40,7 +38,7 @@
                     <video id="draftTimeVideo" class="video" th:if="${draftTime.textVideoPath}" th:src="${draftTime.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${draftTime.kindOfForumText}" th:text="${draftTime.kindOfForumText}"></p>
+                    <p class="draftTag" th:if="${draftTime.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${draftTime.kindOfForumText}"></span></p>
                     <div class="draftBtn draftTime">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draftTime.id})}">编辑</a>
                         <div class="timeBox">
@@ -59,8 +57,8 @@
                     <video id="draftVideo" class="video" th:if="${draft.textVideoPath}" th:src="${draft.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${draft.kindOfForumText}" th:text="${draft.kindOfForumText}"></p>
-                    <div class="postWaring" th:if="${draft.isIllegal eq '3'}"><a><i class="iconfont">&#xe89c;</i>该文章因违规被打回，请修改后重新发布</a></div>
+                    <p class="draftTag" th:if="${draft.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${draft.kindOfForumText}"></span></p>
+                    <div class="postWaring" th:if="${draft.isIllegal eq '3'}"><a><i class="iconfont">&#xe89c;</i>该文章未通过审核，请修改后重新发布</a></div>
                     <input th:value="${draft.isIllegal}" style="display: none">
                     <div class="draftBtn draftFun">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draft.id})}">编辑</a>
@@ -80,7 +78,7 @@
                     <video id="auditVideo" class="video" th:if="${audit.textVideoPath}" th:src="${audit.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${audit.kindOfForumText}" th:text="${audit.kindOfForumText}"></p>
+                    <p class="draftTag" th:if="${audit.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${audit.kindOfForumText}"></span></p>
                 </div>
             </div>
         </div>

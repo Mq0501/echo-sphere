@@ -76,7 +76,7 @@ body {
     font-size: 15px;
 }
 
-.draftTag{
+.draftTag i{
     margin-right: 5px;
 }
 
@@ -91,7 +91,7 @@ body {
 
 .draftTime{
     display: flex;
-    left: 390px;
+    left: 430px;
 }
 
 .chooseTime{

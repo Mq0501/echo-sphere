@@ -16,6 +16,7 @@ function removeHTMLTag(str) {
 //查询功能
 let seachUserarr = []
 let a =1
+let none = '暂无数据'
 function searchUser() {
     let tbody = document.querySelector('.tbody')
     tbody.innerHTML=''
@@ -34,8 +35,9 @@ function searchUser() {
             if(seachUserarr.length==0){
                 let cxbox = document.querySelector('.cxbox')
                 cxbox.innerHTML=''
-                let Userstrs = `<tr class="InvNone">暂无数据</tr>`
-               $('.tbody').append(Userstrs)
+
+                let Userstrs = `<div class="InvNone">${none}</div>`
+               $('.add').append(Userstrs)
 
             }else{
                 for(let i =0; i <seachUserarr.length;i ++){
@@ -52,7 +54,6 @@ function searchUser() {
                     <td >${seachUserarr[i].gender}</td>
                     <td >${seachUserarr[i].isIllegal}</td>
                     <td >${seachUserarr[i].email}</td>
-                    <td >${seachUserarr[i].password}</td>
                     <td class="amendbox">
                         <div class="amend" onclick="openamend(this)" id="${seachUserarr[i].id}"><svg t="1709451434638" class="tavpicture"
                                                                            viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"

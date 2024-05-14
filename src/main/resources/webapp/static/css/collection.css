@@ -83,19 +83,34 @@ body {
 .collectTag{
     margin-top: 20px;
     font-size: 15px;
+    color: black;
+}
+
+.collectTag i{
+    margin-right: 5px;
 }
 
 .collectBtn{
     position: relative;
-    left: 490px;
+    left: 436px;
     margin-top: 10px;
+}
+
+.collectDetail{
+    text-decoration: none;
+    font-size: 12px;
+    color: #999;
+}
+
+.collectDetail:hover{
+    color: #565454;
 }
 
 
 .collectBtn button{
     border: none;
     background: none;
-    margin-right: 20px;
+    margin:0 20px;
     font-size: 12px;
     color: #999;
 }
