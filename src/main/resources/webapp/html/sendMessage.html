@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>发私信</title>
-  <link rel="stylesheet" href="../static/css/sendMessage.css" >
+  <link rel="stylesheet" href="../static/css/sendMessage.css" th:href="@{/css/sendMessage.css}">
   <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
 </head>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
@@ -18,6 +18,6 @@
     <a class="talksClose" th:href="@{/select/selectAllAllowForumsFirst?pageNumber=1}">取消</a>
   </form>
 </div>
-<script src="../static/js/sendMessage.js"></script>
+<script src="../static/js/sendMessage.js" th:src="@{/js/sendMessage.js}"></script>
 </body>
 </html>

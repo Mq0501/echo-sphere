@@ -1,14 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="utf-8">
 		<title>标签达人</title>
 	</head>
-	<link rel="stylesheet" type="text/css" href="../static/css/tagTalent.css"/>
+	<link rel="stylesheet" type="text/css" th:href="@{/css/tagTalent.css}"/>
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
-	<style>
-		@import url("iconfont.css");
-	</style>
 	<body>
 		<div class="navTop" th:replace="homePage::header"></div>
 		<div class="box"></div>
@@ -181,7 +178,7 @@
                </div>
             </div>
         </div>
-        <script src="../static/js/tagTalent.js"></script>
+        <script th:src="@{/js/tagTalent.js}"></script>
         <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
 	</body>
 </html>

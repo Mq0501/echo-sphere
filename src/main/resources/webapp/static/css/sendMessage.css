@@ -54,3 +54,7 @@ button{
     color: gray;
     background-color: #eeeeee;
 }
+
+a{
+    text-decoration: none;
+}

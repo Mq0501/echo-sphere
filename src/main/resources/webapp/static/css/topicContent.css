@@ -212,3 +212,8 @@ body {
 .joinBox ul li:hover {
     background-color: #ffffff;
 }
+
+a{
+    text-decoration: none;
+}
+
