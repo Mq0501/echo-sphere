@@ -101,8 +101,8 @@
         select * from topic
     </select>
 
-    <!--List<Topic> selectThisTopic(@Param("topicId")Integer topicId);-->
-    <select id="selectThisTopic" resultType="Topic">
+    <!--List<ForumText> selectThisTopic(@Param("topicId")Integer topicId);-->
+    <select id="selectThisTopic" resultType="ForumText">
         select *,(select max(putTime) from forumtext where id in
         (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
         from forumtext

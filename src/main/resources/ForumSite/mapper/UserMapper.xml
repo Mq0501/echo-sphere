@@ -36,7 +36,7 @@
 
     <!--List<User> selectAlluser();-->
     <select id="selectAlluser" resultType="User">
-        select * from user
+        select * from user where id not in (1,2)
     </select>
 
     <!--int deleteUser(@Param("userId") Integer[] userId);-->

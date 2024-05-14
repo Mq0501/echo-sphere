@@ -1,6 +1,7 @@
 package ForumSite.service.impl;
 
 import ForumSite.mapper.TopicMapper;
+import ForumSite.pojo.ForumText;
 import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import ForumSite.service.TopicService;
@@ -96,9 +97,9 @@ public class TopicServiceImpl implements TopicService {
     }
 
     @Override
-    public List<Topic> selectThisTopic(Integer topicId) {
+    public List<ForumText> selectThisTopic(Integer topicId) {
         if(topicId != null){
-            topicMapper.selectThisTopic(topicId);
+            return topicMapper.selectThisTopic(topicId);
         }
         return null;
     }

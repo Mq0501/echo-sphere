@@ -1192,7 +1192,7 @@ public class UserContorller {
     @GetMapping("/topic/findOneTopic")
     public String findOneTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         //查询该话题贴子的所有信息 包括 该话题最新的一个贴子的发布时间
-        List<Topic> topics = topicService.selectThisTopic(topicId);
+        List<ForumText> topics = topicService.selectThisTopic(topicId);
         List<User> users = topicService.selectAllUserOfThisTopic(topicId);
         model.addAttribute("topics",topics);
         model.addAttribute("users",users);

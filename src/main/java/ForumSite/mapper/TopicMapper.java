@@ -1,5 +1,6 @@
 package ForumSite.mapper;
 
+import ForumSite.pojo.ForumText;
 import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import org.apache.ibatis.annotations.Mapper;
@@ -113,7 +114,7 @@ public interface TopicMapper {
      * @return 该话题下所有贴子的集合
      */
     //查询该话题下的所有贴子信息 最新一条参与该话题的贴子的发布时间
-    List<Topic> selectThisTopic(@Param("topicId")Integer topicId);
+    List<ForumText> selectThisTopic(@Param("topicId")Integer topicId);
 
     /**
      * 按 参与度和浏览量 降序排列话题
