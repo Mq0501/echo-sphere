@@ -76,6 +76,10 @@ body {
     font-size: 15px;
 }
 
+.draftTag{
+    margin-right: 5px;
+}
+
 .draftBtn{
     position: relative;
 }

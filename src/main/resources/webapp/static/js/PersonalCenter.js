@@ -182,7 +182,6 @@ function concern(btn){
                 },
             })
         }
-
     }
 }
 
