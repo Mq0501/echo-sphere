@@ -365,6 +365,7 @@ body {
 /*弹窗帖子*/
 .post {
     padding: 20px 30px;
+    position: relative;
 }
 
 .post .postTitle {
@@ -398,6 +399,26 @@ body {
 .post .postVideo video {
     width: 100%;
     height: auto;
+}
+
+.postTag{
+    font-size: 14px;
+}
+
+.postTag i{
+    margin-right: 5px;
+}
+
+.postDetail{
+    text-decoration: none;
+    font-size: 14px;
+    color: #999;
+    position: absolute;
+    right: 30px;
+}
+
+.postDetail:hover{
+    color: #797979;
 }
 
 
