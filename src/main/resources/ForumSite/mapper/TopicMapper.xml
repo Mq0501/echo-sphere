@@ -130,9 +130,9 @@
         ) f where f.groupId between 0 and 7
     </select>
 
-    <!--int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newTitle") String newTitle);-->
+    <!--int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);-->
     <update id="updateTopicTitle">
-        update topic set title = #{newTitle} where id = #{topicId}
+        update topic set introduce = #{newIntroduce} where id = #{topicId}
     </update>
 
     <!--List<Topic> fuzzyqurty(@Param("content") String content);-->
