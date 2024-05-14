@@ -111,8 +111,8 @@ public class TopicServiceImpl implements TopicService {
     }
 
     @Override
-    public int updateTopic(Integer topicId, String newTitle) {
-        return topicMapper.updateTopicTitle(topicId,newTitle);
+    public int updateTopic(Integer topicId, String newIntroduce) {
+        return topicMapper.updateTopicIntroduce(topicId,newIntroduce);
     }
 
     @Override

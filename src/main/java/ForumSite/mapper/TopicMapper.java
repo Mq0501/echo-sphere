@@ -130,10 +130,10 @@ public interface TopicMapper {
      * 修改话题的标题
      *
      * @param topicId  话题id
-     * @param newTitle 新话题的标题
+     * @param newIntroduce 新话题的标题
      * @return 影响数据库的行数
      */
-    int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newTitle") String newTitle);
+    int updateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);
 
     /**
      * 根据话题标题，模糊查找话题

@@ -265,7 +265,7 @@ public class ManagerContorller {
         }
     }
 
-    @ApiOperation("模糊查询查询贴子（按标签）")
+    @ApiOperation("模糊查询贴子（按标签）")
     @ApiImplicitParam(value = "搜索框的内容",name = "content")
     @PostMapping("/forumManager/fuzzySelectForum")
     @ResponseBody
@@ -308,15 +308,15 @@ public class ManagerContorller {
         }
     }
 
-    @ApiOperation("更改话题的标题")
+    @ApiOperation("更改话题的简介")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "话题id",name = "topicId"),
-            @ApiImplicitParam(value = "话题的新的内容",name = "newTitle"),
+            @ApiImplicitParam(value = "话题的新简介",name = "newIntroduce"),
     })
     @ResponseBody
     @PostMapping("/topic/updateTopic")
-    public void updateTopic(Integer topicId,String newTitle,@ApiIgnore("model") Model model){
-        if(topicService.updateTopic(topicId,newTitle) != 0){
+    public void updateTopic(Integer topicId,String newIntroduce,@ApiIgnore("model") Model model){
+        if(topicService.updateTopic(topicId,newIntroduce) != 0){
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");

@@ -12,9 +12,8 @@ import java.util.Map;
 public interface TopicService {
     /**
      * 创建话题
-     *
-     * @param title     题目
-     * @param introduce
+     * @param title 话题标题
+     * @param introduce 话题简介
      * @return 影响数据库的行数
      */
     //创建话题
@@ -96,16 +95,14 @@ public interface TopicService {
 
     /**
      * 更改话题的标题
-     *
      * @param topicId  话题id
-     * @param newTitle 新话题的标题
+     * @param newIntroduce 新话题的标题
      * @return 影响数据库的行数
      */
-    int updateTopic(Integer topicId, String newTitle);
+    int updateTopic(Integer topicId, String newIntroduce);
 
     /**
      * 模糊查找话题
-     *
      * @param content    搜索框内容
      * @return 返回符合的所有话题
      */
