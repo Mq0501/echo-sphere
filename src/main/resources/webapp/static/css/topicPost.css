@@ -1,0 +1,637 @@
+@charset "UTF-8";
+* {
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+}
+
+
+body {
+    background-color: #ededef;
+    position: relative;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.centerOut {
+    padding-top: 30px;
+}
+
+.centerOut .center {
+    width: 900px;
+    height: 100%;
+    overflow: hidden;
+    margin: 64px auto 0;
+    position: relative;
+}
+
+.centerOut{
+    text-decoration: none;
+}
+
+.cenPerOut a {
+    text-decoration: none;
+    color: black;
+}
+
+.cenCenter {
+    width: 662px;
+    height: 100%;
+    float: left;
+    overflow: hidden;
+}
+
+.publishOut {
+    position: relative;
+    left: 30px;
+    height: 126px;
+    display: flex;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+}
+
+.publishOut .cenAvatar {
+    position: absolute;
+    width: 130px;
+    height: 126px;
+    overflow: hidden;
+    z-index: 2;
+    text-decoration: none;
+}
+
+.publishOut .cenAvatar .cenAvatarimg {
+    width: 130px;
+    height: 126px;
+    overflow: hidden;
+    transition: all ease 0.5s;
+}
+
+.cenAvatarimg img{
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+.publishOut .publish {
+    display: flex;
+    transition: all 0.5s ease;
+    background-color: #fff;
+    position: relative;
+    left: 140px;
+}
+
+.publishOut .publish .triangle {
+    position: absolute;
+    left: -30px;
+    top: -2px;
+}
+
+.publishOut .publish .triangle i {
+    font-size: 40px;
+    color: white;
+}
+
+.publishOut .publish .pubAll {
+    display: flex;
+    opacity: 1;
+}
+
+.publishOut .publish .pubNav {
+    cursor: pointer;
+    width: 133px;
+    padding-top: 25px;
+    opacity: 1;
+}
+
+.publishOut .publish .pubNav p {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 800;
+    color: #515050;
+}
+
+.publishOut .publish .pubNav i {
+    font-size: 50px;
+}
+
+.publishOut .publish .pubText:hover p {
+    color: #323232;
+}
+
+.publishOut .publish .pubPhoto:hover p {
+    color: #85b329;
+}
+
+.publishOut .publish .pubVideo:hover p {
+    color: #526a8d;
+}
+
+.publishOut .publish .pubEssay:hover p {
+    color: #bf6281;
+}
+
+.publishOut .show {
+    display: block;
+}
+
+.publishOut .hide {
+    display: none;
+}
+
+.publishOut .postText {
+    display: none;
+    position: absolute;
+    background-color: white;
+    padding: 20px 30px;
+}
+
+.publishOut .postText p {
+    color: #5c5b5b;
+    margin-bottom: 20px;
+}
+
+.publishOut .postText .edit .postImg {
+    display: none;
+}
+
+.publishOut .postText .edit .postVideo {
+    display: none;
+}
+
+.publishOut .postText .edit .imgputstyle {
+    /*width: 100%;*/
+    height: 100%;
+    border: dashed 1px #a4a4a4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #999;
+}
+
+.chooseImgbtn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 472px;
+    height: 300px;
+}
+
+.chooseVideobtn{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 472px;
+    height: 300px;
+}
+
+.photo{
+    position: relative;
+    display: none;
+}
+
+#imgDelete{
+    position: absolute;
+    right: 0;
+}
+
+#videoDelete{
+    position: absolute;
+    right: 30px;
+}
+
+#longImgDelete{
+    position: absolute;
+    right: 0;
+}
+
+
+
+
+#imgDelete i{
+    color: white;
+    background-color: #868686;
+    font-size: 30px;
+}
+
+#videoDelete i{
+    color: white;
+    background-color: #868686;
+    font-size: 30px;
+}
+
+#longImgDelete i{
+    color: white;
+    background-color: #868686;
+    font-size: 30px;
+}
+
+.imgputstyle #img1{
+    width: 472px;
+    height: auto;
+}
+
+.publishOut .postText .edit .imgputstyle p {
+    margin-bottom: 10px;
+}
+
+.publishOut .postText .edit .imgputstyle i {
+    font-size: 60px;
+    color: #999;
+}
+
+.publishOut .postText .edit .imgputstyle img {
+    width: 472px;
+    height: auto;
+}
+
+.publishOut .postText .edit .imgputstyle .limit {
+    font-size: 13px;
+    text-align: center;
+}
+
+.publishOut .postText .edit #chooseImg {
+    display: none;
+}
+
+.publishOut .postText .edit #chooseImage {
+    display: none;
+}
+
+.publishOut .postText .edit #chooseVideo {
+    display: none;
+}
+
+.publishOut .postText .edit .editText {
+    display: none;
+}
+
+.publishOut .postText .edit .editFill {
+    width: 420px;
+    height: 20px;
+    /* 输入框点击样式清除 */
+    outline: none;
+    border: none;
+    padding: 10px;
+}
+
+.publishOut .postText .edit #textInput {
+    width: 452px;
+    height: 200px;
+    padding: 5px 10px;
+    border: none;
+    font-size: 18px;
+    border-left: solid 1px #a4a4a4;
+    border-right: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+}
+
+.publishOut .postText .edit #bodyInput {
+    width: 450px;
+    height: 200px;
+    padding: 15px 10px;
+    border: none;
+    font-size: 18px;
+    border-left: solid 1px #a4a4a4;
+    border-right: solid 1px #a4a4a4;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+}
+
+.publishOut .postText .edit .editTitle {
+    position: relative;
+    border: solid 1px #a4a4a4;
+    border-bottom: dashed 1px #a4a4a4;
+}
+
+.titleWords{
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 24px;
+    font-size: 12px;
+}
+
+.num{
+    color: #1d7dd4;
+}
+
+.editBody{
+    position: relative;
+}
+
+.textWords{
+    display: none;
+    position: absolute;
+    bottom: 0;
+    right: 3px;
+    font-size: 12px;
+}
+
+.tabWords{
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 24px;
+    font-size: 12px;
+}
+
+#longVideoDelete{
+    position: absolute;
+    right: 30px;
+}
+
+#longVideoDelete i{
+    font-size: 60px;
+    color: #999;
+}
+
+.publishOut .postText .edit .editTab {
+    border: solid 1px #a4a4a4;
+    height: 40px;
+    overflow: hidden;
+    transition: all ease 0.25s;
+    position: relative;
+}
+
+.publishOut .postText .edit .editTab .icon {
+    position: absolute;
+    left: 5px;
+    top: 5px;
+}
+
+.publishOut .postText .edit .editTab .icon i {
+    font-size: 30px;
+}
+
+.publishOut .postText .edit .editTab .tabSearch {
+    position: relative;
+    padding-left: 30px;
+}
+
+.publishOut .postText .edit .editTab .outcome {
+    margin: 0 5px;
+    padding: 10px;
+    font-size: 14px;
+    border-top: dashed 1px #a4a4a4;
+}
+
+.publishOut .postText .edit .editbtn {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.publishOut .postText .edit .editbtn .liftedbtn {
+    width: 100px;
+    height: 35px;
+    border: none;
+    letter-spacing: 20px;
+    background-image: linear-gradient(#d8d6d6, #c0c0c0);
+}
+
+.publishOut .postText .edit .editbtn .liftedbtn:hover {
+    background-image: linear-gradient(#eae7e7, #d1d1d1);
+}
+
+.publishOut .postText .edit .editbtn .liftedbtn:active {
+    background-image: linear-gradient(#c5c3c3, #aaaaaa);
+}
+
+.publishOut .postText .edit .editbtn .selectFun {
+    display: flex;
+    position: relative;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .truebtn {
+    width: 100px;
+    height: 35px;
+    border: none;
+    letter-spacing: 20px;
+    background-image: linear-gradient(#9cd3f7, #6ecaf5);
+    border-right: #b8d5e8 solid 1px;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .truebtn:hover {
+    background-image: linear-gradient(#a9d6f4, #abd3ee);
+}
+
+.publishOut .postText .edit .editbtn .selectFun .truebtn:active {
+    background-image: linear-gradient(#93d0f9, #7fc1ec);
+}
+
+.publishOut .postText .edit .editbtn .selectFun .choosebtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 35px;
+    color: white;
+    background-image: linear-gradient(#9cd3f7, #7bc8fb);
+}
+
+.publishOut .postText .edit .editbtn .selectFun .choosebtn i {
+    font-size: 14px;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .choosebtn:hover {
+    background-image: linear-gradient(#a9d6f4, #abd3ee);
+}
+
+.publishOut .postText .edit .editbtn .selectFun .choosebtn:active {
+    background-image: linear-gradient(#93d0f9, #7bb3d8);
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun {
+    position: absolute;
+    top: 40px;
+    left: -17px;
+    border: solid 1px #a4a4a4;
+    background-color: white;
+    display: none;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun span {
+    display: block;
+    position: absolute;
+    top: -8px;
+    left: 128px;
+    transform: rotate(45deg);
+    border-left: solid 1px #a4a4a4;
+    border-top: solid 1px #a4a4a4;
+    height: 14px;
+    width: 14px;
+    background-color: white;
+    z-index: 1;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav {
+    width: 150px;
+    height: 20px;
+    padding: 10px;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav i {
+    opacity: 0;
+    margin-right: 10px;
+    color: #999;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav .selected {
+    opacity: 1;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav:hover {
+    background-color: #dedddd;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editFunNav:hover span {
+    background-color: #dedddd;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editTime {
+    transition: all 0.5s ease;
+    overflow: hidden;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editTime p {
+    color: black;
+}
+
+.publishOut .postText .edit .editbtn .selectFun .editFun .editTime .dateTime {
+    outline: none;
+    height: 24px;
+}
+
+.publishOut .postText .edit .longText {
+    display: none;
+}
+
+.publishOut .postText .edit .longText .longTab {
+    border: solid 1px #a4a4a4;
+    border-top: 1px dashed #a4a4a4;
+    border-bottom: none;
+}
+
+.cenCenter .post {
+    margin-top: 50px;
+    width: 100%;
+    height: 2000px;
+    background-color: yellow;
+}
+
+.message {
+    width: 662px;
+    height: 570px;
+    float: left;
+    overflow: hidden;
+    background-color: white;
+    border: solid 1px #d5d4d4;
+}
+
+#recommend {
+    display: block;
+    width: 219px;
+    margin-top: 20px;
+    background-color: white;
+    box-shadow: 2px 2px 4px #bbb,
+    inset 2px 2px 4px #eaeaea;
+}
+
+#recommend h2 {
+    font-size: 15px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#recommend p{
+    padding: 0 10px;
+    font-size: 10px;
+    color: #999999;
+}
+
+.recommendMore {
+    display: flex;
+    padding: 0 10px;
+    font-size: 10px;
+    color: #999999;
+}
+
+
+#recommend .recommendImg {
+    padding: 10px 10px 0 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+#recommend .recommendImg div {
+    position: relative;
+    cursor: pointer;
+}
+
+#recommend .recommendImg div img {
+    margin-bottom: 6px;
+    height: 90px;
+    width: 90px;
+    object-fit: cover;
+}
+
+#recommend .recommendImg div .imgleft {
+    margin-right: 10px;
+}
+
+#recommend .recommendImg div::after {
+    content: '';
+    display: none;
+    width: 90px;
+    height: 90px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    background-color: rgba(230, 181, 240, 0.32);
+}
+
+#recommend .recommendImg div:hover::after {
+    display: block;
+}
+
+#recommend .recommendMore {
+    height: 25px;
+    background-color: #e7e7e7;
+    padding-top: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#recommend .recommendMore i {
+    position: relative;
+    top: 2px;
+    margin-right: 10px;
+}
+
+.mask {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: black;
+    opacity: 0;
+    z-index: 100;
+    transition: all ease 0.25s;
+}

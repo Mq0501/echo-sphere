@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>话题内容</title>
 </head>
+<link rel="stylesheet" href="../static/css/topicPost.css" th:href="@{/css/topicPost.css}">
 <link rel="stylesheet" type="text/css" th:href="@{/css/topicContent.css}"/>
 <link rel="stylesheet" th:href="@{/css/head.css}">
 <link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
@@ -13,6 +14,7 @@
 <div class="navTop" th:replace="homePage::header"></div>
 <div class="box"></div>
 <div class="content">
+    <div class="publish" th:replace="~{homePage :: publish}"></div>
     <div class="detailBox">
         <div class="topicTitleBox">
             <div class="details">
@@ -22,9 +24,9 @@
                     </div>
                 </div>
                 <div class="showNum">
-                <button class="partiBtn">参与话题</button>
-                <div class="viewNum"><i class="iconfont">&#xe68d;</i><span th:text="${topic.viewVolume}"></span>浏览</div>
-                <div class="joinNum"><i class="iconfont">&#xe620;</i><span th:text="${topic.participate}"></span>参与</div>
+                    <button class="partiBtn">参与话题</button>
+                    <div class="viewNum"><i class="iconfont">&#xe68d;</i><span th:text="${topic.viewVolume}"></span>浏览</div>
+                    <div class="joinNum"><i class="iconfont">&#xe620;</i><span th:text="${topic.participate}"></span>参与</div>
                 </div>
             </div>
             <div class="postTopic">
@@ -72,7 +74,11 @@
     </div>
     <div class="return" th:replace="~{homePage :: return}"></div>
 </div>
+<!-- 遮罩层 -->
+<div class="mask">&nbsp;</div>
 <script src="../static/js/topicContent.js" th:src="@{/js/topicContent.js}"></script>
+<script src="../static/js/topicPost.js" th:src="@{/js/topicPost.js}"></script>
+<script type="text/javascript" src="../static/js/publishFeatures.js" th:src="@{/js/publishFeatures.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>
 </body>

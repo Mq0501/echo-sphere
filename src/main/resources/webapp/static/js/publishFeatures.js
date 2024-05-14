@@ -1,13 +1,3 @@
-const pubNav = document.getElementsByClassName("pubNav")
-const editText = document.getElementsByClassName("editText")[0]
-const postImg = document.getElementsByClassName("postImg")[0]
-const postVideo = document.getElementsByClassName("postVideo")[0]
-const longText = document.getElementsByClassName("longText")[0]
-pubstyle(pubNav[0], editText, "480px")
-pubstyle(pubNav[1], postImg, "480px")
-pubstyle(pubNav[2], postVideo, "480px")
-pubstyle(pubNav[3], longText, "780px")
-
 // 发布功能默认选中
 function start(fun){
     let now = fun.getElementsByClassName("editFunNav")[0]
