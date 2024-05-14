@@ -1,15 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>话题</title>
 	</head>
-	<link rel="stylesheet" href="../static/css/topic.css"/>
+	<link rel="stylesheet" href="../static/css/topic.css" th:href="@{/css/topic.css}"/>
 	<link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
-	<style>
-		@import url("iconfont.css");
-	</style>
+	<link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
 	<body>
         <div class="navTop" th:replace="homePage::header"></div>
 		<div class="box"></div>
@@ -210,7 +208,7 @@
 					</div>
 			</div>
 		</div>
-		<script src="../static/js/topic.js"></script>
+		<script src="../static/js/topic.js" th:src="@{/js/topic.js}"></script>
 		<script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
 	</body>
 </html>

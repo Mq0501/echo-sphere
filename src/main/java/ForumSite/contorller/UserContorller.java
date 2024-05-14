@@ -762,7 +762,10 @@ public class UserContorller {
         response.setStatus(200);
         if(HTMLname.equals("draftBox")){
             return "redirect:/select/selectOwnDraftForum";
-        } else {
+        } else if(HTMLname.equals("myPost")){
+            return "redirect:/personalCenter/toMyContent";
+        }
+        else {
             return "redirect:/personalCenter/PCenter";
         }
     }
@@ -1184,9 +1187,9 @@ public class UserContorller {
         }
     }
 
-    @ApiOperation("单独查询摸一个和话题的所有信息以及用户信息")
+    @ApiOperation("单独查询某一个和话题的所有信息以及用户信息")
     @ApiImplicitParam(value = "要查看的话题id",name = "topicId")
-    @PostMapping("/topic/findOneTopic")
+    @GetMapping("/topic/findOneTopic")
     public String findOneTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         //查询该话题贴子的所有信息 包括 该话题最新的一个贴子的发布时间
         List<Topic> topics = topicService.selectThisTopic(topicId);

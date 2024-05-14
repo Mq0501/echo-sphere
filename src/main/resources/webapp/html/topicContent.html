@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <title>话题内容</title>
 </head>
-<link rel="stylesheet" type="text/css" href="../static/css/topicContent.css"/>
-<link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
-<link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
-<link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
-<style>
-    @import url("iconfont.css");
-</style>
+<link rel="stylesheet" type="text/css" th:href="@{/css/topicContent.css}"/>
+<link rel="stylesheet" th:href="@{/css/head.css}">
+<link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
+<link rel="stylesheet" th:href="@{/css/rightbar.css}">
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
 <div class="navTop" th:replace="homePage::header"></div>
@@ -83,7 +80,7 @@
     </div>
     <div class="return" th:replace="~{homePage :: return}"></div>
 </div>
-<script src="../static/js/topicContent.js"></script>
+<script src="../static/js/topicContent.js" th:src="@{/js/topicContent.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>
 </body>

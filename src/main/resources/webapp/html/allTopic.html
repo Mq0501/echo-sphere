@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>话题社区</title>
 </head>
-<link rel="stylesheet" type="text/css" href="../static/css/allTopic.css"/>
+<link rel="stylesheet" type="text/css" th:href="@{/css/allTopic.css}"/>
 <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
 <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
 <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
@@ -54,7 +54,7 @@
 </div>
 <div class="return" th:replace="~{homePage :: return}"></div>
 </div>
-<script src="../static/js/allTopic.js"></script>
+<script th:src="@{/js/allTopic.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
 <!--<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>-->
 </body>

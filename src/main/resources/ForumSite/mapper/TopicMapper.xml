@@ -137,6 +137,6 @@
 
     <!--List<User> selectAllUserOfThisTopic(@Param("topicId") Integer topicId);-->
     <select id="selectAllUserOfThisTopic" resultType="User">
-        select * from user where id in (select topic_user.userId from topic_user where topicId = @{topicId})
+        select * from user where id in (select topic_user.userId from topic_user where topicId = #{topicId})
     </select>
 </mapper>
