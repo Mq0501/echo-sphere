@@ -17,13 +17,33 @@
         <div class="topicTitleBox">
             <div class="details">
                 <div class="topicTitle">
-                    <div class="bigTitle"><i class="iconfont">&#xeb47;</i>字体设计
+                    <div class="bigTitle"><i class="iconfont">&#xeb47;</i><span th:text="${topic.title}">字体设计</span>
                         <button class="book"><i class="iconfont">&#xe736;</i>订阅</button>
                     </div>
                 </div>
+                <div class="showNum">
                 <button class="partiBtn">参与话题</button>
-                <span><i class="iconfont">&#xe68d;</i>704万浏览</span>
-                <span><i class="iconfont">&#xe620;</i>38.1万参与</span>
+                <div class="viewNum"><i class="iconfont">&#xe68d;</i><span th:text="${topic.viewVolume}"></span>浏览</div>
+                <div class="joinNum"><i class="iconfont">&#xe620;</i><span th:text="${topic.participate}"></span>参与</div>
+                </div>
+            </div>
+            <div class="postTopic">
+                <div class="postLetter po">
+                    <p class="iconF"><i class="iconfont">&#xe62d;</i></p>
+                    <p class="letterTitle de">文字</p>
+                </div>
+                <div class="postPic po">
+                    <p class="iconF"><i class="iconfont">&#xe67f;</i></p>
+                    <p class="imgTitle de">图片</p>
+                </div>
+                <div class="postV po">
+                    <p class="iconF"><i class="iconfont">&#xe656;</i></p>
+                    <p class="videoTitle de">视频</p>
+                </div>
+                <div class="postA po">
+                    <p class="iconF"><i class="iconfont">&#xe67d;</i></p>
+                    <p class="longTitle de">长文章</p>
+                </div>
             </div>
             <div class="data">
                 <div class="dataList">
@@ -38,44 +58,16 @@
     </div>
     <div class="joinBox">
         <div class="joinerList">参与用户</div>
-        <ul>
-            <li>
-                <div class="userImg"><a href=""><img src="/img/img4.jpg"/></a></div>
+        <ul class="joinCon">
+            <li th:each="user :${users}">
+                <div class="userImg"><a th:href="@{/personalCenter/getSpecialUserMessage(userId=${user.id})}"><img th:src="${user.vatar}"/></a></div>
                 <div class="userContent">
-                    <p class="userName">爱摸鱼的特</p>
-                    <span class="common">普通用户</span>
+                    <p class="userName" th:text="${user.nickname}">爱摸鱼的特</p>
+<!--                    <span class="common">普通用户</span>-->
                 </div>
                 <div class="focusIcon"><i class="iconfont" title="关注">&#xe635;</i></div>
             </li>
-            <li>
-                <div class="userImg"><a href=""><img src="/img/pic4.jpg"/></a></div>
-                <div class="userContent">
-                    <p class="userName">我的cp成真了吗</p>
-                    <span class="common">普通用户</span>
-                </div>
-                <div class="focusIcon"><i class="iconfont" title="关注">&#xe635;</i></div>
-            </li>
-            <li>
-                <div class="userImg"><a href=""><img src="/img/ig4.jpg"/></a></div>
-                <div class="userContent">
-                    <p class="userName">慵懒的侯博然</p>
-                    <span class="common">普通用户</span>
-                </div>
-                <div class="focusIcon"><i class="iconfont" title="关注">&#xe635;</i></div>
-            </li>
-            <li>
-                <div class="userImg"><a href=""><img src="/img/img2.jpg"/></a></div>
-                <div class="userContent">
-                    <p class="userName">核桃蛋的博物馆</p>
-                    <span class="common">达人</span>
-                </div>
-                <div class="focusIcon"><i class="iconfont" title="关注">&#xe635;</i></div>
-            </li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
-            <li></li>
+            <div class="noUserParticipation" style="display: none;">暂无用户参与</div>
         </ul>
     </div>
     <div class="return" th:replace="~{homePage :: return}"></div>
