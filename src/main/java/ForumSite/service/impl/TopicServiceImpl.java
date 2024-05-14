@@ -142,4 +142,12 @@ public class TopicServiceImpl implements TopicService {
     public List<Topic> selectHighViewAndParticipateForumImg() {
         return topicMapper.selectHighViewAndParticipateForumImg();
     }
+
+    @Override
+    public Topic selectOneTopicById(Integer topicId) {
+        if(topicId != null){
+            return topicMapper.selectOneTopicById(topicId);
+        }
+        return null;
+    }
 }

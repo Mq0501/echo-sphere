@@ -128,4 +128,11 @@ public interface TopicService {
      * @return 返回话题 （包含六个图片）
      */
     List<Topic> selectHighViewAndParticipateForumImg();
+
+    /**
+     * 根据id查询话题
+     * @param topicId 话题的id
+     * @return 话题的实体
+     */
+    Topic selectOneTopicById(@Param("topicId") Integer topicId);
 }

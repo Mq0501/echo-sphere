@@ -154,4 +154,10 @@
     <select id="selectAllUserOfThisTopic" resultType="User">
         select * from user where id in (select topic_user.userId from topic_user where topicId = #{topicId})
     </select>
+
+    <!--Topic selectOneTopicById(@Param("topicId") Integer topicId);-->
+    <select id="selectOneTopicById" resultType="Topic">
+        select topic.id, topic.title, topic.participate, topic.viewVolume, topic.introduce
+        from topic where id = #{topicId}
+    </select>
 </mapper>
