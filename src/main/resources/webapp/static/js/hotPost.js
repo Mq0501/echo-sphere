@@ -3,15 +3,11 @@ function fWaterFall(){
     let center = document.getElementsByClassName("center")[0]
     // 获取可视区域的宽
     let clientWidth = document.documentElement.clientWidth
-    console.log(clientWidth)
     let allItem = document.getElementsByClassName("itemOut")
     // 一个item的宽
     let itemWidth = allItem[0].offsetWidth
-    console.log(itemWidth)
     // 一行的个数
     let num = Math.floor(clientWidth/itemWidth)
-    console.log(num)
-
     // 设置center的宽
     center.style.width = num * itemWidth + 'px'
 
@@ -48,3 +44,30 @@ function fInArray(min,hrr){
 }
 
 fWaterFall()
+
+// 加载页面
+window.onscroll = function (){
+    function load(){
+        if(fscrollTop()){
+            console.log(111)
+
+
+        }
+        fWaterFall()
+    }
+    load()
+}
+
+// 判断什么时候加载图片
+function fscrollTop(){
+    let allItem = document.getElementsByClassName("itemOut")
+    let lastItem = allItem[allItem.length-1]
+    let clientHeight = document.documentElement.clientHeight
+    let scrollTop = document.documentElement.scrollTop
+    if(lastItem.offsetTop < (clientHeight + scrollTop)){
+        // 执行加载
+        return true
+    }else{
+        return false
+    }
+}

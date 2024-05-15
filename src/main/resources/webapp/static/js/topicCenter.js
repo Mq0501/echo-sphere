@@ -77,9 +77,10 @@ function allbtn(){
     }
     function del(btn){
         btn.onclick = function (){
-            let idonearr =[1];
+            let idonearr =[];
             idonearr[0] = btn.value
             confirm("确定删除该话题吗?","删除后话题内所有帖子将会被删除").then(() => {
+                console.log(idonearr)
                 $.ajax({
                     url: `http://localhost:8080/topic/deleteTopic`,
                     type: "DELETE",
@@ -223,7 +224,7 @@ searchBtn.onkeyup = function (event) {
 // 浮窗
 const contentBox = document.getElementsByClassName("content")
 const topicPopOut = document.getElementsByClassName("topicPopOut")
-for(let i = 1; i <= contentBox.length; i++){
+for(let i = 1; i < contentBox.length; i++){
     contentBox[i].onmouseover = function (){
         topicPopOut[i-1].style.display = "block"
         setTimeout(function (){
