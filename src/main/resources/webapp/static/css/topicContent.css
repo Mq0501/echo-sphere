@@ -271,3 +271,16 @@ a{
 .iconF{
     margin-top: 23px;
 }
+
+.mask {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: black;
+    opacity: 0;
+    z-index: 100;
+    transition: all ease 0.25s;
+}

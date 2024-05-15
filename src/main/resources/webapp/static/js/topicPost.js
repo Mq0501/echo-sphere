@@ -38,7 +38,6 @@ function collapse(btn, trueBtn, fun) {
         const postText = document.getElementsByClassName("postText")[0]
         const mask = document.getElementsByClassName("mask")[0]
         const publishOut = document.getElementsByClassName("publishOut")[0]
-        postText.style.display = "none"
         publishOut.style.opacity = "0"
         setTimeout(function () {
             mask.style.opacity = "0"
@@ -46,6 +45,7 @@ function collapse(btn, trueBtn, fun) {
         setTimeout(function () {
             mask.style.display = "none"
             publishOut.style.display = "none"
+            postText.style.display = "none"
         }, 500)
         for (let i = 0; i < editFunNav.length; i++) {
             icon = editFunNav[i].getElementsByClassName("iconfont")[0]
@@ -55,3 +55,13 @@ function collapse(btn, trueBtn, fun) {
         start(fun)
     }
 }
+
+const po = document.getElementsByClassName("po")
+const editText = document.getElementsByClassName("editText")[0]
+const postImg = document.getElementsByClassName("postImg")[0]
+const postVideo = document.getElementsByClassName("postVideo")[0]
+const longText = document.getElementsByClassName("longText")[0]
+pubstyle(po[0], editText, "480px")
+pubstyle(po[1], postImg, "480px")
+pubstyle(po[2], postVideo, "480px")
+pubstyle(po[3], longText, "780px")
