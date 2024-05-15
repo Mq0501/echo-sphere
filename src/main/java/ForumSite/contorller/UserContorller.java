@@ -1262,11 +1262,12 @@ public class UserContorller {
     @ApiOperation("单独查询某一个和话题的所有信息以及用户信息")
     @ApiImplicitParam(value = "要查看的话题id",name = "topicId")
     @GetMapping("/topic/findOneTopic")
-    public String findOneTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+    public String findOneTopic(Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         //查询该话题贴子的所有信息 包括 该话题最新的一个贴子的发布时间
         Topic topic = topicService.selectOneTopicById(topicId);
         List<ForumText> topics = topicService.selectThisTopic(topicId);
         List<User> users = topicService.selectAllUserOfThisTopic(topicId);
+        session.setAttribute("topicId",topic.getId());
         model.addAttribute("topic",topic);
         model.addAttribute("topics",topics);
         model.addAttribute("users",users);
