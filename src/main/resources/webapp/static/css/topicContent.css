@@ -248,12 +248,14 @@ a{
     width: 560px;
     height: 120px;
     display: flex;
+    border-bottom: 1px solid #d0d0d2 ;
+    border-top: 1px solid #d0d0d2 ;
     background-color: white;
 }
 .po{
-    width: 140px;
+    width: 142px;
     height: 100%;
-    border:1px solid #d0d0d2 ;
+    border-left:1px solid #d0d0d2  ;
     text-align: center;
 }
 .po i{
@@ -262,6 +264,9 @@ a{
 }
 .po .de{
     margin-top: 10px;
+}
+.postA{
+    border-right: 1px solid #d0d0d2 ;
 }
 .iconF{
     margin-top: 23px;
