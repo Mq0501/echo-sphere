@@ -69,7 +69,7 @@
                     <div class="Function">
                         <div class="ReportInvitation" onclick="openReport(this)">举报</div>
                         <div class="RemarkInvitation" onclick="OpenRemark(this)" title="">评论</div>
-                        <div class="CheckInvitation" onclick="PostDetails(this)">查看全文</div>
+                        <a  th:href="@{/select/getForumById(forumId=${Invitation.id})}" class="CheckInvitation" onclick="PostDetails(this)">查看全文</a>
 <!--                        收藏-->
                         <div class="collectionBox">
                             <div   onclick="Hoarding(this)" th:class="${Invitation.collectionForum ==null? 'CollectInvitation':'CollectInvitationYellow'}">&#xe644;</div>

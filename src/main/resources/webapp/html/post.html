@@ -27,8 +27,8 @@
     </div>
     <div class="others">
         <a class="returnCenter"><i class="iconfont">&#xe75d;</i>返回</a>
-        <button class="delete" th:if="${forum.isIllegal} ne 2" th:unless="${forum.isOnlyMe} eq 1" th:value="${forum.id}"><i class="iconfont">&#xe622;</i></button>
-        <a class="edit" th:if="${forum.isIllegal} ne 2" th:unless="${forum.isOnlyMe} eq 1" th:href="@{/update/toEditable(forumId=${forum.id})}"><i class="iconfont">&#xe60b;</i></a>
+        <button class="delete" th:if="(${forum.isIllegal} ne 2) or ${forum.isOnlyMe} eq 1" th:value="${forum.id}" onclick="del()"><i class="iconfont">&#xe622;</i></button>
+        <a class="edit" th:if="(${forum.isIllegal} ne 2) or ${forum.isOnlyMe} eq 1" th:href="@{/update/toEditable(forumId=${forum.id})}"><i class="iconfont">&#xe60b;</i></a>
     </div>
 </div>
 <div class="center">

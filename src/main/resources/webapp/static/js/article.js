@@ -280,8 +280,7 @@ forumIdbtn.onclick = function (){
 }
 
 // 删除自己帖子
-const deleteBtn = document.getElementsByClassName("delete")[0]
-deleteBtn.onclick = function (){
+function del(){
     confirm("确认删除该帖子?").then(() => {
         let forumId = deleteBtn.value
         $.ajax({
