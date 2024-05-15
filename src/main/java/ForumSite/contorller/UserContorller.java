@@ -672,11 +672,6 @@ public class UserContorller {
         }
         else
             session.setAttribute("isPut","false");
-        //话题发送判断
-        if(topicId != null && topicService.selectOneTopicById(topicId) != null){
-            //将贴子放入该话题
-            topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
-        }
 
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
@@ -685,6 +680,15 @@ public class UserContorller {
                 managerMap.put(forumText.getId(),task);
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
+        }
+        //话题发送判断
+        if(topicId != null){
+            if(topicService.selectOneTopicById(topicId) != null) {
+                //将贴子放入该话题
+                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+            }
+            response.setStatus(200);
+            return "redirect:/topic/findOneTopic?topicId" + topicId;
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -701,11 +705,6 @@ public class UserContorller {
         else
             session.setAttribute("isPut","false");
 
-        //话题发送判断
-        if(topicId != null && topicService.selectOneTopicById(topicId) != null){
-            //将贴子放入该话题
-            topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
-        }
 
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
@@ -714,6 +713,15 @@ public class UserContorller {
                 managerMap.put(forumText.getId(),task);
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
+        }
+        //话题发送判断
+        if(topicId != null){
+            if(topicService.selectOneTopicById(topicId) != null) {
+                //将贴子放入该话题
+                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+            }
+            response.setStatus(200);
+            return "redirect:/topic/findOneTopic?topicId" + topicId;
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -730,11 +738,6 @@ public class UserContorller {
         }
         else
             session.setAttribute("isPut","false");
-        //话题发送判断
-        if(topicId != null && topicService.selectOneTopicById(topicId) != null){
-            //将贴子放入该话题
-            topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
-        }
 
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
@@ -743,6 +746,15 @@ public class UserContorller {
                 managerMap.put(forumText.getId(),task);
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
+        }
+        //话题发送判断
+        if(topicId != null){
+            if(topicService.selectOneTopicById(topicId) != null) {
+                //将贴子放入该话题
+                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+            }
+            response.setStatus(200);
+            return "redirect:/topic/findOneTopic?topicId" + topicId;
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -771,11 +783,6 @@ public class UserContorller {
             else
                 session.setAttribute("isPut","false");
 
-            //话题发送判断
-            if(topicId != null && topicService.selectOneTopicById(topicId) != null){
-                //将贴子放入该话题
-                topicService.addForumToTopic(topicId,forumText.getId(),forumText.getUserId());
-            }
 
             //定时发送判断
             if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
@@ -785,8 +792,17 @@ public class UserContorller {
                 else
                     sendForum.marketForumTimeToZero(forumText.getId());
             }
-            response.setStatus(200);
+            //话题发送判断
+            if(topicId != null){
+                if(topicService.selectOneTopicById(topicId) != null) {
+                    //将贴子放入该话题
+                    topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+                }
+                response.setStatus(200);
+                return "redirect:/topic/findOneTopic?topicId" + topicId;
+            }
         }
+        response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
     }
 

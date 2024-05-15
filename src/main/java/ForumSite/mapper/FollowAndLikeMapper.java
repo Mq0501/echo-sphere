@@ -32,6 +32,13 @@ public interface FollowAndLikeMapper {
     int deleteLike(@Param("userId") Integer userId,@Param("forumId") Integer forumId);
 
     /**
+     * 根据贴子的id删除点赞数据
+     * @param forumId 贴子id
+     * @return 影像数据库的行数
+     */
+    int deleteLikeLin(@Param("forumId") Integer forumId);
+
+    /**
      * 根据用户id删除点赞数
      * @param uaerId 用户的id
      * @return 影响数据库的行数

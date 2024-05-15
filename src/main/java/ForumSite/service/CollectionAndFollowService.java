@@ -91,4 +91,11 @@ public interface CollectionAndFollowService {
      * @return 昵称符合的所有我关注的用户信息
      */
     List<User> queryFuzzyMyFollowMe(Integer userId,String centont);
+
+    /**
+     * 根据贴子的id删除点赞数据
+     * @param id 贴子id
+     * @return 影像数据库的行数
+     */
+    int deleteLikeLine(@Param("forumId") Integer id);
 }

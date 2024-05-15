@@ -8,6 +8,7 @@ import ForumSite.mapper.UserMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.User;
+import ForumSite.service.CollectionAndFollowService;
 import ForumSite.service.ManagerService;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -37,6 +38,8 @@ public class ManagerServiceImpl implements ManagerService {
     MessageAndCommentMapper messageAndCommentMapper;
     @Autowired
     FollowAndLikeMapper followAndLikeMapper;
+    @Autowired
+    CollectionAndFollowService collectionAndFollowService;
     private final String IP = "http://123.57.144.143";
 
     @Override
@@ -152,6 +155,7 @@ public class ManagerServiceImpl implements ManagerService {
                     FtpUtil.deleteFile("/img",textImgPath.substring(textImgPath.lastIndexOf("/") + 1));
                 if(videoPath != null && !videoPath.isEmpty())
                     FtpUtil.deleteFile("/video",videoPath.substring(videoPath.lastIndexOf("/") + 1));
+                collectionAndFollowService.deleteLikeLine(forum.getId());
             }
         }
         return forumTextMapper.deleteForumManager(ids);

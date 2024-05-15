@@ -113,4 +113,9 @@ public class CollectionAndFollowServiceImpl implements CollectionAndFollowServic
             return null;
         }
     }
+
+    @Override
+    public int deleteLikeLine(Integer id) {
+        return followAndLikeMapper.deleteLikeLin(id);
+    }
 }

@@ -147,4 +147,9 @@
         on user.id = follow.userId
         where follow.followedUserId = #{userId} and nickname like "%"#{count}"%" order by maxPutTime
     </select>
+
+    <!--int deleteLikeLin(@Param("forumId") Integer forumId);-->
+    <delete id="deleteLikeLin">
+        delete from liketable where forumId = #{forumId}
+    </delete>
 </mapper>
