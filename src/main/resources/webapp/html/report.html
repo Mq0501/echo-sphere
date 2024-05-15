@@ -37,12 +37,12 @@
                             <span class="userId" th:text="${message.sendNickname}"></span>
                             <div class="time" th:text="${message.time}"></div>
                             <div class="btnBox">
-                                <button class="look"><i class="iconfont">&#xe65c;</i>查看</button>
-                                <button class="reject" th:value="${message.id}"><i class="iconfont">&#xe66b;</i>拒收</button>
+                                <button class="look b"><i class="iconfont">&#xe65c;</i>查看</button>
+                                <button class="reject b" th:value="${message.id}"><i class="iconfont">&#xe66b;</i>拒收</button>
                                 <input type="text" name="pageNumber" class="paNum" th:value="${page.pageNum}" hidden>
                                 <input type="text" name="forumId" class="forumId" th:value="${message.forumId}" hidden>
                                 <input type="text" name="sendId" class="sendId" th:value="${message.sendId}" hidden>
-                                <button class="handOut"><i class="iconfont">&#xe6dd;</i>处理</button>
+                                <button class="handOut b"><i class="iconfont">&#xe6dd;</i>处理</button>
                             </div>
                             <div class="modal" style="display: none">
                                 <div class="modalLook">
@@ -62,26 +62,27 @@
                                         <div class="cause" th:text="${message.context}">
                                             <!-- 文本内容 -->
                                         </div>
-                                        <div class="reportedPost">
-                                            <span class="posted">被举报帖子</span>
-                                            <p class="postTitle" th:if="${message.forumText.textTitle}"></p>
-                                            <p th:text="${message.forumText.textTitle}"></p>
-                                            <div class="postDetails">
-                                                <img th:if="${message.forumText.textImgPath}" th:src="${message.forumText.textImgPath}" width="100%" height="auto"/>
-                                            </div>
-                                            <div class="video" th:if="${message.forumText.textVideoPath}">
-                                                <video id="showVideo" th:src="${message.forumText.textVideoPath}" controls>
-                                                    <source type="video/mp4">
-                                                </video>
-                                            </div>
-                                            <div class="letter" th:if="${message.forumText.text}" th:text="${message.forumText.text}">
-                                            </div>
-                                            <div class="tag">
-                                                <p class="tagTitle" th:if="${message.forumText.kindOfForumText}"></p>
-                                                <div class="tags"  th:text="${message.forumText.kindOfForumText}">
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <a ><button class="lookDetails">查看帖子详情</button></a>
+<!--                                        <div class="reportedPost">-->
+<!--                                            <span class="posted">被举报帖子</span>-->
+<!--                                            <p class="postTitle" th:if="${message.forumText.textTitle}"></p>-->
+<!--                                            <p th:text="${message.forumText.textTitle}"></p>-->
+<!--                                            <div class="postDetails">-->
+<!--                                                <img th:if="${message.forumText.textImgPath}" th:src="${message.forumText.textImgPath}" width="100%" height="auto"/>-->
+<!--                                            </div>-->
+<!--                                            <div class="video" th:if="${message.forumText.textVideoPath}">-->
+<!--                                                <video id="showVideo" th:src="${message.forumText.textVideoPath}" controls>-->
+<!--                                                    <source type="video/mp4">-->
+<!--                                                </video>-->
+<!--                                            </div>-->
+<!--                                            <div class="letter" th:if="${message.forumText.text}" th:text="${message.forumText.text}">-->
+<!--                                            </div>-->
+<!--                                            <div class="tag">-->
+<!--                                                <p class="tagTitle" th:if="${message.forumText.kindOfForumText}"></p>-->
+<!--                                                <div class="tags"  th:text="${message.forumText.kindOfForumText}">-->
+<!--                                                </div>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
                                     </div>
                                 </div>
                             </div>

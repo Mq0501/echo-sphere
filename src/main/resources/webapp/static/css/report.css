@@ -193,7 +193,7 @@ body {
     margin-right: 100px;
 }
 
-.center .reportBox .process .messageBox ul li button {
+.center .reportBox .process .messageBox ul li b {
     width: 60px;
     height: 25px;
     border: 0;
@@ -210,14 +210,38 @@ body {
 
 .center .reportBox .process .messageBox ul li .look {
     background-color: #5abe64;
+    width: 60px;
+    height: 25px;
+    border: 0;
+    outline: none;
+    color: #faf5f5;
+    margin-top: 11px;
+    margin-right: 5px;
+    cursor: pointer;
 }
 
 .center .reportBox .process .messageBox ul li .reject {
     background-color: #ef5959;
+    width: 60px;
+    height: 25px;
+    border: 0;
+    outline: none;
+    color: #faf5f5;
+    margin-top: 11px;
+    margin-right: 5px;
+    cursor: pointer;
 }
 
 .center .reportBox .process .messageBox ul li .handOut {
     background-color: #2982ff;
+    width: 60px;
+    height: 25px;
+    border: 0;
+    outline: none;
+    color: #faf5f5;
+    margin-top: 11px;
+    margin-right: 5px;
+    cursor: pointer;
 }
 
 .center .reportBox .process .handle {
@@ -590,4 +614,15 @@ video{
     margin: 10px 0;
     font-size: 14px;
     font-weight: bold;
+}
+a{
+    text-decoration: none;
+}
+.lookDetails{
+    width: 120px;
+    height: 30px;
+    text-align: center;
+    border: 0;
+    outline: none;
+    margin-top: 10px;
 }
