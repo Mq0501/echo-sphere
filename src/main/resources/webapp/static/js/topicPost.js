@@ -41,12 +41,12 @@ function collapse(btn, trueBtn, fun) {
         publishOut.style.opacity = "0"
         setTimeout(function () {
             mask.style.opacity = "0"
-        }, 400)
+        }, 200)
         setTimeout(function () {
             mask.style.display = "none"
             publishOut.style.display = "none"
             postText.style.display = "none"
-        }, 500)
+        }, 300)
         for (let i = 0; i < editFunNav.length; i++) {
             icon = editFunNav[i].getElementsByClassName("iconfont")[0]
             icon.className = "iconfont";

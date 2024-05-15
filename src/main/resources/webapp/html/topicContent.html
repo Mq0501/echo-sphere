@@ -9,8 +9,13 @@
 <link rel="stylesheet" th:href="@{/css/head.css}">
 <link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
 <link rel="stylesheet" th:href="@{/css/rightbar.css}">
+<link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+<link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<!--alert-->
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <div class="navTop" th:replace="homePage::header"></div>
 <div class="box"></div>
 <div class="content">
@@ -76,6 +81,9 @@
 </div>
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}" ></script>
+<script type="text/javascript" src="../static/js/limitNumber.js" th:src="@{/js/limitNumber.js}" ></script>
 <script src="../static/js/topicContent.js" th:src="@{/js/topicContent.js}"></script>
 <script src="../static/js/topicPost.js" th:src="@{/js/topicPost.js}"></script>
 <script type="text/javascript" src="../static/js/publishFeatures.js" th:src="@{/js/publishFeatures.js}" ></script>
