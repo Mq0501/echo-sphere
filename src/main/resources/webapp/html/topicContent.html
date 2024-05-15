@@ -24,12 +24,12 @@
                     </div>
                 </div>
                 <div class="showNum">
-                    <button class="partiBtn">参与话题</button>
+                    <button class="partiBtn" onclick="toggleTopic()">参与话题</button>
                     <div class="viewNum"><i class="iconfont">&#xe68d;</i><span th:text="${topic.viewVolume}"></span>浏览</div>
                     <div class="joinNum"><i class="iconfont">&#xe620;</i><span th:text="${topic.participate}"></span>参与</div>
                 </div>
             </div>
-            <div class="postTopic">
+            <div class="postTopic" style="display: none">
                 <div class="postLetter po">
                     <p class="iconF"><i class="iconfont">&#xe62d;</i></p>
                     <p class="letterTitle de">文字</p>

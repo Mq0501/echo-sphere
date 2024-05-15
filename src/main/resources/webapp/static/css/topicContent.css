@@ -247,14 +247,16 @@ a{
 .postTopic{
     width: 560px;
     height: 120px;
-    display: flex;
+    overflow: hidden; /* 用于防止子元素溢出 */
+    white-space: nowrap;
     border-bottom: 1px solid #d0d0d2 ;
     border-top: 1px solid #d0d0d2 ;
     background-color: white;
 }
 .po{
-    width: 142px;
+    width: 135.5px;
     height: 100%;
+    display: inline-block;
     border-left:1px solid #d0d0d2  ;
     text-align: center;
 }
