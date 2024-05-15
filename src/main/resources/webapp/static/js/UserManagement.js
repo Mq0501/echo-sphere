@@ -131,11 +131,17 @@ function onerestchose(event) {
     }
 }
 function onchosebutton(event) {
-    if (event.checked == true) {
-        for (var i = 0; i < chosebuttonarr.length; i++) {
-            if (chosebuttonarr[i].checked == true) {
+    let count = 0;
+    while (count <= 5) {
+        if (chosebuttonarr[count].checked == true) {
+            count++
+            if (count == 5) {
+                count = 6
+                allchosebutton.checked = true;
             }
-            allchosebutton.checked = true;
+        } else {
+            allchosebutton.checked = false;
+            break;
         }
     }
 }

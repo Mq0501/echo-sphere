@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostDetails</title>
+    <link rel="stylesheet" href="../couser.css/hhh.css" th:href="@{/css/PostDetails.css}">
+</head>
+<body>
+<div class="BigBox">
+    <div class="PostBox">
+        <div class="UserMassage">
+            <table></table>
+            <img class="UserPicture" th:src="${list.sendUserVatar}"/>
+            <div class="UserName" th:text="${list.userNickname}"></div>
+        </div>
+        <div class="PostMassage">
+            <img th:if="${list.textImgPath != null}" th:src="${list.textImgPath}" th:class="${'PostPicture'}"/>
+            <video th:if="${list.textImgPath != null}" th:src="${list.textVideoPath}" th:class="${'PostPicture'}" controls></video>
+            <div th:if="${list.textTitle != null}" th:class="${'PostTitle'}" th:text="${list.textTitle}"></div>
+            <div th:if="${list.text != null}" th:class="${'PostText'}" th:text="${list.text}"></div>
+
+        </div>
+    </div>
+</div>
+<script th:src="@{/js/PostDetails.js}"></script>
+</body>
+</html>

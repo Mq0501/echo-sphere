@@ -460,26 +460,18 @@ function Retract(event){
     // console.log( event.closest('.RemarkBox'))
     let InvitationText = event.closest('.InvitationText')
     let InvitationBox = event.closest('.InvitationBox')
-    InvitationText.classList.remove('height')
-    InvitationBox.classList.remove('height')
-    // console.log(InvitationText)
-    // console.log(InvitationBox)
-    // event.closest('.Remark').remove('height')
-    // console.log( event.closest('.RemarkBox'))
-    // console.log( event.closest('.Remark'),4444)
+    console.log(1111)
+    console.log(event.closest('.RemarkBox').previousElementSibling.className)
+    if(event.closest('.RemarkBox').previousElementSibling.className !='MainText height'){
+        InvitationText.classList.remove('height')
+        InvitationBox.classList.remove('height')
+    }
 
 }
 //查看更多评论
 
 function MoreRemark(event) {
     Remarksize=5;
-    // let InvitationText = event.closest('.InvitationText')
-    // let InvitationBox = event.closest('.InvitationBox')
-    // InvitationText.classList.add('height')
-    // InvitationBox.classList.add('height')
-    // event.closest('.RemarkBox').classList.add('height')
-    // event.closest('.Remark').classList.add('height')
-    // event.closest('.RemarkBox').classList.remove('none');
     //渲染评论
     let InvitationId=event.closest('.RemarkBox').previousElementSibling.id
     let AddFather =event.previousElementSibling
@@ -643,4 +635,24 @@ function Wordlimit(){
         document.querySelector(('.searchbox')).value = document.querySelector(('.searchbox')).value.substring(1,101)
     }
 
+}
+//查看全文跳转帖子详情
+function  PostDetails(event) {
+    let forumId = event.closest('.MainText').id;
+    let Num = 1;
+    $.ajax({
+        url:`http://localhost:8080/select/getForumById`,
+        type:'get',
+        data:{
+            forumId:forumId,
+            isToPostDetails:Num,
+        },
+        success:function (data){
+            //后端跳页面
+
+        },
+        error:function (data){
+            console.log(data)
+        },
+    })
 }

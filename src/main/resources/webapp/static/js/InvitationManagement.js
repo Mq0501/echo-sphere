@@ -125,13 +125,20 @@ function onerestchose(event) {
     }
 }
 function onchosebutton(event) {
-    if (event.checked == true) {
-        for (var i = 0; i < chosebuttonarr.length; i++) {
-            if (chosebuttonarr[i].checked == true) {
+    let count = 0;
+    while (count <= 5) {
+        if (chosebuttonarr[count].checked == true) {
+            count++
+            if (count == 5) {
+                count = 6
+                allchosebutton.checked = true;
             }
-            allchosebutton.checked = true;
+        } else {
+            allchosebutton.checked = false;
+            break;
         }
     }
+
 }
 
 
@@ -181,47 +188,47 @@ function delone(event){
 }
 //批量删除
 function getalldel(event) {
-    confirm("确认删除吗？").then(() =>{
-        let k =0;
-        let arr =[]
+    confirm("确认删除吗？").then(() => {
+        let k = 0;
+        let arr = []
         let arrcheckarr = document.getElementsByName('chosebutton')
-        for(let i = 0; i < arrcheckarr.length; i ++){
-            if(arrcheckarr[i].checked== true){
-                let j =k;
+        for (let i = 0; i < arrcheckarr.length; i++) {
+            if (arrcheckarr[i].checked == true) {
+                let j = k;
                 arr[j] = arrcheckarr[i].parentNode.parentNode.nextElementSibling.id
-                k ++
+                k++
 
             }
         }
-        let page =event.previousElementSibling.id
+        let page = event.previousElementSibling.id
         $.ajax({
-            url:'http://localhost:8080/forumManager/deleteForum',
-            type:'delete',
-            data:{
-                id:arr,
+            url: 'http://localhost:8080/forumManager/deleteForum',
+            type: 'delete',
+            data: {
+                id: arr,
 
             },
-            success:function (data){
+            success: function (data) {
 
                 console.log(arr)
 
-                prompt('删除成功！',"#507a49", "#cfdcc3", "#e2efda");
-                let timerInvitation=setTimeout(function (){
-                    location.href='http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
+                prompt('删除成功！', "#507a49", "#cfdcc3", "#e2efda");
+                let timerInvitation = setTimeout(function () {
+                    location.href = 'http://localhost:8080/forumManager/queryAllowForum?pageNumber=' + page
                     clearInterval(timerInvitation)
 
-                },1500)
-
+                }, 1500)
 
 
             },
-            error:function (data){
+            error: function (data) {
                 console.log(data)
             }
         })
 
     })
-        .catch(function (){})
+        .catch(function () {
+        })
 
 
 }
