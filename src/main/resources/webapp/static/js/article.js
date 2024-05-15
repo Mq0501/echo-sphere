@@ -5,6 +5,118 @@ comments.onclick = function () {
     comments.style.height = "150px"
 }
 
+// 发布评论
+function PostUp(){
+    const receiveId =  commentsPush.value
+    const comments = document.getElementById("comments").value
+    if(comments == ""){
+        prompt("请输入评论内容！", "#a94442", "#ebccd1", "#f2dede");
+    }else{
+        $.ajax({
+            url:"http://localhost:8080/message/sendCommentMessageInPersonCentry",
+            type:'post',
+            data:{
+                content:comments,
+                receiveId:receiveId,
+                otherUserId : id,
+            },
+            success:function (data){
+                console.log(290)
+                const context="评论了您的帖子"
+                const isNotice=1
+                const receive=document.querySelector('.userId').value
+                console.log(receive)
+                console.log(111)
+                $.ajax({
+                    type:"POST",
+                    url:`http://localhost:8080/message/sendPersonMessage`,
+                    data:{
+                        content:context,
+                        receiveId:receive,
+                        isNotice:isNotice,
+                        fotumId:receiveId
+                    },
+                    success:function(){
+                        console.log(121)
+                        // prompt("发送成功","#07cd66","#07cd66","white")
+                        // time()
+                    },
+                    error:function(){
+                        console.log(122)
+                    }
+                })
+                prompt('发布评论成功！',"#507a49", "#cfdcc3", "#e2efda");
+                document.getElementById("comments").value = ""
+                time()
+            },
+            error:function (data){
+                console.log(data)
+
+            }
+        })
+    }
+
+}
+const commentsPush = document.getElementsByClassName("commentsPush")[0]
+commentsPush.onclick = function (){
+    PostUp()
+}
+
+// 渲染评论
+let Remarksize=10
+let pageNum = 1
+let RemarkArr =[]
+function RemarkPage(c){
+    let commentId=commentsPush.value
+    let commentsOut = document.getElementsByClassName("commentsOut")[0]
+    $.ajax({
+        url:"http://localhost:8080/message/selectCommentMessage",
+        type:'POST',
+        data:{
+            commentCount:Remarksize,
+            commentId:commentId,
+            pageNumber:c,
+        },
+        success:function (data){
+            RemarkArr=data.list
+            for(let i = 0; i<RemarkArr.length; i ++){
+                commentsOut.innerHTML = commentsOut.innerHTML + `<div class="oneComment">
+                        <a class="comUserimgOut" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${RemarkArr[i].sendId}"><img class="comUserimg" src="${RemarkArr[i].sendVatar}"></a>
+                        <div class="comCenter">
+                            <a class="comUsername" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${RemarkArr[i].sendId}"><span>${RemarkArr[i].sendNickname}</span></a>
+                            <span>:</span>
+                            <span class="comContent">${RemarkArr[i].context}</span>
+                        </div>
+                    </div>`
+            }
+        },
+        error:function (data){
+            console.log(data)
+
+        }
+    })
+
+}
+RemarkPage(pageNum)
+
+// 点击查看更多渲染
+const seeMore = document.getElementsByClassName("seeMore")[0]
+seeMore.onclick = function (){
+    pageNum++;
+    RemarkPage(pageNum);
+    if(RemarkArr.length == 0){
+        prompt('暂无更多评论！',"#084298", "#b6d4fe", "#cfe2ff");
+    }
+}
+
+// 返回
+const returnCenter = document.getElementsByClassName("returnCenter")
+for(let i = 0;i < returnCenter.length;i++){
+    returnCenter[i].onclick = function (){
+        window.history.back()
+    }
+}
+
 //收藏
 const collection = document.getElementsByClassName("collection")[0]
 if(collectionForum != null){
@@ -159,118 +271,12 @@ function ReportOnclick(){
         error:function(data){
             console.log(data)
         }
-
-
     })
 }
 let forumIdbtn = document.getElementsByClassName("searchbuttonupdate")[0]
 
 forumIdbtn.onclick = function (){
     ReportOnclick()
-}
-
-// 发布评论
-function PostUp(){
-    const receiveId =  commentsPush.value
-    const comments = document.getElementById("comments").value
-    if(comments == ""){
-        prompt("请输入评论内容！", "#a94442", "#ebccd1", "#f2dede");
-    }else{
-        $.ajax({
-            url:"http://localhost:8080/message/sendCommentMessageInPersonCentry",
-            type:'post',
-            data:{
-                content:comments,
-                receiveId:receiveId,
-                otherUserId : id,
-            },
-            success:function (data){
-                console.log(290)
-                const context="评论了您的帖子"
-                const isNotice=1
-                const receive=document.querySelector('.userId').value
-                console.log(receive)
-                console.log(111)
-                $.ajax({
-                    type:"POST",
-                    url:`http://localhost:8080/message/sendPersonMessage`,
-                    data:{
-                        content:context,
-                        receiveId:receive,
-                        isNotice:isNotice,
-                        fotumId:receiveId
-                    },
-                    success:function(){
-                        console.log(121)
-                        // prompt("发送成功","#07cd66","#07cd66","white")
-                        // time()
-                    },
-                    error:function(){
-                        console.log(122)
-                    }
-                })
-                prompt('发布评论成功！',"#507a49", "#cfdcc3", "#e2efda");
-                document.getElementById("comments").value = ""
-                time()
-            },
-            error:function (data){
-                console.log(data)
-
-            }
-        })
-    }
-
-}
-const commentsPush = document.getElementsByClassName("commentsPush")[0]
-commentsPush.onclick = function (){
-    PostUp()
-}
-
-// 渲染评论
-let Remarksize=10
-let pageNum = 1
-let RemarkArr =[]
-function RemarkPage(c){
-    let commentId=commentsPush.value
-    let commentsOut = document.getElementsByClassName("commentsOut")[0]
-    $.ajax({
-        url:"http://localhost:8080/message/selectCommentMessage",
-        type:'POST',
-        data:{
-            commentCount:Remarksize,
-            commentId:commentId,
-            pageNumber:c,
-        },
-        success:function (data){
-            RemarkArr=data.list
-            for(let i = 0; i<RemarkArr.length; i ++){
-                commentsOut.innerHTML = commentsOut.innerHTML + `<div class="oneComment">
-                        <a class="comUserimgOut" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${RemarkArr[i].sendId}"><img class="comUserimg" src="${RemarkArr[i].sendVatar}"></a>
-                        <div class="comCenter">
-                            <a class="comUsername" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${RemarkArr[i].sendId}"><span>${RemarkArr[i].sendNickname}</span></a>
-                            <span>:</span>
-                            <span class="comContent">${RemarkArr[i].context}</span>
-                        </div>
-                    </div>`
-            }
-        },
-        error:function (data){
-            console.log(data)
-
-        }
-    })
-
-}
-RemarkPage(pageNum)
-
-// 点击查看更多渲染
-const seeMore = document.getElementsByClassName("seeMore")[0]
-seeMore.onclick = function (){
-    pageNum++;
-    RemarkPage(pageNum);
-    if(RemarkArr.length == 0){
-        prompt('暂无更多评论！',"#084298", "#b6d4fe", "#cfe2ff");
-    }
 }
 
 // 删除自己帖子
@@ -302,10 +308,3 @@ function time(){
     },2000)
 }
 
-// 返回
-const returnCenter = document.getElementsByClassName("returnCenter")
-for(let i = 0;i < returnCenter.length;i++){
-    returnCenter[i].onclick = function (){
-        window.history.back()
-    }
-}
