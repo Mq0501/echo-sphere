@@ -1,27 +1,22 @@
-function checkUserParticipation() {
-    // 获取noUserParticipation盒子
-    const noUserParticipationBox = document.querySelector('.noUserParticipation');
+// 检查用户是否参与话题
+document.addEventListener('DOMContentLoaded', function() {
+    const userList = document.getElementById('userList');
 
-    // 获取ul盒子
-    const ulBox = document.querySelector('.joinCon');
-
-    // 获取ul盒子中的所有li元素
-    const liElements = ulBox.getElementsByTagName('li');
-
-    // 检查li元素的数量
-    if (liElements.length === 0) {
-        // 如果li元素为空，显示noUserParticipation盒子
-        noUserParticipationBox.style.display = 'block';
-    } else {
-        // 否则，隐藏noUserParticipation盒子
-        noUserParticipationBox.style.display = 'none';
+    if (userList.children.length === 0) {
+        // 如果列表为空，添加文本节点
+        const noUsersText = document.createElement('div');
+        const textNode = document.createTextNode('暂无用户参与');
+        noUsersText.appendChild(textNode);
+        // 添加样式
+        noUsersText.style.fontSize = '20px';
+        noUsersText.style.fontWeight = 'bold';
+        noUsersText.style.textAlign = 'center';
+        userList.appendChild(noUsersText);
     }
-}
-
-checkUserParticipation();
-
+});
+// 切换话题展开/收起状态
 function toggleTopic() {
-    var topicBox = document.querySelector('.postTopic');
+    const topicBox = document.querySelector('.postTopic');
     if (topicBox.style.display === 'none') {
         topicBox.style.display = 'block';
         slideDown(topicBox);

@@ -8,10 +8,11 @@
 <link rel="stylesheet" type="text/css" th:href="@{/css/topicContent.css}"/>
 <link rel="stylesheet" th:href="@{/css/head.css}">
 <link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
-<link rel="stylesheet" th:href="@{/css/rightbar.css}">
+<!--<link rel="stylesheet" th:href="@{/css/rightbar.css}">-->
 <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
 <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 <script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/topicContent.js" th:src="@{/js/topicContent.js}"></script>
 <body>
 <!--alert-->
 <div class="waring" th:replace="~{alert :: waring}"></div>
@@ -62,10 +63,107 @@
                 <div class="data">榜单数据更新于2024—04—14 8:04</div>
             </div>
         </div>
+        <div class="postCon">
+<!--帖子-->
+<!--            <div class="InvitationBox" th:each="topicPost,status : ${topics}" >-->
+<!--                <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">-->
+<!--                    <img class="HeadPortrait"  th:src="${topicPost.sendUserVatar}" th:id="${topicPost.id}">-->
+<!--                    <input type="text" class="id" th:value="${topicPost.userId}" name="userId" style="display: none" >-->
+<!--                    <input type="submit" class="putId" style="display: none">-->
+<!--                </form>-->
+<!--                <div class="InvitationText" th:id="${topicPost.userId}">-->
+<!--                    <div class="SmallTriangle" ></div>-->
+<!--                    &lt;!&ndash; 正文 &ndash;&gt;-->
+<!--                    <div class="MainText" th:id="${topicPost.id}">-->
+
+<!--                        &lt;!&ndash; 用户名字 &ndash;&gt;-->
+<!--                        <div class="UserName" th:text="${topicPost.userNickname}"></div>-->
+<!--                        &lt;!&ndash; 正文 &ndash;&gt;-->
+<!--                        <div class="WriteText">-->
+<!--                            <div th:class="${topicPost.textVideoPath != null ? 'InvitationPicture' : 'none'}" align="center">-->
+<!--                                <video th:if="${topicPost.textVideoPath != null}" th:class="'Invitationsmall'" th:src="${topicPost.textVideoPath}" id="2" controls></video>-->
+<!--                            </div>-->
+<!--                            <div th:class="${topicPost.textImgPath != null ? 'InvitationPicture' : 'none'}" align="center">-->
+<!--                                <img th:if="${topicPost.textImgPath != null}"  th:class="'Invitationsmall'" hspace="4" vspace="4" th:src ="${topicPost.textImgPath}" id="3">-->
+<!--                            </div>-->
+<!--                            <div th:if="${topicPost.textTitle != null}" >-->
+<!--                                <div th:if="${topicPost.textImgPath != null || topicPost.textVideoPath != null}" th:class="${'Textpicture'}"  th:text="${topicPost.textTitle}"></div>-->
+<!--                                <div th:if="${topicPost.textImgPath == null && topicPost.textVideoPath == null}" th:class="${'Textpicturechange'}"  th:text="${topicPost.textTitle}"></div>-->
+
+<!--                            </div>-->
+<!--                            <div th:class="${topicPost.text != null ? 'Article' : 'none'}" th:text="${topicPost.text}"></div>-->
+<!--                        </div>-->
+<!--                        &lt;!&ndash; 展开 &ndash;&gt;-->
+<!--                        <div class="Unfold" onclick="Spread(this)">-->
+<!--                            <div class="UnfoldText">展开</div>-->
+<!--                            <div class="UnfoldIconfont iconfont">&#xe8db;</div>-->
+<!--                        </div>-->
+<!--                        &lt;!&ndash; 收起 &ndash;&gt;-->
+<!--                        <div class="Fewer none" onclick="PutAway(this)">-->
+<!--                            <div class="FewerText">收起</div>-->
+<!--                            <div class="FewerIconfont iconfont">&#xe8db;</div>-->
+
+<!--                        </div>-->
+<!--                        &lt;!&ndash; 标签,评论.... &ndash;&gt;-->
+<!--                        <div class="InvitationFunctionBox">-->
+<!--                            <div class="InvitationLable">-->
+<!--                                <div class="LableIconfont iconfont">&#xeb47;</div>-->
+<!--                                <div  th:class="${topicPost.kindOfForumText != null ? 'LableText' : 'none'}" th:text="${topicPost.kindOfForumText}"></div>-->
+<!--                            </div>-->
+<!--                            <div class="Function">-->
+<!--                                <div class="ReportInvitation" onclick="openReport(this)">举报</div>-->
+<!--                                <div class="RemarkInvitation" onclick="OpenRemark(this)" title="">评论</div>-->
+<!--                                <a  th:href="@{/select/getForumById(forumId=${topicPost.id})}" class="CheckInvitation" onclick="PostDetails(this)">查看全文</a>-->
+<!--                                &lt;!&ndash;                        收藏&ndash;&gt;-->
+<!--                                <div class="collectionBox">-->
+<!--                                    <div   onclick="Hoarding(this)" th:class="${topicPost.collectionForum ==null? 'CollectInvitation':'CollectInvitationYellow'}">&#xe644;</div>-->
+<!--                                    <div class="Count">(<div th:text="${topicPost.collectionCount}" ></div>)</div>-->
+<!--                                </div>-->
+
+<!--                                <div class="RewardInvitation">打赏</div>-->
+<!--                                &lt;!&ndash;                        喜欢&ndash;&gt;-->
+<!--                                <div class="likeBox">-->
+<!--                                    <div  onclick="Like(this)" th:class="${topicPost.likeForumId ==null? 'UpvoteInvitation':'UpvoteInvitationRed'}">&#xec7f;</div>-->
+<!--                                    <div class="Count">(<div th:text="${topicPost.likeCount}"></div>)</div>-->
+
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        &lt;!&ndash; 评论页 &ndash;&gt;-->
+<!--                    </div>-->
+<!--                    <div class="RemarkBox none">-->
+<!--                        &lt;!&ndash; <table></table> &ndash;&gt;-->
+<!--                        &lt;!&ndash; 我发布评论 &ndash;&gt;-->
+<!--                        <div class="Remark" >-->
+<!--                            <div class="EnterCommentsBox">-->
+<!--                                <input type="text" placeholder="请输入评论" class="inputRemark" th:id="${page.pageNum}">-->
+<!--                                <button class="PostComments" onclick="PostUp(this)" th:id="${topicPost.id}">发布</button>-->
+<!--                            </div>-->
+<!--                            &lt;!&ndash; 别人的评论 &ndash;&gt;-->
+<!--                            &lt;!&ndash;   第一条 &ndash;&gt;-->
+<!--                            <div class="OtherBig">-->
+
+<!--                            </div>-->
+<!--                            &lt;!&ndash; 查看更多 &ndash;&gt;-->
+<!--                            <div class="CheckMore" onclick="MoreRemark(this)" >查看更多&nbsp;&nbsp;-->
+<!--                                <div class="iconfont checkmore">&#xe65a;</div>-->
+<!--                            </div>-->
+<!--                            &lt;!&ndash; 收起 &ndash;&gt;-->
+<!--                            <div class="RemarkPack" onclick="Retract(this)">-->
+<!--                                <div class="Pack">收起</div>-->
+<!--                                <div class="iconfont pack">&#xe8db;</div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+
+
+        </div>
     </div>
     <div class="joinBox">
         <div class="joinerList">参与用户</div>
-        <ul class="joinCon">
+        <ul class="joinCon" id="userList">
             <li th:each="user :${users}">
                 <div class="userImg"><a th:href="@{/personalCenter/getSpecialUserMessage(userId=${user.id})}"><img th:src="${user.vatar}"/></a></div>
                 <div class="userContent">
@@ -74,10 +172,8 @@
                 </div>
                 <div class="focusIcon"><i class="iconfont" title="关注">&#xe635;</i></div>
             </li>
-            <div class="noUserParticipation" style="display: none;">暂无用户参与</div>
         </ul>
     </div>
-    <div class="return" th:replace="~{homePage :: return}"></div>
 </div>
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
@@ -87,10 +183,9 @@
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}" ></script>
 <script type="text/javascript" src="../static/js/limitNumber.js" th:src="@{/js/limitNumber.js}" ></script>
-<script src="../static/js/topicContent.js" th:src="@{/js/topicContent.js}"></script>
 <script src="../static/js/topicPost.js" th:src="@{/js/topicPost.js}"></script>
 <script type="text/javascript" src="../static/js/publishFeatures.js" th:src="@{/js/publishFeatures.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
-<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>
+<!--<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>-->
 </body>
 </html>

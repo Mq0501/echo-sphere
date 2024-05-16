@@ -247,7 +247,6 @@ body {
 .center .reportBox .process .handle {
     width: 150px;
     height: 30px;
-    background-color:#1b9c35 ;
     margin-top: 30px;
 }
 
@@ -620,11 +619,12 @@ a{
     text-decoration: none;
 }
 .lookDetails{
-    width: 120px;
+    width: 100px;
     height: 30px;
     text-align: center;
     border: 0;
     outline: none;
     margin-top: 10px;
     color: white;
+    background-color: #1b9c35;
 }

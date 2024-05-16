@@ -8,9 +8,6 @@
     <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
     <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
-    <style>
-        @import url("iconfont.css");
-    </style>
 </head>
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
@@ -62,7 +59,7 @@
                                         <div class="cause" th:text="${message.context}">
                                             <!-- 文本内容 -->
                                         </div>
-                                        <a ><button class="lookDetails">查看帖子详情</button></a>
+                                        <a th:href="@{/select/getForumById(forumId=${message.forumId})}"><button class="lookDetails">查看帖子详情</button></a>
 <!--                                        <div class="reportedPost">-->
 <!--                                            <span class="posted">被举报帖子</span>-->
 <!--                                            <p class="postTitle" th:if="${message.forumText.textTitle}"></p>-->
