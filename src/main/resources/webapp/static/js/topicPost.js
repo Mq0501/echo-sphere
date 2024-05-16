@@ -1,3 +1,6 @@
+document.getElementById("topicIdInp").value = topicId
+
+
 // 话题样式变化
 const publishOut = document.getElementsByClassName("publishOut")[0]
 const pubAll = document.getElementsByClassName("pubAll")[0]
