@@ -170,4 +170,10 @@ public interface TopicMapper {
      * @return 所有话题
      */
     List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);
+
+    /**
+     * 判断该用户是否参与过这个话题
+     * @return 主键
+     */
+    Map<String,String> selectUserIsParticipateThisTopic(@Param("topicId")Integer topicId,@Param("userId") Integer userId);
 }
