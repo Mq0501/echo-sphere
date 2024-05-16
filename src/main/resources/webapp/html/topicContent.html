@@ -114,8 +114,8 @@
                             </div>
                             <div class="Function">
                                 <div class="ReportInvitation" onclick="openReport(this)">举报</div>
-                                <div class="RemarkInvitation"  title="">评论</div>
-<!--                                onclick="OpenRemark(this)"-->
+                                <div class="RemarkInvitation" onclick="OpenRemark(this)" title="">评论</div>
+
                                 <a  th:href="@{/select/getForumById(forumId=${topicPost.id})}" class="CheckInvitation" onclick="PostDetails(this)">查看全文</a>
                                 <!--                        收藏-->
                                 <div class="collectionBox">
@@ -133,34 +133,34 @@
                             </div>
                         </div>
                     </div>
-                    <!-- 评论页 -->
-<!--                    <div class="RemarkBox none">-->
-<!--                        &lt;!&ndash; <table></table> &ndash;&gt;-->
-<!--                        &lt;!&ndash; 我发布评论 &ndash;&gt;-->
-<!--                        <div class="Remark" >-->
-<!--                            <div class="EnterCommentsBox">-->
-<!--                                <input type="text" placeholder="请输入评论" class="inputRemark" th:id="${page.pageNum}">-->
-<!--                                <button class="PostComments" th:id="${topicPost.id}">发布</button>-->
-<!--&lt;!&ndash;                                onclick="PostUp(this)"&ndash;&gt;-->
-<!--                            </div>-->
-<!--&lt;!&ndash;                             别人的评论&ndash;&gt;-->
-<!--&lt;!&ndash;                               第一条&ndash;&gt;-->
-<!--                            <div class="OtherBig">-->
+<!--                     评论页 -->
+                    <div class="RemarkBox none">
+                        <!-- <table></table> -->
+                        <!-- 我发布评论 -->
+                        <div class="Remark" >
+                            <div class="EnterCommentsBox">
+                                <input type="text" placeholder="请输入评论" class="inputRemark">
+                                <button class="PostComments" th:id="${topicPost.id}" onclick="PostUp(this)">发布</button>
 
-<!--                            </div>-->
-<!--                            &lt;!&ndash; 查看更多 &ndash;&gt;-->
-<!--                            <div class="CheckMore"  >查看更多&nbsp;&nbsp;-->
-<!--&lt;!&ndash;                                onclick="MoreRemark(this)"&ndash;&gt;-->
-<!--                                <div class="iconfont checkmore">&#xe65a;</div>-->
-<!--                            </div>-->
-<!--                            &lt;!&ndash; 收起 &ndash;&gt;-->
-<!--                            <div class="RemarkPack">-->
-<!--&lt;!&ndash;                                onclick="Retract(this)"&ndash;&gt;-->
-<!--                                <div class="Pack">收起</div>-->
-<!--                                <div class="iconfont pack">&#xe8db;</div>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                    </div>-->
+                            </div>
+<!--                             别人的评论-->
+<!--                               第一条-->
+                            <div class="OtherBig">
+
+                            </div>
+                            <!-- 查看更多 -->
+                            <div class="CheckMore" onclick="MoreRemark(this)">查看更多&nbsp;&nbsp;
+
+                                <div class="iconfont checkmore">&#xe65a;</div>
+                            </div>
+                            <!-- 收起 -->
+                            <div class="RemarkPack" onclick="Retract(this)">
+
+                                <div class="Pack">收起</div>
+                                <div class="iconfont pack">&#xe8db;</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="xiugai" th:fragment="report">
