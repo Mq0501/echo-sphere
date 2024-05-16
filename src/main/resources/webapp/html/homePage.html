@@ -16,6 +16,7 @@
 </head>
 <script type="text/javascript" th:inline="javascript">
     let userId = [[${session.userId}]]
+    let topicId= [[${session.topicId}]]
     if(userId == null){
         window.location.replace("/Login/LoginOut");
     }
@@ -110,6 +111,7 @@
                         <p th:text="${session.nickname}">用户名</p>
                         <div class="edit">
                             <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump()">
+                                <input name="topicId" value="${session.topicId}" hidden>
                                 <div class="editTitle">
                                     <input type="text" class="editFill textTitle" name="textTitle" autocomplete="off" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
