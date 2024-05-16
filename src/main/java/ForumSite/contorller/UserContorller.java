@@ -662,9 +662,10 @@ public class UserContorller {
     }
 
     @ApiOperation(value = "登录用户发送图片")
+    @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
-    public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText,@ApiParam(value = "话题id")Integer topicId,@ApiParam(value = "图片文件") MultipartFile photo,@ApiParam(value = "话题id")Integer topicid, @ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
+    public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText,Integer topicId,@ApiParam(value = "图片文件") MultipartFile photo,@ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumPhoto(forumText,photo,session)) {  //上传图片
             String isPut = sendForum.isPut(forumText);
@@ -687,6 +688,9 @@ public class UserContorller {
                 //将贴子放入该话题
                 topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
             }
+            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                topicService.participateTopic(topicId,forumText.getUserId());
+            }
             response.setStatus(200);
             return "redirect:/topic/findOneTopic?topicId" + topicId;
         }
@@ -695,8 +699,9 @@ public class UserContorller {
     }
 
     @ApiOperation(value = "登录用户发送视频")
+    @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumVideo")
-    public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,@ApiParam(value = "话题id")Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumVideo(forumText,video,session)) {//上传视频
             String isPut = sendForum.isPut(forumText);
@@ -720,6 +725,9 @@ public class UserContorller {
                 //将贴子放入该话题
                 topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
             }
+            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                topicService.participateTopic(topicId,forumText.getUserId());
+            }
             response.setStatus(200);
             return "redirect:/topic/findOneTopic?topicId" + topicId;
         }
@@ -729,8 +737,9 @@ public class UserContorller {
     }
 
     @ApiOperation(value = "登录用户发送文本")
+    @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumText")
-    public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam(value = "话题id")Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+    public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
         forumText.setUserId((Integer)session.getAttribute("userId"));
         if(sendForum.putForumText(forumText)){  //上传文本
             String isPut = sendForum.isPut(forumText);
@@ -753,16 +762,20 @@ public class UserContorller {
                 //将贴子放入该话题
                 topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
             }
+            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                topicService.participateTopic(topicId,forumText.getUserId());
+            }
             response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId" + topicId;
+            return "redirect:/topic/findOneTopic?topicId=" + topicId;
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
     }
 
     @ApiOperation(value = "登录用户发送图片 + 文本，或视频 + 文本")
+    @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumTextAndPhoto")
-    public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,@ApiParam(value = "话题id")Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+    public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer flag = null;
         if(file != null){
             forumText.setUserId((Integer)session.getAttribute("userId"));
@@ -797,6 +810,9 @@ public class UserContorller {
                 if(topicService.selectOneTopicById(topicId) != null) {
                     //将贴子放入该话题
                     topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+                }
+                if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                    topicService.participateTopic(topicId,forumText.getUserId());
                 }
                 response.setStatus(200);
                 return "redirect:/topic/findOneTopic?topicId" + topicId;
@@ -1227,21 +1243,6 @@ public class UserContorller {
     public PageInfo<Topic> selectAllTopicTwo(Integer pageNumber,@ApiIgnore("model") Model model){
         PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
         return topics;
-    }
-
-    @ApiOperation("参与话题")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "话题id",name = "topicId")
-    })
-    @ResponseBody
-    @PostMapping("/topic/participateTopic")
-    public void participateTopic(Integer topicId,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
-        Integer userId = (Integer) session.getAttribute("userId");
-        if(topicService.participateTopic(topicId,userId) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
     }
 
     @ApiOperation("用户退出话题")

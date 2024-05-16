@@ -149,7 +149,12 @@
     </select>
 
     <!--List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);-->
-    <select id="selectAllUserParticateTopic">
+    <select id="selectAllUserParticateTopic" resultType="Topic">
         select * from topic where id in (select topicId from topic_user where userId = #{userId});
+    </select>
+
+    <!--Map<String,String> selectUserIsParticipateThisTopic(@Param("topicId")Integer topicId,@Param("userId") Integer userId);-->
+    <select id="selectUserIsParticipateThisTopic" resultType="map">
+        select id from topic_user where topicId = #{topicId} and userId = #{userId}
     </select>
 </mapper>

@@ -139,4 +139,10 @@ public interface TopicService {
      * @return 所有话题
      */
     List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);
+
+    /**
+     * 判断该用户是否参与过这个话题
+     * @return 主键
+     */
+    int selectUserIsParticipateThisTopic(Integer topicId,Integer userId);
 }

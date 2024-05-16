@@ -166,4 +166,18 @@ public class TopicServiceImpl implements TopicService {
         }
         return null;
     }
+
+    @Override
+    public int selectUserIsParticipateThisTopic(Integer topicId, Integer userId) {
+        if(topicId != null && userId != null){
+            Map<String, String> map = null;
+            map = topicMapper.selectUserIsParticipateThisTopic(topicId, userId);
+            if(map != null){
+                return 1;
+            } else {
+                return 0;
+            }
+        }
+        return 0;
+    }
 }
