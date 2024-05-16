@@ -117,9 +117,9 @@ public class UserContorller {
                 } else {
                     // 新用户 忘记密码
                     if("true".equals(isForgetPassword)){
-//                        model.addAttribute("L",ResponUtil.OK);
-//                        model.addAttribute("core","用户未注册，请返回注册");
-                        model.addAttribute("isNewUser","true");
+                        model.addAttribute("L",ResponUtil.OK);
+                        model.addAttribute("core","用户未注册，请返回注册");
+//                        model.addAttribute("isNewUser","true");
                         return "FindPassword";
                     }
                     // 登录该用户是 新用户
@@ -130,15 +130,16 @@ public class UserContorller {
             } else {
                 //忘记密码 验证码错误
                 if("true".equals(isForgetPassword)){
-//                    model.addAttribute("L",ResponUtil.OK);
-//                    model.addAttribute("core","验证码错误");
-                    model.addAttribute("isNewUserCore","false");
+                    model.addAttribute("L",ResponUtil.OK);
+                    model.addAttribute("core","验证码错误");
+//                    model.addAttribute("isNewUserCore","false");
                     //false
                     return "FindPassword";
                 }
                 //登录验证码错误
 //                login.getCSS(model,0);
                 model.addAttribute("isCodeSuccess","false");
+                model.addAttribute("CodeSuccessText","验证码错误");
                 model.addAttribute("email",email);
                 return "Login";
             }
@@ -269,13 +270,16 @@ public class UserContorller {
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
-//                    login.getCSS(model,2);
+//login.getCSS(model,2);
                     model.addAttribute("isEmailCorrect","false");
+                    model.addAttribute("errorText","邮箱或密码错误");
                     model.addAttribute("email",email);
                     return "Login";
                 } else {
 //                    login.getCSS(model,3);
                     model.addAttribute("isPasswordCorrect","false");
+                    model.addAttribute("errorText","邮箱或密码错误");
+
                     //密码错误  userByEmail != null
                     return "Login";
                 }
@@ -283,6 +287,8 @@ public class UserContorller {
         } else {
 //            login.getCSS(model,4);
             model.addAttribute("isEmailAndPasswordNotEmpty","false");
+            model.addAttribute("errorText","邮箱或密码错误");
+
             return "Login";
         }
     }
