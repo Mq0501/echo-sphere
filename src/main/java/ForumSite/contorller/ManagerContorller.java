@@ -56,7 +56,7 @@ public class ManagerContorller {
 
     @ApiOperation("删除用户")
     @ApiImplicitParam(value = "用户id",name = "userId")
-    @DeleteMapping("/forumManager/deleteUser")
+    @PostMapping("/forumManager/deleteUser")
     public void deleteUser(@RequestBody String userId,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
         Integer[] user = managerService.getIntegetArrays(userId);
         if(userId != null){
@@ -165,7 +165,7 @@ public class ManagerContorller {
 
     @ApiOperation("删除贴子")
     @ApiImplicitParam(value = "贴子的id",name = "id")
-    @DeleteMapping("/forumManager/deleteForum")
+    @PostMapping("/forumManager/deleteForum")
     public void deleteForum(@RequestBody String id, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         if(id != null){
             model.addAttribute("isSuccess",managerService.deleteForum(managerService.getIntegetArrays(id)) != 0);
@@ -298,7 +298,7 @@ public class ManagerContorller {
     @ApiOperation("删除话题")
     @ApiImplicitParam(value = "话题id",name = "topicId")
     @ResponseBody
-    @DeleteMapping("/topic/deleteTopic")
+    @PostMapping("/topic/deleteTopic")
     public void deleteTopic(@RequestBody String topicId,@ApiIgnore("model") Model model){
         Integer[] integetArrays = managerService.getIntegetArrays(topicId);
         if(topicService.deleteTopic(integetArrays) != 0){

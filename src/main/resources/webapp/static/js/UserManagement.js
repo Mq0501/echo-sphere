@@ -193,7 +193,7 @@ function delonei(event) {
         let page = event.id
         $.ajax({
             url:'http://localhost:8080/forumManager/deleteUser',
-            type:'delete',
+            type:'POST',
             data:{
                 id:idonearr,
 
@@ -238,7 +238,7 @@ function getalldelUser(event) {
 
         $.ajax({
             url:'http://localhost:8080/forumManager/deleteUser',
-            type:'delete',
+            type:'POST',
             data:{
                 id:arr,
 
