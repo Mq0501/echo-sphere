@@ -71,11 +71,11 @@ function backResult(){
                         receiveId:reportId
                     },
                     success:function(){
-                        prompt("反馈成功","#07cd66","#07cd66","white")
+                        prompt("反馈成功","#507a49", "#cfdcc3", "#e2efda")
 
                     },
                     error:function(){
-                        prompt("反馈失败","red","red","white")
+                        prompt("反馈失败","#a94442", "#ebccd1", "#f2dede")
                     }
                 })
             }
@@ -97,10 +97,10 @@ function backResult(){
                        receiveId:reportedId
                    },
                    success:function(){
-                       prompt("反馈成功","#07cd66","#07cd66","white")
+                       prompt("反馈成功","#507a49", "#cfdcc3", "#e2efda")
                    },
                    error:function(){
-                       prompt("反馈失败","red","red","white")
+                       prompt("反馈失败","#a94442", "#ebccd1", "#f2dede")
                    }
                })
             }
@@ -151,7 +151,7 @@ function rejectReport() {
                                 console.log(122)
                             }
                         })
-                        prompt("拒收完成","red","red","white")
+                        prompt("拒收完成","#a94442", "#ebccd1", "#f2dede")
                         time()
                     },
                     error: function (error) {
@@ -187,7 +187,7 @@ function cancleBack(){
 function checkEmpty(text) {
     if (!text.trim()) {
         // 如果文本为空，弹出提示框并返回true
-        prompt("内容不能为空","red","red","white")
+        prompt("内容不能为空","#a94442", "#ebccd1", "#f2dede")
         return true;
     }
     return false;
@@ -210,11 +210,11 @@ function handleEnd(){
                 success: function (result) {
                     const listItem = end[i].closest("li");
                     listItem.remove();
-                    prompt("处理完成","#348dff","#348dff","white")
+                    prompt("处理完成","#507a49", "#cfdcc3", "#e2efda")
                     time()
                 },
                 error: function (error) {
-                    prompt("处理失败","red","red","white")
+                    prompt("处理失败","#a94442", "#ebccd1", "#f2dede")
                 }
             })
 

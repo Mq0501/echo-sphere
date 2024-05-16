@@ -14,7 +14,7 @@ function deleteMessage(){
                         sendId:sendId
                     },
                     success:function (){
-                        prompt("删除完成","red","red","white")
+                        prompt("删除完成","#a94442", "#ebccd1", "#f2dede")
                         time()
                     },
                     error:function(){

@@ -22,7 +22,7 @@ function sendMessage(){
                     receiveId:receiveId
                 },
                 success:function(){
-                    prompt("发送成功","#07cd66","#07cd66","white")
+                    prompt("发送成功","#507a49", "#cfdcc3", "#e2efda")
                     dialogBox.value = '';
                     time()
                 },
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function checkEmpty(text) {
     if (!text.trim()) {
         // 如果文本为空，弹出提示框并返回true
-        prompt("内容不能为空","red","red","white")
+        prompt("内容不能为空","#a94442", "#ebccd1", "#f2dede")
         return true;
     }
     return false;
@@ -194,7 +194,7 @@ function deleteOne(){
                         messageId:messageId
                     },
                     success:function (){
-                        prompt("删除完成","red","red","white")
+                        prompt("删除完成","#a94442", "#ebccd1", "#f2dede")
                         time()
                     },
                     error:function(){
