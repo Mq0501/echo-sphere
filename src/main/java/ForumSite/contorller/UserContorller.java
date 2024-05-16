@@ -1281,4 +1281,12 @@ public class UserContorller {
         List<Topic> topics = topicService.selectHighPartAndView();
         List<Topic> topicSixForumImg = topicService.selectHighViewAndParticipateForumImg();
     }
+
+    @ApiOperation("查询用户参与过的话题")
+    @GetMapping("/topic/selectAllUserParticipateTopic")
+    public void selectAllUserParticipateTopic(@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<Topic> myParticipateTopic = topicService.selectAllUserParticateTopic(userId);
+        model.addAttribute("myParticipateTopic",myParticipateTopic);
+    }
 }

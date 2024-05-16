@@ -132,4 +132,11 @@ public interface TopicService {
      * @return 话题的实体
      */
     Topic selectOneTopicById(@Param("topicId") Integer topicId);
+
+    /**
+     * 根据用户id查找该用户参与的所有话题
+     * @param userId 用户id
+     * @return 所有话题
+     */
+    List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);
 }

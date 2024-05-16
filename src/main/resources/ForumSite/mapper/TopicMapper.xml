@@ -5,9 +5,9 @@
 
 <!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
 <mapper namespace="ForumSite.mapper.TopicMapper">
-    <!--int createTopic(@Param("title") String title, @Param("introduce") String introduce);-->
+    <!--int createTopic(@Param("topic") Topic topic);-->
     <insert id="createTopic">
-        insert into topic values (null,#{title},0,0,#{introduce})
+        insert into topic values (null,#{topic.title},0,0,#{topic.introduce},#{topic.createTime})
     </insert>
 
     <!--int participateTopic(@Param("topicId") Integer topicId,@Param("userId")Integer userId);-->
@@ -36,14 +36,9 @@
     </update>
 
     <!--
-    int removeUserOfThisTopicOne(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
     int removeUserOfThisTopicTwo(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
     int removeUserOfThisTopicThree(@Param("userId")Integer userId);
     -->
-    <delete id="removeUserOfThisTopicOne">
-        delete from forumtext where forumtext.id in
-        (select t.forumId from topic_forumText t where t.topicId = #{topicId} and t.userId = #{userId})
-    </delete>
     <delete id="removeUserOfThisTopicTwo">
         delete from topic_forumText where userId = #{userId} and topicId = #{topicId}
     </delete>
@@ -67,7 +62,6 @@
     </delete>
 
     <!--int deleteTopic1(@Param("topicId")Integer[] topicId);-->
-    <!--int deleteTopic2(@Param("topicId")Integer[] topicId);-->
     <!--int deleteTopic3(@Param("topicId")Integer[] topicId);-->
     <!--int deleteTopic4(@Param("topicId")Integer[] topicId);-->
     <delete id="deleteTopic1">
@@ -75,13 +69,6 @@
         <foreach collection="topicId" item="id" open="(" close=")" separator=",">
             #{id}
         </foreach>
-    </delete>
-    <delete id="deleteTopic2">
-        delete from forumtext where id in (select forumId from topic_forumText where topicId in
-        <foreach collection="topicId" item="id" open="(" close=")" separator=",">
-            #{id}
-        </foreach>
-        )
     </delete>
     <delete id="deleteTopic3">
         delete from topic_forumText where topicId in
@@ -159,5 +146,10 @@
     <select id="selectOneTopicById" resultType="Topic">
         select topic.id, topic.title, topic.participate, topic.viewVolume, topic.introduce
         from topic where id = #{topicId}
+    </select>
+
+    <!--List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);-->
+    <select id="selectAllUserParticateTopic">
+        select * from topic where id in (select topicId from topic_user where userId = #{userId});
     </select>
 </mapper>

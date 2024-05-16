@@ -10,6 +10,8 @@ import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 
@@ -20,8 +22,16 @@ public class TopicServiceImpl implements TopicService {
 
     @Override
     public int createTopic(String title, String introduce) {
-        if(title != null && !title.isEmpty() && !introduce.isEmpty() && title.length() <= 10 && introduce.length() < 100)
-            return topicMapper.createTopic(title,introduce);
+        if(title != null && !title.isEmpty() && !introduce.isEmpty() && title.length() <= 10 && introduce.length() < 100) {
+            Topic topic = new Topic();
+            topic.setTitle(title);
+            topic.setIntroduce(introduce);
+            //将现在的时间添加到信息中
+            LocalDateTime now = LocalDateTime.now();
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            topic.setCreateTime(now.format(formatter));
+            return topicMapper.createTopic(topic);
+        }
         else
             return 0;
     }
@@ -53,7 +63,6 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public int removeUserOfThisTopic(Integer userId, Integer topicId) {
         if(userId != null && topicId != null){
-            topicMapper.removeUserOfThisTopicOne(userId,topicId);
             topicMapper.removeUserOfThisTopicTwo(userId,topicId);
             topicMapper.removeUserOfThisTopicThree(userId);
             return 1;
@@ -83,7 +92,6 @@ public class TopicServiceImpl implements TopicService {
     public int deleteTopic(Integer[] topicId) {
         if(topicId != null){
             topicMapper.deleteTopic1(topicId);
-            topicMapper.deleteTopic2(topicId);
             topicMapper.deleteTopic3(topicId);
             topicMapper.deleteTopic4(topicId);
         }
@@ -147,6 +155,14 @@ public class TopicServiceImpl implements TopicService {
     public Topic selectOneTopicById(Integer topicId) {
         if(topicId != null){
             return topicMapper.selectOneTopicById(topicId);
+        }
+        return null;
+    }
+
+    @Override
+    public List<Topic> selectAllUserParticateTopic(Integer userId) {
+        if(userId != null){
+            return topicMapper.selectAllUserParticateTopic(userId);
         }
         return null;
     }

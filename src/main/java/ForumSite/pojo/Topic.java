@@ -10,6 +10,7 @@ public class Topic {
     private Integer viewVolume;  //话题的浏览量
     private Integer forumId;  // 该话题的贴子id
     private String forumImg;  //该话题的贴子图片
+    private String createTime;  //话题的创建时间
 
     public Topic() {
     }
@@ -78,6 +79,14 @@ public class Topic {
         this.forumImg = forumImg;
     }
 
+    public String getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(String createTime) {
+        this.createTime = createTime;
+    }
+
     @Override
     public String toString() {
         return "Topic{" +
@@ -88,6 +97,7 @@ public class Topic {
                 ", viewVolume=" + viewVolume +
                 ", forumId=" + forumId +
                 ", forumImg='" + forumImg + '\'' +
+                ", createTime='" + createTime + '\'' +
                 '}';
     }
 

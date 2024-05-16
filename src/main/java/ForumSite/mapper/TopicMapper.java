@@ -15,12 +15,11 @@ public interface TopicMapper {
     /**
      * 创建话题
      *
-     * @param title     题目
-     * @param introduce 简介
+     * @param topic 话题实体
      * @return 影响数据库的行数
      */
     //创建话题
-    int createTopic(@Param("title") String title, @Param("introduce") String introduce);
+    int createTopic(@Param("topic") Topic topic);
 
     /**
      * 用户参与话题
@@ -70,7 +69,6 @@ public interface TopicMapper {
      * @return 影响数据库的行数
      */
     //用户退出话题 --- 删除该用户在该话题下发布的贴子id 并 删除 forumText 里的 真正的 贴子
-    int removeUserOfThisTopicOne(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
     int removeUserOfThisTopicTwo(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
     int removeUserOfThisTopicThree(@Param("userId")Integer userId);
 
@@ -100,7 +98,6 @@ public interface TopicMapper {
      */
     //删除话题 --- 删除对应 连表的用户 和 连表贴子删除 forumText里的 真正的 贴子
     int deleteTopic1(@Param("topicId") Integer[] topicId);
-    int deleteTopic2(@Param("topicId") Integer[] topicId);
     int deleteTopic3(@Param("topicId") Integer[] topicId);
     int deleteTopic4(@Param("topicId") Integer[] topicId);
 
@@ -166,4 +163,11 @@ public interface TopicMapper {
      * @return 话题的实体
      */
     Topic selectOneTopicById(@Param("topicId") Integer topicId);
+
+    /**
+     * 根据用户id查找该用户参与的所有话题
+     * @param userId 用户id
+     * @return 所有话题
+     */
+    List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);
 }
