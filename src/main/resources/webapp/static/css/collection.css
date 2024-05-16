@@ -80,6 +80,10 @@ body {
     height: auto;
 }
 
+.tagOut{
+    display: flex;
+}
+
 .collectTag{
     margin-top: 20px;
     font-size: 15px;
@@ -88,6 +92,15 @@ body {
 
 .collectTag i{
     margin-right: 5px;
+    font-weight: 800;
+}
+
+.collectTopic a{
+    text-decoration: none;
+    color: white;
+    background-color: #9fd03b;
+    padding: 0 7px;
+    border-radius: 2px;
 }
 
 .collectBtn{

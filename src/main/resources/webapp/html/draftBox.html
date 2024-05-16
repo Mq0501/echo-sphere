@@ -38,8 +38,10 @@
                     <video id="draftTimeVideo" class="video" th:if="${draftTime.textVideoPath}" th:src="${draftTime.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${draftTime.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${draftTime.kindOfForumText}"></span></p>
-                    <div class="draftBtn draftTime">
+                    <div class="tagOut">
+                        <div class="draftTag" th:if="${draftTime.kindOfForumText} ne '' and ${draftTime.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${draftTime.kindOfForumText}"></span></div>
+                        <div class="draftTag draftTopic" th:if="${draftTime.kindOfForumText} ne '' and ${draftTime.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${draftTime.kindOfForumText}"></a></div>
+                    </div>                    <div class="draftBtn draftTime">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draftTime.id})}">编辑</a>
                         <div class="timeBox">
                             <button class="anew" th:value="${draftTime.id}">重新定时</button>
@@ -57,7 +59,11 @@
                     <video id="draftVideo" class="video" th:if="${draft.textVideoPath}" th:src="${draft.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${draft.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${draft.kindOfForumText}"></span></p>
+                    <div class="tagOut">
+                        <div class="draftTag" th:if="${draft.kindOfForumText} ne '' and ${draft.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${draft.kindOfForumText}"></span></div>
+                        <div class="draftTag draftTopic" th:if="${draft.kindOfForumText} ne '' and ${draft.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${draft.kindOfForumText}"></a></div>
+                        <input th:value="${draft.kindOfForumText}" style="display: none" id="abc">
+                    </div>
                     <div class="postWaring" th:if="${draft.isIllegal eq '3'}"><a><i class="iconfont">&#xe89c;</i>该文章未通过审核，请修改后重新发布</a></div>
                     <input th:value="${draft.isIllegal}" style="display: none">
                     <div class="draftBtn draftFun">
@@ -78,7 +84,10 @@
                     <video id="auditVideo" class="video" th:if="${audit.textVideoPath}" th:src="${audit.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${audit.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${audit.kindOfForumText}"></span></p>
+                    <div class="tagOut">
+                        <div class="draftTag" th:if="${audit.kindOfForumText} ne '' and ${audit.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${audit.kindOfForumText}"></span></div>
+                        <div class="draftTag draftTopic" th:if="${audit.kindOfForumText} ne '' and ${audit.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${audit.kindOfForumText}"></a></div>
+                    </div>
                 </div>
             </div>
         </div>

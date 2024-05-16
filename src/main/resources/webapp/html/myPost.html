@@ -38,8 +38,10 @@
                     <video id="draftTimeVideo" class="video" th:if="${post.textVideoPath}" th:src="${post.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${post.kindOfForumText}"></span></p>
-                    <div class="draftBtn draftTime">
+                    <div class="tagOut">
+                        <p class="draftTag" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${post.kindOfForumText}"></span></p>
+                        <div class="draftTag draftTopic" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${post.kindOfForumText}"></a></div>
+                    </div>                    <div class="draftBtn draftTime">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${post.id})}">编辑</a>
                         <button class="draftDelete" th:value="${post.id}">删除</button>
                         <a class="draftPublish" th:href="@{/select/getForumById(forumId=${post.id})}">查看原文</a>
@@ -55,7 +57,10 @@
                     <video id="draftVideo" class="video" th:if="${onlyMe.textVideoPath}" th:src="${onlyMe.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="draftTag" th:if="${onlyMe.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${onlyMe.kindOfForumText}"></span></p>
+                    <div class="tagOut">
+                        <p class="draftTag" th:if="${onlyMe.kindOfForumText} ne '' and ${onlyMe.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${onlyMe.kindOfForumText}"></span></p>
+                        <div class="draftTag draftTopic" th:if="${onlyMe.kindOfForumText} ne '' and ${onlyMe.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${onlyMe.kindOfForumText}"></a></div>
+                    </div>
                     <input th:value="${onlyMe.isIllegal}" style="display: none">
                     <div class="draftBtn draftFun">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${onlyMe.id})}">编辑</a>

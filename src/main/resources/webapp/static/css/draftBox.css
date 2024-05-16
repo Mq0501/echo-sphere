@@ -98,9 +98,26 @@ body {
     height: auto;
 }
 
+.tagOut{
+    display: flex;
+}
+
 .draftTag{
     margin-top: 20px;
     font-size: 15px;
+    margin-right: 10px;
+}
+
+.draftTag i{
+    font-weight: 800;
+}
+
+.draftTopic a{
+    text-decoration: none;
+    color: white;
+    background-color: #9fd03b;
+    padding: 0 7px;
+    border-radius: 2px;
 }
 
 .draftBtn{
@@ -152,6 +169,7 @@ body {
 .postWaring{
     position: absolute;
     font-size: 12px;
+    margin-top: 10px;
 }
 
 .postWaring i{
