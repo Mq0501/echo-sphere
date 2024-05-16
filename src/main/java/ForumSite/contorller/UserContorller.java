@@ -41,11 +41,21 @@ public class UserContorller {
     @Autowired
     TopicService topicService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
-
+    private static String[] changeImg = {
+            "http://123.57.144.143/WEB_IMG/BeautifulChange/1.png",
+            "http://123.57.144.143/WEB_IMG/BeautifulChange/2.jpg",
+            "http://123.57.144.143/WEB_IMG/BeautifulChange/3.png",
+            "http://123.57.144.143/WEB_IMG/BeautifulChange/4.jpg",
+            "http://123.57.144.143/WEB_IMG/BeautifulChange/5.jpg",
+            "http://123.57.144.143/WEB_IMG/BeautifulChange/6.jpg",
+            "http://123.57.144.143/WEB_IMG/BeautifulChange/7.jpg"
+            };
+    private int i = 1;
 
     @ApiOperation("登录面板")
     @GetMapping("/Login")
-    public String Login(){
+    public String Login(@ApiIgnore("session") HttpSession session){
+        session.setAttribute("changeImg","http://123.57.144.143/WEB_IMG/BeautifulChange/1.png");
         return "Login";
     }
 
@@ -107,9 +117,10 @@ public class UserContorller {
                 } else {
                     // 新用户 忘记密码
                     if("true".equals(isForgetPassword)){
-                        model.addAttribute("L",ResponUtil.OK);
-                        model.addAttribute("core","用户未注册，请返回注册");
-                        return "Login";
+//                        model.addAttribute("L",ResponUtil.OK);
+//                        model.addAttribute("core","用户未注册，请返回注册");
+                        model.addAttribute("isNewUser","true");
+                        return "FindPassword";
                     }
                     // 登录该用户是 新用户
                     model.addAttribute("email",email);
@@ -119,13 +130,14 @@ public class UserContorller {
             } else {
                 //忘记密码 验证码错误
                 if("true".equals(isForgetPassword)){
-                    model.addAttribute("L",ResponUtil.OK);
-                    model.addAttribute("core","验证码错误");
+//                    model.addAttribute("L",ResponUtil.OK);
+//                    model.addAttribute("core","验证码错误");
+                    model.addAttribute("isNewUserCore","false");
                     //false
                     return "FindPassword";
                 }
                 //登录验证码错误
-                login.getCSS(model,0);
+//                login.getCSS(model,0);
                 model.addAttribute("isCodeSuccess","false");
                 model.addAttribute("email",email);
                 return "Login";
@@ -168,7 +180,7 @@ public class UserContorller {
             }
         } else {
             //TODO 密码或邮箱不对
-            login.getCSS(model,1);
+//            login.getCSS(model,1);
             model.addAttribute("isEmailAndPasswordSuccess","false");
             model.addAttribute("email",email);
             return "SetNewUserPassword";
@@ -257,21 +269,34 @@ public class UserContorller {
             } else {
                 //账号或密码错误
                 if (userMassage == null) { //账号错误
-                    login.getCSS(model,2);
+//                    login.getCSS(model,2);
                     model.addAttribute("isEmailCorrect","false");
                     model.addAttribute("email",email);
                     return "Login";
                 } else {
-                    login.getCSS(model,3);
+//                    login.getCSS(model,3);
                     model.addAttribute("isPasswordCorrect","false");
                     //密码错误  userByEmail != null
                     return "Login";
                 }
             }
         } else {
-            login.getCSS(model,4);
+//            login.getCSS(model,4);
             model.addAttribute("isEmailAndPasswordNotEmpty","false");
             return "Login";
+        }
+    }
+
+    @ApiOperation("更换图片背景")
+    @ResponseBody
+    @GetMapping("/Login/changeImg")
+    public void changeImg(@ApiIgnore("session") HttpSession session){
+        if(i == 6){
+            session.setAttribute("changeImg",changeImg[i]);
+            i = 0;
+        } else {
+            session.setAttribute("changeImg",changeImg[i]);
+            i++;
         }
     }
 

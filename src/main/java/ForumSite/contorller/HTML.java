@@ -32,7 +32,7 @@ public class HTML {
     @ApiOperation(value = "图片上传到网上接口",tags = "图片上传到网上接口")
     @PostMapping("/upFile/toServlet")
     @ResponseBody
-    public String addImgToServlet(@ApiParam("文件") MultipartFile file) throws IOException {
+    public String addImgToServlet(@ApiParam("文件太大的不行！！") MultipartFile file) throws IOException {
         String originalFilename = file.getOriginalFilename();
         String houzui = originalFilename.substring(originalFilename.lastIndexOf("."));
         String Name = UUID.randomUUID() + houzui;
