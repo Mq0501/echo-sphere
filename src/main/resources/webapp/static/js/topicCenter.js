@@ -68,7 +68,6 @@ residualFigure(addBriefly, wordsNum, 100)
 residualFigure(addTitle, titleNum, 10)
 
 function allbtn(){
-
 // 删除话题
 // 单个删除
     const deleteBtn = document.getElementsByClassName("delete")
@@ -83,7 +82,7 @@ function allbtn(){
                 console.log(idonearr)
                 $.ajax({
                     url: `http://localhost:8080/topic/deleteTopic`,
-                    type: "DELETE",
+                    type: "POST",
                     data: {
                         topicId: idonearr,
                     },
@@ -120,7 +119,7 @@ function allbtn(){
             confirm("确定删除该话题吗?","删除后话题内所有帖子将会被删除").then(() => {
                 $.ajax({
                     url: `http://localhost:8080/topic/deleteTopic`,
-                    type: "DELETE",
+                    type: "POST",
                     data: {
                         topicId: arr,
                     },
@@ -169,6 +168,10 @@ function allbtn(){
     select()
 }
 allbtn()
+
+// 修改
+const revise = document.getElementsByClassName("revise")
+
 
 // 搜索
 const searchBtn = document.getElementById("search")

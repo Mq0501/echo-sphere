@@ -75,7 +75,27 @@
                         <td class="userParticipation" th:text="${topic.participate}">11110</td>
                         <td class="userBrowse" th:text="${topic.viewVolume}">123</td>
                         <td class="operate">
-<!--                            <button type="button" th:value="${topic.id}" class="revise"><i class="iconfont">&#xe60b;</i></button>-->
+                            <button type="button" th:value="${topic.id}" class="revise"><i class="iconfont">&#xe60b;</i></button>
+                            <div class="reviseBox modalBox">
+                                <div class="modalHandle">
+                                    <span class="cancel">&times;</span>
+                                    <div class="toReport">
+                                        <p class="toReporter">修改话题：</p>
+                                        <div class="addBox">
+                                            <p class="addTitleHead" th:text="${topic.title}">话题标题</p>
+                                        </div>
+                                        <div class="addContent">
+                                            <div class="addBox">
+                                                <p class="addBrieflyTit">话题简介</p>
+                                                <p class="words">还可输入<span id="wordNum">100</span>字</p>
+                                                <textarea name="" id="reviseBriefly" class="reviseBriefly" cols="" rows="" th:value="${topic.introduce}"></textarea>
+                                            </div>
+                                            <button id="reviseCancel" class="addCancel addBtn">取消</button>
+                                            <button id="reviseTrue" class="addTrue addBtn">修改</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <button type="button" th:value="${topic.id}" class="delete"><i class="iconfont">&#xe659;</i></button>
                         </td>
                     </tr>
