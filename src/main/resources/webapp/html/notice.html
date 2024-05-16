@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <title>通知</title>
     <link rel="stylesheet" href="../static/css/notice.css" th:href="@{/css/notice.css}">
-    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
@@ -45,7 +45,10 @@
                         <p class="comments_Content" th:text="${notice.context}" style="display: block"></p>
                         </div>
                         <div class="own">
-                            <a th:href="@{/select/getForumById(forumId=${notice.forumId})}"><img th:src="${notice.forumImg}"  alt="文章照片" class="ownImg"></a>
+                            <a th:href="@{/select/getForumById(forumId=${notice.forumId})}">
+                                <img th:if="${notice.forumImg}" th:src="${notice.forumImg}"  alt="文章照片" class="ownImg">
+                                <i th:unless="${notice.forumImg}" class="iconfont text">&#xe674;</i>
+                            </a>
                             <span class="reply" th:value="${notice.id}">删除</span>
                         </div>
                     </div>
