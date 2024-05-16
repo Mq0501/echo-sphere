@@ -16,7 +16,6 @@
 </head>
 <script type="text/javascript" th:inline="javascript">
     let userId = [[${session.userId}]]
-    let topicId= [[${session.topicId}]]
     if(userId == null){
         window.location.replace("/Login/LoginOut");
     }
