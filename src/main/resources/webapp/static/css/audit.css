@@ -401,12 +401,27 @@ body {
     height: auto;
 }
 
+.tagOut{
+    display: flex;
+}
+
 .postTag{
     font-size: 14px;
+    margin-right: 20px;
 }
 
 .postTag i{
     margin-right: 5px;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.postTopic a{
+    text-decoration: none;
+    color: white;
+    background-color: #9fd03b;
+    padding: 0 7px;
+    border-radius: 2px;
 }
 
 .postDetail{

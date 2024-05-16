@@ -23,11 +23,12 @@ body {
 }
 
 .navHeader ul {
-    width: 570px;
+    width: 760px;
     height: 60px;
 }
 
 .navHeader ul li {
+    color: black;
     width: 180px;
     height: 60px;
     text-align: center;
@@ -37,6 +38,10 @@ body {
     list-style: none;
     float: left;
     cursor: pointer;
+}
+
+.navHeader ul li a{
+    color: black;
 }
 
 .navHeader ul li:first-child {

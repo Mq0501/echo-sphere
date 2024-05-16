@@ -315,20 +315,22 @@
 
 .kindOftext{
     position: absolute;
-    bottom: 24px;
+    bottom: 16px;
 }
 
 .resultText{
     font-size: 14px;
     width: 300px;
-    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    white-space: nowrap;
+    word-break: break-all;
 }
 
 .putTime{
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    font-size: 12px;
+position: absolute;
+bottom: 0;
+right: 0;
+font-size: 12px;
 }

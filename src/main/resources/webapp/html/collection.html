@@ -31,7 +31,10 @@
                     <video id="collectVideo" class="video" th:if="${collect.textVideoPath}" th:src="${collect.textVideoPath}" controls>
                         <source type="video/mp4">
                     </video>
-                    <p class="collectTag" th:if="${collect.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${collect.kindOfForumText}"></span></p>
+                   <div class="tagOut">
+                       <p class="collectTag" th:if="${collect.kindOfForumText} ne '' and ${collect.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${collect.kindOfForumText}"></span></p>
+                       <div class="collectTag collectTopic" th:if="${collect.kindOfForumText} ne '' and ${collect.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${collect.kindOfForumText}"></a></div>
+                   </div>
                     <div class="collectBtn">
                         <a class="collectDetail" th:href="@{/select/getForumById(forumId=${collect.id})}">查看原文</a>
                         <button class="collectDelete" th:value="${collect.id}">取消收藏</button>

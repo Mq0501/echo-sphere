@@ -2,327 +2,50 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hot</title>
+    <link rel="stylesheet" th:href="@{/css/head.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/hotPost.css" th:href="@{/css/hotPost.css}">
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
 </head>
-<link rel="stylesheet" th:href="@{/css/head.css}">
-<link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
-<link rel="stylesheet" href="../static/css/hotPost.css" th:href="@{/css/hotPost.css}">
 <body>
 <!--alert-->
 <div class="waring" th:replace="~{alert :: waring}"></div>
 <div class="confirm" th:replace="~{confilm :: confilm}"></div>
-<div class="navTop" th:replace="homePage::header"></div>
+<div class="navTop" th:replace="~{homePage::header}"></div>
+<div class="navHeader" th:replace="~{allTopic :: navHeader}"></div>
 <div class="centerOut">
     <div class="center">
-        <div class="itemOut">
+        <div class="itemOut" th:each="page,status : ${page.list}">
             <div class="item">
                 <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
+                    <a class="userImg"><img th:src="${page.sendUserVatar}"></a>
+                    <a class="userName" th:href="@{/personalCenter/getSpecialUserMessage(userId=${page.userId})}" th:text="${page.userNickname}">name</a>
+                    <button class="concern" th:value="${page.userId}">关注</button>
                 </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig1.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig2.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig3.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig4.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig5.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig6.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig1.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig1.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig4.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig5.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig6.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig1.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig1.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig4.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig5.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig6.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/ig1.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
-            </div>
-        </div>
-        <div class="itemOut">
-            <div class="item">
-                <div class="itemHead">
-                    <a><img src="../static/img/avatar.jpg"></a>
-                    <a>name</a>
-                    <button class="concern">关注</button>
-                </div>
-                <div class="itemImg">
-                    <img src="../static/img/img1.jpg">
-                </div>
-                <div class="itemText">
-                    <div class="textTitle">标题</div>
-                    <p class="textCenter">正文</p>
-                </div>
-                <div class="like"><i class="iconfont">&#xe60d;</i>72人点赞</div>
+                <a class="itemImg" th:href="@{/select/getForumById(forumId=${page.id})}" th:if="${page.textImgPath}">
+                    <img th:src="${page.textImgPath}">
+                </a>
+                <a class="itemVideo" th:href="@{/select/getForumById(forumId=${page.id})}" th:if="${page.textVideoPath}">
+                    <div class="play"><i class="iconfont">&#xe8a3;</i></div>
+                    <video id="itemVideo" class="video" th:src="${page.textVideoPath}">
+                        <source type="video/mp4">
+                    </video>
+                </a>
+                <a class="itemText" th:href="@{/select/getForumById(forumId=${page.id})}">
+                    <div class="textTitle" th:if="${page.textTitle}" th:text="${page.textTitle}">标题</div>
+                    <p class="textCenter" th:if="${page.text}" th:text="${page.text}">正文</p>
+                </a>
+                <div class="like"><button class="likeBtn" th:value="${page.id}"><i class="iconfont">&#xec7f;</i></button><span th:text="${page.likeCount}"></span>人点赞</div>
+                <input class="likeForumId" th:value="${page.likeForumId}" style="display: none">
             </div>
         </div>
     </div>
 </div>
 </body>
-<!--<script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>-->
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
 <script type="text/javascript" src="../static/js/hotPost.js" th:src="@{/js/hotPost.js}" ></script>
 </html>

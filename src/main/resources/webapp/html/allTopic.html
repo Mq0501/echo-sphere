@@ -12,11 +12,12 @@
 <body>
 <div class="navTop" th:replace="homePage::header"></div>
 <div class="box"></div>
-<div class="navHeader">
+<div class="navHeader" th:fragment="navHeader">
     <ul>
-        <li onclick="clickShow(this)">话题</li>
-        <li onclick="clickShow(this)">标签</li>
-        <li onclick="clickShow(this)">达人</li>
+        <li onclick="clickShow(this)"><a th:href="@{/select/selectAllAllowForumsWaterfallFirst}">趋势</a></li>
+        <li onclick="clickShow(this)"><a th:href="@{/UserTopic/selectAllTopicOne?pageNumber=1}">话题</a></li>
+        <li onclick="clickShow(this)"><a>标签</a></li>
+        <li onclick="clickShow(this)"><a>达人</a></li>
     </ul>
 </div>
 <div class="allTopicBox">
