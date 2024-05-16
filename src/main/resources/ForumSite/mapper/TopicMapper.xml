@@ -6,7 +6,7 @@
 <!-- namespace 要与 Mapper 接口的全类名一样eg: com.wkl.mybatis.mapper.UserMapper -->
 <mapper namespace="ForumSite.mapper.TopicMapper">
     <!--int createTopic(@Param("title") String title, @Param("introduce") String introduce);-->
-    <insert id="createTopic" useGeneratedKeys="true" keyProperty="id">
+    <insert id="createTopic">
         insert into topic values (null,#{title},0,0,#{introduce})
     </insert>
 

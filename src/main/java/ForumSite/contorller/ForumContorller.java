@@ -7,6 +7,7 @@ import ForumSite.service.MessageService;
 import ForumSite.service.SelectForumService;
 import ForumSite.service.SendForumService;
 import com.github.pagehelper.PageInfo;
+import com.mysql.cj.xdevapi.Collection;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -20,10 +21,7 @@ import springfox.documentation.annotations.ApiIgnore;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.TimerTask;
+import java.util.*;
 
 @Controller
 @Api(tags = "帖子",description = " ")
@@ -41,7 +39,7 @@ public class ForumContorller {
         //实现无限滚动 ---- 前章
         String isPut = (String) session.getAttribute("isPut");
         session.removeAttribute("isPut");
-        PageInfo<ForumText> page = selectForumService.selectAllAllowForum(1,session);
+        PageInfo<ForumText> page = selectForumService.selectAllAllowForum(5,1,session);
         model.addAttribute("page",page);
         model.addAttribute("isPut",isPut);
         //粉丝的数量
@@ -53,14 +51,14 @@ public class ForumContorller {
     }
 
     @ApiOperation("无限滚动 ---- 终章")
-    @ApiImplicitParam(value = "当前页码",name = "pageNumber")
+    @ApiImplicitParam(value = "要查看的页码",name = "pageNumber")
     @GetMapping("/select/selectAllAllowForumsLast")
     @ResponseBody
     public PageInfo<ForumText> selectAllAllowForumsLast(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
         PageInfo<ForumText> page = null;
         if(pageNumber != null){
             //实现无限滚动 ---- 终章
-            page = selectForumService.selectAllAllowForum(pageNumber,session);
+            page = selectForumService.selectAllAllowForum(5,pageNumber,session);
             response.setStatus(200);
             return page;
         }
@@ -83,5 +81,39 @@ public class ForumContorller {
             return comment;
         }
         return comment;
+    }
+
+    @ApiOperation("瀑布流 ---- 前章")
+    @GetMapping("/select/selectAllAllowForumsWaterfallFirst")
+    public String selectAllAllowForumsWaterfallFirst(@ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        //实现无限滚动 ---- 前章
+        String isPut = (String) session.getAttribute("isPut");
+        session.removeAttribute("isPut");
+        PageInfo<ForumText> page = selectForumService.selectAllAllowForum(12,1,session);
+        Collections.shuffle(page.getList());
+        model.addAttribute("page",page);
+        model.addAttribute("isPut",isPut);
+        //粉丝的数量
+        session.setAttribute("countOfFollowMe",followAndLikeMapper.selectCountOfFollowMe((Integer)session.getAttribute("userId")));
+        //关注数
+        session.setAttribute("countOfMyFollow",followAndLikeMapper.selectCountOfMyFollow((Integer)session.getAttribute("userId")));
+        response.setStatus(200);
+        return "hotPost";
+    }
+
+    @ApiOperation("瀑布流 ---- 终章")
+    @ApiImplicitParam(value = "要查看的页码",name = "pageNumber")
+    @GetMapping("/select/selectAllAllowForumsWaterfallLast")
+    @ResponseBody
+    public PageInfo<ForumText> selectAllAllowForumsWaterfallLast(Integer pageNumber,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        PageInfo<ForumText> page = null;
+        if(pageNumber != null){
+            //实现无限滚动 ---- 终章
+            page = selectForumService.selectAllAllowForum(8,pageNumber,session);
+            Collections.shuffle(page.getList());
+            response.setStatus(200);
+            return page;
+        }
+        return page;
     }
 }

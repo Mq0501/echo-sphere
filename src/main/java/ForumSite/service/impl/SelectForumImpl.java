@@ -18,8 +18,8 @@ public class SelectForumImpl implements SelectForumService {
     ForumTextMapper forumTextMapper;
 
     @Override
-    public PageInfo<ForumText> selectAllAllowForum(int pageNumber,HttpSession session) {
-        PageHelper.startPage(pageNumber,5); //每页显示 5 条贴子信息
+    public PageInfo<ForumText> selectAllAllowForum(int pageSize,int pageNumber,HttpSession session) {
+        PageHelper.startPage(pageNumber,pageSize); //每页显示 pageSize 条贴子信息
         Integer userId = (Integer) session.getAttribute("userId");
         //查询所有贴子
         List<ForumText> list = forumTextMapper.selectAllAllowForum(userId);

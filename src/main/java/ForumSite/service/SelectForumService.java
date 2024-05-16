@@ -13,7 +13,7 @@ public interface SelectForumService {
      * 查询所有合法的贴子
      * @return 贴子所有信息的集合
      */
-    PageInfo<ForumText> selectAllAllowForum(int pageNumber, HttpSession session);
+    PageInfo<ForumText> selectAllAllowForum(int pageSize,int pageNumber, HttpSession session);
 
     /**
      * 查询指定用户已经发布的贴子
