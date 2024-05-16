@@ -144,7 +144,7 @@ window.addEventListener('scroll',function (){
                     <div class="Function">
                         <div class="ReportInvitation"  onclick="openReport(this)" >举报</div>
                         <div class="RemarkInvitation" onclick="OpenRemark(this)">评论</div>
-                        <div class="CheckInvitation">查看全文</div>
+                        <a   class="CheckInvitation" onclick="PostDetails(this)">查看全文</a>
                       <div class="collectionBox">
                                ${collect}
                             
@@ -460,7 +460,6 @@ function Retract(event){
     // console.log( event.closest('.RemarkBox'))
     let InvitationText = event.closest('.InvitationText')
     let InvitationBox = event.closest('.InvitationBox')
-    console.log(1111)
     console.log(event.closest('.RemarkBox').previousElementSibling.className)
     if(event.closest('.RemarkBox').previousElementSibling.className !='MainText height'){
         InvitationText.classList.remove('height')
@@ -635,24 +634,4 @@ function Wordlimit(){
         document.querySelector(('.searchbox')).value = document.querySelector(('.searchbox')).value.substring(1,101)
     }
 
-}
-//查看全文跳转帖子详情
-function  PostDetails(event) {
-    let forumId = event.closest('.MainText').id;
-    let Num = 1;
-    $.ajax({
-        url:`http://localhost:8080/select/getForumById`,
-        type:'get',
-        data:{
-            forumId:forumId,
-            isToPostDetails:Num,
-        },
-        success:function (data){
-            //后端跳页面
-
-        },
-        error:function (data){
-            console.log(data)
-        },
-    })
 }

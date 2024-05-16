@@ -688,3 +688,7 @@ setemail.oninput = function () {
 //修改密码确定按钮
 
 
+//点击切换图片
+function ChangePicture(){
+
+}
