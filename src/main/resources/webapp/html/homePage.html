@@ -110,7 +110,6 @@
                         <p th:text="${session.nickname}">用户名</p>
                         <div class="edit">
                             <form class="editText" th:action="@{/option/sendForumText}" method="post" onsubmit = "return jump()">
-                                <input name="topicId" value="${session.topicId}" hidden>
                                 <div class="editTitle">
                                     <input type="text" class="editFill textTitle" name="textTitle" autocomplete="off" placeholder="标题（可不填）">
                                     <span class="titleWords">还可输入<span class="titleNum num">10</span>个字</span>
@@ -133,7 +132,7 @@
                                     <!--仅自己可见-->
                                     <input class="isOnlyMe" name="isOnlyMe" value="0">
                                     <!--参与话题-->
-                                    <input class="topicId" name="topicId" value="0">
+                                    <input class="topicIdInp" name="topicId" th:value="${session.topicId}">
                                 </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
@@ -171,7 +170,7 @@
                                     <!--仅自己可见-->
                                     <input class="isOnlyMe" name="isOnlyMe" value="0">
                                     <!--参与话题-->
-                                    <input class="topicId" name="topicId" value="0">
+                                    <input class="topicIdInp" name="topicId" th:value="${session.topicId}">
                                 </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
@@ -213,6 +212,8 @@
                                     <input class="isDraft" name="isDraft" value="0">
                                     <!--仅自己可见-->
                                     <input class="isOnlyMe" name="isOnlyMe" value="0">
+                                    <!--参与话题-->
+                                    <input class="topicIdInp" name="topicId" th:value="${session.topicId}">
                                 </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
@@ -274,6 +275,8 @@
                                     <input class="isDraft" name="isDraft" value="0">
                                     <!--仅自己可见-->
                                     <input class="isOnlyMe" name="isOnlyMe" value="0">
+                                    <!--参与话题-->
+                                    <input class="topicIdInp" name="topicId" th:value="${session.topicId}">
                                 </div>
                                 <div class="editbtn">
                                     <input type="button" class="liftedbtn" value="取消">
