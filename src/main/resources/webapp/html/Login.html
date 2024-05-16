@@ -70,10 +70,10 @@
                 </form>
             </div>
 <!--            邮箱密码登录-->
-            <div class="passwordloginbox " th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false }? 'coreloginbox' : 'passwordloginbox'">
+            <div class="passwordloginbox " th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false } ? 'coreloginbox' : 'passwordloginbox'">
                 <form th:action="@{/Login/loginByEmailAndPassword}" class="password" method="post">
-                    <input name='email' th:value="${email}"  type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
-                           onfocus="passwordnumberonfocus()" th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false }? 'passwordnumberRed':'passwordnumber'"  th:value="${errorText}">
+                    <input name='email'   type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
+                           onfocus="passwordnumberonfocus()" th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false } ? 'passwordnumberRed':'passwordnumber'"  th:value="${errorText}">
                     <div class='passwordrightemail' th:text="${passwordrightemail}"></div>
 
                     <input name="password" th:value="${password}" type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"

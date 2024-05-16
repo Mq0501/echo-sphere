@@ -353,8 +353,8 @@ function emailnumberonfocus() {
     corerightemail.innerHTML = '';
 }
 function emailcoreonfocus() {
-    emailcore.classList.remove('ronblur')
-    emailcore.classList.add('gonfocus')
+    console.log(2222)
+    // emailcore.classList.add('gonfocus')
     emailcore.style.boxShadow = '0px 0px 3px 1px #16dad1';
     emailcore.style.border = 'solid 1px #14c4bc';
     emailcore.style.color = 'black'
