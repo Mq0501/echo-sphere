@@ -36,6 +36,7 @@ body {
   margin-left: 10px;
   list-style: none;
   float: left;
+  font-weight: bold;
   cursor: pointer;
 }
 
@@ -78,12 +79,15 @@ body {
   font-size: 17px;
   cursor: pointer;
   border-radius: 7px;
+  background-color: #ededef;
+  font-weight: bold;
   margin: 23px 30px 0px 0;
 }
 
 .talentContainer .talentContent .talentNav ul li i {
   font-size: 18px;
   margin-right: 2px;
+  font-weight: bold;
 }
 
 .talentContainer .talentContent .talentNav ul li:hover {
@@ -333,4 +337,118 @@ a{
 }
 a{
   text-decoration: none;
+}
+.cenPerOut {
+  width: 220px;
+  height: 426px;
+  margin-left: 30px;
+  margin-top: 50px;
+}
+
+.cenPer {
+  width: 220px;
+  height: 424px;
+}
+
+.cenPer a {
+  text-decoration: none;
+  color: black;
+}
+
+.cenPer .person {
+  width: 218px;
+  height: 134px;
+  background-color: #f3f3f3;
+  border: solid 1px #d4d4d5;
+}
+
+.cenPer .person .perId {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px;
+  border-bottom: solid 1px #d4d4d5;
+}
+
+.cenPer .person .perId:hover {
+  background-color: #fff;
+}
+
+.cenPer .person .perId p {
+  font-size: 13px;
+}
+
+.cenPer .person .perFocus {
+  display: flex;
+  border: solid 1px #ffffff;
+}
+
+.cenPer .person .perFocus p {
+  margin-top: 10px;
+  margin-left: 40px;
+}
+
+.cenPer .person .perFocus .focousNum {
+  margin-left: 50px;
+  color: yellowgreen;
+}
+
+.cenPer .person .perFocus .concern {
+  border: none;
+  border-right: solid 1px #d4d4d5;
+}
+
+.cenPer .person .perFocus .collect {
+  border: none;
+  border-left: solid 1px #fff;
+}
+
+.cenPer .person .perFocus a {
+  display: flex;
+  flex-direction: column;
+  width: 106px;
+  height: 86px;
+  background-color: #f3f3f3;
+}
+
+.cenPer .perCreate {
+  margin-top: 20px;
+  width: 99%;
+  background-color: #f3f3f3;
+  border: 1px solid #d4d4d5;
+}
+
+.cenPer .perCreate .creatorCen {
+  border-top: 0;
+}
+
+.cenPer .perCreate .perUnder {
+  background-color: #e7e7e7;
+  border-top: none;
+}
+
+.cenPer .perCreate .perUnder a {
+  color: #575757;
+  font-size: 13px;
+}
+
+.cenPer .perCreate div {
+  height: 30px;
+  padding-left: 20px;
+  padding-top: 10px;
+  border-bottom: solid 1px #d4d4d5;
+  border-top: solid 1px #fff;
+  background-color: #f3f3f3;
+}
+
+.cenPer .perCreate div i {
+  margin-right: 10px;
+}
+
+.cenPer .perCreate div .hot {
+  margin-left: 45px;
+  color: #f84646;
+}
+
+.cenPer .perCreate .inside:hover {
+  background-color: #fff;
 }

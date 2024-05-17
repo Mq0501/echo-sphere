@@ -23,7 +23,6 @@ body {
 }
 
 .navHeader ul {
-    width: 760px;
     height: 60px;
 }
 
@@ -103,7 +102,7 @@ body {
 
 .allTopic .allTopicBox .Topic .everyTopic .topicDetails {
     width: 650px;
-    height: 230px;
+    /*height: 230px;*/
 }
 
 .allTopic .allTopicBox .Topic .everyTopic .topicDetails .topictitle {
@@ -148,11 +147,12 @@ body {
     display: flex;
     padding-bottom: 15px;
     flex-wrap: nowrap;
+    margin-top: 35px;
 }
 
 .allTopic .allTopicBox .Topic .everyTopic .show .join {
     font-size: 13px;
-    margin-left: 360px;
+    margin-left: 220px;
     color: gray;
 }
 
@@ -241,4 +241,9 @@ body {
 }
 a{
     text-decoration: none;
+}
+
+.createTime {
+    color: gray;
+    font-size: 13px;
 }
