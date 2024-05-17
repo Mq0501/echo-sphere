@@ -71,7 +71,7 @@
                                       </div>
                                       <div class="tagOut">
                                           <div class="postTag" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${post.kindOfForumText}"></span></div>
-                                          <div class="postTag postTopic" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${post.kindOfForumText}"></a></div>
+                                          <div class="postTag postTopic" th:if="${post.topicTitle} ne '' and ${post.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:text="${post.topicTitle}"></a></div>
                                       </div>
                                       <a class="postDetail" th:href="@{/select/getForumById(forumId=${post.id})}">查看原文</a>
                                   </div>

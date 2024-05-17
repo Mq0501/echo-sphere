@@ -25,7 +25,6 @@ html {
 .centerOut .center {
     width: 900px;
     height: 100%;
-    overflow: hidden;
     margin: 64px auto 0;
     position: relative;
 }
@@ -626,7 +625,7 @@ html {
 
 .mask {
     display: none;
-    position: absolute;
+    position: fixed;
     left: 0;
     right: 0;
     top: 0;

@@ -7,6 +7,12 @@ body {
     background-color: #ededef;
 }
 
+.noPost{
+    font-size: 29px;
+    text-align: center;
+    color: #999;
+}
+
 .draftText{
     background-color: white;
     padding: 30px 40px;

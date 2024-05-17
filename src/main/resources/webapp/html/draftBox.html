@@ -86,7 +86,7 @@
                     </video>
                     <div class="tagOut">
                         <div class="draftTag" th:if="${audit.kindOfForumText} ne '' and ${audit.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${audit.kindOfForumText}"></span></div>
-                        <div class="draftTag draftTopic" th:if="${audit.kindOfForumText} ne '' and ${audit.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${audit.kindOfForumText}"></a></div>
+                        <div class="draftTag draftTopic" th:if="${audit.topicTitle} ne '' and ${audit.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:text="${audit.topicTitle}"></a></div>
                     </div>
                 </div>
             </div>

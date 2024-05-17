@@ -35,7 +35,6 @@ a{
 }
 
 .navHeader ul {
-    width: 760px;
     height: 60px;
 }
 
@@ -149,7 +148,8 @@ a{
     border: 1px solid yellowgreen;
     background-color: white;
     color: yellowgreen;
-    padding: 5px 15px;
+    padding: 5px 13px;
+    font-size: 13px;
 }
 
 .like{
@@ -164,7 +164,6 @@ a{
 }
 
 .like i{
-    color: #999;
     margin-right: 10px;
 }
 

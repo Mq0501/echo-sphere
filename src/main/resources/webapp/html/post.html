@@ -71,7 +71,7 @@
                     <div class="articleTag" th:if="${forum.kindOfForumText} ne '' and ${forum.kindOfForumText}">
                         <i class="iconfont">&#xeb47;</i><span th:text="${forum.kindOfForumText}">标签</span>
                     </div>
-                    <div class="articleTag articleTopic" th:if="${forum.kindOfForumText} ne '' and ${forum.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${forum.kindOfForumText}"></a></div>
+                    <div class="articleTag articleTopic" th:if="${forum.topicTitle} ne '' and ${forum.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:text="${forum.topicTitle}"></a></div>
                 </div>
                 <div class="postTime" th:text="${forum.putTime}">4.6.2024</div>
                 <div class="articleComments">

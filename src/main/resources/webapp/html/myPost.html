@@ -28,7 +28,7 @@
         <div class="cenCenter">
             <div class="publish" th:replace="~{homePage :: publish}"></div>
             <div class="draftPost">
-                <p th:if="${OwnForumList}">暂无文章</p>
+                <p class="noPost">暂无已发布文章</p>
                 <div class="draftText" th:if="${OwnForumList}" th:each="post,status :${OwnForumList}">
                     <p class="draftTitle" th:text="${post.textTitle}"></p>
                     <div class="textBody">
@@ -40,7 +40,7 @@
                     </video>
                     <div class="tagOut">
                         <p class="draftTag" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${post.kindOfForumText}"></span></p>
-                        <div class="draftTag draftTopic" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:text="${post.kindOfForumText}"></a></div>
+                        <div class="draftTag draftTopic" th:if="${post.topicTitle} ne '' and ${post.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:text="${post.topicTitle}"></a></div>
                     </div>                    <div class="draftBtn draftTime">
                         <a class="draftEdit" th:href="@{/update/toEditable(forumId=${post.id})}">编辑</a>
                         <button class="draftDelete" th:value="${post.id}">删除</button>
@@ -72,8 +72,9 @@
         </div>
         <div class="sidebar" th:replace="~{homePage :: sidebar}">
         </div>
+        <div class="return" th:include="~{homePage :: return}"></div>
     </div>
-    <div class="return" th:include="~{homePage :: return}"></div>
+
 </div>
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
