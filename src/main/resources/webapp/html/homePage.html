@@ -35,7 +35,7 @@
                 </a>
             </div>
             <div class="firPage headNav"><a th:href="@{/select/selectAllAllowForumsFirst}">首页</a></div>
-            <div class="fount headNav"><a th:href="@{/UserTopic/selectAllTopicOne?pageNumber=1}">发现</a></div>
+            <div class="fount headNav"><a th:href="@{/select/selectAllAllowForumsWaterfallFirst}">发现</a></div>
             <div class="searchBox">
                 <form action="" class="headSearch headNav">
                     <i class="iconfont">&#xe8b9;</i>
@@ -365,6 +365,7 @@
     let isPut = [[${isPut}]]
     if(isPut == "isPut"){
         prompt("发布成功，正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+
     }else if(isPut == "isOnlyMeViewPut"){
         prompt("发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
     }else if(isPut == "draftPut"){

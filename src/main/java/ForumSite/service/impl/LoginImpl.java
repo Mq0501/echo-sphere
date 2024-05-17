@@ -191,5 +191,7 @@ public class LoginImpl implements LoginService {
         session.removeAttribute("email");
         session.removeAttribute("countOfFollowMe");
         session.removeAttribute("countOfMyFollow");
+        session.removeAttribute("changeImg");
+        session.removeAttribute("topicId");
     }
 }

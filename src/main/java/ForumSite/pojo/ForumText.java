@@ -48,6 +48,8 @@ public class ForumText {
     private Integer collectionForum;
     @ApiModelProperty(value = "如果有值，就表示当前用户点赞过该作品",name = "likeForumId")
     private Integer likeForumId;
+    @ApiModelProperty(value = "值为该话题加入的贴子标题",name = "topicTitle")
+    private String topicTitle;
 
     public ForumText() {
     }
@@ -240,6 +242,14 @@ public class ForumText {
         this.likeForumId = likeForumId;
     }
 
+    public String getTopicTitle() {
+        return topicTitle;
+    }
+
+    public void setTopicTitle(String topicTitle) {
+        this.topicTitle = topicTitle;
+    }
+
     @Override
     public String toString() {
         return "ForumText{" +
@@ -264,6 +274,7 @@ public class ForumText {
                 ", collectionId=" + collectionId +
                 ", collectionForum=" + collectionForum +
                 ", likeForumId=" + likeForumId +
+                ", topicTitle='" + topicTitle + '\'' +
                 '}';
     }
 

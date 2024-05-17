@@ -9,7 +9,6 @@
 <link rel="stylesheet" th:href="@{/css/head.css}">
 <link rel="stylesheet"  th:href="@{/css/InvitationReport.css}">
 <link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
-<!--<link rel="stylesheet" th:href="@{/css/rightbar.css}">-->
 <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
 <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 <script src="http://code.jquery.com/jquery-latest.js"></script>
@@ -198,7 +197,7 @@
                     <p class="userName" th:text="${user.nickname}">爱摸鱼的特</p>
 <!--                    <span class="common">普通用户</span>-->
                 </div>
-                <div class="focusIcon"><i class="iconfont" title="关注">&#xe635;</i></div>
+                <div class="focusIcon" th:value="${user.id}"><i class="iconfont" title="关注">&#xe635;</i></div>
             </li>
         </ul>
     </div>

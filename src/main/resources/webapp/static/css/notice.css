@@ -198,6 +198,12 @@ body {
     margin-right: 5px;
 }
 
+.text{
+    text-decoration: none;
+    color: yellowgreen;
+    font-size: 25px;
+}
+
 .more,.packUp{
     width: 100px;
     height: 20px;

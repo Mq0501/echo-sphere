@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hot</title>
     <link rel="stylesheet" th:href="@{/css/head.css}">
+    <link rel="stylesheet" th:href="@{/css/alert.css}" href="../static/css/alert.css">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
     <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
     <link rel="stylesheet" href="../static/css/hotPost.css" th:href="@{/css/hotPost.css}">
     <script src="http://code.jquery.com/jquery-latest.js"></script>
@@ -22,7 +24,7 @@
                 <div class="itemHead">
                     <a class="userImg"><img th:src="${page.sendUserVatar}"></a>
                     <a class="userName" th:href="@{/personalCenter/getSpecialUserMessage(userId=${page.userId})}" th:text="${page.userNickname}">name</a>
-                    <button class="concern" th:value="${page.userId}">关注</button>
+                    <a class="concern" th:href="@{/select/getForumById(forumId=${page.id})}">查看原文</a>
                 </div>
                 <a class="itemImg" th:href="@{/select/getForumById(forumId=${page.id})}" th:if="${page.textImgPath}">
                     <img th:src="${page.textImgPath}">
@@ -33,11 +35,11 @@
                         <source type="video/mp4">
                     </video>
                 </a>
-                <a class="itemText" th:href="@{/select/getForumById(forumId=${page.id})}">
+                <a class="itemText">
                     <div class="textTitle" th:if="${page.textTitle}" th:text="${page.textTitle}">标题</div>
                     <p class="textCenter" th:if="${page.text}" th:text="${page.text}">正文</p>
                 </a>
-                <div class="like"><button class="likeBtn" th:value="${page.id}"><i class="iconfont">&#xec7f;</i></button><span th:text="${page.likeCount}"></span>人点赞</div>
+                <div class="like"><button class="likeBtn" th:value="${page.id}"><i class="iconfont">&#xec7f;</i></button><span class="likeNum" th:text="${page.likeCount}"></span>人点赞</div>
                 <input class="likeForumId" th:value="${page.likeForumId}" style="display: none">
             </div>
         </div>

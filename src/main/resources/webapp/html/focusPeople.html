@@ -15,24 +15,12 @@
     <div class="confirm" th:replace="~{confilm :: confilm}"></div>
         <div class="navTop" th:replace="homePage::header"></div>
 		<div class="box"></div>
-        <div class="navHeader">
-			<ul>
-				<li onclick="clickShow(this)">话题</li>
-				<li onclick="clickShow(this)">标签</li>
-				<li onclick="clickShow(this)">达人</li>
-			</ul>
-		</div>
         <div class="talentContainer">
             <div class="talentContent">
                <div class="talentNav">
                 <ul>
-                    <li  onclick="clickLi()"><i class="iconfont">&#xe629;</i>领域达人</li>
-                    <li  onclick="clickLi()"><i class="iconfont">&#xe657;</i>标签达人</li>
-                    <li  onclick="clickLi()"><i class="iconfont">&#xe648;</i>我关注的人</li>
+                    <li ><i class="iconfont">&#xe648;</i>我关注的人</li>
                 </ul>
-                <div class="approve">
-                    <a href="#"><i class="iconfont">&#x100d4;</i>达人认证</a>
-                </div>
                </div>
                <div class="focusPeople">
                 <div class="classify">
@@ -70,9 +58,12 @@
                    </div>
                </div>
                </div>
+            <div class="sidebar" th:replace="~{homePage :: sidebar}">
+            </div>
             </div>
         <script th:src="@{/js/focusPeople.js}"></script>
         <script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
         <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
+        <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}" ></script>
 	</body>
 </html>

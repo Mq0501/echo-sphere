@@ -162,14 +162,16 @@ body {
     color: white;
 }
 
-.operate button{
+.operate .revise,
+.operate .delete{
     height: 30px;
     width: 40px;
     border: none;
     color: white;
 }
 
-.operate button i{
+.operate .revise i,
+.operate .delete i{
     font-size: 18px;
 }
 
@@ -314,6 +316,14 @@ body {
     cursor: pointer;
 }
 
+.reviseCancel{
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+}
+
 /*反馈弹窗X*/
 .cancel{
     color: #aaa;
@@ -375,6 +385,20 @@ body {
 .post .postVideo video {
     width: 100%;
     height: auto;
+}
+
+.wordNum{
+    color: red;
+}
+
+.reviseCancelBtn{
+    right: 130px;
+    background-color: #d5d2d2;
+}
+
+.reviseTrue{
+    right: 0;
+    background-color: #1d7dd4;
 }
 
 
