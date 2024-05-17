@@ -36,6 +36,7 @@ public class ForumContorller {
     @ApiOperation("无限滚动 ---- 前章")
     @GetMapping("/select/selectAllAllowForumsFirst")
     public String selectAllAllowForumsFirst(@ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        session.removeAttribute("topicId");
         //实现无限滚动 ---- 前章
         String isPut = (String) session.getAttribute("isPut");
         session.removeAttribute("isPut");

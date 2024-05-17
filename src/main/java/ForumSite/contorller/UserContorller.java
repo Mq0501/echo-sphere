@@ -714,7 +714,7 @@ public class UserContorller {
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
         //话题发送判断
-        if(topicId != null){
+        if(topicId != null && forumText.getId() != null){
             if(topicService.selectOneTopicById(topicId) != null) {
                 //将贴子放入该话题
                 topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
@@ -726,7 +726,7 @@ public class UserContorller {
                 topicService.participateTopic(topicId,forumText.getUserId());
             }
             response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId" + topicId;
+            return "redirect:/topic/findOneTopic?topicId" + topicId + "&isInsert=true";
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -754,7 +754,7 @@ public class UserContorller {
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
         //话题发送判断
-        if(topicId != null){
+        if(topicId != null && forumText.getId() != null){
             if(topicService.selectOneTopicById(topicId) != null) {
                 //将贴子放入该话题
                 topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
@@ -765,7 +765,7 @@ public class UserContorller {
                 topicService.participateTopic(topicId,forumText.getUserId());
             }
             response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId" + topicId;
+            return "redirect:/topic/findOneTopic?topicId" + topicId + "&isInsert=true";
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -793,7 +793,7 @@ public class UserContorller {
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
         //话题发送判断
-        if(topicId != null){
+        if(topicId != null && forumText.getId() != null){
             if(topicService.selectOneTopicById(topicId) != null) {
                 //将贴子放入该话题
                 topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
@@ -804,7 +804,7 @@ public class UserContorller {
                 topicService.participateTopic(topicId,forumText.getUserId());
             }
             response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId=" + topicId;
+            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -844,7 +844,7 @@ public class UserContorller {
                     sendForum.marketForumTimeToZero(forumText.getId());
             }
             //话题发送判断
-            if(topicId != null){
+            if(topicId != null && forumText.getId() != null){
                 if(topicService.selectOneTopicById(topicId) != null) {
                     //将贴子放入该话题
                     topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
@@ -855,7 +855,7 @@ public class UserContorller {
                     topicService.participateTopic(topicId,forumText.getUserId());
                 }
                 response.setStatus(200);
-                return "redirect:/topic/findOneTopic?topicId" + topicId;
+                return "redirect:/topic/findOneTopic?topicId" + topicId + "&isInsert=true";
             }
         }
         response.setStatus(200);
@@ -1327,13 +1327,18 @@ public class UserContorller {
     @ApiOperation("单独查询某一个和话题的所有信息以及用户信息")
     @ApiImplicitParam(value = "要查看的话题id",name = "topicId")
     @GetMapping("/topic/findOneTopic")
-    public String findOneTopic(Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        //话题浏览量 + 1
-        topicService.changeParticipateAndViewCount(topicId,0,true);
+    public String findOneTopic(Integer topicId,@ApiIgnore("isInsert")String isInsert,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
+        if(isInsert == null){
+            //话题浏览量 + 1
+            topicService.changeParticipateAndViewCount(topicId,0,true);
+        }
         //查询该话题贴子的所有信息 包括 该话题最新的一个贴子的发布时间
         Topic topic = topicService.selectOneTopicById(topicId);
         List<ForumText> topics = topicService.selectThisTopic(topicId);
         List<User> users = topicService.selectAllUserOfThisTopic(topicId);
+        String isPut = (String) session.getAttribute("isPut");
+        session.removeAttribute("isPut");
+        model.addAttribute("isPut",isPut);
         session.setAttribute("topicId",topic.getId());
         model.addAttribute("topic",topic);
         model.addAttribute("topics",topics);
@@ -1351,9 +1356,10 @@ public class UserContorller {
 
     @ApiOperation("查询用户参与过的话题")
     @GetMapping("/topic/selectAllUserParticipateTopic")
-    public void selectAllUserParticipateTopic(@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session){
+    public String selectAllUserParticipateTopic(@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session){
         Integer userId = (Integer) session.getAttribute("userId");
         List<Topic> myParticipateTopic = topicService.selectAllUserParticateTopic(userId);
         model.addAttribute("myParticipateTopic",myParticipateTopic);
+        return "joined";
     }
 }

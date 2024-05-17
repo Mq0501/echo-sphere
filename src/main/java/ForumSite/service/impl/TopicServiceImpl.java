@@ -47,14 +47,14 @@ public class TopicServiceImpl implements TopicService {
     @Override
     public int changeParticipateAndViewCount(Integer topicId, Integer type, boolean isAdd) {
         if(topicId != null){
-            if(topicId == 0 && isAdd){
-                return topicMapper.addTopicParticipate(topicId);
-            } else if (topicId == 0) {
-                return topicMapper.reduceTopicParticipate(topicId);
-            } else if(topicId == 1 && isAdd){
+            if(type == 0 && isAdd){
                 return topicMapper.addTopicViewCount(topicId);
-            } else if(topicId == 1){
+            } else if (type == 0) {
                 return topicMapper.reduceTopicViewCount(topicId);
+            } else if(type == 1 && isAdd){
+                return topicMapper.addTopicParticipate(topicId);
+            } else if(type == 1){
+                return topicMapper.reduceTopicParticipate(topicId);
             }
         }
         return 0;
