@@ -1,6 +1,10 @@
 ﻿
 
 //变量声明 UTF-8 测试
+let setemail = document.querySelector('.setemail')
+let shuzi = document.querySelector('.shuzi')
+let ResetSuccessful = document.querySelector('.ResetSuccessful')
+let setbotton = document.querySelector('.setbotton')
 let emailnumber = document.querySelector('.emailnumber')
 const newpassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[^]{6,10}$/
 const regEmail = /^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+(\.[a-zA-Z0-9_-])+/
@@ -40,7 +44,6 @@ let topset = document.querySelector('.topset')
 let restpasswordbox = document.querySelector('.restpasswordbox')
 let setpasswordbox = document.querySelector('.setpasswordbox')
 let restbotton = document.querySelector('.restbotton')
-let setemail = document.querySelector('.setemail')
 let restemail = document.querySelector('.restemail')
 let restrightemail = document.querySelector('.restrightemail')
 let restcore = document.querySelector('.restcore')
@@ -518,6 +521,7 @@ function passwordnumberonfocus() {
     passwordnumber.style.border = 'solid 1px #14c4bc';
     passwordnumber.style.color = 'black'
     passwordrightemail.innerHTML = '';
+    passwordnumber.value=''
 }
 function passwordcoreonfocus() {
     passwordcore.classList.add('gonfocus')
@@ -646,49 +650,22 @@ function setnewpassword() {
 }
 
 
-//监听input框
 
-let shuzi = document.querySelector('.shuzi')
-let ResetSuccessful = document.querySelector('.ResetSuccessful')
-let setbotton = document.querySelector('.setbotton')
-setemail.oninput = function () {
-    let setemailvalue = document.querySelector('.setemail').value
-    if (newpassword.test(setemailvalue)) {
-        setbotton.style.background = '#16dad1';
-        //倒计时返回页面
-
-        setbotton.onclick = function () {
-    let set= document.querySelector(('.set'))
-            setTimeout(function (){
-                set.submit();
-            },3000)
-
-            restpasswordbox.style.display = 'none'
-            ResetSuccessful.style.display = 'block'
-            let time = 3;
-            let setcore;
-            shuzi.innerHTML = time;
-            clearInterval(setcore);
-            setcore = setInterval(() => {
-                if (time > 0) {
-                    time--;
-                    shuzi.innerHTML = time;
-                } else {
-                    location.href = 'Login.html';
-                }
-
-            }, 1000);
-        }
-
-    } else {
-        setbotton.style.background = '#dcdcdc';
-    }
-
-}
 //修改密码确定按钮
 
 
 //点击切换图片
 function ChangePicture(){
+    $.ajax({
+        type:'get',
+        url:'http://localhost:8080/Login/changeImg',
+        data:{},
+        success:function (data){
+
+        },
+        error:function (data){
+
+        }
+    })
 
 }

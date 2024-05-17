@@ -41,11 +41,12 @@
 
             </div>
             <div class="biglogin " >
-                <div  onclick="corelogin();" th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false}? 'passwordloginRegister' : 'coreloginRegister'" >验证码登录
-                    <div  th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false }? 'passwordradiusbox' : 'coreradiusbox'"></div>
+                <div  onclick="corelogin();" class="coreloginRegister" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'}? 'garyNone' : ''" >验证码登录
+                    <div class="coreradiusbox" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' }? 'none' : ''"></div>
                 </div>
-                <div  onclick="passwordlogin();" th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false }? 'coreloginRegister' : 'passwordloginRegister'">密码登录
-                    <div th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false} ? 'coreradiusbox' : 'passwordradiusbox'"></div>
+                <div  onclick="passwordlogin();" class="passwordloginRegister" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' }? 'garyDis' : ''">密码登录
+                    <div class="passwordradiusbox" th:classappend="
+                    ${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'block' : ''"></div>
 
                 </div>
             </div>
@@ -54,12 +55,12 @@
         <div class="centerbox" >
             <table></table>
 <!--            验证码登录-->
-            <div class="coreloginbox " th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false }? 'passwordloginbox' : 'coreloginbox'">
+            <div class="coreloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' }? 'none' : ''">
                 <form th:action="@{/Login/loginAndRegister}" class="core" method="post">
                     <input name='email' th:value="${email}"   type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
                            onfocus="emailnumberonfocus()">
                     <div class='corerightemail'></div>
-                    <input  name='readUserConfirmCode' type='text'  placeholder="请输入验证码" onfocus="emailcoreonfocus()" th:class="${isCodeSuccess == 'false'} ? 'emailcoreRed':'emailcore'"  th:value="${CodeSuccessText}">
+                    <input  name='readUserConfirmCode' type='text'  placeholder="请输入验证码" onfocus="emailcoreonfocus()" class="emailcore" th:classappend="${isCodeSuccess == 'false'} ? 'red':''"  th:value="${CodeSuccessText}">
                     <botton class="sendcore" onclick="sendcode()">获取验证码</botton>
                     <botton class="coreloginbotton" onclick="Corelogin()" >注册/登录</botton>
                     <div class="labelbox">
@@ -70,10 +71,10 @@
                 </form>
             </div>
 <!--            邮箱密码登录-->
-            <div class="passwordloginbox " th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false } ? 'coreloginbox' : 'passwordloginbox'">
+            <div class="passwordloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' } ? 'absolute' : ''">
                 <form th:action="@{/Login/loginByEmailAndPassword}" class="password" method="post">
                     <input name='email'   type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
-                           onfocus="passwordnumberonfocus()" th:class="${isEmailCorrect==false || isPasswordCorrect==false ||isEmailAndPasswordNotEmpty==false } ? 'passwordnumberRed':'passwordnumber'"  th:value="${errorText}">
+                           onfocus="passwordnumberonfocus()" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'red':''"  th:value="${errorText}">
                     <div class='passwordrightemail' th:text="${passwordrightemail}"></div>
 
                     <input name="password" th:value="${password}" type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"

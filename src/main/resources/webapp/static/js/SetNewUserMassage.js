@@ -63,7 +63,7 @@ let Next = document.querySelector('.Next')
 function SetUser(){
     let UserNameSetValue = document.querySelector('.UserNameSet').value
     if((Grils.checked == false && Boy.checked ==false)  && !UserNameSetValue ){
-        EmptyGangerWaring.innerHTML = '请选择性别'
+        EmptyNameWaring.innerHTML = '请选择性别'
         UserNameSet.classList.remove('g')
         UserNameSet.classList.add('r')
 
@@ -82,9 +82,7 @@ function SetUser(){
     }
     else if (UserNameSetValue != null&& (Grils.checked == false  && Boy.checked ==false)){
         EmptyGangerWaring.innerHTML = '请选择性别'
-        console.log(11111)
     }else{
-        console.log(2222)
         let Ccenterbox = document.getElementById('Ccenterbox')
         Ccenterbox.submit();
     }
