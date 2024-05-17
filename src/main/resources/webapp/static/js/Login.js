@@ -661,7 +661,7 @@ function ChangePicture(){
         url:'http://localhost:8080/Login/changeImg',
         data:{},
         success:function (data){
-
+            console.log(1111)
         },
         error:function (data){
 
