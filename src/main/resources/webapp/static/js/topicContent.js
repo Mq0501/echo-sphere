@@ -517,6 +517,30 @@ document.addEventListener('DOMContentLoaded', function() {
         noUsersText.style.fontSize = '20px';
         noUsersText.style.fontWeight = 'bold';
         noUsersText.style.textAlign = 'center';
+        noUsersText.style.color = 'gray';
+        noUsersText.style.paddingTop = '20px';
         userList.appendChild(noUsersText);
     }
+});
+
+//暂无贴子发布
+function noPost() {
+    const Topic = document.querySelector('.postCon');
+    if (!Topic.querySelector('.InvitationBox')) {
+        const noPostText = document.createElement('span');
+        noPostText.classList.add('Letter');
+        noPostText.style.display = 'block';
+        noPostText.style.fontSize = '30px';
+        noPostText.style.color = 'grey';
+        noPostText.style.fontWeight = 'bold';
+        noPostText.style.textAlign = 'center';
+        noPostText.textContent = '暂无贴子发布';
+        noPostText.style.marginTop = '50px';
+        noPostText.style.marginLeft = '100px';
+        Topic.appendChild(noPostText);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    noPost();
 });

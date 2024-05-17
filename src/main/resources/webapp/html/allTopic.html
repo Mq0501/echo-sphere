@@ -16,8 +16,6 @@
     <ul>
         <li onclick="clickShow(this)"><a th:href="@{/select/selectAllAllowForumsWaterfallFirst}">趋势</a></li>
         <li onclick="clickShow(this)"><a th:href="@{/UserTopic/selectAllTopicOne?pageNumber=1}">话题</a></li>
-        <li onclick="clickShow(this)"><a>标签</a></li>
-        <li onclick="clickShow(this)"><a>达人</a></li>
     </ul>
 </div>
 <div class="allTopicBox">
@@ -33,17 +31,18 @@
         <div class="allTopicBox">
             <p class="alltitle">话题社区</p>
             <div class="Topic">
-                <div class="everyTopic" th:each="all :${allTopic.list}">
+                <div class="everyTopic" th:each="all,status :${allTopic.list}">
                     <div class="topicDetails">
                         <p class="topictitle" ><i class="iconfont">&#xeb47;</i><span th:text="${all.title}">秀秀你的手写字体</span></p>
                         <div class="letter" th:text="${all.introduce}">111111111111111111111111111111</div>
                         <div class="imgThree">
-                            <a href=""><img src="/img/ig2.jpg"></a>
-                            <a href=""><img src="/img/ig3.jpg" class="mid"></a>
-                            <a href=""><img src="/img/ig4.jpg"></a>
+                            <a href=""><img src="/img/ig2.jpg" th:src="${all.imgs[0]}"></a>
+                            <a href=""><img src="/img/ig3.jpg" th:src="${all.imgs[1]}" class="mid"></a>
+                            <a href=""><img src="/img/ig4.jpg" th:src="${all.imgs[2]}"></a>
                         </div>
                     </div>
                     <div class="show">
+                        <div class="createTime" th:text="${all.createTime}"></div>
                         <div class="join"><i class="iconfont icon-participant">&#xe620;</i><span class="joinNum" th:text="${all.participate}">100222</span>参与</div>
                         <div class="view"><i class="iconfont">&#xe68d;</i><span class="viewNum" th:text="${all.viewVolume}">23551</span>浏览</div>
                         <a th:href="@{/topic/findOneTopic(topicId=${all.id})}"><div class="look" th:value="${all.id}">进入话题</div></a>

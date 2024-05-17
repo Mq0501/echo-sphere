@@ -111,16 +111,16 @@ input {
 
 li {
     transition: all 0.3s linear;
-    text-align: center;
+    /*text-align: center;*/
     width: 100%;
     height: 75px;
     list-style: none;
     border-radius: 15px;
 }
 
-li:hover {
-    background-color: #001528;
-}
+/*li:hover {*/
+/*    background-color: #001528;*/
+/*}*/
 
 .humaninformaton {
     border-bottom: 1px solid gray;

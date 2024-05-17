@@ -5,6 +5,11 @@
     });
     clicked.style.borderBottom = "3px solid #1b9c35"; // 添加点击的li的边框样式
 }
+// 实现初始效果在第二个li上
+document.addEventListener("DOMContentLoaded", function() {
+    const secondLi = document.querySelector(".navHeader li:nth-child(2)");
+    clickShow(secondLi); // 模拟点击第二个li元素
+});
 
 function scrollHandler() {
     var scrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -55,19 +60,53 @@ function scrollTopic(){
                         <p class="topictitle"><i class="iconfont">&#xeb47;</i><span>${topicArr[i].title}</span></p>
                         <div class="letter">${topicArr[i].introduce}</div>
                         <div class="imgThree">
-                            <a href=""><img src="/static/img/ig2.jpg"></a>
-                            <a href=""><img src="/static/img/ig3.jpg" class="mid"></a>
-                            <a href=""><img src="/static/img/ig4.jpg"></a>
+                            <a href=""><img src="${topicArr[i].imgs[0]}"></a>
+                            <a href=""><img src="${topicArr[i].imgs[1]}" class="mid"></a>
+                            <a href=""><img src="${topicArr[i].imgs[2]}"></a>
                         </div>
                     </div>
                     <div class="show">
+                    <div class="createTime">${topicArr[i].createTime}</div>
                         <div class="join"><i class="iconfont icon-participant">&#xe620;</i><span class="joinNum">${topicArr[i].participate}</span>参与</div>
                         <div class="view"><i class="iconfont">&#xe68d;</i><span class="viewNum">${topicArr[i].viewVolume}</span>浏览</div>
-                        <div class="look" value="${topicArr[i].id}">进入话题</div>
+                         <a href="/topic/findOneTopic?topicId=${topicArr[i].id}"><div class="look" value="${topicArr[i].id}">进入话题</div></a>
                     </div>
                 </div>`
                             $('.Topic').append(str);
                         }
+                            // 封装显示或隐藏超链接的逻辑
+                            function toggleLinks(imgs, links) {
+                                imgs.forEach((img, index) => {
+                                    if (img.getAttribute('src') === '' || img.getAttribute('src') === 'null') {
+                                        links[index].style.display = 'none';
+                                    } else {
+                                        links[index].style.display = 'inline';
+                                    }
+                                });
+                            }
+
+                            // 获取所有的 imgThree 盒子
+                            const imgThreeBoxes = document.querySelectorAll('.imgThree');
+
+                            // 遍历每个 imgThree 盒子
+                            imgThreeBoxes.forEach(imgThree => {
+                                // 获取当前盒子内的所有图片元素和对应的超链接元素
+                                const imgs = imgThree.querySelectorAll('img');
+                                const links = imgThree.querySelectorAll('a');
+
+                                // 显示或隐藏超链接
+                                toggleLinks(imgs, links);
+
+                                // 检查当前盒子内是否所有图片路径为空或为 null
+                                const allNullOrBlank = Array.from(imgs).every(img => !img.getAttribute('src') || img.getAttribute('src') === 'null');
+
+                                // 如果所有图片路径为空或为 null，则隐藏当前盒子，否则显示
+                                if (allNullOrBlank) {
+                                    imgThree.style.display = 'none';
+                                } else {
+                                    imgThree.style.display = 'block';
+                                }
+                            });
                     },
                     error:function(){
 
@@ -77,3 +116,39 @@ function scrollTopic(){
     })
 
  } scrollTopic()
+
+document.addEventListener("DOMContentLoaded", function() {
+    // 封装显示或隐藏超链接的逻辑
+    function toggleLinks(imgs, links) {
+        imgs.forEach((img, index) => {
+            if (img.getAttribute('src') === '' || img.getAttribute('src') === null) {
+                links[index].style.display = 'none';
+            } else {
+                links[index].style.display = 'inline';
+            }
+        });
+    }
+
+    // 获取所有的 imgThree 盒子
+    const imgThreeBoxes = document.querySelectorAll('.imgThree');
+
+    // 遍历每个 imgThree 盒子
+    imgThreeBoxes.forEach(imgThree => {
+        // 获取当前盒子内的所有图片元素和对应的超链接元素
+        const imgs = imgThree.querySelectorAll('img');
+        const links = imgThree.querySelectorAll('a');
+
+        // 显示或隐藏超链接
+        toggleLinks(imgs, links);
+
+        // 检查当前盒子内是否所有图片路径为空或为 null
+        const allNullOrBlank = Array.from(imgs).every(img => !img.getAttribute('src') || img.getAttribute('src') === 'null');
+
+        // 如果所有图片路径为空或为 null，则隐藏当前盒子，否则显示
+        if (allNullOrBlank) {
+            imgThree.style.display = 'none';
+        } else {
+            imgThree.style.display = 'block';
+        }
+    });
+});
