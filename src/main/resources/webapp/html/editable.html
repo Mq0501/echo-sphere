@@ -48,7 +48,7 @@
                 <input id="video" th:value="${forum.textVideoPath}" style="display: none">
                 <span id="longVideoDelete"><i class="iconfont">&#xe613;</i></span>
             </div>
-            <input id="file" name="noFile" class="chooseFile" type="file" accept="image/jpeg,video/*" value="">
+            <input id="file" name="noFile" class="chooseFile" type="file" accept="image/jpeg,video/*">
             <div class="postCenter">
                 <textarea name="text" id="bodyInput" cols="" rows="" th:text="${forum.text}"></textarea>
                 <span class="textWords">还可输入<span class="textNum num">1000</span>个字</span>
