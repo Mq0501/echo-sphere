@@ -197,7 +197,7 @@
                     <p class="userName" th:text="${user.nickname}">爱摸鱼的特</p>
 <!--                    <span class="common">普通用户</span>-->
                 </div>
-                <div class="focusIcon"><i class="iconfont" title="关注">&#xe635;</i></div>
+                <div class="focusIcon" th:value="${user.id}"><i class="iconfont" title="关注">&#xe635;</i></div>
             </li>
         </ul>
     </div>

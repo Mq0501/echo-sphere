@@ -26,7 +26,7 @@
                 <span class="home_Notice">主页(1)</span>
             </div>
             <div class="noticeBox">
-            <div class="noticeNav"  th:each="notice :${Message.list}">
+            <div class="noticeNav"  th:each="notice :${Message.list}" th:unless="${session.nickname} eq ${notice.receiveNickname}">
                 <p class="date" th:text="${notice.time}">今天</p>
                 <div class="oneNotice">
                     <div class="noticeFun">

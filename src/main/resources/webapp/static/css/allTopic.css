@@ -152,7 +152,7 @@ body {
 
  .allTopicBox .Topic .everyTopic .show .join {
     font-size: 13px;
-    margin-left: 220px;
+    margin-left: 15px;
     color: gray;
 }
 
@@ -246,4 +246,8 @@ a{
 .createTime {
     color: gray;
     font-size: 13px;
+}
+.datas{
+    display: flex;
+    width: 400px;
 }
