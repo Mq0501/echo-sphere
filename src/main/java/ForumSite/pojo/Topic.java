@@ -11,6 +11,8 @@ public class Topic {
     private Integer forumId;  // 该话题的贴子id
     private String forumImg;  //该话题的贴子图片
     private String createTime;  //话题的创建时间
+    private String[] imgs;  //话题图片
+
 
     public Topic() {
     }
@@ -85,6 +87,14 @@ public class Topic {
 
     public void setCreateTime(String createTime) {
         this.createTime = createTime;
+    }
+
+    public String[] getImgs() {
+        return imgs;
+    }
+
+    public void setImgs(String[] imgs) {
+        this.imgs = imgs;
     }
 
     @Override
