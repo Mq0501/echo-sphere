@@ -8,17 +8,21 @@
 <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
 <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
 <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
+<link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+<link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <div class="navTop" th:replace="homePage::header"></div>
 <div class="box"></div>
 <div class="navHeader" th:fragment="navHeader">
     <ul>
-        <li onclick="clickShow(this)"><a th:href="@{/select/selectAllAllowForumsWaterfallFirst}">趋势</a></li>
+        <li><a th:href="@{/select/selectAllAllowForumsWaterfallFirst}">趋势</a></li>
         <li onclick="clickShow(this)"><a th:href="@{/UserTopic/selectAllTopicOne?pageNumber=1}">话题</a></li>
     </ul>
 </div>
-<div class="allTopicBox">
+<div class="allTopicbox">
     <div class="allTopic">
         <div class="leftList">
             <div class="session">
@@ -26,7 +30,7 @@
                 <div class="sessionName" th:text="${session.nickname}">Han</div>
             </div>
             <div class="Hot">热门话题</div>
-            <div class="takeIn">最近参与</div>
+            <div class="takeIn">我参与过</div>
         </div>
         <div class="allTopicBox">
             <p class="alltitle">话题社区</p>
@@ -55,7 +59,8 @@
 <div class="return" th:replace="~{homePage :: return}"></div>
 </div>
 <script th:src="@{/js/allTopic.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
-<!--<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/static/js/rightbar.js}"></script>-->
 </body>
 </html>

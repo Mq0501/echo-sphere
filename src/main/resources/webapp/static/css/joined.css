@@ -1,0 +1,11 @@
+.joinedBox{
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+}
+.joinedTopic{
+    width: 700px;
+    margin-top: 50px;
+    background-color: white;
+}
