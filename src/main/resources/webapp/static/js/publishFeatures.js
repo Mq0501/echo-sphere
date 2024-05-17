@@ -153,7 +153,11 @@ function judg(){
     if(textInput == "" && chooseImg == ""){
         prompt("请输入文章内容或选择文件！！", "#a94442", "#ebccd1", "#f2dede");
         return false
-    }else if(truebtn.value == "存为草稿") {
+    }else if(chooseImg == ""){
+        prompt("请选择文件！！", "#a94442", "#ebccd1", "#f2dede");
+        return false
+    }
+    else if(truebtn.value == "存为草稿") {
         document.getElementsByClassName("isOnlyMe")[3].value = "0"
         document.getElementsByClassName("isDraft")[3].value = "1"
         dosubmit(truebtn)
