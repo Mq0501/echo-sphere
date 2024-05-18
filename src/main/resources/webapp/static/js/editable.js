@@ -1,6 +1,7 @@
 const chooseFileBtn = document.getElementsByClassName("chooseFileBtn")[0]
 const file = document.getElementById("file")
 chooseFileBtn.onclick = function (){
+    document.getElementById("file").name = "file"
     file.click()
 }
 

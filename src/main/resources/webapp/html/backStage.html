@@ -7,6 +7,7 @@
 <link rel="stylesheet" type="text/css" href="../static/css/backStage.css" th:href="@{/css/backStage.css}"/>
 <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/css/backStageHead.css}">
 <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+<link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 <script type="text/javascript" th:inline="javascript">
     let id = [[${session.userId}]]
     if(id == null){
@@ -14,6 +15,9 @@
     }
 </script>
 <body>
+<!--alert-->
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <div class="navLeft" th:fragment="stageHead">
     <ul>
         <li><img src="../static/img/img5.jpg" th:src="${session.userVatar}"/><span>欢迎回来！</span></li>
@@ -99,5 +103,6 @@
 </div>
 <script src="../static/js/backStage.js" th:src="@{/js/backStage.js}"></script>
 <script src="../static/js/backStageHead.js" th:src="@{/js/backStageHead.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
 </body>
 </html>
