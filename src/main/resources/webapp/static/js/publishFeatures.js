@@ -405,11 +405,13 @@ function a(btn){
             const img2 = document.getElementById("img2")
             const photo = document.getElementsByClassName("photo")[1]
             photo.style.display = "none"
+            document.getElementById("chooseImg").value = ""
             img2.src = ``
         }else if(btn == longVideoDelete){
             const longVideo = document.getElementsByClassName("longVideo")[0]
             const longVi = document.getElementById("longVideo")
             longVideo.style.display = "none"
+            document.getElementById("chooseImg").value = ""
             longVi.src = ``
         }
     }
@@ -523,3 +525,17 @@ longtextTab.onfocus = function (){
 longtextTab.addEventListener('blur',function (){
     tabWords[0].style.display = "none"
 })
+
+// 定时发布时间限制
+const dateTime = document.getElementsByClassName("dateTime")
+for(let i = 0; i < dateTime.length; i++){
+    dateTime[i].onclick = function (){
+        // 获取当前北京时间的时间戳（单位为毫秒）
+        let stamp= new Date()
+        // 格式化
+        let timing = stamp.toISOString()
+        // document.getElementById("dateTime").min = timing.slice(0,16)
+        document.getElementById("dateTime").setAttribute("min",timing.slice(0,16))
+        console.log(timing.slice(0,16));
+    }
+}

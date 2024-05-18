@@ -16,6 +16,7 @@
 
 .head .headCen .headLogo {
     margin: 0;
+    margin-top: 8px;
 }
 
 .head .headCen .headLogo a {
@@ -31,7 +32,7 @@
 .head .headCen .headLogo .headh1 {
     color: white;
     position: relative;
-    top: -7px;
+    top: -9px;
     font-size: 30px;
 }
 

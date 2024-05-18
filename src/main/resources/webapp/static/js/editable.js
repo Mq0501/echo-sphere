@@ -68,12 +68,14 @@ function a(btn){
             photo.style.display = "none"
             img2.src = ``
             document.getElementById("img").value = ""
+            document.getElementById("file").value = ""
             document.getElementById("file").name = "file"
         }else if(btn == longVideoDelete){
             const longVi = document.getElementById("longVideo")
             longVideo.style.display = "none"
             longVi.src = ``
             document.getElementById("video").value = ""
+            document.getElementById("file").value = ""
             document.getElementById("file").name = "file"
 
         }
