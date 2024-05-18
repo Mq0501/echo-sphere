@@ -101,6 +101,13 @@ const chooseTime = document.getElementsByClassName("chooseTime")
 for(let i = 0; i < anew.length; i++){
     anew[i].onclick = function (){
         let forumId = anew[i].value
+        // 获取当前北京时间的时间戳（单位为毫秒）
+        let stamp= new Date()
+        // 格式化
+        let timing = stamp.toISOString()
+        // document.getElementById("dateTime").min = timing.slice(0,16)
+        document.getElementsByClassName("chooseTime")[i].setAttribute("min",timing.slice(0,16))
+        console.log(timing.slice(0,16));
         chooseTime[i].style.display = "block"
         const timeBox = document.getElementsByClassName("timeBox")
         let all = document.getElementsByTagName('body')[0]
