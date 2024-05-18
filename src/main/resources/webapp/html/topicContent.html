@@ -112,7 +112,9 @@
                                 <div  th:class="${topicPost.kindOfForumText != null ? 'LableText' : 'none'}" th:text="${topicPost.kindOfForumText}"></div>
                             </div>
                             <div class="Function">
-                                <div class="ReportInvitation" onclick="openReport(this)">举报</div>
+                                <div class="ReportInvitation" th:if="${session.userId} ne ${topicPost.userId}" onclick="openReport(this)">举报</div>
+                                <a class="editPost" th:if="${session.userId} eq ${topicPost.userId}" th:href="@{/update/toEditable(forumId=${topicPost.id})}">编辑</a>
+                                <button class="draftDelete" th:if="${session.userId} eq ${topicPost.userId}" th:value="${topicPost.id}">删除</button>
                                 <div class="RemarkInvitation" onclick="OpenRemark(this)" title="">评论</div>
 
                                 <a  th:href="@{/select/getForumById(forumId=${topicPost.id})}" class="CheckInvitation" onclick="PostDetails(this)">查看全文</a>
