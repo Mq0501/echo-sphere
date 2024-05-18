@@ -2,8 +2,12 @@ package ForumSite.service;
 
 
 import ForumSite.pojo.ForumText;
+import io.swagger.annotations.ApiParam;
+import org.springframework.ui.Model;
 import org.springframework.web.multipart.MultipartFile;
+import springfox.documentation.annotations.ApiIgnore;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.util.TimerTask;
 
@@ -103,4 +107,24 @@ public interface SendForumService {
     void updateForum(ForumText forum,MultipartFile file,HttpSession session,Integer isToHTML);
 
     String isPut(ForumText forumText);
+
+    /**
+     * 登录用户发图片
+     */
+    String sendForumPhoto(ForumText forumText, Integer topicId,MultipartFile photo,HttpSession session,Model model,HttpServletResponse response);
+
+    /**
+     * 登录用户发视频
+     */
+    String sendForumVideo(ForumText forumText,MultipartFile video,Integer topicId,HttpSession session,Model model,HttpServletResponse response);
+
+    /**
+     * 发文本
+     */
+    String sendForumText(ForumText forumText,Integer topicId,HttpSession session,HttpServletResponse response);
+
+    /**
+     * 发长文本
+     */
+    String sendForumTextAndPhoto(ForumText forumText,MultipartFile file,Integer topicId,HttpSession session,Model model,HttpServletResponse response);
 }
