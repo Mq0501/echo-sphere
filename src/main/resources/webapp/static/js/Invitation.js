@@ -144,7 +144,7 @@ window.addEventListener('scroll',function (){
                     <div class="Function">
                         <div class="ReportInvitation"  onclick="openReport(this)" >举报</div>
                         <div class="RemarkInvitation" onclick="OpenRemark(this)">评论</div>
-                        <a   class="CheckInvitation" onclick="PostDetails(this)">查看全文</a>
+                        <a   class="CheckInvitation" onclick="PostDetails(this)" href="http://localhost:8080/select/getForumById?forumId=${pageMassageArr[i].id}">查看全文</a>
                       <div class="collectionBox">
                                ${collect}
                             
