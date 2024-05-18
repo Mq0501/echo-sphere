@@ -26,7 +26,7 @@
     <div class="allTopic">
         <div class="leftList">
             <div class="session">
-                <img src="/img/pic2.jpg" th:src="${session.userVatar}"/>
+                <a th:href="@{/personalCenter/PCenter}"><img src="/img/pic2.jpg" th:src="${session.userVatar}"/></a>
                 <div class="sessionName" th:text="${session.nickname}">Han</div>
             </div>
             <a th:href="@{/topic/selectHotTopic}"><div class="Hot">热门话题</div></a>

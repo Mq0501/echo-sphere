@@ -64,7 +64,7 @@ function checkImages() {
             // 移除 th:src 属性（如果存在）
             img.removeAttribute('th:src');
             // 设置默认图片 src
-            img.src = '/static/img/letter.png';
+            img.src = "/img/letter.png";
         }
     });
 }
@@ -119,7 +119,7 @@ function allNotice(){
                 console.log(messageArr)
                 for (let i = 0; i < messageArr.length; i++) {
                     let str = '';
-                    if(messageArr[i].forumImg == null){
+                    if(messageArr[i].forumImg == 'null'){
                         str+=`<div class="noticeNav">
                 <p class="date">${messageArr[i].time}</p>
                 <div class="oneNotice">
@@ -139,7 +139,7 @@ function allNotice(){
                         <p class="comments_Content">${messageArr[i].context}</p>
                         </div>
                         <div class="own">
-                            <a href="/select/getForumById?forumId=${messageArr[i].forumId}"><img src="/static/img/letter.png"  alt="文章照片" class="ownImg"></a>
+                            <a href="/select/getForumById?forumId=${messageArr[i].forumId}"><img src="/img/letter.png"  alt="文章照片" class="ownImg"></a>
                             <span class="reply" value="${messageArr[i].id}">删除</span>
                         </div>
                     </div>

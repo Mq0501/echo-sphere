@@ -67,7 +67,7 @@
 <!--帖子-->
             <div class="InvitationBox" th:each="topicPost,status : ${topics}" >
                 <form class="UserCenter" th:action="@{/personalCenter/getSpecialUserMessage}" enctype="multipart/form-data" method="GET" onsubmit = "return true">
-                    <img class="HeadPortrait"  th:src="${topicPost.sendUserVatar}" th:id="${topicPost.id}">
+                    <a th:href="@{/personalCenter/getSpecialUserMessage(userId=${topicPost.userId})}"><img class="HeadPortrait"  th:src="${topicPost.sendUserVatar}" th:id="${topicPost.id}"></a>
                     <input type="text" class="id" th:value="${topicPost.userId}" name="userId" style="display: none" >
                     <input type="submit" class="putId" style="display: none">
                 </form>
