@@ -91,10 +91,10 @@
     <!--List<ForumText> selectThisTopic(@Param("topicId")Integer topicId);-->
     <select id="selectThisTopic" resultType="ForumText">
         select *,(select max(putTime) from forumtext where id in
-        (select forumId from topic_forumText t where topicId = 33)) maxTime
+        (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
         from forumtext
         where id in
-        (select forumId from topic_forumText t where topicId = 33) and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by putTime desc
+        (select forumId from topic_forumText t where topicId = #{topicId}) and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by putTime desc
     </select>
 
     <!--List<Topic> selectHighPartAndView();-->

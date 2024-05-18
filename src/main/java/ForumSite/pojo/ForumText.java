@@ -50,6 +50,8 @@ public class ForumText {
     private Integer likeForumId;
     @ApiModelProperty(value = "值为该话题加入的贴子标题",name = "topicTitle")
     private String topicTitle;
+    @ApiModelProperty(value = "话题的最新时间",name = "maxTime")
+    private String maxTime;
 
     public ForumText() {
     }
@@ -248,6 +250,14 @@ public class ForumText {
 
     public void setTopicTitle(String topicTitle) {
         this.topicTitle = topicTitle;
+    }
+
+    public String getMaxTime() {
+        return maxTime;
+    }
+
+    public void setMaxTime(String maxTime) {
+        this.maxTime = maxTime;
     }
 
     @Override
