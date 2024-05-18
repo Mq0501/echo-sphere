@@ -40,6 +40,9 @@ function searchUser() {
                $('.add').append(Userstrs)
 
             }else{
+                let cxbox = document.querySelector('.cxbox')
+                cxbox.innerHTML=''
+
                 for(let i =0; i <seachUserarr.length;i ++){
                     a ++
                     Userstrs  +=`<tr  >

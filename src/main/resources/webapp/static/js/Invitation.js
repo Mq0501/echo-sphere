@@ -41,6 +41,10 @@ window.addEventListener('scroll',function (){
                     let collect;
                     let like;
                     let kind;
+
+                    let Report;
+                    let edit;
+                    let del;
                     //判断是否有标题内容
                     if(pageMassageArr[i].textTitle){
                         if(!pageMassageArr[i].textImgPath && !pageMassageArr[i].textVideoPath){
@@ -106,6 +110,16 @@ window.addEventListener('scroll',function (){
                     }else{
                         kind=``
                     }
+                    //判断根据用户显示功能
+                    if(userId != pageMassageArr[i].userId){
+                        Report=`  <div class="ReportInvitation"  onclick="openReport(this)" >举报</div>`
+                        edit =``
+                        del=``
+                    }else if(userId ==pageMassageArr[i].userId){
+                        edit=`  <a class="editPost" href="http://localhost:8080/update/toEditable?forumId=${pageMassageArr[i].id}">编辑</a>`
+                        del=` <button class="draftDelete"  value="${pageMassageArr[i].id}">删除</button>`
+                        Report=``
+                    }
                     strs += ` <div class="InvitationBox" >
         <form class="UserCenter" action="/personalCenter/getSpecialUserMessage" enctype="multipart/form-data" method="GET" onsubmit = "return true">
             <img class="HeadPortrait" " id='${pageMassageArr[i].id}' src="${pageMassageArr[i].sendUserVatar}">
@@ -142,7 +156,10 @@ window.addEventListener('scroll',function (){
                         
                     </div>
                     <div class="Function">
-                        <div class="ReportInvitation"  onclick="openReport(this)" >举报</div>
+                    ${Report}
+                    ${edit}
+                    ${del}
+                      
                         <div class="RemarkInvitation" onclick="OpenRemark(this)">评论</div>
                         <a   class="CheckInvitation" onclick="PostDetails(this)" href="http://localhost:8080/select/getForumById?forumId=${pageMassageArr[i].id}">查看全文</a>
                       <div class="collectionBox">

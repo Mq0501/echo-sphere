@@ -63,18 +63,18 @@ let Next = document.querySelector('.Next')
 function SetUser(){
     let UserNameSetValue = document.querySelector('.UserNameSet').value
     if((Grils.checked == false && Boy.checked ==false)  && !UserNameSetValue ){
-        EmptyNameWaring.innerHTML = '请选择性别'
+        EmptyGangerWaring.innerHTML = '请选择性别'
         UserNameSet.classList.remove('g')
         UserNameSet.classList.add('r')
-
-        EmptyGangerWaring.innerHTML = '请输入昵称'
+        console.log(2222)
+        EmptyNameWaring.innerHTML = '请输入昵称'
 
 
     }else if ((Grils.checked == true || Boy.checked ==true) && !UserNameSetValue ){
         UserNameSet.classList.remove('g')
         UserNameSet.classList.add('r')
-
-        EmptyGangerWaring.innerHTML = '请输入昵称'
+        console.log(333)
+        EmptyNameWaring.innerHTML = '请输入昵称'
 
 
 
@@ -82,6 +82,7 @@ function SetUser(){
     }
     else if (UserNameSetValue != null&& (Grils.checked == false  && Boy.checked ==false)){
         EmptyGangerWaring.innerHTML = '请选择性别'
+        console.log(44444)
     }else{
         let Ccenterbox = document.getElementById('Ccenterbox')
         Ccenterbox.submit();

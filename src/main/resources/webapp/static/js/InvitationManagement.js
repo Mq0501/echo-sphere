@@ -31,10 +31,12 @@ function search(event) {
            if(seacgArr.length==0){
                let cxbox =document.querySelector('.cxbox')
                cxbox.innerHTML=''
-
                let strsa = `<div class="InvNone">${none}</div>`
                $('.add').append(strsa)
+
            }else{
+               let cxbox =document.querySelector('.cxbox')
+               cxbox.innerHTML=''
                console.log(seacgArr)
                for(let i =0; i <seacgArr.length;i ++){
                    sta++
