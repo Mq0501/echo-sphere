@@ -145,7 +145,6 @@ function dialogueList() {
                                             <div class="TalksTime">${messageArr[i].time}</div>
                                         </div>
                                         <div class="talkRight" >
-                                            <button class="replay">回复</button>
                                             <button class="delete" value="${messageArr[i].id}">删除</button>
                                         </div>
                                     </div>

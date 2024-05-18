@@ -22,12 +22,13 @@
                     <li ><i class="iconfont">&#xe648;</i>我关注的人</li>
                 </ul>
                </div>
+                <div class="bottomBox">
                <div class="focusPeople">
                 <div class="classify">
                     <span>最新更新</span>
                 </div>
                 <div class="list">
-                    <ul>
+                    <ul class="peopleList">
                         <li th:each="follow,status :${myFollow.list}">
                             <a class="focusImg" th:href="@{/personalCenter/getSpecialUserMessage(userId=${follow.id})}"><img th:src="${follow.vatar}"/></a>
                             <div class="focusContent">
@@ -57,6 +58,7 @@
 
                    </div>
                </div>
+                </div>
                </div>
             <div class="sidebar" th:replace="~{homePage :: sidebar}">
             </div>

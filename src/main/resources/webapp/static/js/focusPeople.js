@@ -220,3 +220,19 @@ function confirm(part) {
     });
     return p;
 }
+
+//暂无关注的人
+function noFocus(){
+    const box=document.querySelector(".peopleList")
+    const pageQuery=document.querySelector(".pageQuery")
+    const search =document.querySelector('.search')
+    const bottomBox =document.querySelector('.bottomBox')
+    const classify =document.querySelector('.classify')
+    // 检查数据是否为空
+    if (box.innerHTML.trim() === '') {
+        bottomBox.innerHTML = '<span class="Letter" style="display: block; font-size: 30px; color: grey; font-weight: bold; text-align: center;margin-top:135px;" >暂无关注的人</span>';
+        pageQuery.style.display = 'none';
+        search.style.display = 'none';
+        classify.style.display = 'none';
+    }
+}noFocus()

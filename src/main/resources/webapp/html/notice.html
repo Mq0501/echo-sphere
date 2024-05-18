@@ -22,8 +22,8 @@
         <div class="notice message">
             <div class="noticeHead">
                 <span class="noticeTitle">通知</span>
-                <span class="comments_Notice">评论(1)</span>
-                <span class="home_Notice">主页(1)</span>
+<!--                <span class="comments_Notice">评论(1)</span>-->
+<!--                <span class="home_Notice">主页(1)</span>-->
             </div>
             <div class="noticeBox">
             <div class="noticeNav"  th:each="notice :${Message.list}" th:unless="${session.nickname} eq ${notice.receiveNickname}">

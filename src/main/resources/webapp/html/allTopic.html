@@ -30,7 +30,7 @@
                 <div class="sessionName" th:text="${session.nickname}">Han</div>
             </div>
             <div class="Hot">热门话题</div>
-            <div class="takeIn">我参与过</div>
+            <a th:href="@{/topic/selectAllUserParticipateTopic}"><div class="takeIn">我参与过</div></a>
         </div>
         <div class="allTopicBox">
             <p class="alltitle">话题社区</p>

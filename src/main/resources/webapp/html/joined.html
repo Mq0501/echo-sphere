@@ -5,6 +5,7 @@
     <title>我参与过</title>
 </head>
 <link rel="stylesheet" type="text/css" th:href="@{/css/allTopic.css}"/>
+<link rel="stylesheet" type="text/css" th:href="@{/css/joined.css}"/>
 <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
 <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
 <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
@@ -14,7 +15,7 @@
 <div class="box"></div>
 <div class="navHeader" th:replace="~{allTopic :: navHeader}">
     <ul>
-        <li onclick="clickShow(this)"><a th:href="@{/select/selectAllAllowForumsWaterfallFirst}">趋势</a></li>
+        <li><a th:href="@{/select/selectAllAllowForumsWaterfallFirst}">趋势</a></li>
         <li onclick="clickShow(this)"><a th:href="@{/UserTopic/selectAllTopicOne?pageNumber=1}">话题</a></li>
     </ul>
 </div>
@@ -30,20 +31,22 @@
     <div class="allTopicBox">
         <p class="alltitle">我参与过</p>
         <div class="Topic">
-            <div class="everyTopic" th:each="all,status :${allTopic.list}">
+            <div class="everyTopic" th:each="all,status :${myParticipateTopic}">
                 <div class="topicDetails">
                     <p class="topictitle" ><i class="iconfont">&#xeb47;</i><span th:text="${all.title}">秀秀你的手写字体</span></p>
                     <div class="letter" th:text="${all.introduce}">111111111111111111111111111111</div>
                     <div class="imgThree">
-                        <a href=""><img src="/img/ig2.jpg" th:src="${all.imgs[0]}"></a>
-                        <a href=""><img src="/img/ig3.jpg" th:src="${all.imgs[1]}" class="mid"></a>
-                        <a href=""><img src="/img/ig4.jpg" th:src="${all.imgs[2]}"></a>
+                        <a href=""><img src="/img/ig2.jpg"></a>
+                        <a href=""><img src="/img/ig3.jpg" class="mid"></a>
+                        <a href=""><img src="/img/ig4.jpg"></a>
                     </div>
                 </div>
                 <div class="show">
                     <div class="createTime" th:text="${all.createTime}"></div>
+                    <div class="datas">
                     <div class="join"><i class="iconfont icon-participant">&#xe620;</i><span class="joinNum" th:text="${all.participate}">100222</span>参与</div>
                     <div class="view"><i class="iconfont">&#xe68d;</i><span class="viewNum" th:text="${all.viewVolume}">23551</span>浏览</div>
+                    </div>
                     <a th:href="@{/topic/findOneTopic(topicId=${all.id})}"><div class="look" th:value="${all.id}">进入话题</div></a>
                 </div>
             </div>

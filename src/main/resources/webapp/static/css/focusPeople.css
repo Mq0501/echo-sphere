@@ -452,3 +452,7 @@ a{
 .cenPer .perCreate .inside:hover {
   background-color: #fff;
 }
+
+.bottomBox{
+  width: 100%;
+}

@@ -114,8 +114,8 @@ function backResult(){
 //拒收举报处理
 function rejectReport() {
     const rejectBtns = document.getElementsByClassName("reject");
-    const fourmIds=document.getElementsByClassName('.forumId')
-    const sendIds=document.getElementsByClassName('.sendId')
+    const fourmIds=document.getElementsByClassName('forumId')
+    const sendIds=document.getElementsByClassName('sendId')
     for(let i=0;i<rejectBtns.length;i++){
         rejectBtns[i].onclick = function() {
             confirm("确定拒收这条举报吗？").then(() => {
@@ -129,10 +129,10 @@ function rejectReport() {
                         pageNumber: pageNumber
                     },
                     success: function (result) {
-                        const listItem = rejectBtns[i].closest("li");
-                        listItem.remove();
-                        const sendId= sendIds[i].getAttribute('value')
-                        const fourmId=fourmIds[i].getAttribute('value')
+                        const sendId= sendIds[i].value
+                        const fourmId=fourmIds[i].value
+                        console.log(sendId)
+                        console.log(fourmId)
                         const context="现判定您的举报内容不合理，管理员将不予处理"
                         const isNotice=1
                         $.ajax({
@@ -152,7 +152,7 @@ function rejectReport() {
                             }
                         })
                         prompt("拒收完成","#a94442", "#ebccd1", "#f2dede")
-                        time()
+                        // time()
                     },
                     error: function (error) {
 

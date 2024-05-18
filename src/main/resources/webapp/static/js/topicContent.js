@@ -545,25 +545,3 @@ document.addEventListener("DOMContentLoaded", function() {
     noPost();
 });
 
-//关注
-const focusIconBtn = document.getElementsByClassName("focusIcon")
-for(let i = 0; i <focusIconBtn.length; i++){
-    focusIconBtn[i].onclick = function (){
-        let followedUserId = focusIconBtn[i].value
-        console.log(followedUserId)
-        $.ajax({
-            url: `http://localhost:8080/follow/addFollow`,
-            type: "GET",
-            data: {
-                followedUserId: followedUserId,
-            },
-            success: function (result) {
-                prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
-            },
-            error: function (error) {
-                console.log(error);
-            },
-        })
-    }
-}

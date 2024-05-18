@@ -41,15 +41,15 @@
                     <p class="letterTitle de">文字</p>
                 </div>
                 <div class="postPic po">
-                    <p class="iconF"><i class="iconfont">&#xe67f;</i></p>
+                    <p class="iconF"><i class="iconfont">&#xe671;</i></p>
                     <p class="imgTitle de">图片</p>
                 </div>
                 <div class="postV po">
-                    <p class="iconF"><i class="iconfont">&#xe656;</i></p>
+                    <p class="iconF"><i class="iconfont">&#xe66e;</i></p>
                     <p class="videoTitle de">视频</p>
                 </div>
                 <div class="postA po">
-                    <p class="iconF"><i class="iconfont">&#xe67d;</i></p>
+                    <p class="iconF"><i class="iconfont">&#xe702;</i></p>
                     <p class="longTitle de">长文章</p>
                 </div>
             </div>
@@ -122,7 +122,6 @@
                                     <div class="Count">(<div th:text="${topicPost.collectionCount}" ></div>)</div>
                                 </div>
 
-                                <div class="RewardInvitation">打赏</div>
                                 <!--                        喜欢-->
                                 <div class="likeBox">
                                     <div  onclick="Like(this)" th:class="${topicPost.likeForumId ==null? 'UpvoteInvitation':'UpvoteInvitationRed'}">&#xec7f;</div>
@@ -197,7 +196,7 @@
                     <p class="userName" th:text="${user.nickname}">爱摸鱼的特</p>
 <!--                    <span class="common">普通用户</span>-->
                 </div>
-                <div class="focusIcon" th:value="${user.id}"><i class="iconfont" title="关注">&#xe635;</i></div>
+                <a th:href="@{/personalCenter/getSpecialUserMessage(userId=${user.id})}"><div class="focusIcon"><i class="iconfont" title="关注">&#xe675;</i></div></a>
             </li>
         </ul>
     </div>
@@ -206,6 +205,18 @@
 <div class="mask">&nbsp;</div>
 <script type="text/javascript" th:inline="javascript">
     let topicId= [[${session.topicId}]]
+    let isPut = [[${isPut}]]
+    console.log(isPut)
+    if(isPut == "isPut"){
+        prompt("发布成功，正在审核中！！", "#507a49", "#cfdcc3", "#e2efda");
+
+    }else if(isPut == "isOnlyMeViewPut"){
+        prompt("发布成功！！", "#507a49", "#cfdcc3", "#e2efda");
+    }else if(isPut == "draftPut"){
+        prompt("文章已存入草稿中！！", "#507a49", "#cfdcc3", "#e2efda");
+    }else if(isPut == "limitTimePut"){
+        prompt("文章发布成功,可在草稿箱中查看！！", "#507a49", "#cfdcc3", "#e2efda")
+    }
 </script>
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}" ></script>

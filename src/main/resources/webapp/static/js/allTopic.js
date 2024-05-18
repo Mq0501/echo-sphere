@@ -42,7 +42,7 @@ function scrollTopic(){
         let wScrollY = window.scrollY;//当前滚动条的位置
         let wInnerH = window.innerHeight;//设备窗口的高度
         let bScrollY = document.body.scrollHeight;//滚动条总高度
-        if (wScrollY + wInnerH >= (bScrollY-0.5)){
+        if (wScrollY + wInnerH >= (bScrollY-1)){
                 $.ajax({
                     type:"GET",
                     url:'http://localhost:8080/UserTopic/selectAllTopicTwo',
@@ -67,8 +67,10 @@ function scrollTopic(){
                     </div>
                     <div class="show">
                     <div class="createTime">${topicArr[i].createTime}</div>
+                    <div class="datas">
                         <div class="join"><i class="iconfont icon-participant">&#xe620;</i><span class="joinNum">${topicArr[i].participate}</span>参与</div>
                         <div class="view"><i class="iconfont">&#xe68d;</i><span class="viewNum">${topicArr[i].viewVolume}</span>浏览</div>
+                     </div>
                          <a href="/topic/findOneTopic?topicId=${topicArr[i].id}"><div class="look" value="${topicArr[i].id}">进入话题</div></a>
                     </div>
                 </div>`
@@ -107,6 +109,9 @@ function scrollTopic(){
                                     imgThree.style.display = 'block';
                                 }
                             });
+                        if(topicArr.length == 0){
+                            prompt('暂时没有更多文章了~',"#a94442", "#ebccd1", "#f2dede");
+                        }
                     },
                     error:function(){
 

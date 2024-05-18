@@ -35,7 +35,7 @@ function dataConfirm(){
     const pageQuery=document.querySelector(".more")
     // 检查数据是否为空
     if (box.innerHTML.trim() === '') {
-        box.innerHTML = '<span class="Letter" style="display: block; font-size: 30px; color: grey; font-weight: bold; text-align: center;">暂时没有通知</span>';
+        box.innerHTML = '<span class="Letter" style="display: block; font-size: 30px; color: grey; font-weight: bold; text-align: center;margin-top:50px; margin-bottom: 20px;" >暂时没有通知</span>';
         pageQuery.style.display = 'none';
     }
 }dataConfirm()
