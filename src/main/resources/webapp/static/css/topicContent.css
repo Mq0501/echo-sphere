@@ -15,7 +15,6 @@ body {
 
 .content {
     width: 100%;
-    height: 800px;
     display: flex;
     margin-top: 30px;
     background-color: #ededef;
@@ -24,7 +23,6 @@ body {
 
 .content .detailBox {
     width: 700px;
-    height: 700px;
     margin-right: 25px;
 }
 .content .detailBox .showNum {
@@ -148,13 +146,13 @@ body {
     width: 220px;
     height: 20px;
     font-size: 13px;
-    margin: 14px 0 0 3px;
+    margin: 14px 0 0 35px;
     color: #8a8686;
 }
 
 .joinBox {
     width: 230px;
-    height: 800px;
+    max-height: 650px;
     box-shadow: 2px 1px 2px #cdcccc;
     background-color: #f3f3f3;
 }

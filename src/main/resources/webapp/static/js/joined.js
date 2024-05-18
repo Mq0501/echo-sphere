@@ -45,3 +45,12 @@ document.addEventListener("DOMContentLoaded", function() {
     const secondLi = document.querySelector(".navHeader li:nth-child(2)");
     clickShow(secondLi); // 模拟点击第二个li元素
 });
+
+//还没有参与话题
+function noTopic(){
+    const box=document.querySelector(".Topic")
+    // 检查数据是否为空
+    if (box.innerHTML.trim() === '') {
+        box.innerHTML = '<span class="Letter" style="display: block; font-size: 30px; color: grey; font-weight: bold; text-align: center;margin-top:50px; margin-bottom: 70px;" >还没有参与过话题</span>';
+    }
+}noTopic()

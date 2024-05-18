@@ -26,7 +26,7 @@
             <div class="details">
                 <div class="topicTitle">
                     <div class="bigTitle"><i class="iconfont">&#xeb47;</i><span th:text="${topic.title}">字体设计</span>
-                        <button class="book"><i class="iconfont">&#xe736;</i>订阅</button>
+<!--                        <button class="book"><i class="iconfont">&#xe736;</i>订阅</button>-->
                     </div>
                 </div>
                 <div class="showNum">
@@ -54,13 +54,13 @@
                 </div>
             </div>
             <div class="data">
-                <div class="dataList">
-                    <ul>
-                        <li>最新</li>
-                        <li>最热</li>
-                    </ul>
-                </div>
-                <div class="data">榜单数据更新于2024—04—14 8:04</div>
+<!--                <div class="dataList">-->
+<!--                    <ul>-->
+<!--                        <li>最新</li>-->
+<!--                        <li>最热</li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+                <p class="data">话题创建于<span th:text="${topic.createTime}">2024—04—14 8:04</span></p>
             </div>
         </div>
         <div class="postCon">

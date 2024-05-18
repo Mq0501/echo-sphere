@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>我参与过</title>
@@ -25,7 +25,7 @@
             <img th:src="${session.userVatar}"/>
             <div class="sessionName" th:text="${session.nickname}">Han</div>
         </div>
-        <div class="Hot">热门话题</div>
+        <a th:href="@{/topic/selectHotTopic}"><div class="Hot">热门话题</div></a>
         <a th:href="@{/UserTopic/selectAllTopicOne?pageNumber=1}"><div class="takeIn">话题社区</div></a>
     </div>
     <div class="allTopicBox">
@@ -36,9 +36,9 @@
                     <p class="topictitle" ><i class="iconfont">&#xeb47;</i><span th:text="${all.title}">秀秀你的手写字体</span></p>
                     <div class="letter" th:text="${all.introduce}">111111111111111111111111111111</div>
                     <div class="imgThree">
-                        <a href=""><img src="/img/ig2.jpg"></a>
-                        <a href=""><img src="/img/ig3.jpg" class="mid"></a>
-                        <a href=""><img src="/img/ig4.jpg"></a>
+                        <a href=""><img src="/img/ig2.jpg" th:src="${all.imgs[0]}"></a>
+                        <a href=""><img src="/img/ig3.jpg" th:src="${all.imgs[1]}" class="mid"></a>
+                        <a href=""><img src="/img/ig4.jpg" th:src="${all.imgs[2]}"></a>
                     </div>
                 </div>
                 <div class="show">
