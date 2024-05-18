@@ -699,4 +699,23 @@ a{
 .height{
     max-height:2000px;
 }
+.editPost{
+    cursor: pointer;
+    text-align: center;
+    line-height: 40px;
+    width: 15%;
+    height: 100%;
+    color: black;
+}
 
+.draftDelete{
+
+    cursor: pointer;
+    text-align: center;
+    line-height: 40px;
+    width: 15%;
+    height: 100%;
+    color: black;
+    border: none;
+    background: none;
+}
