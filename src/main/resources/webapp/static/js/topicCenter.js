@@ -64,9 +64,10 @@ const addBriefly = document.getElementById("addBriefly")
 const wordsNum = document.getElementById("wordsNum")
 const addTitle = document.getElementById("addTitle")
 const titleNum = document.getElementById("titleNum")
+const reviseBriefly = document.getElementsByClassName("reviseBriefly")
+const wordsNumber = document.getElementsByClassName("wordsNumber")
 residualFigure(addBriefly, wordsNum, 100)
 residualFigure(addTitle, titleNum, 10)
-
 function allbtn(){
 // 删除话题
 // 单个删除
@@ -170,8 +171,24 @@ function allbtn(){
 allbtn()
 
 // 修改
+// 弹窗
 const revise = document.getElementsByClassName("revise")
+const reviseBox = document.getElementsByClassName("reviseBox")
+const reviseCancelBtn = document.getElementsByClassName("reviseCancelBtn")
+const reviseCancel = document.getElementsByClassName("reviseCancel")
+for(let i = 0; i < revise.length; i++){
+    revise[i].onclick = function (){
+        reviseBox[i].style.display = "block"
+    }
+    reviseCancelBtn[i].onclick = function (){
+        reviseBox[i].style.display = "none"
+    }
+    reviseCancel[i].onclick = function (){
+        reviseBox[i].style.display = "none"
+    }
+    residualFigure(reviseBriefly[i], wordsNumber[i], 100)
 
+}
 
 // 搜索
 const searchBtn = document.getElementById("search")

@@ -112,6 +112,8 @@
 <script type="text/javascript" th:inline="javascript">
     let id = [[${session.userId}]]
     let userid = [[${forum.userId}]]
+    let collectionForum = [[${forum.collectionForum}]]
+    let likeForumId = [[${forum.likeForumId}]]
     if(id == null){
         window.location.replace("/Login/LoginOut");
     }
@@ -124,8 +126,6 @@
         others[1].style.display = "flex"
         others[0].style.display = "none"
     }
-    let collectionForum = [[${forum.collectionForum}]]
-    let likeForumId = [[${forum.likeForumId}]]
 </script>
 <script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
 <script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>

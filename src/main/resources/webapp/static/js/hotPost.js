@@ -181,9 +181,9 @@ window.onload = function (){
                                 center.innerHTML = center.innerHTML + `<div class="itemOut">
                         <div class="item">
                             <div class="itemHead">
-                                <a class="userImg" href="@{http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}}"><img src="${postList[i].sendUserVatar}"></a>
-                                <a class="userName" href="@{http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}}">${postList[i].userNickname}</a>
-                                <a class="concern" href="@{http://localhost:8080/select/getForumById?forumId=${postList[i].id}}">查看更多</a>
+                                <a class="userImg" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}"><img src="${postList[i].sendUserVatar}"></a>
+                                <a class="userName" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}">${postList[i].userNickname}</a>
+                                <a class="concern" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}">查看原文</a>
                             </div>
                             <a class="itemText">
                                 <div class="textTitle">${textTitle}</div>
@@ -198,11 +198,11 @@ window.onload = function (){
                                 center.innerHTML = center.innerHTML + `<div class="itemOut">
                     <div class="item">
                         <div class="itemHead">
-                            <a class="userImg" href="@{http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}}"><img src="${postList[i].sendUserVatar}"></a>
-                             <a class="userName" href="@{http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}}">${postList[i].userNickname}</a>
-                                <a class="concern" href="@{http://localhost:8080/select/getForumById?forumId=${postList[i].id}}">查看更多</a>
+                            <a class="userImg" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}"><img src="${postList[i].sendUserVatar}"></a>
+                             <a class="userName" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}">${postList[i].userNickname}</a>
+                                <a class="concern" href="http://localhost:8080/select/getForumById?forumId=${postList[i].id}">查看更多</a>
                        </div>
-                       <a class="itemVideo" href="@{http://localhost:8080/select/getForumById?forumId=${postList[i].id}}">
+                       <a class="itemVideo" href="http://localhost:8080/select/getForumById?forumId=${postList[i].id}">
                         <div class="play"><i class="iconfont">&#xe8a3;</i></div>
                         <video id="itemVideo" class="video" src="${postList[i].textVideoPath}">
                              <source type="video/mp4">
@@ -221,11 +221,11 @@ window.onload = function (){
                                 center.innerHTML = center.innerHTML + `<div class="itemOut">
                     <div class="item">
                         <div class="itemHead">
-                         <a class="userImg" href="@{http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}}"><img src="${postList[i].sendUserVatar}"></a>
-                            <a class="userName" href="@{http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}}">${postList[i].userNickname}</a>
-                                <a class="concern" href="@{http://localhost:8080/select/getForumById?forumId=${postList[i].id}}">查看更多</a>
+                         <a class="userImg" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}"><img src="${postList[i].sendUserVatar}"></a>
+                            <a class="userName" href="http://localhost:8080/personalCenter/getSpecialUserMessage?userId=${postList[i].userId}">${postList[i].userNickname}</a>
+                                <a class="concern" href="http://localhost:8080/select/getForumById?forumId=${postList[i].id}">查看更多</a>
                         </div>
-                        <a class="itemImg" href="@{http://localhost:8080/select/getForumById?forumId=${postList[i].id}}">
+                        <a class="itemImg" href="http://localhost:8080/select/getForumById?forumId=${postList[i].id}">
                             <img src="${postList[i].textImgPath}">
                         </a>
                         <a class="itemText">
