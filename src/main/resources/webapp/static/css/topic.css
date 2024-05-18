@@ -24,7 +24,6 @@ body {
 }
 
 .navHeader ul {
-  width: 570px;
   height: 60px;
 }
 
@@ -71,7 +70,6 @@ body {
   height: 25px;
   text-align: center;
   padding: 7px;
-  margin: 20px 15px 0 60px;
   color: white;
   border-radius: 4px;
   cursor: pointer;
@@ -92,7 +90,6 @@ body {
 
 .topicContent .postContainer .hotPost .imgBox, .topicContent .postContainer .hotPost .imgContainer {
   width: 390px;
-  height: 260px;
   margin: 20px 0 0 15px;
   position: relative;
   z-index: 5;
@@ -120,9 +117,9 @@ body {
 
 .topicContent .postContainer .hotPost .con {
   width: 415px;
-  height: 380px;
   margin-right: 21px;
   margin-bottom: 20px;
+  padding-bottom: 20px;
   border: 1.5px solid #d5d5d8;
 }
 
@@ -145,7 +142,8 @@ body {
 }
 
 .topicContent .postContainer .hotPost .con p i {
-  font-size: 15px;
+  font-size: 12px;
+  margin-right: 3px;
 }
 
 .topicContent .postContainer h4 {
@@ -167,7 +165,8 @@ body {
 }
 
 .topicContent .postContainer p i {
-  font-size: 15px;
+  font-size: 12px;
+  margin-right: 3px;
 }
 
 .topicContent .postContainer .imgBlock, .topicContent .postContainer .imgCon {
@@ -194,7 +193,6 @@ body {
 
 .topicContent .postContainer .con {
   width: 415px;
-  height: 380px;
   margin-bottom: 20px;
   border: 1.5px solid  #d5d5d8;
 }
@@ -285,5 +283,11 @@ body {
 
 a{
   text-decoration: none;
+  color: black;
 }
-
+.topicRoom{
+  margin: 20px 15px 0 570px;
+}
+.hotTopic{
+  margin: 20px 15px 0 60px;
+}

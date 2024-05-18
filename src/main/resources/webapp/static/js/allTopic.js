@@ -19,7 +19,7 @@ function scrollTopic(){
         let wScrollY = window.scrollY;//当前滚动条的位置
         let wInnerH = window.innerHeight;//设备窗口的高度
         let bScrollY = document.body.scrollHeight;//滚动条总高度
-        if (wScrollY + wInnerH >= (bScrollY-5)){
+        if (wScrollY + wInnerH >= (bScrollY-0.6)){
                 $.ajax({
                     type:"GET",
                     url:'http://localhost:8080/UserTopic/selectAllTopicTwo',
