@@ -15,7 +15,6 @@
     <script src="http://code.jquery.com/jquery-latest.js"></script>
 
 </head>
-
 <body>
 <!--提示框-->
 <div th:replace="alert ::  waring"></div>
@@ -67,7 +66,9 @@
                         <div  th:class="${Invitation.kindOfForumText != null ? 'LableText' : 'none'}" th:text="${Invitation.kindOfForumText}"></div>
                     </div>
                     <div class="Function">
-                        <div class="ReportInvitation" onclick="openReport(this)">举报</div>
+                        <div class="ReportInvitation" th:if="${session.userId} ne ${Invitation.userId}" onclick="openReport(this)">举报</div>
+                        <a class="editPost" th:if="${session.userId} eq ${Invitation.userId}" th:href="@{/update/toEditable(forumId=${Invitation.id})}">编辑</a>
+                        <button class="draftDelete" th:if="${session.userId} eq ${Invitation.userId}" th:value="${Invitation.id}">删除</button>
                         <div class="RemarkInvitation" onclick="OpenRemark(this)" title="">评论</div>
                         <a  th:href="@{/select/getForumById(forumId=${Invitation.id})}" class="CheckInvitation" onclick="PostDetails(this)">查看全文</a>
 <!--                        收藏-->
@@ -75,8 +76,6 @@
                             <div   onclick="Hoarding(this)" th:class="${Invitation.collectionForum ==null? 'CollectInvitation':'CollectInvitationYellow'}">&#xe644;</div>
                             <div class="Count">(<div th:text="${Invitation.collectionCount}" ></div>)</div>
                         </div>
-
-                        <div class="RewardInvitation">打赏</div>
 <!--                        喜欢-->
                         <div class="likeBox">
                             <div  onclick="Like(this)" th:class="${Invitation.likeForumId ==null? 'UpvoteInvitation':'UpvoteInvitationRed'}">&#xec7f;</div>

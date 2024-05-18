@@ -77,6 +77,26 @@ object-fit: cover;
     max-height: 470px;
 }
 
+.editPost{
+    cursor: pointer;
+    text-align: center;
+    line-height: 40px;
+    width: 15%;
+    height: 100%;
+    color: black;
+}
+
+.draftDelete{
+    cursor: pointer;
+    text-align: center;
+    line-height: 40px;
+    width: 10%;
+    height: 100%;
+    border: none;
+    background: none;
+    padding-bottom: 3px;
+}
+
 .UserName {
     cursor: pointer;
     font-size: 0.8em;

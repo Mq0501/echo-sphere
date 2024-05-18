@@ -152,10 +152,3 @@ function time(){
     },2000)
 }
 
-const abc = document.getElementById("abc")
-console.log(abc.value)
-if(abc.value == null){
-    console.log(111)
-}
-
-

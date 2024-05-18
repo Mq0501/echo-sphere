@@ -1,4 +1,13 @@
-﻿// 搜索框
+﻿//过滤标签，空格
+function setText(val) {
+    if (val != null && val != "") {
+        let re1 = new RegExp("<.+?>|&.+?;", "g"); //匹配html标签的正则表达式，"g"是搜索匹配多个符合的内容
+        let msg = val.replace(re1, ""); //执行替换成空字符
+        msg = msg.replace(/[\r\n]/g, ""); //去掉所有的换行符
+        return msg //获文本文字内容的前100个字符
+    }
+}
+// 搜索框
 const searchVal = document.getElementById("searchVal")
 searchVal.onclick= function(){
     const searchResult = document.getElementsByClassName("searchResult")[0]
@@ -52,7 +61,7 @@ searchVal.onclick= function(){
                         }else{
                             for(let i = 0; i < resultUser.length; i++){
                                 let introduce = resultUser[i].introduce
-                                if(introduce == null){
+                                if(introduce == null || introduce == "undefined"){
                                     introduce = ""
                                 }
                                 peopleNav.innerHTML =peopleNav.innerHTML + `<div class="aPeople">
