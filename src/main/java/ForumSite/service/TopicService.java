@@ -112,7 +112,7 @@ public interface TopicService {
      * 查询所有话题对应的作品的图片路径
      * @return 返回所有图片路径和话题的id和作品的id
      */
-    List<Topic> selectForumImgWithThreeForumImg();
+    List<Topic> selectForumImgWithThreeForumImg(Integer beginId, Integer endId);
 
     /**
      * @param topicId 贴子id
@@ -145,4 +145,11 @@ public interface TopicService {
      * @return 主键
      */
     int selectUserIsParticipateThisTopic(Integer topicId,Integer userId);
+
+    /**
+     * 根据用户i查询该用户参与的话题的图片
+     * @param id 用户id
+     * @return 话题图片
+     */
+    List<Topic> selectMyParticipateTopicImg(@Param("ID") Integer id);
 }

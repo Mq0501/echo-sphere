@@ -94,17 +94,15 @@
         (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
         from forumtext
         where id in
-        (select forumId from topic_forumText t where topicId = #{topicId})
+        (select forumId from topic_forumText t where topicId = #{topicId}) and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0'
     </select>
 
     <!--List<Topic> selectHighPartAndView();-->
     <select id="selectHighPartAndView" resultType="Topic">
-        select * from topic order by participate desc
-    </select>
-
-    <!--List<Topic> selectHighViewAndParticipateForumImg();-->
-    <select id="selectHighViewAndParticipateForumImg" resultType="Topic">
-        select f.id,f.forumImg,f.forumId from (
+        select * from topic
+        left join (
+        select m.id, m.forumId, m.forumImg,m.i from (
+        select f.id,f.forumImg,f.forumId,ROW_NUMBER() over() i from (
         select t.id as id,
         (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId) as forumImg,
         topic_forumText.forumId as forumId,
@@ -113,8 +111,29 @@
         from (select topic.id,topic.participate from topic) t
         left join
         topic_forumText
-        on t.id = topic_forumText.topicId order by participate desc
-        ) f where f.groupId between 0 and 7
+        on t.id = topic_forumText.topicId order by participate desc,t.id asc
+        ) f where (f.groupId between 0 and 7)
+        ) m) n
+        on n.id = topic.id
+        group by topic.id
+        order by topic.participate desc,topic.id asc
+    </select>
+
+    <!--List<Topic> selectHighViewAndParticipateForumImg(@Param("beginId") long beginId, @Param("endId")long endId);-->
+    <select id="selectHighViewAndParticipateForumImg" resultType="Topic">
+        select f.id,f.forumImg,f.forumId from (
+        select t.id as id,
+        (select forumtext.textImgPath from forumtext
+        where forumtext.id = topic_forumText.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0'
+        ) as forumImg,
+        topic_forumText.forumId as forumId,
+        t.participate as participate,
+        row_number() over (partition by t.id) groupId
+        from (select topic.id,topic.participate from topic) t
+        left join
+        topic_forumText
+        on t.id = topic_forumText.topicId order by participate desc,t.id asc
+        ) f where (f.groupId between 0 and 6) and f.forumImg is not null
     </select>
 
     <!--int updateTopicTitle(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);-->
@@ -127,14 +146,14 @@
         select * from topic where title like "%"#{content}"%"
     </select>
 
-    <!--List<Topic> selectForumImgWithThreeForumImg();-->
+    <!--List<Topic> selectForumImgWithThreeForumImg(@Param("beginId") Integer beginId, @Param("endId") Integer endId);-->
     <select id="selectForumImgWithThreeForumImg" resultType="Topic">
         select f.id,f.forumImg,f.forumId from (select topic.id,
-        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId order by forumtext.likeCount) forumImg,
+        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by forumtext.likeCount) forumImg,
         topic_forumText.forumId,row_number() over (partition by topic.id) groupId
         from topic
         left join
-        topic_forumText on topic_forumText.topicId = topic.id) f where f.groupId between 0 and 3
+        topic_forumText on topic_forumText.topicId = topic.id) f where (f.groupId between 0 and 3) and f.forumImg is not null and (f.id between #{beginId} and #{endId})
     </select>
 
     <!--List<User> selectAllUserOfThisTopic(@Param("topicId") Integer topicId);-->
@@ -156,5 +175,17 @@
     <!--Map<String,String> selectUserIsParticipateThisTopic(@Param("topicId")Integer topicId,@Param("userId") Integer userId);-->
     <select id="selectUserIsParticipateThisTopic" resultType="map">
         select id from topic_user where topicId = #{topicId} and userId = #{userId}
+    </select>
+
+    <!--List<Topic> selectMyParticipateTopicImg(@Param("ID") Integer id);-->
+    <select id="selectMyParticipateTopicImg" resultType="Topic">
+
+        select f.id,f.forumImg,f.forumId from (select topic.id,
+        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by forumtext.likeCount) forumImg,
+        topic_forumText.forumId,row_number() over (partition by topic.id) groupId
+        from topic
+        left join
+        topic_forumText on topic_forumText.topicId = topic.id) f where (f.groupId between 0 and 3) and f.id in
+        (select id from topic where id in (select topicId from topic_user where userId = #{ID}))
     </select>
 </mapper>

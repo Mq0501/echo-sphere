@@ -7,10 +7,8 @@ import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
 import ForumSite.service.*;
-import com.github.pagehelper.Page;
 import com.github.pagehelper.PageInfo;
 import io.swagger.annotations.*;
-import net.sf.jsqlparser.statement.values.ValuesStatement;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -726,7 +724,7 @@ public class UserContorller {
                 topicService.participateTopic(topicId,forumText.getUserId());
             }
             response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId" + topicId + "&isInsert=true";
+            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -765,7 +763,7 @@ public class UserContorller {
                 topicService.participateTopic(topicId,forumText.getUserId());
             }
             response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId" + topicId + "&isInsert=true";
+            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
         }
         response.setStatus(200);
         return "redirect:/select/selectAllAllowForumsFirst";
@@ -855,7 +853,7 @@ public class UserContorller {
                     topicService.participateTopic(topicId,forumText.getUserId());
                 }
                 response.setStatus(200);
-                return "redirect:/topic/findOneTopic?topicId" + topicId + "&isInsert=true";
+                return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
             }
         }
         response.setStatus(200);
@@ -1270,8 +1268,8 @@ public class UserContorller {
     @ApiOperation("查找所有话题 --- 其一")
     @GetMapping("/UserTopic/selectAllTopicOne")
     public String selectAllTopicOne(Integer pageNumber,@ApiIgnore("model") Model model){
-        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
-        List<Topic> topicForumImg = topicService.selectForumImgWithThreeForumImg();
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);;
+        List<Topic> topicForumImg = topicService.selectForumImgWithThreeForumImg(topics.getList().get(0).getId(),topics.getList().get(topics.getSize()-1).getId());
         String[] str = new String[3];
         int i = 0;
         for(Topic t : topics.getList()){
@@ -1293,7 +1291,7 @@ public class UserContorller {
     @ResponseBody
     public PageInfo<Topic> selectAllTopicTwo(Integer pageNumber,@ApiIgnore("model") Model model){
         PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
-        List<Topic> topicForumImg = topicService.selectForumImgWithThreeForumImg();
+        List<Topic> topicForumImg = topicService.selectForumImgWithThreeForumImg(topics.getList().get(0).getId(), topics.getList().get(topics.getSize() - 1).getId());
         String[] str = new String[3];
         int i = 0;
         for(Topic t : topics.getList()){
@@ -1349,9 +1347,23 @@ public class UserContorller {
 
     @ApiOperation("查询热门话题")
     @GetMapping("/topic/selectHotTopic")
-    public void selectHotTopic(){
+    public String selectHotTopic(@ApiIgnore("model") Model model){
         List<Topic> topics = topicService.selectHighPartAndView();
         List<Topic> topicSixForumImg = topicService.selectHighViewAndParticipateForumImg();
+        String[] str = new String[6];
+        int i = 0;
+        for(Topic t : topics){
+            for(Topic t2 : topicSixForumImg){
+                if(Objects.equals(t.getId(), t2.getId())){
+                    str[i++] = t2.getForumImg();
+                }
+            }
+            t.setImgs(str);
+            i = 0;
+            str = new String[6];
+        }
+        model.addAttribute("hotTopics",topics);
+        return "topic";
     }
 
     @ApiOperation("查询用户参与过的话题")
@@ -1359,6 +1371,19 @@ public class UserContorller {
     public String selectAllUserParticipateTopic(@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session){
         Integer userId = (Integer) session.getAttribute("userId");
         List<Topic> myParticipateTopic = topicService.selectAllUserParticateTopic(userId);
+        List<Topic> topicsImg = topicService.selectMyParticipateTopicImg(userId);
+        String[] str = new String[3];
+        int i = 0;
+        for(Topic t1: myParticipateTopic){
+            for(Topic t2 : topicsImg){
+                if(Objects.equals(t1.getId(), t2.getId())){
+                    str[i++] = t2.getForumImg();
+                }
+            }
+            t1.setImgs(str);
+            i = 0;
+            str = new String[3];
+        }
         model.addAttribute("myParticipateTopic",myParticipateTopic);
         return "joined";
     }
