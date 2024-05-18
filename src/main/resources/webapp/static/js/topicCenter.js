@@ -9,6 +9,12 @@ function setText(val) {
     }
 }
 
+// 防抖
+function dosubmit(btn){
+    //将表单提交按钮设置为不可用，这样就可以避免用户再次点击提交按钮
+    btn.disabled = true;
+}
+
 // 添加话题
 const add = document.getElementById("add")
 const  addCenterOut = document.getElementsByClassName("addCenterOut")[0]
@@ -264,10 +270,11 @@ function time(){
 }
 
 // 提交修改
-function modify(btn,content,btnCancel){
+function modify(btn,contentBox,btnCancel){
     btn.onclick = function (){
         const topicId = btn.value
-        if(content == ""){
+        let content = setText(contentBox.value)
+        if(content == "" || content == undefined){
             prompt("话题简介不得为空！！", "#084298", "#b6d4fe", "#cfe2ff");
         }else{
             $.ajax({
@@ -291,8 +298,7 @@ function modify(btn,content,btnCancel){
 }
 const reviseTrue = document.getElementsByClassName("reviseTrue")
 for(let i = 0; i < reviseTrue.length; i++){
-    let content = setText(reviseBriefly.value)
-    modify(reviseTrue[i],content,reviseCancelBtn[i])
+    modify(reviseTrue[i],reviseBriefly[i],reviseCancelBtn[i])
 }
 
 
