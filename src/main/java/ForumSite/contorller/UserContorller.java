@@ -294,14 +294,18 @@ public class UserContorller {
     @ApiOperation("更换图片背景")
     @ResponseBody
     @GetMapping("/Login/changeImg")
-    public void changeImg(@ApiIgnore("session") HttpSession session){
+    public String changeImg(@ApiIgnore("session") HttpSession session){
+        String str = null;
         if(i == 6){
-            session.setAttribute("changeImg",changeImg[i]);
+            String s = changeImg[i];
+            str = s;
             i = 0;
         } else {
-            session.setAttribute("changeImg",changeImg[i]);
+            String s = changeImg[i];
+            str = s;
             i++;
         }
+        return str;
     }
 
     @ApiOperation("退出登录")
