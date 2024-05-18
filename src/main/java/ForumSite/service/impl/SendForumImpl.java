@@ -472,31 +472,41 @@ public class SendForumImpl implements SendForumService {
             oldForum.setKindOfForumText(forum.getKindOfForumText());
         }
         if(file != null){
-            String houzui = file.getOriginalFilename().substring(file.getOriginalFilename().lastIndexOf(".")).toLowerCase();
-            if(houzui.equals(".jpg") || houzui.equals(".png")){
-                //更新图片  --- 删除以前的 并 将图片发到网上
-                if(oldForum.getTextImgPath() != null && !Objects.equals(oldForum.getTextImgPath(), ""))
-                   FtpUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
-               //增加照片向网络中
-                String fileName = UUID.randomUUID().toString() + houzui;
-                String finalPath = IP + "/img/" + fileName;
-                try {
-                    FtpUtil.uploadFile("/img",fileName,file.getInputStream());
-                } catch (IOException e) {
-                }
-                oldForum.setTextImgPath(finalPath);
-            } else if(houzui.equals(".mp4")) {
-                //更新视频  --- 删除以前的 并 将视频发到网上
-                if(oldForum.getTextVideoPath() != null && !Objects.equals(oldForum.getTextVideoPath(), ""))
+            if(Objects.equals(file.getOriginalFilename(), "")){
+                //删除以前的图片
+                if(oldForum.getTextImgPath() != null)
+                    FtpUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
+                if(oldForum.getTextVideoPath() != null)
                     FtpUtil.deleteFile("/video",oldForum.getTextVideoPath().substring(oldForum.getTextVideoPath().lastIndexOf("/") + 1));
-                //增加照片向网络中
-                String fileName = UUID.randomUUID().toString() + houzui;
-                String finalPath = IP + "/video/" + fileName;
-                try {
-                    FtpUtil.uploadFile("/video",fileName,file.getInputStream());
-                } catch (IOException e) {
+                oldForum.setTextImgPath(null);
+                oldForum.setTextVideoPath(null);
+            } else {
+                String houzui = file.getOriginalFilename().substring(file.getOriginalFilename().lastIndexOf(".")).toLowerCase();
+                if(houzui.equals(".jpg") || houzui.equals(".png")){
+                    //更新图片  --- 删除以前的 并 将图片发到网上
+                    if(oldForum.getTextImgPath() != null && !Objects.equals(oldForum.getTextImgPath(), ""))
+                        FtpUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
+                    //增加照片向网络中
+                    String fileName = UUID.randomUUID() + houzui;
+                    String finalPath = IP + "/img/" + fileName;
+                    try {
+                        FtpUtil.uploadFile("/img",fileName,file.getInputStream());
+                    } catch (IOException e) {
+                    }
+                    oldForum.setTextImgPath(finalPath);
+                } else if(houzui.equals(".mp4")) {
+                    //更新视频  --- 删除以前的 并 将视频发到网上
+                    if(oldForum.getTextVideoPath() != null && !Objects.equals(oldForum.getTextVideoPath(), ""))
+                        FtpUtil.deleteFile("/video",oldForum.getTextVideoPath().substring(oldForum.getTextVideoPath().lastIndexOf("/") + 1));
+                    //增加照片向网络中
+                    String fileName = UUID.randomUUID().toString() + houzui;
+                    String finalPath = IP + "/video/" + fileName;
+                    try {
+                        FtpUtil.uploadFile("/video",fileName,file.getInputStream());
+                    } catch (IOException e) {
+                    }
+                    oldForum.setTextVideoPath(finalPath);
                 }
-                oldForum.setTextVideoPath(finalPath);
             }
         }
         //数据库修改此贴子的信息
