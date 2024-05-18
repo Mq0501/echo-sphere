@@ -1031,6 +1031,7 @@ public class UserContorller {
         session.removeAttribute("isPut");
         model.addAttribute("isPut",isPut);
         session.setAttribute("topicId",topic.getId());
+        model.addAttribute("maxTime",topics.get(0).getMaxTime());
         model.addAttribute("topic",topic);
         model.addAttribute("topics",topics);
         model.addAttribute("users",users);
