@@ -9,8 +9,12 @@
 <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
 <link rel="stylesheet" href="../static/iconfont/iconfont.css" th:href="@{/iconfont/iconfont.css}">
 <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
+<link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+<link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <div class="navTop" th:replace="homePage::header"></div>
 <div class="box"></div>
 <div class="navHeader" th:replace="~{allTopic :: navHeader}">
@@ -57,4 +61,5 @@
 </body>
 <script th:src="@{/js/joined.js}"></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
 </html>

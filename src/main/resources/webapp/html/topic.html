@@ -7,8 +7,12 @@
 	</head>
 	<link rel="stylesheet" href="../static/css/topic.css" th:href="@{/css/topic.css}"/>
 	<link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
+	<link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+	<link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
 	<link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
 	<body>
+	<div class="waring" th:replace="~{alert :: waring}"></div>
+	<div class="confirm" th:replace="~{confilm :: confilm}"></div>
         <div class="navTop" th:replace="homePage::header"></div>
 		<div class="box"></div>
         <div class="navHeader">
@@ -59,5 +63,6 @@
 		</div>
 		<script src="../static/js/topic.js" th:src="@{/js/topic.js}"></script>
 		<script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
+	<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
 	</body>
 </html>
