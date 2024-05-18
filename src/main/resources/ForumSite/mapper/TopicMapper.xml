@@ -91,10 +91,10 @@
     <!--List<ForumText> selectThisTopic(@Param("topicId")Integer topicId);-->
     <select id="selectThisTopic" resultType="ForumText">
         select *,(select max(putTime) from forumtext where id in
-        (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
+        (select forumId from topic_forumText t where topicId = 33)) maxTime
         from forumtext
         where id in
-        (select forumId from topic_forumText t where topicId = #{topicId}) and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0'
+        (select forumId from topic_forumText t where topicId = 33) and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by putTime desc
     </select>
 
     <!--List<Topic> selectHighPartAndView();-->
@@ -188,4 +188,9 @@
         topic_forumText on topic_forumText.topicId = topic.id) f where (f.groupId between 0 and 3) and f.id in
         (select id from topic where id in (select topicId from topic_user where userId = #{ID}))
     </select>
+
+    <!--int updateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);-->
+    <update id="updateTopicIntroduce">
+        update topic set introduce = #{newIntroduce} where id = #{topicId}
+    </update>
 </mapper>

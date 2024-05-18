@@ -53,7 +53,6 @@ public class UserContorller {
     @ApiOperation("登录面板")
     @GetMapping("/Login")
     public String Login(@ApiIgnore("session") HttpSession session){
-        session.setAttribute("changeImg","http://123.57.144.143/WEB_IMG/BeautifulChange/1.png");
         return "Login";
     }
 
@@ -68,19 +67,7 @@ public class UserContorller {
     })
     @GetMapping("/Login/sendConfirmCode")
     public void sendConfirmCode(String email, @ApiIgnore("session") HttpSession session, @ApiIgnore("response") HttpServletResponse response){
-        if(session.getAttribute("minute") == null && !Objects.equals(email, "")){ //还没有发送验证码
-            String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
-            //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
-            session.setAttribute("realConfirmCode",confirmCode);
-            login.setOneMinuteLimit(session);
-        } else if(session.getAttribute("minute") != null && !Objects.equals(email, "")){
-            if(login.checkOneMinuteTime(session)){  //第一次发送的验证码超时了 要在册发送验证码
-                String confirmCode = login.sendEmail(email);  //confirmCode就是验证码
-                //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
-                session.setAttribute("realConfirmCode",confirmCode);
-                login.setOneMinuteLimit(session);
-            }
-        }
+        login.sendCodeSimple(email,session);
         response.setStatus(200);
     }
 
@@ -96,54 +83,7 @@ public class UserContorller {
     })
     @PostMapping("/Login/loginAndRegister")
     public String login(String email, String readUserConfirmCode, String isForgetPassword, @ApiIgnore("session")HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response) {
-        //从 session 对象中获取真正的验证码
-        String realConfirmCode = (String)session.getAttribute("realConfirmCode");
-        //从 session 对象中获取验证码的时间
-        if(session.getAttribute("minute")!=null){
-            if(!(login.checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
-                //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
-                User userByEmail = login.getUserByEmail(email);
-                if(userByEmail != null){
-                    if("true".equals(isForgetPassword)){  //老用户 忘记密码
-                        model.addAttribute("R", ResponUtil.OK);
-                        session.setAttribute("email",email);
-                        return "FindPassword";
-                    }
-                    // 该用户已经登陆过 ----》 直接进入首页
-                    login.setLoginMessage(session,userByEmail);
-                    return "redirect:/select/selectAllAllowForumsFirst";
-                } else {
-                    // 新用户 忘记密码
-                    if("true".equals(isForgetPassword)){
-                        model.addAttribute("L",ResponUtil.OK);
-                        model.addAttribute("core","用户未注册，请返回注册");
-//                        model.addAttribute("isNewUser","true");
-                        return "FindPassword";
-                    }
-                    // 登录该用户是 新用户
-                    model.addAttribute("email",email);
-                    session.setAttribute("email",email);
-                    return "SetNewUserPassword";
-                }
-            } else {
-                //忘记密码 验证码错误
-                if("true".equals(isForgetPassword)){
-                    model.addAttribute("L",ResponUtil.OK);
-                    model.addAttribute("core","验证码错误");
-//                    model.addAttribute("isNewUserCore","false");
-                    //false
-                    return "FindPassword";
-                }
-                //登录验证码错误
-//                login.getCSS(model,0);
-                model.addAttribute("isCodeSuccess","false");
-                model.addAttribute("CodeSuccessText","验证码错误");
-                model.addAttribute("email",email);
-                return "Login";
-            }
-        } else {
-            return "Login";
-        }
+        return login.loginAccount(email, readUserConfirmCode, isForgetPassword, session, model);
     }
 
     /**
@@ -158,33 +98,7 @@ public class UserContorller {
     })
     @PostMapping("/Login/setPasswordAndEmail")
     public String setPasswordAndEmail(String email,String password,@ApiIgnore("model")Model model,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
-        if(!Objects.equals(password, "") &&
-                password.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{6,10}$") &&
-                !Objects.equals(email, "") &&
-                email.matches("^([a-zA-Z0-9_-])+@([a-zA-Z0-9_-])+\\.([a-zA-Z0-9_-])+$")) {
-            User user = new User();
-            user.setEmail(email);
-            String newPassword = Encryption.encrypt(password,Encryption.key);
-            user.setPassword(newPassword);
-            //设置默认头像
-            user.setVatar("http://123.57.144.143/vatar/defaultUserVatar.png");
-            int rows = login.addNewUser(user);
-            if (rows != 0) {
-                //TODO 添加用户成功
-                return "SetNewUserMassage";
-            } else {
-                //TODO 添加用户失败
-                model.addAttribute("boxShadow", "0px 0px 3px 1px pink");
-                return "SetNewUserPassword";
-            }
-        } else {
-            //TODO 密码或邮箱不对
-//            login.getCSS(model,1);
-            model.addAttribute("isEmailAndPasswordSuccess","false");
-            model.addAttribute("email",email);
-            return "SetNewUserPassword";
-
-        }
+        return login.setEmailAndPassword(email, password, model);
     }
 
     /**
@@ -201,16 +115,14 @@ public class UserContorller {
     public String setUserNicknameAndSex(String nickname,String sex,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         String email = (String) session.getAttribute("email");
         if(nickname.length() <= 10 && sex.length() <= 1 && login.setUserMassage(nickname,sex,email) != 0){
-            //TODO 设置用户的昵称和性别成功
+            //设置用户的昵称和性别成功
             model.addAttribute("R", ResponUtil.OK);  // true
             session.setAttribute("nickname",nickname);
             return "redirect:/select/selectAllAllowForumsFirst";
         } else {
-            //TODO 设置失败
+            //设置失败
             model.addAttribute("R", ResponUtil.ERROR);  // false
             return "SetNewUserMassage";
-
-
         }
     }
 
@@ -227,10 +139,10 @@ public class UserContorller {
             String newPassword = Encryption.encrypt(password, Encryption.key);
             int i = login.updatePasswordByEmail(email, newPassword);
             if(i > 0){
-                // TODO 修改成功
+                //修改成功
                 return "Login";
             } else {  //i <= 0
-                // TODO 修改失败
+                //修改失败
                 return "FindPassword";
             }
         }
@@ -250,45 +162,7 @@ public class UserContorller {
     })
     @PostMapping ("/Login/loginByEmailAndPassword")
     public String loginByEmailAndPassword(String email,String password,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response,@ApiIgnore("session") HttpSession session){
-        String newPassword = Encryption.encrypt(password,Encryption.key);
-        if(email != null && newPassword != null && !email.isEmpty() && !newPassword.isEmpty()) {
-            boolean isExistence = login.selectUserByEmailAndPassword(email, newPassword);
-            User userMassage = login.getUserByEmail(email);
-            if(isExistence && "admin@admin.com".equals(userMassage.getEmail())){
-                //是管理员
-                login.setLoginMessage(session,userMassage);
-                response.setStatus(HttpServletResponse.SC_OK);
-                return "backStage";
-            }
-            if (isExistence) {
-                //账号或密码都正确
-                login.setLoginMessage(session,userMassage);
-                response.setStatus(HttpServletResponse.SC_OK);
-                return "redirect:/select/selectAllAllowForumsFirst";
-            } else {
-                //账号或密码错误
-                if (userMassage == null) { //账号错误
-//login.getCSS(model,2);
-                    model.addAttribute("isEmailCorrect","false");
-                    model.addAttribute("errorText","邮箱或密码错误");
-                    model.addAttribute("email",email);
-                    return "Login";
-                } else {
-//                    login.getCSS(model,3);
-                    model.addAttribute("isPasswordCorrect","false");
-                    model.addAttribute("errorText","邮箱或密码错误");
-
-                    //密码错误  userByEmail != null
-                    return "Login";
-                }
-            }
-        } else {
-//            login.getCSS(model,4);
-            model.addAttribute("isEmailAndPasswordNotEmpty","false");
-            model.addAttribute("errorText","邮箱或密码错误");
-
-            return "Login";
-        }
+        return login.loginByEmailAndPassword(email,password,model,response,session);
     }
 
     @ApiOperation("更换图片背景")
@@ -297,12 +171,10 @@ public class UserContorller {
     public String changeImg(@ApiIgnore("session") HttpSession session){
         String str = null;
         if(i == 6){
-            String s = changeImg[i];
-            str = s;
+            str = changeImg[i];
             i = 0;
         } else {
-            String s = changeImg[i];
-            str = s;
+            str = changeImg[i];
             i++;
         }
         return str;
@@ -341,42 +213,7 @@ public class UserContorller {
     })
     @PostMapping("/message/sendPersonMessage")
     public String sendPersonMessage(Integer isNotice,Integer receiveId,String content,Integer fotumId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        if(content.length() <= 200){
-            Integer sendId = null;
-            ForumText forum = null;
-            User receiveUser = managerService.selectUserById(receiveId);
-            if(isNotice != null){
-                sendId = 1;
-                User commentUser = managerService.selectUserById((Integer)session.getAttribute("userId"));
-                receiveUser.setVatar(commentUser.getVatar());
-                receiveUser.setNickname(commentUser.getNickname());
-                forum = selectForumService.selectForumById(fotumId, receiveId);
-            }
-            else
-                sendId = (Integer)session.getAttribute("userId");
-            User sendUser = managerService.selectUserById(sendId);
-            MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
-                    sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
-                    null,"0");
-            if(fotumId != null && forum != null){
-                messageAndComment.setForumImg(forum.getTextImgPath());
-                messageAndComment.setForumId(fotumId);
-            }
-            if(!messageAndComment.getContext().isEmpty()){
-                if(messageService.sendMessage(messageAndComment)!=0){
-                    //TODO 发送成功
-                    model.addAttribute("userMessage",receiveUser);
-                    model.addAttribute("isPut","true");  //成功
-                } else {
-                    //TODO 发送失败
-                    model.addAttribute("isPut", "false");  //失败
-                }
-            }
-            response.setStatus(200);
-        } else {
-            //TODO 发送失败
-            model.addAttribute("isPut", "false");  //失败
-        }
+        messageService.loginUserSendMessageSimple(isNotice,receiveId,content,fotumId,session,model,response);
         return "sendMessage";
     }
 
@@ -388,27 +225,7 @@ public class UserContorller {
     @PostMapping("/message/sendCommentMessage")
     @ResponseBody
     public void sendCommentMessage(Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        if(content.length() <= 200){
-            Integer sendId = (Integer)session.getAttribute("userId");
-            User sendUser = managerService.selectUserById(sendId);
-            MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
-                    sendUser.getNickname(),content,receiveId,null,null,
-                    null,"1");
-            ForumText forum = selectForumService.selectForumById(receiveId,-1);
-            if(!messageAndComment.getContext().isEmpty()){
-                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true,null) != 0){
-                    //TODO 发送成功
-                    model.addAttribute("isPut","true");  //成功
-                } else {
-                    //TODO 发送失败
-                    model.addAttribute("isPut", "false");  //失败
-                }
-            }
-        } else {
-            //TODO 发送失败
-            model.addAttribute("isPut", "false");  //失败
-        }
-        response.setStatus(200);
+        messageService.sendCommentSimple(receiveId,content,session,model,response);
     }
 
     @ApiOperation("登录用户发评论 ---- 个人中心发评论")
@@ -419,27 +236,7 @@ public class UserContorller {
     })
     @PostMapping("/message/sendCommentMessageInPersonCentry")
     public String sendCommentMessageInPersonCentry(Integer otherUserId,Integer receiveId,String content,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
-        if(content.length() <= 200){
-            Integer sendId = (Integer)session.getAttribute("userId");
-            User sendUser = managerService.selectUserById(sendId);
-            MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
-                    sendUser.getNickname(),content,receiveId,null,null,
-                    null,"1");
-            ForumText forum = selectForumService.selectForumById(receiveId,-1);
-            if(!messageAndComment.getContext().isEmpty()){
-                if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true,null) != 0){
-                    //TODO 发送成功
-                    model.addAttribute("isPut","true");  //成功
-                } else {
-                    //TODO 发送失败
-                    model.addAttribute("isPut", "false");  //失败
-                }
-            }
-        } else {
-            //TODO 发送失败
-            model.addAttribute("isPut", "false");  //失败
-        }
-        response.setStatus(200);
+        messageService.sendCommentInOwnCentry(otherUserId,receiveId,content,session,model,response);
         return "redirect:/personalCenter/getSpecialUserMessage?userId=" + otherUserId;
     }
 
@@ -699,14 +496,7 @@ public class UserContorller {
     @PostMapping("/option/sendForumPhoto")
     //这里的photo就是文件的属性的 name
     public String sendForumPhoto(@ApiParam(value = "贴子信息（不必全填）") ForumText forumText,Integer topicId,@ApiParam(value = "图片文件") MultipartFile photo,@ApiIgnore("session") HttpSession session, @ApiIgnore("model")Model model, @ApiIgnore("response") HttpServletResponse response) {
-        forumText.setUserId((Integer)session.getAttribute("userId"));
-        if(sendForum.putForumPhoto(forumText,photo,session)) {  //上传图片
-            String isPut = sendForum.isPut(forumText);
-            session.setAttribute("isPut", isPut);
-        }
-        else
-            session.setAttribute("isPut","false");
-
+        String result = sendForum.sendForumPhoto(forumText, topicId, photo, session, model, response);
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){  //不是空字符串
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
@@ -715,38 +505,13 @@ public class UserContorller {
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
-        //话题发送判断
-        if(topicId != null && forumText.getId() != null){
-            if(topicService.selectOneTopicById(topicId) != null) {
-                //将贴子放入该话题
-                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
-                //增加贴子的参与度
-                topicService.changeParticipateAndViewCount(topicId,1,true);
-            }
-            //判断该用户是否参与过该话题，没有参与过，就参与
-            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
-                topicService.participateTopic(topicId,forumText.getUserId());
-            }
-            response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
-        }
-        response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst";
+        return result;
     }
 
     @ApiOperation(value = "登录用户发送视频")
     @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumVideo")
     public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        forumText.setUserId((Integer)session.getAttribute("userId"));
-        if(sendForum.putForumVideo(forumText,video,session)) {//上传视频
-            String isPut = sendForum.isPut(forumText);
-            session.setAttribute("isPut", isPut);
-        }
-        else
-            session.setAttribute("isPut","false");
-
-
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
@@ -755,37 +520,13 @@ public class UserContorller {
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
-        //话题发送判断
-        if(topicId != null && forumText.getId() != null){
-            if(topicService.selectOneTopicById(topicId) != null) {
-                //将贴子放入该话题
-                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
-                //增加贴子的参与度
-                topicService.changeParticipateAndViewCount(topicId,1,true);
-            }
-            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
-                topicService.participateTopic(topicId,forumText.getUserId());
-            }
-            response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
-        }
-        response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst";
-
+        return sendForum.sendForumVideo(forumText,video,topicId,session,model,response);
     }
 
     @ApiOperation(value = "登录用户发送文本")
     @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumText")
     public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
-        forumText.setUserId((Integer)session.getAttribute("userId"));
-        if(sendForum.putForumText(forumText)){  //上传文本
-            String isPut = sendForum.isPut(forumText);
-            session.setAttribute("isPut", isPut);
-        }
-        else
-            session.setAttribute("isPut","false");
-
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
@@ -794,74 +535,22 @@ public class UserContorller {
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
-        //话题发送判断
-        if(topicId != null && forumText.getId() != null){
-            if(topicService.selectOneTopicById(topicId) != null) {
-                //将贴子放入该话题
-                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
-                //增加贴子的参与度
-                topicService.changeParticipateAndViewCount(topicId,1,true);
-            }
-            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
-                topicService.participateTopic(topicId,forumText.getUserId());
-            }
-            response.setStatus(200);
-            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
-        }
-        response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst";
+        return sendForum.sendForumText(forumText,topicId,session,response);
     }
 
     @ApiOperation(value = "登录用户发送图片 + 文本，或视频 + 文本")
     @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumTextAndPhoto")
     public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
-        Integer flag = null;
-        if(file != null){
-            forumText.setUserId((Integer)session.getAttribute("userId"));
-            String originalFilename = file.getOriginalFilename();
-            String houzui = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
-            if(houzui.equals(".jpg") || houzui.equals(".png"))
-                flag = 0;
-            else if (houzui.equals(".mp4"))
-                flag = 1;
-            if(flag != null){ //上传图片和文本
-                if(flag == 0)
-                    sendForum.putForumTextAndPhoto(forumText,file,session);
-                if(flag == 1)
-                    sendForum.putForumTextAndVideo(forumText,file,session);
-                String isPut = sendForum.isPut(forumText);
-                session.setAttribute("isPut", isPut);
-            }
+        //定时发送判断
+        if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
+            TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
+            if(task != null)
+                managerMap.put(forumText.getId(),task);
             else
-                session.setAttribute("isPut","false");
-
-
-            //定时发送判断
-            if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
-                TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
-                if(task != null)
-                    managerMap.put(forumText.getId(),task);
-                else
-                    sendForum.marketForumTimeToZero(forumText.getId());
-            }
-            //话题发送判断
-            if(topicId != null && forumText.getId() != null){
-                if(topicService.selectOneTopicById(topicId) != null) {
-                    //将贴子放入该话题
-                    topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
-                    //增加贴子的参与度
-                    topicService.changeParticipateAndViewCount(topicId,1,true);
-                }
-                if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
-                    topicService.participateTopic(topicId,forumText.getUserId());
-                }
-                response.setStatus(200);
-                return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
-            }
+                sendForum.marketForumTimeToZero(forumText.getId());
         }
-        response.setStatus(200);
-        return "redirect:/select/selectAllAllowForumsFirst";
+        return sendForum.sendForumTextAndPhoto(forumText,file,topicId,session,model,response);
     }
 
     @ApiOperation(value = "登录用户删除贴子")

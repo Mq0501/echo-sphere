@@ -2,7 +2,9 @@ package ForumSite.service;
 
 import ForumSite.pojo.User;
 import org.springframework.ui.Model;
+import springfox.documentation.annotations.ApiIgnore;
 
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 public interface LoginService {
@@ -82,4 +84,24 @@ public interface LoginService {
     void setLoginMessage(HttpSession session,User user);
 
     void deleteUserMessage(HttpSession session);
+
+    /**
+     * 发送验证码
+     */
+    void sendCodeSimple(String email,HttpSession session);
+
+    /**
+     * 检验验证码
+     */
+    String loginAccount(String email, String readUserConfirmCode, String isForgetPassword,HttpSession session,Model model);
+
+    /**
+     * 设置邮箱密码
+     */
+    String setEmailAndPassword(String email,String password,Model model);
+
+    /**
+     * 邮箱密码登录
+     */
+    String loginByEmailAndPassword(String email, String password,Model model,HttpServletResponse response,HttpSession session);
 }

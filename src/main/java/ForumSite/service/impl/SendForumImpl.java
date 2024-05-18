@@ -7,11 +7,14 @@ import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
 import ForumSite.service.ManagerService;
 import ForumSite.service.SendForumService;
+import ForumSite.service.TopicService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.ui.Model;
 import org.springframework.web.multipart.MultipartFile;
 
 import javax.servlet.ServletContext;
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.File;
 import java.io.IOException;
@@ -29,6 +32,10 @@ public class SendForumImpl implements SendForumService {
     private FollowAndLikeMapper followAndLikeMapper;
     @Autowired
     private ManagerService managerService;
+    @Autowired
+    SendForumService sendForum;
+    @Autowired
+    TopicService topicService;
     private final Timer time = new Timer();
     private final String IP = "http://123.57.144.143";
 
@@ -394,7 +401,6 @@ public class SendForumImpl implements SendForumService {
                     forumTextMapper.updataTimeAndisDraft(forumId,"0","0");
                 }
             };
-            System.out.println(betweenNowTime);
             time.schedule(task,betweenNowTime);
             return task;
         } else {
@@ -477,7 +483,6 @@ public class SendForumImpl implements SendForumService {
                 try {
                     FtpUtil.uploadFile("/img",fileName,file.getInputStream());
                 } catch (IOException e) {
-                    System.out.println("有异常");
                 }
                 oldForum.setTextImgPath(finalPath);
             } else if(houzui.equals(".mp4")) {
@@ -490,7 +495,6 @@ public class SendForumImpl implements SendForumService {
                 try {
                     FtpUtil.uploadFile("/video",fileName,file.getInputStream());
                 } catch (IOException e) {
-                    System.out.println("有异常");
                 }
                 oldForum.setTextVideoPath(finalPath);
             }
@@ -511,5 +515,128 @@ public class SendForumImpl implements SendForumService {
             isPut = "limitTimePut";
         }
         return isPut;
+    }
+
+    @Override
+    public String sendForumPhoto(ForumText forumText, Integer topicId, MultipartFile photo, HttpSession session, Model model, HttpServletResponse response) {
+        forumText.setUserId((Integer)session.getAttribute("userId"));
+        if(sendForum.putForumPhoto(forumText,photo,session)) {  //上传图片
+            String isPut = sendForum.isPut(forumText);
+            session.setAttribute("isPut", isPut);
+        }
+        else
+            session.setAttribute("isPut","false");
+
+        //话题发送判断
+        if(topicId != null && forumText.getId() != null){
+            if(topicService.selectOneTopicById(topicId) != null) {
+                //将贴子放入该话题
+                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+                //增加贴子的参与度
+                topicService.changeParticipateAndViewCount(topicId,1,true);
+            }
+            //判断该用户是否参与过该话题，没有参与过，就参与
+            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                topicService.participateTopic(topicId,forumText.getUserId());
+            }
+            response.setStatus(200);
+            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
+        }
+        response.setStatus(200);
+        return "redirect:/select/selectAllAllowForumsFirst";
+    }
+
+    @Override
+    public String sendForumVideo(ForumText forumText, MultipartFile video, Integer topicId, HttpSession session, Model model, HttpServletResponse response) {
+        forumText.setUserId((Integer)session.getAttribute("userId"));
+        if(sendForum.putForumVideo(forumText,video,session)) {//上传视频
+            String isPut = sendForum.isPut(forumText);
+            session.setAttribute("isPut", isPut);
+        }
+        else
+            session.setAttribute("isPut","false");
+        //话题发送判断
+        if(topicId != null && forumText.getId() != null){
+            if(topicService.selectOneTopicById(topicId) != null) {
+                //将贴子放入该话题
+                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+                //增加贴子的参与度
+                topicService.changeParticipateAndViewCount(topicId,1,true);
+            }
+            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                topicService.participateTopic(topicId,forumText.getUserId());
+            }
+            response.setStatus(200);
+            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
+        }
+        response.setStatus(200);
+        return "redirect:/select/selectAllAllowForumsFirst";
+    }
+
+    @Override
+    public String sendForumText(ForumText forumText, Integer topicId, HttpSession session, HttpServletResponse response) {
+        forumText.setUserId((Integer)session.getAttribute("userId"));
+        if(sendForum.putForumText(forumText)){  //上传文本
+            String isPut = sendForum.isPut(forumText);
+            session.setAttribute("isPut", isPut);
+        }
+        else
+            session.setAttribute("isPut","false");
+        //话题发送判断
+        if(topicId != null && forumText.getId() != null){
+            if(topicService.selectOneTopicById(topicId) != null) {
+                //将贴子放入该话题
+                topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+                //增加贴子的参与度
+                topicService.changeParticipateAndViewCount(topicId,1,true);
+            }
+            if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                topicService.participateTopic(topicId,forumText.getUserId());
+            }
+            response.setStatus(200);
+            return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
+        }
+        response.setStatus(200);
+        return "redirect:/select/selectAllAllowForumsFirst";
+    }
+
+    @Override
+    public String sendForumTextAndPhoto(ForumText forumText, MultipartFile file, Integer topicId, HttpSession session, Model model, HttpServletResponse response) {
+        Integer flag = null;
+        if(file != null){
+            forumText.setUserId((Integer)session.getAttribute("userId"));
+            String originalFilename = file.getOriginalFilename();
+            String houzui = originalFilename.substring(originalFilename.lastIndexOf(".")).toLowerCase();
+            if(houzui.equals(".jpg") || houzui.equals(".png"))
+                flag = 0;
+            else if (houzui.equals(".mp4"))
+                flag = 1;
+            if(flag != null){ //上传图片和文本
+                if(flag == 0)
+                    sendForum.putForumTextAndPhoto(forumText,file,session);
+                if(flag == 1)
+                    sendForum.putForumTextAndVideo(forumText,file,session);
+                String isPut = sendForum.isPut(forumText);
+                session.setAttribute("isPut", isPut);
+            }
+            else
+                session.setAttribute("isPut","false");
+            //话题发送判断
+            if(topicId != null && forumText.getId() != null){
+                if(topicService.selectOneTopicById(topicId) != null) {
+                    //将贴子放入该话题
+                    topicService.addForumToTopic(topicId, forumText.getId(), forumText.getUserId());
+                    //增加贴子的参与度
+                    topicService.changeParticipateAndViewCount(topicId,1,true);
+                }
+                if(topicService.selectUserIsParticipateThisTopic(topicId,forumText.getUserId()) == 0){
+                    topicService.participateTopic(topicId,forumText.getUserId());
+                }
+                response.setStatus(200);
+                return "redirect:/topic/findOneTopic?topicId=" + topicId + "&isInsert=true";
+            }
+        }
+        response.setStatus(200);
+        return "redirect:/select/selectAllAllowForumsFirst";
     }
 }

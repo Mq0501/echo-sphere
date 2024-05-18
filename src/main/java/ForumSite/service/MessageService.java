@@ -2,7 +2,11 @@ package ForumSite.service;
 
 import ForumSite.pojo.MessageAndComment;
 import com.github.pagehelper.PageInfo;
+import org.springframework.ui.Model;
+import springfox.documentation.annotations.ApiIgnore;
 
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import java.util.List;
 
 public interface MessageService {
@@ -75,4 +79,16 @@ public interface MessageService {
      * @param reserveId 接收者id
      */
     int updateCheckTime(Integer sendId,Integer reserveId);
+
+    /**
+     * 登录用户发私信
+     */
+    void loginUserSendMessageSimple(Integer isNotice, Integer receiveId, String content, Integer fotumId,HttpSession session,Model model,HttpServletResponse response);
+
+    /**
+     * 首页发评论
+     */
+    void sendCommentSimple(Integer receiveId,String content,HttpSession session,Model model,HttpServletResponse response);
+
+    void sendCommentInOwnCentry(Integer otherUserId,Integer receiveId,String content,HttpSession session,Model model,HttpServletResponse response);
 }
