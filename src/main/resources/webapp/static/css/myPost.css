@@ -73,6 +73,7 @@ body {
 .draftTag{
     margin-top: 20px;
     font-size: 15px;
+    margin-right: 20px;
 }
 
 .draftTag i{

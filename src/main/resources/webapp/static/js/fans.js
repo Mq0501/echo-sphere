@@ -9,6 +9,15 @@ function setText(val) {
     }
 }
 
+// 简介渲染
+const fansUpdate = document.getElementsByClassName("fansUpdate")
+for(let i = 0; i < fansUpdate.length; i++){
+    if(fansUpdate[i].innerHTML == "undefined"){
+        document.getElementsByClassName("fansUpdate")[i].innerHTML = ""
+    }
+}
+
+
 // 移除粉丝
 function removeFans(btn){
     let fansId = btn.value
@@ -96,7 +105,6 @@ const fansUserId = document.getElementsByClassName("followedUserId")
 for(let i = 0; i < concernBtn.length; i++){
     concernBtn[i].onclick = function (){
         let followedUserId = fansUserId[i].value
-        console.log(followedUserId)
         $.ajax({
             url: `http://localhost:8080/follow/addFollow`,
             type: "GET",
@@ -105,7 +113,7 @@ for(let i = 0; i < concernBtn.length; i++){
             },
             success: function (result) {
                 prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
-                time()
+                concernBtn[i].style.display = "none"
             },
             error: function (error) {
                 console.log(error);

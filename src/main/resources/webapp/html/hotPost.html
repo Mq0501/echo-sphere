@@ -22,7 +22,7 @@
         <div class="itemOut" th:each="page,status : ${page.list}">
             <div class="item">
                 <div class="itemHead">
-                    <a class="userImg"><img th:src="${page.sendUserVatar}"></a>
+                    <a class="userImg" th:href="@{/personalCenter/getSpecialUserMessage(userId=${page.userId})}"><img th:src="${page.sendUserVatar}"></a>
                     <a class="userName" th:href="@{/personalCenter/getSpecialUserMessage(userId=${page.userId})}" th:text="${page.userNickname}">name</a>
                     <a class="concern" th:href="@{/select/getForumById(forumId=${page.id})}">查看原文</a>
                 </div>

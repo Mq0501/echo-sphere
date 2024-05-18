@@ -263,3 +263,36 @@ function time(){
     },2000)
 }
 
+// 提交修改
+function modify(btn,content,btnCancel){
+    btn.onclick = function (){
+        const topicId = btn.value
+        if(content == ""){
+            prompt("话题简介不得为空！！", "#084298", "#b6d4fe", "#cfe2ff");
+        }else{
+            $.ajax({
+                url: "http://localhost:8080/topic/updateTopic",
+                type: "POST",
+                data: {
+                    newIntroduce: content,
+                    topicId: topicId,
+                },
+                success: function (result) {
+                    prompt("修改话题成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    btnCancel.onclick()
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
+        }
+    }
+}
+const reviseTrue = document.getElementsByClassName("reviseTrue")
+for(let i = 0; i < reviseTrue.length; i++){
+    let content = setText(reviseBriefly.value)
+    modify(reviseTrue[i],content,reviseCancelBtn[i])
+}
+
+

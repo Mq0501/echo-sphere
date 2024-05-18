@@ -16,9 +16,9 @@ function textNull(){
 function postFun(){
     //关注
     const concern = document.getElementsByClassName("concern")
-    const likeBtn = document.getElementsByClassName("likeBtn")
-    const likeForumId = document.getElementsByClassName("likeForumId")
-    const likeNum = document.getElementsByClassName("likeNum")
+    let likeBtn = document.getElementsByClassName("likeBtn")
+    let likeForumId = document.getElementsByClassName("likeForumId")
+    let likeNum = document.getElementsByClassName("likeNum")
     for(let i = 0; i < likeForumId.length; i++){
         let isLike = likeForumId[i].value
         clickLike(likeBtn[i],isLike,likeNum[i])
@@ -189,7 +189,7 @@ window.onload = function (){
                                 <div class="textTitle">${textTitle}</div>
                                 <p class="textCenter">${text}</p>
                             </a>
-                                <div class="like"><button class="likeBtn" value="${postList[i].id}"><i class="iconfont">&#xec7f;</i></button><span>${postList[i].likeCount}</span>人点赞</div>
+                                <div class="like"><button class="likeBtn" value="${postList[i].id}"><i class="iconfont">&#xec7f;</i></button><span class="likeNum">${postList[i].likeCount}</span>人点赞</div>
                                 <input class="likeForumId" value="${postList[i].likeForumId}" style="display: none">
                         </div>
                     </div>`
@@ -212,7 +212,7 @@ window.onload = function (){
                             <div class="textTitle">${textTitle}</div>
                             <p class="textCenter">${text}</p>
                            </a>
-                        <div class="like"><button class="likeBtn" value="${postList[i].id}"><i class="iconfont">&#xec7f;</i></button><span>${postList[i].likeCount}</span>人点赞</div>
+                        <div class="like"><button class="likeBtn" value="${postList[i].id}"><i class="iconfont">&#xec7f;</i></button><span class="likeNum">${postList[i].likeCount}</span>人点赞</div>
                         <input class="likeForumId" value="${postList[i].likeForumId}" style="display: none">
                     </div>
                 </div>`
@@ -232,7 +232,7 @@ window.onload = function (){
                              <div class="textTitle">${textTitle}</div>
                             <p class="textCenter">${text}</p>
                          </a>
-                        <div class="like"><button class="likeBtn" value="${postList[i].id}"><i class="iconfont">&#xec7f;</i></button><span>${postList[i].likeCount}</span>人点赞</div>
+                        <div class="like"><button class="likeBtn" value="${postList[i].id}"><i class="iconfont">&#xec7f;</i></button><span class="likeNum">${postList[i].likeCount}</span>人点赞</div>
                         <input class="likeForumId" value="${postList[i].likeForumId}" style="display: none">
                          </div>
                             </div>`
