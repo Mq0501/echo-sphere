@@ -27,7 +27,7 @@ body{
 #dialogBox{
     width: 550px;
     height: 180px;
-    padding: 5px 0 0 8px;
+    padding: 10px 0 0 8px;
     border: solid 1px #a4a4a4;
     font-size: 14px;
     resize: none;
@@ -53,6 +53,7 @@ button{
 .talksClose{
     color: gray;
     background-color: #eeeeee;
+    padding: 4px 12px 5px 12px;
 }
 
 a{

@@ -110,6 +110,8 @@ body {
     color: #699f69;
     cursor: pointer;
     margin-right: 10px;
+    position: relative;
+    bottom: 6px;
 }
 
 .noticeOut .notice .noticeNav .oneNotice .noticeFun .user_Mess .noticeDetail {
