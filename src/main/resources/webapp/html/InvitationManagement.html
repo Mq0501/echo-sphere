@@ -96,10 +96,10 @@
 
                 </td>
                 <td th:id = "${Invitation.id}" th:text="${status.index} + 1"></td>
-                <td th:if="${Invitation.kindOfForumText != null}" th:text = "${Invitation.kindOfForumText}"></td>
-                <td th:if="${Invitation.kindOfForumText == null}" >暂无标签</td>
-                <td th:if="${Invitation.textTitle != null}" th:text = "${Invitation.textTitle}"></td>
-                <td th:if="${Invitation.textTitle == null}" >暂无标题</td>
+                <td th:if="${Invitation.kindOfForumText != null && Invitation.kindOfForumText != '' }" th:text = "${Invitation.kindOfForumText}"></td>
+                <td th:if="${Invitation.kindOfForumText ==null || Invitation.kindOfForumText==''}" >暂无标签</td>
+                <td th:if="${Invitation.textTitle != null && Invitation.textTitle != ''}" th:text = "${Invitation.textTitle}"></td>
+                <td th:if="${Invitation.textTitle==null || Invitation.textTitle==''}" >暂无标题</td>
                 <td th:text = "${Invitation.putTime}"></td>
                 <td >
                     <a  th:href="@{/select/getForumById(forumId=${Invitation.id})}" class="Detail" onclick="PostDetails(this)">查看全文</a>
