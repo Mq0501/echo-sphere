@@ -4,6 +4,12 @@ if(isFollow == "true"){
     concernBtn.innerHTML = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
 }
 
+// 个人信息
+const motto = document.getElementsByClassName("motto")[0]
+if(motto.innerHTML == "undefined"){
+    document.getElementsByClassName("motto")[0].innerHTML = ""
+}
+
 //过滤标签，空格
 function setText(val) {
     if (val != null && val != "") {
@@ -157,7 +163,6 @@ function concern(btn){
                     success: function (result) {
                         prompt("已取消关注！！", "#507a49", "#cfdcc3", "#e2efda");
                         btn.innerHTML = "<i class=\"iconfont\">&#xe60e;</i>添加关注"
-                        time()
                     },
                     error: function (error) {
                         console.log(error);
@@ -175,7 +180,6 @@ function concern(btn){
                 success: function (result) {
                     prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
                     btn.innerHTML = "<i class=\"iconfont\">&#xe72c;</i>取消关注"
-                    time()
                 },
                 error: function (error) {
                     console.log(error);

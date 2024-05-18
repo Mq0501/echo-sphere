@@ -39,7 +39,7 @@
             <div class="searchBox">
                 <form action="" class="headSearch headNav">
                     <i class="iconfont">&#xe8b9;</i>
-                    <input type="text" id="searchVal" placeholder="搜索用户、标签">
+                    <input type="text" id="searchVal" placeholder="搜索用户、文章">
                     <input type="text" style="display: none;">
                 </form>
                 <div class="searchResult">
@@ -60,13 +60,13 @@
             </div>
             <!--通知-->
             <div class="notice headNav">
-                <a th:href="@{'/message/selectPrivateMessageTwo?sendId=1'}"><i class="iconfont">&#xe759;</i></a>
+                <a th:href="@{'/message/selectPrivateMessageTwo?sendId=1'}" title="通知"><i class="iconfont">&#xe759;</i></a>
             </div>
             <!--私信-->
-            <div class="privateMess headNav"><a class="sendMessage" th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
+            <div class="privateMess headNav"><a class="sendMessage" title="私信" th:href="@{/message/selectPrivateMessage?pageNumber=1}"><i class="iconfont">&#xe602;</i></a></div>
             <!-- 更多功能点击显示 -->
             <div class="headMove headNav" id="headMove">
-                    <a class="signOut"><i class="iconfont">&#xe605;</i></a>
+                    <a class="signOut" title="退出登录"><i class="iconfont">&#xe605;</i></a>
             </div>
         </div>
     </div>

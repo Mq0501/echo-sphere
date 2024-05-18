@@ -67,7 +67,7 @@
                                             <div class="viewVolume">浏览量<span th:text="${topic.viewVolume}"></span></div>
                                         </div>
                                     </div>
-                                    <a class="lookTopic">点击查看</a>
+                                    <a class="lookTopic" th:href="@{/topic/findOneTopic(topicId=${topic.id})}">点击查看</a>
                                 </div>
                                 <div class="popCen" th:text="${topic.introduce}"></div>
                             </div>
@@ -84,15 +84,16 @@
                                         <div class="addBox">
                                             <p class="addTitleHead" th:text="${topic.title}">话题标题</p>
                                         </div>
-                                        <div class="addContent">
+                                        <form class="addContent">
                                             <div class="addBox">
                                                 <p class="addBrieflyTit">话题简介</p>
-                                                <p class="words">还可输入<span class="wordNum">100</span>字</p>
-                                                <textarea name="" class="reviseBriefly" cols="" rows="" th:value="${topic.introduce}"></textarea>
+                                                <p class="words">还可输入<span class="wordsNumber">100</span>字</p>
+                                                <textarea name="newIntroduce" class="reviseBriefly" cols="" rows="" th:text="${topic.introduce}"></textarea>
                                             </div>
-                                            <button class="reviseCancelBtn addBtn">取消</button>
-                                            <button class="reviseTrue addBtn">修改</button>
-                                        </div>
+                                            <input th:value="${topic.id}" name="topicId" style="display: none">
+                                            <input class="reviseCancelBtn addBtn" type="button" value="取消">
+                                            <input class="reviseTrue addBtn" value="修改" type="submit">
+                                        </form>
                                     </div>
                                 </div>
                             </div>

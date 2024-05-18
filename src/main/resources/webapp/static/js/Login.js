@@ -50,7 +50,24 @@ let restcore = document.querySelector('.restcore')
 
 
 
+//点击切换图片
+function ChangePicture(){
+    confirm(11111)
+    console.log(11111)
+    $.ajax({
+        type:'get',
+        url:'http://localhost:8080/Login/changeImg',
+        data:{},
+        success:function (data){
+            console.log(222)
+        },
+        error:function (data){
+            console.log(data)
 
+        }
+    })
+
+}
 
 // 提示框
 
@@ -521,7 +538,8 @@ function passwordnumberonfocus() {
     passwordnumber.style.border = 'solid 1px #14c4bc';
     passwordnumber.style.color = 'black'
     passwordrightemail.innerHTML = '';
-    passwordnumber.value=''
+
+    // passwordnumber.value=''
 }
 function passwordcoreonfocus() {
     passwordcore.classList.add('gonfocus')
@@ -654,18 +672,3 @@ function setnewpassword() {
 //修改密码确定按钮
 
 
-//点击切换图片
-function ChangePicture(){
-    $.ajax({
-        type:'get',
-        url:'http://localhost:8080/Login/changeImg',
-        data:{},
-        success:function (data){
-
-        },
-        error:function (data){
-
-        }
-    })
-
-}

@@ -22,9 +22,10 @@
 </div>
 
 <!-- 提示框 -->
-<img class="BackGroundPicture" th:src="${changeImg}">
+<img class="BackGroundPicture" th:src="${session.changeImg}">
 <!--点击切换图片-->
-<div class="iconfont ChangePicture" onclick="ChangePicture()"> 点击切换图片</div>
+<table></table>
+    <i class="iconfont Change" onclick="ChangePicture();" >&#xe677;切换壁纸</i>
     <div class="tilite">
         <div class="future">Future</div>
         <div class="des">看见每一种兴趣</div>
@@ -74,8 +75,8 @@
             <div class="passwordloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' } ? 'absolute' : ''">
                 <form th:action="@{/Login/loginByEmailAndPassword}" class="password" method="post">
                     <input name='email'   type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
-                           onfocus="passwordnumberonfocus()" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'red':''"  th:value="${errorText}">
-                    <div class='passwordrightemail' th:text="${passwordrightemail}"></div>
+                           onfocus="passwordnumberonfocus()" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'red':''"  >
+                    <div class='passwordrightemail'  th:text="${errorText}"></div>
 
                     <input name="password" th:value="${password}" type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"
                            onfocus="passwordcoreonfocus()">

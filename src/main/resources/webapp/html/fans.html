@@ -46,7 +46,7 @@
                     <input th:if="${fans.isFollowHe eq undefined}" class="followedUserId" th:value="${fans.id}" style="display: none">
                 </div>
             </div>
-            <div class="cxbox">
+            <div class="cxbox" th:if="session.countOfFollowMe ne 0">
                 <a class="cxtext">共<div id="cxtextcontent" th:text="${followMe.list.pages}"></div>页</a>
                 <a class="FristPage" th:if="${followMe.hasPreviousPage}" th:href="@{/follow/selectFollowMe?pageNumber=1}">首页</a>
                 <!-- 向前翻页 -->
