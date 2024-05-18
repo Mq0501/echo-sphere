@@ -15,12 +15,12 @@ for (let i = 0; i < liftedbtn.length; i++) {
 }
 
 // 显示标签搜索结果
-const tabSearch = document.getElementsByClassName("tabSearch")[0]
-tabSearch.onclick = function () {
-    const editTab = document.getElementsByClassName("editTab")[0]
-    const outcome = document.getElementsByClassName("outcome")[0]
-    editTab.style.height = "84px"
-}
+// const tabSearch = document.getElementsByClassName("tabSearch")[0]
+// tabSearch.onclick = function () {
+//     const editTab = document.getElementsByClassName("editTab")[0]
+//     const outcome = document.getElementsByClassName("outcome")[0]
+//     editTab.style.height = "84px"
+// }
 
 // 定时发布
 function choose(btn, funbtn, time, trueBtn, selectbtn) {
@@ -73,6 +73,8 @@ function valueNone(){
 // 文本发布判空
 // 文字
 function jump(){
+    const timer = document.getElementById("dateTime")
+    console.log(time.value)
     let bodyInput = document.getElementById("bodyInput").value
     const truebtn = document.getElementsByClassName("truebtn")[0]
     if(bodyInput == ""){
@@ -534,8 +536,7 @@ for(let i = 0; i < dateTime.length; i++){
         let stamp= new Date()
         // 格式化
         let timing = stamp.toISOString()
-        // document.getElementById("dateTime").min = timing.slice(0,16)
-        document.getElementById("dateTime").setAttribute("min",timing.slice(0,16))
+        document.getElementsByClassName("dateTime")[i].setAttribute("min",timing.slice(0,16))
         console.log(timing.slice(0,16));
     }
 }
