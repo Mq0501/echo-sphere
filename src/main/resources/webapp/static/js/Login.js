@@ -538,7 +538,8 @@ function passwordnumberonfocus() {
     passwordnumber.style.border = 'solid 1px #14c4bc';
     passwordnumber.style.color = 'black'
     passwordrightemail.innerHTML = '';
-    passwordnumber.value=''
+
+    // passwordnumber.value=''
 }
 function passwordcoreonfocus() {
     passwordcore.classList.add('gonfocus')

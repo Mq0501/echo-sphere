@@ -75,8 +75,8 @@
             <div class="passwordloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' } ? 'absolute' : ''">
                 <form th:action="@{/Login/loginByEmailAndPassword}" class="password" method="post">
                     <input name='email'   type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
-                           onfocus="passwordnumberonfocus()" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'red':''"  th:value="${errorText}">
-                    <div class='passwordrightemail' th:text="${passwordrightemail}"></div>
+                           onfocus="passwordnumberonfocus()" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'red':''"  >
+                    <div class='passwordrightemail'  th:text="${errorText}"></div>
 
                     <input name="password" th:value="${password}" type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"
                            onfocus="passwordcoreonfocus()">
