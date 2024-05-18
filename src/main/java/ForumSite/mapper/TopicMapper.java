@@ -3,7 +3,6 @@ package ForumSite.mapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.Topic;
 import ForumSite.pojo.User;
-import net.sf.jsqlparser.statement.select.Top;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -143,7 +142,7 @@ public interface TopicMapper {
      * 查询所有话题对应的作品的图片路径
      * @return 返回所有图片路径和话题的id和作品的id
      */
-    List<Topic> selectForumImgWithThreeForumImg();
+    List<Topic> selectForumImgWithThreeForumImg(@Param("beginId") Integer beginId, @Param("endId") Integer endId);
 
     /**
      * @param topicId 贴子id
@@ -156,6 +155,7 @@ public interface TopicMapper {
      * @return 返回话题 （包含六个图片）
      */
     List<Topic> selectHighViewAndParticipateForumImg();
+
 
     /**
      * 根据id查询话题
@@ -176,4 +176,11 @@ public interface TopicMapper {
      * @return 主键
      */
     Map<String,String> selectUserIsParticipateThisTopic(@Param("topicId")Integer topicId,@Param("userId") Integer userId);
+
+    /**
+     * 根据用户i查询该用户参与的话题的图片
+     * @param id 用户id
+     * @return 话题图片
+     */
+    List<Topic> selectMyParticipateTopicImg(@Param("ID") Integer id);
 }

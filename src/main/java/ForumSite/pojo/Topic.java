@@ -1,5 +1,6 @@
 package ForumSite.pojo;
 
+import java.util.Arrays;
 import java.util.Objects;
 
 public class Topic {
@@ -12,7 +13,7 @@ public class Topic {
     private String forumImg;  //该话题的贴子图片
     private String createTime;  //话题的创建时间
     private String[] imgs;  //话题图片
-
+    private Integer i;
 
     public Topic() {
     }
@@ -97,6 +98,14 @@ public class Topic {
         this.imgs = imgs;
     }
 
+    public Integer getI() {
+        return i;
+    }
+
+    public void setI(Integer i) {
+        this.i = i;
+    }
+
     @Override
     public String toString() {
         return "Topic{" +
@@ -108,6 +117,8 @@ public class Topic {
                 ", forumId=" + forumId +
                 ", forumImg='" + forumImg + '\'' +
                 ", createTime='" + createTime + '\'' +
+                ", imgs=" + Arrays.toString(imgs) +
+                ", i=" + i +
                 '}';
     }
 

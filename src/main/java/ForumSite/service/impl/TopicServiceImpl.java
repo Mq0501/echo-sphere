@@ -134,8 +134,8 @@ public class TopicServiceImpl implements TopicService {
     }
 
     @Override
-    public List<Topic> selectForumImgWithThreeForumImg() {
-        return topicMapper.selectForumImgWithThreeForumImg();
+    public List<Topic> selectForumImgWithThreeForumImg(Integer beginId, Integer endId) {
+        return topicMapper.selectForumImgWithThreeForumImg(beginId,endId);
     }
 
     @Override
@@ -179,5 +179,14 @@ public class TopicServiceImpl implements TopicService {
             }
         }
         return 0;
+    }
+
+    @Override
+    public List<Topic> selectMyParticipateTopicImg(Integer id) {
+        if(id != null){
+            return topicMapper.selectMyParticipateTopicImg(id);
+        } else {
+            return null;
+        }
     }
 }
