@@ -434,6 +434,8 @@ tr:hover {
 
 .FristPage,
 .LastPage {
+    color: #551a8b;
+    text-decoration: none;
     display: inline-block;
     width: 40px;
 }

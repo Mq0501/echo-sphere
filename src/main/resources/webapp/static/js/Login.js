@@ -52,14 +52,15 @@ let restcore = document.querySelector('.restcore')
 
 //点击切换图片
 function ChangePicture(){
-    confirm(11111)
-    console.log(11111)
     $.ajax({
         type:'get',
         url:'http://localhost:8080/Login/changeImg',
         data:{},
         success:function (data){
-            console.log(222)
+            let tsrc = data
+            let resertSrc = document.querySelector('.BackGroundPicture')
+            resertSrc.setAttribute("src",tsrc);
+
         },
         error:function (data){
             console.log(data)

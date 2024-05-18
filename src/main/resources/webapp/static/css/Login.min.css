@@ -2,18 +2,24 @@
     margin: 0;
     padding: 0
 }
+.findpassword {
+    cursor: pointer;
+    display: none;
+    margin-top: 10px;
+    font-size: 0.8em;
+    color: #a0a0a0;
+    width: 20%;
+    height: 5%;
+}
 
 /*//提示框*/
   .waring {
       display: none;
-  /*// z-index: 10;*/
       position: absolute;
       top: 0;
       z-index: 99;
       display: flex;
       width: 100%;
-  /*// justify-content: center;*/
-  /*// align-items: center;*/
       transition: all 0.5s ease;
       opacity: 0;
   }
@@ -23,9 +29,6 @@
     line-height: 50px;
     height: 50px;
     width: 300px;
-/*// display: flex;*/
-/*// justify-content: center;*/
-/*// align-items: center;*/
     margin: auto;
     border-radius: 10px;
     border: #cfdcc3 2px solid;
@@ -563,6 +566,7 @@ a {
 
 }
 
+
 .wbotext {
     color: #666666;
     font-size: 0.9em;
@@ -600,18 +604,6 @@ i {
     background-color: #00e47e;
 }
 
-.findpassword {
-    cursor: pointer;
-    display: none;
-/*// background-color: #00e47e;*/
-    margin-top: 10px;
-/*// line-height: 70px;*/
-    font-size: 0.8em;
-    color: #a0a0a0;
-    width: 20%;
-    height: 5%;
-/*// background-color: #00e47e;*/
-}
 
 .findpassword:hover {
     color: #14c4bc;
@@ -764,6 +756,7 @@ display: block;
     margin: 0 auto;
 }
 .Change{
+    cursor: pointer;
     display: block;
     top:10px;
     left:10px;

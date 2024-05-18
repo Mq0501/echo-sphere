@@ -227,7 +227,6 @@ li {
 }
 .searchbox{
     text-indent: 1em;
-    font-size: 1em;
     resize: none;
     border: 1px solid #d8d7d7;
     border-radius: 10px;
@@ -483,6 +482,8 @@ tbody:hover {
 
 #leftcx,
 #rightcx {
+    color: #551a8b;
+    text-decoration: none;
     display: inline-block;
     width: 20px;
     height: 20px;

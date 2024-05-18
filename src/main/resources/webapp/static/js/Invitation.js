@@ -423,9 +423,11 @@ function RemarkPage(AddFather,InvitationId,AddSize){
             pageNumber:AddSize,
         },
     success:function (data){
+            addsize=2;
         RemarkStr=''
         RemarkArr=data.list
         if(RemarkArr.length == 0){
+            console.log(444444)
             prompt( "暂无更多评论!","#a94442","#ebccd1","#f2dede")
         }
             for(let i = 0; i<RemarkArr.length; i ++){
@@ -468,14 +470,18 @@ function Retract(event){
 
 }
 //查看更多评论
+let addsize ;
 
 function MoreRemark(event) {
     Remarksize=5;
     //渲染评论
+    addsize=2;
+    console.log(hhhh)
+    addsize++
+
     let InvitationId=event.closest('.RemarkBox').previousElementSibling.id
     let AddFather =event.previousElementSibling
-    RemarkPage(AddFather,InvitationId,3)
-
+    RemarkPage(AddFather,InvitationId,addsize)
 
 }
 

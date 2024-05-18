@@ -22,7 +22,7 @@
 </div>
 
 <!-- 提示框 -->
-<img class="BackGroundPicture" th:src="${session.changeImg}">
+<img class="BackGroundPicture" src="http://123.57.144.143/WEB_IMG/BeautifulChange/1.png">
 <!--点击切换图片-->
 <table></table>
     <i class="iconfont Change" onclick="ChangePicture();" >&#xe677;切换壁纸</i>
@@ -91,7 +91,7 @@
                         我同意<a href="">服务协议</a>、<a href="">隐私政策</a>和<a href="">儿童保护协议</a>
 
                     </div>
-                    <a class="findpassword" onclick="corebotton()"  th:href="@{/Login/FindPasswordHTML}">忘记密码</a>
+                    <a class="findpassword" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' } ? 'absolute' : ''" onclick="corebotton()"  th:href="@{/Login/FindPasswordHTML}">忘记密码</a>
 
                 </form>
 

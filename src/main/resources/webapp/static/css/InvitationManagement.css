@@ -428,11 +428,14 @@ tr:hover {
 
 .FristPage,
 .LastPage {
+    text-decoration: none;
+    color: #551a8b;
     display: inline-block;
     width: 40px;
 }
 
 .FristPage {
+    text-decoration: none;
     position: absolute;
     left: 80px;
     float: left;
@@ -598,4 +601,9 @@ tr:hover {
     text-align: center;
     font-size: 3em;
     line-height: 400px;
+}
+.Detail{
+    font-size: 0.9em;
+    text-decoration: none;
+    color:#409eff;
 }

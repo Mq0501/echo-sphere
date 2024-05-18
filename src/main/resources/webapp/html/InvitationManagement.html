@@ -79,6 +79,8 @@
                 <td>帖子标签</td>
                 <td>帖子标题</td>
                 <td>发布时间</td>
+                <td>详情</td>
+
                 <td>操作</td>
             </tr>
             </thead>
@@ -94,9 +96,15 @@
 
                 </td>
                 <td th:id = "${Invitation.id}" th:text="${status.index} + 1"></td>
-                <td th:text = "${Invitation.kindOfForumText}"></td>
-                <td th:text = "${Invitation.textTitle}"></td>
+                <td th:if="${Invitation.kindOfForumText != null}" th:text = "${Invitation.kindOfForumText}"></td>
+                <td th:if="${Invitation.kindOfForumText == null}" >暂无标签</td>
+                <td th:if="${Invitation.textTitle != null}" th:text = "${Invitation.textTitle}"></td>
+                <td th:if="${Invitation.textTitle == null}" >暂无标题</td>
                 <td th:text = "${Invitation.putTime}"></td>
+                <td >
+                    <a  th:href="@{/select/getForumById(forumId=${Invitation.id})}" class="Detail" onclick="PostDetails(this)">查看全文</a>
+                </td>
+
                 <td class="amendbox">
 
                     <div class="delect" onclick="delone(this)"  th:id="${AllowForum.pageNum}"><svg t="1709451478771" class="tavpicture"
