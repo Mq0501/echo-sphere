@@ -348,4 +348,9 @@ public class ManagerContorller {
             return topic;
         }
     }
+
+    @GetMapping("/manager/gotoBackStage")
+    public String gotoBackStage(){
+        return "backStage";
+    }
 }
