@@ -150,7 +150,6 @@ window.addEventListener('scroll',function (){
                             
                           <div class="Count">(<div >${pageMassageArr[i].collectionCount}</div>)</div>
                         </div>
-                        <div class="RewardInvitation">打赏</div>
                        <div class="likeBox">
                                ${like}
                        
@@ -638,6 +637,34 @@ function Wordlimit(){
     {
         prompt( "输入字数超过限制!","#a94442","#ebccd1","#f2dede")
         document.querySelector(('.searchbox')).value = document.querySelector(('.searchbox')).value.substring(1,101)
+    }
+
+}
+
+// 删除文章
+// 删除草稿箱中的帖子
+const draftDelete = document.getElementsByClassName("draftDelete")
+for (let i = 0; i < draftDelete.length; i++) {
+    draftDelete[i].onclick = function (){
+        let draftId = draftDelete[i].value
+        confirm("确定删除该帖子吗?").then(() => {
+            $.ajax({
+                url: `http://localhost:8080/option/deleteForumSite`,
+                type: "POST",
+                data: {
+                    forumId: draftId,
+                    HTMLname: 'draftBox',
+                },
+                success: function (result) {
+                    prompt("删除成功！！", "#507a49", "#cfdcc3", "#e2efda");
+                    time()
+                },
+                error: function (error) {
+                    console.log(error);
+                },
+            })
+        })
+            .catch(function () {})
     }
 
 }
