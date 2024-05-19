@@ -193,7 +193,6 @@ public class LoginImpl implements LoginService {
         session.removeAttribute("userId");
         session.removeAttribute("nickname");
         session.removeAttribute("userVatar");
-        session.removeAttribute("email");
         session.removeAttribute("countOfFollowMe");
         session.removeAttribute("countOfMyFollow");
         session.removeAttribute("changeImg");

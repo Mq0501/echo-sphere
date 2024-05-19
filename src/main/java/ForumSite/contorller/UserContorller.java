@@ -512,6 +512,7 @@ public class UserContorller {
     @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumVideo")
     public String sendForumVideo(@ApiParam("发帖的信息(该项不填)") ForumText forumText, @ApiParam("视频文件") MultipartFile video,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+        String s = sendForum.sendForumVideo(forumText, video, topicId, session, model, response);
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
@@ -520,13 +521,14 @@ public class UserContorller {
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
-        return sendForum.sendForumVideo(forumText,video,topicId,session,model,response);
+        return s;
     }
 
     @ApiOperation(value = "登录用户发送文本")
     @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumText")
     public String sendForumText(@ApiParam("发帖的信息(该项不填)") ForumText forumText,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("response")HttpServletResponse response){
+        String s = sendForum.sendForumText(forumText, topicId, session, response);
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
@@ -535,13 +537,14 @@ public class UserContorller {
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
-        return sendForum.sendForumText(forumText,topicId,session,response);
+        return s;
     }
 
     @ApiOperation(value = "登录用户发送图片 + 文本，或视频 + 文本")
     @ApiImplicitParam(value = "话题id",name = "topicId",type = "Integer")
     @PostMapping("/option/sendForumTextAndPhoto")
     public String sendForumTextAndPhoto(@ApiParam("发帖的信息(该项不填)") ForumText forumText,@ApiParam("文件") MultipartFile file,Integer topicId,@ApiIgnore("session") HttpSession session,@ApiIgnore("model")Model model,@ApiIgnore("response")HttpServletResponse response){
+        String s = sendForum.sendForumTextAndPhoto(forumText, file, topicId, session, model, response);
         //定时发送判断
         if(forumText.getTime() != null && !forumText.getTime().isEmpty() && !forumText.getTime().equals("0")){
             TimerTask task = sendForum.setTimeTask(forumText.getTime(), forumText.getId());
@@ -550,7 +553,7 @@ public class UserContorller {
             else
                 sendForum.marketForumTimeToZero(forumText.getId());
         }
-        return sendForum.sendForumTextAndPhoto(forumText,file,topicId,session,model,response);
+        return s;
     }
 
     @ApiOperation(value = "登录用户删除贴子")
@@ -1019,7 +1022,7 @@ public class UserContorller {
     @ApiImplicitParam(value = "要查看的话题id",name = "topicId")
     @GetMapping("/topic/findOneTopic")
     public String findOneTopic(Integer topicId,@ApiIgnore("isInsert")String isInsert,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response") HttpServletResponse response){
-        if(isInsert == null){
+            if(isInsert == null){
             //话题浏览量 + 1
             topicService.changeParticipateAndViewCount(topicId,0,true);
         }
@@ -1031,7 +1034,8 @@ public class UserContorller {
         session.removeAttribute("isPut");
         model.addAttribute("isPut",isPut);
         session.setAttribute("topicId",topic.getId());
-        model.addAttribute("maxTime",topics.get(0).getMaxTime());
+        if(!topics.isEmpty())
+            model.addAttribute("maxTime",topics.get(0).getMaxTime());
         model.addAttribute("topic",topic);
         model.addAttribute("topics",topics);
         model.addAttribute("users",users);
