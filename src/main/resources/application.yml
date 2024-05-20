@@ -5,11 +5,11 @@ spring:
     password: 2xS7wCSSX3mf
     driver-class-name: com.mysql.cj.jdbc.Driver
   thymeleaf:
-    prefix: classpath:\webapp\html\
+    prefix: classpath:/webapp/html/
     suffix: .html
     encoding: utf-8
   resources:
-    static-locations: classpath:\webapp\static\
+    static-locations: classpath:/webapp/static/
 
 mybatis:
   mapper-locations: classpath:ForumSite\*.xml
