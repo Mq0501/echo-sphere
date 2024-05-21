@@ -141,7 +141,7 @@ public class LoginImpl implements LoginService {
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
         //从 session 对象中获取验证码的时间
         if(session.getAttribute("minute")!=null){
-            if(!(checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
+            if((checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
                 //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
                 User userByEmail = getUserByEmail(email);
                 if(userByEmail != null){
