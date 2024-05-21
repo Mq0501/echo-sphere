@@ -65,10 +65,17 @@ public class UserContorller {
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "邮箱",name = "email",required = true)
     })
+    @ResponseBody
     @GetMapping("/Login/sendConfirmCode")
-    public void sendConfirmCode(String email, @ApiIgnore("session") HttpSession session, @ApiIgnore("response") HttpServletResponse response){
-        login.sendCodeSimple(email,session);
-        response.setStatus(200);
+    public Integer sendConfirmCode(String email, @ApiIgnore("session") HttpSession session, @ApiIgnore("response") HttpServletResponse response){
+        int i1 = login.sendCodeSimple(email, session);
+        if(i1 == 0){
+            response.setStatus(404);
+            return i1;
+        } else {
+            response.setStatus(200);
+            return i1;
+        }
     }
 
     /**

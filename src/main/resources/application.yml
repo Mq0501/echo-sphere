@@ -10,6 +10,16 @@ spring:
     encoding: utf-8
   resources:
     static-locations: classpath:/webapp/static/
+  mail:
+    host: smtp.163.com
+    port: 25
+    password: FOAPSFOUQBZBYMXN
+    username: wkldzwq@163.com
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          from: wkldzwq@163.com
 
 mybatis:
   mapper-locations: classpath:ForumSite\*.xml

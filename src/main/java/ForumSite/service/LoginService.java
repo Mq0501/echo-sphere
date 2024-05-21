@@ -71,12 +71,6 @@ public interface LoginService {
     boolean checkOneMinuteTime(HttpSession session);
 
     /**
-     * 更改前端样式
-     * @param type 样式类型
-     */
-    void getCSS(Model model,int type);
-
-    /**
      * 设置用户登录是的信息
      * @param session 域
      * @param user 用户信息
@@ -88,7 +82,7 @@ public interface LoginService {
     /**
      * 发送验证码
      */
-    void sendCodeSimple(String email,HttpSession session);
+    int sendCodeSimple(String email,HttpSession session);
 
     /**
      * 检验验证码
