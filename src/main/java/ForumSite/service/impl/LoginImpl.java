@@ -121,6 +121,7 @@ public class LoginImpl implements LoginService {
             String confirmCode = sendEmail(email);  //confirmCode就是验证码
             //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
             session.setAttribute("realConfirmCode",confirmCode);
+            session.setAttribute("email",email);
             setOneMinuteLimit(session);
             return Integer.parseInt(confirmCode);
         } else if(session.getAttribute("minute") != null && !Objects.equals(email, "")){
@@ -128,6 +129,7 @@ public class LoginImpl implements LoginService {
                 String confirmCode = sendEmail(email);  //confirmCode就是验证码
                 //向session域中放入验证码0 ： 验证码发送失败    不等于 0 ：验证码发送成功
                 session.setAttribute("realConfirmCode",confirmCode);
+                session.setAttribute("email",email);
                 setOneMinuteLimit(session);
                 return Integer.parseInt(confirmCode);
             }
@@ -139,9 +141,10 @@ public class LoginImpl implements LoginService {
     public String loginAccount(String email, String readUserConfirmCode, String isForgetPassword, HttpSession session, Model model) {
         //从 session 对象中获取真正的验证码
         String realConfirmCode = (String)session.getAttribute("realConfirmCode");
+        String userEmail = (String)session.getAttribute("email");
         //从 session 对象中获取验证码的时间
-        if(session.getAttribute("minute")!=null){
-            if((checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
+        if(session.getAttribute("minute")!=null && userEmail != null){
+            if(userEmail.equals(email) && (checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
                 //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
                 User userByEmail = getUserByEmail(email);
                 if(userByEmail != null){
@@ -162,7 +165,6 @@ public class LoginImpl implements LoginService {
                     }
                     // 登录该用户是 新用户
                     model.addAttribute("email",email);
-                    session.setAttribute("email",email);
                     return "SetNewUserPassword";
                 }
             } else {
