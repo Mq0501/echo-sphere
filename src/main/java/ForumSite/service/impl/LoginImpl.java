@@ -14,7 +14,11 @@ import org.springframework.ui.Model;
 
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.Temporal;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.Objects;
 import java.util.Random;
 
@@ -77,18 +81,34 @@ public class LoginImpl implements LoginService {
 
     @Override
     public void setOneMinuteLimit(HttpSession session) {
-        //向session域中放入分钟，时间，设置时间为有效时间  1 分钟
-        Calendar time1 = Calendar.getInstance();
-        int minute = time1.get(Calendar.MINUTE);
-        session.setAttribute("minute",minute);
+        //向session域中放入时间，设置时间为有效时间  1 分钟
+        Calendar t = Calendar.getInstance();
+        LocalDateTime startTime = LocalDateTime.of(
+                t.get(Calendar.YEAR),
+                t.get(Calendar.MONTH) + 1,
+                t.get(Calendar.DATE),
+                t.get(Calendar.HOUR_OF_DAY),  // 24 小时制的时间
+                t.get(Calendar.MINUTE),
+                t.get(Calendar.SECOND),
+                t.get(Calendar.MILLISECOND));
+        session.setAttribute("minute",startTime);
     }
 
     @Override
     public boolean checkOneMinuteTime(HttpSession session) {
-        int t1 = (int)session.getAttribute("minute");
-        Calendar time3 = Calendar.getInstance();
-        int time4 = time3.get(Calendar.MINUTE);
-        return time4 > t1;
+        LocalDateTime startTime = (LocalDateTime)session.getAttribute("minute");
+        Calendar t = Calendar.getInstance();
+        LocalDateTime endTime = LocalDateTime.of(
+                t.get(Calendar.YEAR),
+                t.get(Calendar.MONTH) + 1,
+                t.get(Calendar.DATE),
+                t.get(Calendar.HOUR_OF_DAY),  // 24 小时制的时间
+                t.get(Calendar.MINUTE),
+                t.get(Calendar.SECOND),
+                t.get(Calendar.MILLISECOND));
+        //计算两个时间相差的毫秒数
+        long between = ChronoUnit.MILLIS.between(startTime, endTime);
+        return between > 60000;  // > 1 min true || < 1 min false
     }
 
     @Override
@@ -113,6 +133,7 @@ public class LoginImpl implements LoginService {
         session.removeAttribute("countOfMyFollow");
         session.removeAttribute("changeImg");
         session.removeAttribute("topicId");
+        session.setAttribute("minute",-1);
     }
 
     @Override
@@ -144,7 +165,7 @@ public class LoginImpl implements LoginService {
         String userEmail = (String)session.getAttribute("email");
         //从 session 对象中获取验证码的时间
         if(session.getAttribute("minute")!=null && userEmail != null){
-            if(userEmail.equals(email) && (checkOneMinuteTime(session)) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
+            if(userEmail.equals(email) && !checkOneMinuteTime(session) && realConfirmCode.equals(readUserConfirmCode) && !realConfirmCode.equals("0")){
                 //验证码输入的验证码正确  说明 邮箱没问题但不知道有没有该用户试图从数据库中获取邮件信息
                 User userByEmail = getUserByEmail(email);
                 if(userByEmail != null){
