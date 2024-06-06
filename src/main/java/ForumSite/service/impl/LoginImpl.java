@@ -133,7 +133,6 @@ public class LoginImpl implements LoginService {
         session.removeAttribute("countOfMyFollow");
         session.removeAttribute("changeImg");
         session.removeAttribute("topicId");
-        session.setAttribute("minute",-1);
     }
 
     @Override
