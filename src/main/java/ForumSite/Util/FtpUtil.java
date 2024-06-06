@@ -19,6 +19,11 @@ public class FtpUtil {
      * @param password FTP登录密码
      * @param basePath FTP服务器基础目录
      */
+
+    /*如果在本地：就用服务器的IP，如果将项目放到服务器上就用：localhost*/
+    //放到服务器上用的IP
+    //private static String host = "localhost";
+    //本地测试用的IP
     private static String host = "123.57.144.143";
     private static final int port = 21;
     private static final String username = "123_57_144_143";
