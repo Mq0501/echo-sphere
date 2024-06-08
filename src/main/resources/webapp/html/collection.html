@@ -8,10 +8,12 @@
     <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
     <link rel="stylesheet" href="../static/css/collection.css" th:href="@{/css/collection.css}">
     <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
     <link rel="shortcut icon" href="http://123.57.144.143/vatar/defaultUserVatar.png" type="image/x-icon" />
 </head>
 <body>
 <div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
 <div class="head" th:replace="~{homePage :: header}">
 </div>
 <!-- 通知 -->
@@ -54,4 +56,5 @@
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}"></script>
 <script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>
 <script type="text/javascript" src="../static/js/collection.js" th:src="@{/js/collection.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
 </html>

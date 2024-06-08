@@ -18,7 +18,7 @@ body {
 
 .draftText{
     background-color: white;
-    padding: 30px 40px;
+    padding: 30px 40px 45px 40px;
     margin-bottom: 20px;
     position: relative;
     bottom: 50px;
@@ -85,12 +85,14 @@ body {
     width: 250px;
     height: auto;
     margin-right: 21px;
+    float: left;
 }
 
 .textBody .text{
     width: 300px;
     font-size: 16px;
     text-indent: 2em;
+    color: #595959;
 }
 
 .video{
@@ -126,7 +128,9 @@ body {
 
 .draftFun {
     display: flex;
-    left: 460px;
+    position: absolute;
+    right: 24px;
+    bottom: 21px;
 }
 
 .draftTime{
@@ -169,7 +173,7 @@ body {
 .postWaring{
     position: absolute;
     font-size: 12px;
-    margin-top: 10px;
+    bottom: 20px;
 }
 
 .postWaring i{

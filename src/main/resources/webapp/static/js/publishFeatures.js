@@ -483,7 +483,7 @@ resdual()
 // 文字标题
 const textTitle = document.getElementsByClassName("textTitle")[0]
 const titleWords = document.getElementsByClassName("titleWords")
-textTitle.onfocus = function (){
+textTitle.onkeyup = function (){
     titleWords[0].style.display = "block"
 }
 textTitle.addEventListener('blur',function (){
@@ -491,7 +491,7 @@ textTitle.addEventListener('blur',function (){
 })
 // 文字内容
 const textWords = document.getElementsByClassName("textWords")
-bodyInput.onfocus = function (){
+bodyInput.onkeyup = function (){
     textWords[0].style.display = "block"
 }
 bodyInput.addEventListener('blur',function (){
@@ -500,7 +500,7 @@ bodyInput.addEventListener('blur',function (){
 // 标题
 const textTag = document.getElementsByClassName("textTag")[0]
 const tabWords = document.getElementsByClassName("tabWords")
-textTag.onfocus = function (){
+textTag.onkeyup = function (){
     tabWords[0].style.display = "block"
 }
 textTag.addEventListener('blur',function (){
@@ -508,24 +508,25 @@ textTag.addEventListener('blur',function (){
 })
 //长文章
 const longTitle = document.getElementsByClassName("longTitle")[0]
-longTitle.onfocus = function (){
+longTitle.onkeyup = function (){
     titleWords[1].style.display = "block"
 }
 longTitle.addEventListener('blur',function (){
     titleWords[1].style.display = "none"
 })
-textInput.onfocus = function (){
+const textInput = document.getElementById("textInput")
+textInput.onkeyup = function (){
     textWords[1].style.display = "block"
 }
 textInput.addEventListener('blur',function (){
     textWords[1].style.display = "none"
 })
 const longtextTab = document.getElementsByClassName("longtextTab")[0]
-longtextTab.onfocus = function (){
-    tabWords[0].style.display = "block"
+longtextTab.onkeyup = function (){
+    tabWords[1].style.display = "block"
 }
 longtextTab.addEventListener('blur',function (){
-    tabWords[0].style.display = "none"
+    tabWords[1].style.display = "none"
 })
 
 // 定时发布时间限制
