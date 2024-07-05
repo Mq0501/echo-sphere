@@ -40,7 +40,7 @@ public class ForumText {
     private int collectionCount;
     @ApiModelProperty(value = "评论量1",name = "commentCount")
     private int commentCount;
-    @ApiModelProperty(value = "是否没举报('0' 没有 '1' 有)",name = "isIllegal")
+    @ApiModelProperty(value = "是否没举报('0' 没有 '1' 有 '2' 待审核 '3' 审核不通过)",name = "isIllegal")
     private String isIllegal;
     @ApiModelProperty(value = "收藏标记,收藏的id",name = "collectionId")
     private Integer collectionId;
@@ -50,6 +50,8 @@ public class ForumText {
     private Integer likeForumId;
     @ApiModelProperty(value = "值为该话题加入的贴子标题",name = "topicTitle")
     private String topicTitle;
+    @ApiModelProperty(value = "值为该话题id",name = "topicId")
+    private String topicId;
     @ApiModelProperty(value = "话题的最新时间",name = "maxTime")
     private String maxTime;
 
@@ -75,6 +77,14 @@ public class ForumText {
         this.collectionCount = collectionCount;
         this.commentCount = commentCount;
         this.isIllegal = isIllegal;
+    }
+
+    public String getTopicId() {
+        return topicId;
+    }
+
+    public void setTopicId(String topicId) {
+        this.topicId = topicId;
     }
 
     public Integer getId() {

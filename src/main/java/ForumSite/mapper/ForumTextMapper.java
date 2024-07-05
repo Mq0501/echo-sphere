@@ -80,6 +80,13 @@ public interface ForumTextMapper {
     List<ForumText> selectOwnDraftForum(@Param("userId") Integer userId);
 
     /**
+     * 通过用户的id获得该用户的审核未通过
+     * @param userId 用户的id
+     * @return 包含指定用户的所有已经被标记为草稿的贴子
+     */
+    List<ForumText> selectNotPassForum(@Param("userId") Integer userId);
+
+    /**
      * 通过用户的id获得该用户的限时发送的草稿
      * @param userId 用户的id
      * @return 用户定时贴子的集合
