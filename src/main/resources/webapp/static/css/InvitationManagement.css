@@ -6,8 +6,12 @@
 input {
     text-indent: 1em;
 }
-.Bigbox{
-
+.BigBox{
+    height: 600px;
+    margin: 10px;
+    background-color: white;
+    border-radius: 3px;
+    padding: 10px;
 }
 
 
@@ -165,7 +169,7 @@ li:hover {
     float: left;
     box-shadow: #1f2d3d;
     margin: 0 auto;
-    width: 1100px;
+    width: 900px;
     height: 40px;
     display: flex;
     justify-content: space-between;
@@ -176,7 +180,7 @@ li:hover {
     width: 100px;
     font-size: 1.2em;
     font-weight: bold;
-    color: #606266;
+    color: #2982ff;
     text-align: center;
 }
 
@@ -185,7 +189,7 @@ li:hover {
 .addbutton,
 #searchbutton,
 .searchbuttonupdate {
-    border-radius: 10px;
+    /*border-radius: 10px;*/
     font-size: 0.9em;
     width: 100px;
     height: 40px;
@@ -193,9 +197,9 @@ li:hover {
     border: 1px solid #d8d7d7;
 }
 
-.searchbutton:hover {
-    background-color: #46a6ff;
-}
+/*.searchbutton:hover {*/
+/*    background-color: #46a6ff;*/
+/*}*/
 
 .restbutton:hover {
     background-color: #e8f4ff;
@@ -206,7 +210,7 @@ li:hover {
 .searchbutton,
 #searchbutton,
 .searchbuttonupdate {
-    background-color: #409eff;
+    background-color: #5bbf65;
     color: whitesmoke;
 }
 
@@ -217,7 +221,7 @@ li:hover {
 
 .seach ,.searchbox{
     border: 1px solid #d8d7d7;
-    border-radius: 10px;
+    /*border-radius: 10px;*/
     height: 40px;
     font-size: 0.9em;
     outline: none;
@@ -244,7 +248,8 @@ tr {
 
 .thead {
     border-bottom: 1px solid gray;
-    font-weight: bold;
+    /*font-weight: bold;*/
+    font-size: 18px;
     color: #5e6679;
 }
 
@@ -252,19 +257,22 @@ tr {
     margin: 0 auto;
     display: flex;
     justify-content: center;
-    width: 150px;
+    width: 200px;
     height: 50px;
 }
 
 .amend,
 .delect {
+    display: flex;
+    justify-content: center;
     cursor: pointer;
-    line-height: 30px;
+    line-height: 25px;
     margin: 10px;
-    width: 70px;
-    height: 20px;
-    font-size: 0.6em;
-    color: #409eff;
+    width: 80px;
+    height: 25px;
+    font-size: 0.7em;
+    color: white;
+    background-color:#eb635c ;
 }
 
 tr:hover {
@@ -584,15 +592,15 @@ tr:hover {
     height: 40px;
     outline: none;
     border: 1px solid #d8d7d7;
-    border-radius: 10px;
-    color: #ff9f9f;
-    background-color: rgba(245, 92, 114, 0.3);
+    /*border-radius: 10px;*/
+    color:white;
+    background-color: #eb635c;
     transition: all 0.1s ease-in;
 }
 
-#s:hover {
-    background-color: rgba(245, 92, 114, 0.1);
-}
+/*#s:hover {*/
+/*    background-color: rgba(245, 92, 114, 0.1);*/
+/*}*/
 .InvNone{
     display: inline-block;
     color: gray;
@@ -606,4 +614,33 @@ tr:hover {
     font-size: 0.9em;
     text-decoration: none;
     color:#409eff;
+}
+/*修改样式
+*/
+.InvSeach{
+    padding: 15px;
+    /*float: left;*/
+    box-shadow: #1f2d3d;
+    /*margin: 0 auto;*/
+    width: 170px;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+.InvIconf{
+    width:70px;
+    height:70px;
+    font-size: 1.2em;
+    color: #2982ff;
+
+}
+.Icon{
+    width:20px;
+    height: 20px;
+    font-size: 0.6em;
+    display: inline-block;
+
+}
+.FunText{
+
 }
