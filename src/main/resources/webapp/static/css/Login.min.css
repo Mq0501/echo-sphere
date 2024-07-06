@@ -711,8 +711,9 @@ display: block;
     margin-bottom: 5px;
     width: 100%;
     height: 10%;
+    margin-left: 4px;
 /*// background-color: pink;*/
-    color: gray;
+    color: red;
     font-size: 0.8em;
 }
 

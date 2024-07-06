@@ -72,6 +72,7 @@
         <result column="collectionForum" property="collectionForum"></result>
         <result column="likeForumId" property="likeForumId"></result>
         <result column="topicTitle" property="topicTitle"></result>
+        <result column="topicId" property="topicId"></result>
     </resultMap>
     <select id="selectAllAllowForum" resultType="ForumText">
         select forumtext.*,
@@ -80,7 +81,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where t.t_fid = forumText.id) topicTitle
+        on t.t_id = topic.id where t.t_fid = forumText.id) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumtext
         left join
         (select forumtext.id,c.collectionForum from forumtext
@@ -101,7 +103,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where t.t_fid = forumText.id) topicTitle
+        on t.t_id = topic.id where t.t_fid = forumText.id) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumText where isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3' and userId = #{userId} order by putTime desc
     </select>
 
@@ -112,17 +115,33 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
-        from forumText where isDraft = '1' and time = '0' and (isIllegal = '2' or isIllegal = '3') and userId = #{userId} order by isIllegal desc
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
+        from forumText where isDraft = '1' and time = '0' and isIllegal = '2' and userId = #{userId} order by isIllegal desc
+    </select>
+
+    <!--List<ForumText> selectNotPassForum(@Param("userId") Integer userId);-->
+    <select id="selectNotPassForum" resultType="ForumText">  <!--自己的草稿-->
+        select
+        id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
+        (select topic.title from topic
+        left join
+        (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
+        from forumText where isDraft = '1' and time = '0' and isIllegal = '3' and userId = #{userId} order by isIllegal desc
     </select>
 
     <!--List<ForumText> selectOwnDraftWithTimeLimitForum(@Param("userId") Integer userId);-->
     <select id="selectOwnDraftWithTimeLimitForum" resultType="ForumText">
+
         select id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle from forumText where isDraft = '1' and time != '0' and isIllegal = '2' and userId = #{userId}
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
+        from forumText where isDraft = '1' and time != '0' and isIllegal = '2' and userId = #{userId}
     </select>
 
     <!--List<ForumText> selectForumManager(@Param("type")String type);-->
@@ -131,7 +150,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumText
         where isIllegal = #{type} and isDraft = '0' and time = '0' and isOnlyMe = '0' order by putTime desc
     </select>
@@ -155,7 +175,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumtext
         left join (select collection.forumId collectionForum from collection where forumId = #{id} and userId = #{userId}) c
         on c.collectionForum = forumtext.id
@@ -206,15 +227,37 @@
         <result column="isIllegal" property="isIllegal"></result>
         <result column="collectionId" property="collectionId"></result>
         <result column="topicTitle" property="topicTitle"></result>
+        <result column="topicId" property="topicId"></result>
 </resultMap>
     <select id="selectOwnCollection" resultMap="specialForumSite">
         select
-        forumtext.id,forumtext.userId,forumtext.textTitle,forumtext.text,forumtext.textImgPath,forumtext.textVideoPath,forumtext.kindOfForumText,forumtext.isDraft,forumtext.time,forumtext.putTime,forumtext.isOnlyMe,forumtext.likeCount,forumtext.viewCount,forumtext.collectionCount,forumtext.commentCount,forumtext.isIllegal,forumtext.sendUserVatar,forumtext.userNickname,
+        forumtext.id,
+        forumtext.userId,
+        forumtext.textTitle,
+        forumtext.text,
+        forumtext.textImgPath,
+        forumtext.textVideoPath,
+        forumtext.kindOfForumText,
+        forumtext.isDraft,
+        forumtext.time,
+        forumtext.putTime,
+        forumtext.isOnlyMe,
+        forumtext.likeCount,
+        forumtext.viewCount,
+        forumtext.collectionCount,
+        forumtext.commentCount,
+        forumtext.isIllegal,
+        forumtext.sendUserVatar,
+        forumtext.userNickname,
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,collection.id collectionId from collection
-        join forumText on forumText.id = collection.forumId
+        on t.t_id = topic.id where forumtext.id = t.t_fid)
+        topicTitle,
+        collection.id
+        collectionId,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
+        from collection                                                                                                          join forumText on forumText.id = collection.forumId
         where collection.userId = #{userId}
     </select>
 
@@ -225,7 +268,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumText where isIllegal = '2' and isDraft = '0' and time = '0' and isOnlyMe = '0' and userId = #{userId}
     </select>
 
@@ -237,7 +281,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumText where kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%"
         <if test="forumContent != '??@%^%??@$??!@#%$##^$@%#'">
             and isOnlyMe = '0' and isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3'
@@ -256,7 +301,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumText
         where(kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%")
         and userId = #{userId} and isOnlyMe = '0' and isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3'
@@ -274,7 +320,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumText where userId = #{id} and isOnlyMe = '1' order by putTime desc
     </select>
 
@@ -320,7 +367,8 @@
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle
+        on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
+        (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumtext where id = #{id}
     </select>
 </mapper>

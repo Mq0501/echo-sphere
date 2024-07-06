@@ -12,6 +12,7 @@
 <link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
 <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
 <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+<link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
 <script src="http://code.jquery.com/jquery-latest.js"></script>
 <script type="text/javascript" src="../static/js/topicContent.js" th:src="@{/js/topicContent.js}"></script>
 <body>
@@ -34,11 +35,12 @@
                     <button class="partiBtn" onclick="toggleTopic()">参与话题</button>
                     <div class="viewNum"><i class="iconfont">&#xe68d;</i><span th:text="${topic.viewVolume}"></span>浏览</div>
                     <div class="joinNum"><i class="iconfont">&#xe620;</i><span th:text="${topic.participate}"></span>参与</div>
+                    <div class="backPre"><a href="javascript:" onclick="self.location=document.referrer;" class="backA"><div class="backL"><i class="iconfont backI">&#xe75f;</i>返回</div></a></div>
                 </div>
             </div>
             <div class="postTopic" style="display: none">
                 <div class="postLetter po">
-                    <p class="iconF"><i class="iconfont">&#xe62d;</i></p>
+                    <p class="iconF"><i class="iconfont ">&#xe62d;</i></p>
                     <p class="letterTitle de">文字</p>
                 </div>
                 <div class="postPic po">
@@ -55,12 +57,6 @@
                 </div>
             </div>
             <div class="data">
-<!--                <div class="dataList">-->
-<!--                    <ul>-->
-<!--                        <li>最新</li>-->
-<!--                        <li>最热</li>-->
-<!--                    </ul>-->
-<!--                </div>-->
                 <p class="data">榜单数据更新于<span th:text="${maxTime}">2024—04—14 8:04</span></p>
             </div>
         </div>
@@ -204,6 +200,10 @@
         </ul>
     </div>
 </div>
+<!-- 返回顶部按钮，下滑一定距离显示 -->
+<div class="return" th:fragment="return">
+    <a href="#"><i class="iconfont">&#xe637;</i></a>
+</div>
 <!-- 遮罩层 -->
 <div class="mask">&nbsp;</div>
 <script type="text/javascript" th:inline="javascript">
@@ -227,6 +227,5 @@
 <script src="../static/js/topicPost.js" th:src="@{/js/topicPost.js}"></script>
 <script type="text/javascript" src="../static/js/publishFeatures.js" th:src="@{/js/publishFeatures.js}" ></script>
 <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
-<!--<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>-->
 </body>
 </html>

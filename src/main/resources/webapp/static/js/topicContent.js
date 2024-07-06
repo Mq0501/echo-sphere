@@ -572,3 +572,14 @@ for (let i = 0; i < draftDelete.length; i++) {
     }
 
 }
+
+//滑动一定距离显示侧边栏
+window.addEventListener('scroll', function () {
+    let returnbtn = this.document.getElementsByClassName("return")[0];
+    let h = window.pageYOffset
+    if (h > 800) {
+        returnbtn.style.opacity = "1"
+    } else {
+        returnbtn.style.opacity = "0"
+    }
+})

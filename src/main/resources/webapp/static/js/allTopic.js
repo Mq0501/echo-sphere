@@ -40,13 +40,14 @@ function scrollTopic(){
                     for(let i=0;i<topicArr.length;i++){
                         let str = '';
                         str+=` <div class="everyTopic">
+                    <a href="/topic/findOneTopic?topicId=${topicArr[i].id}">
                     <div class="topicDetails">
                         <p class="topictitle"><i class="iconfont">&#xeb47;</i><span>${topicArr[i].title}</span></p>
                         <div class="letter">${topicArr[i].introduce}</div>
                         <div class="imgThree">
-                            <a href=""><img src="${topicArr[i].imgs[0]}"></a>
-                            <a href=""><img src="${topicArr[i].imgs[1]}" class="mid"></a>
-                            <a href=""><img src="${topicArr[i].imgs[2]}"></a>
+                            <a href="/topic/findOneTopic?topicId=${topicArr[i].id}"><img src="${topicArr[i].imgs[0]}"></a>
+                            <a href="/topic/findOneTopic?topicId=${topicArr[i].id}"><img src="${topicArr[i].imgs[1]}" class="mid"></a>
+                            <a href="/topic/findOneTopic?topicId=${topicArr[i].id}"><img src="${topicArr[i].imgs[2]}"></a>
                         </div>
                     </div>
                     <div class="show">
@@ -57,6 +58,7 @@ function scrollTopic(){
                      </div>
                          <a href="/topic/findOneTopic?topicId=${topicArr[i].id}"><div class="look" value="${topicArr[i].id}">进入话题</div></a>
                     </div>
+                    </a>
                 </div>`
                         $('.Topic').append(str);
                     }
@@ -150,3 +152,14 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 });
+
+
+window.addEventListener('scroll', function () {
+    let returnbtn = this.document.getElementsByClassName("return")[0];
+    let h = window.pageYOffset
+    if (h > 800) {
+        returnbtn.style.opacity = "1"
+    } else {
+        returnbtn.style.opacity = "0"
+    }
+})

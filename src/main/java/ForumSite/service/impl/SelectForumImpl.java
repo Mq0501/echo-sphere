@@ -38,6 +38,11 @@ public class SelectForumImpl implements SelectForumService {
     }
 
     @Override
+    public List<ForumText> selectNotPassForum(Integer userId) {
+        return forumTextMapper.selectNotPassForum(userId);
+    }
+
+    @Override
     public List<ForumText> selectDraftWilhTimeLimitForum(Integer userId) {
         return forumTextMapper.selectOwnDraftWithTimeLimitForum(userId);
     }

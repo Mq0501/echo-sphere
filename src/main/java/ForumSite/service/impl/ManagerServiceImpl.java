@@ -133,6 +133,7 @@ public class ManagerServiceImpl implements ManagerService {
         forumTextMapper.upadteUserVatar(user.getId(),finalPath,nickname);
         messageAndCommentMapper.updataSnedVatar(user.getId(),finalPath,nickname);
         messageAndCommentMapper.updataReceiveVatar(user.getId(),finalPath,nickname);
+        session.setAttribute("nickname",nickname);
         return userMapper.updateUserMassage(user);
     }
 

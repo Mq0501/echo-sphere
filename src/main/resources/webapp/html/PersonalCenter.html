@@ -67,10 +67,10 @@
     <!-- 置顶功能 -->
     <div class="centerFun" th:fragment="centerFun">
         <a th:href="@{/select/selectAllAllowForumsFirst}" class="returnHome"><i class="iconfont">&#xe600;</i>返回首页</a>
+        <a class="returnBtn"><i class="iconfont">&#xe75d;</i>返回</a>
         <!-- 查看别人页面时显示 -->
         <div class="others" th:if="${currentUserMessage.id} ne ${session.userId}" style="display: flex">
             <button class="concern" th:value="${currentUserMessage.id}"><i class="iconfont">&#xe60e;</i>添加关注</button>
-<!--            <button class="report" th:value="${currentUserMessage.id}"><i class="iconfont">&#xe652;</i>举报</button>-->
         </div>
     </div>
     <div class="center">
