@@ -95,7 +95,7 @@ public interface TopicMapper {
      * @param topicId 话题id
      * @return 影响数据库的行数
      */
-    //删除话题 --- 删除对应 连表的用户 和 连表贴子删除 forumText里的 真正的 贴子
+    //删除话题 --- 删除对应 连表的用户 和 连表贴子
     int deleteTopic1(@Param("topicId") Integer[] topicId);
     int deleteTopic3(@Param("topicId") Integer[] topicId);
     int deleteTopic4(@Param("topicId") Integer[] topicId);
@@ -123,13 +123,20 @@ public interface TopicMapper {
     List<Topic> selectHighPartAndView();
 
     /**
-     * 修改话题的标题
-     *
+     * 发出修改话题的简介的请求
      * @param topicId  话题id
-     * @param newIntroduce 新话题的标题
+     * @param newIntroduce 新话题的简介
      * @return 影响数据库的行数
      */
     int updateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);
+
+    /**
+     * 通过修改话题的简介的请求
+     * @param topicId  话题id
+     * @param newIntroduce 新话题的简介
+     * @return 影响数据库的行数
+     */
+    int realUpdateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);
 
     /**
      * 根据话题标题，模糊查找话题
@@ -183,4 +190,23 @@ public interface TopicMapper {
      * @return 话题图片
      */
     List<Topic> selectMyParticipateTopicImg(@Param("ID") Integer id);
+
+    /**
+     * 将话题的状态改为已创建
+     * @param topicId 话题id
+     * @return 影响数据的行数
+     */
+    int modifyIsCreate(@Param("topicId") Integer topicId);
+
+    /**
+     * 更改话题的是否审核状态
+     * @return 影响数据库的行数
+     */
+    int checkTopic(@Param("topicId") Integer topicId,@Param("zt") String zt);
+
+    /**
+     * 查找所有待审核的话题
+     * @return 待审核话题的集合
+     */
+    List<Topic> selectAllCheckTopic();
 }

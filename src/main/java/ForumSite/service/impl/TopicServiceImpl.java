@@ -19,13 +19,17 @@ import java.util.Map;
 public class TopicServiceImpl implements TopicService {
     @Autowired
     TopicMapper topicMapper;
+    @Autowired
+    TopicService topicService;
 
     @Override
-    public int createTopic(String title, String introduce) {
+    public int createTopic(String title, String introduce,Integer uid) {
         if(title != null && !title.isEmpty() && !introduce.isEmpty() && title.length() <= 10 && introduce.length() < 100) {
             Topic topic = new Topic();
             topic.setTitle(title);
             topic.setIntroduce(introduce);
+            topic.setUserId(uid);
+            topic.setIsCheckTopic("0");
             //将现在的时间添加到信息中
             LocalDateTime now = LocalDateTime.now();
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -120,6 +124,7 @@ public class TopicServiceImpl implements TopicService {
 
     @Override
     public int updateTopic(Integer topicId, String newIntroduce) {
+        checkTopic(topicId,"0");
         return topicMapper.updateTopicIntroduce(topicId,newIntroduce);
     }
 
@@ -188,5 +193,45 @@ public class TopicServiceImpl implements TopicService {
         } else {
             return null;
         }
+    }
+
+    @Override
+    public int realUpdateTopicIntroduce(Integer topicId, String newIntroduce) {
+        return topicMapper.realUpdateTopicIntroduce(topicId,newIntroduce);
+    }
+
+    @Override
+    public void notAllownTopicIntorduce(Integer topicId) {
+        topicService.checkTopic(topicId,"1");
+        Topic topic = selectOneTopicById(topicId);
+        if(topic.getIsCreate().equals("0")){  //未创建过
+            topicService.deleteTopic(new Integer[]{topicId});  //审核不通过，删除
+        } else {  //已经创建过，审核不通过，用原来的简介
+            topicMapper.realUpdateTopicIntroduce(topicId,topic.getIntroduce());
+
+        }
+    }
+
+    @Override
+    public void allownTopicIntorduce(Integer topicId) {
+        topicService.checkTopic(topicId,"1");
+        Topic topic = selectOneTopicById(topicId);
+        if(topic.getIsCreate().equals("0")){  //未创建过
+            topicMapper.modifyIsCreate(topicId);  //审核通过，将状态改为已经创建
+        } else {  //已经创建过，审核通过，用新的的简介
+            topicMapper.realUpdateTopicIntroduce(topicId,topic.getTempIntroduce());
+        }
+    }
+
+    @Override
+    public int checkTopic(Integer topicId, String zt) {
+        return topicMapper.checkTopic(topicId,zt);
+    }
+
+    @Override
+    public PageInfo<Topic> selectAllCheckTopic(Integer pageNumber) {
+        PageHelper.startPage(pageNumber,5);
+        PageInfo<Topic> page = new PageInfo<>(topicMapper.selectAllCheckTopic());
+        return page;
     }
 }
