@@ -654,15 +654,13 @@ public class UserContorller {
     }
 
 
-    @ApiOperation("查询登录用户的草稿、定时发布、待审核、审核不通过的贴子")
+    @ApiOperation("查询登录用户的草稿、定时发布的贴子")
     @GetMapping("/select/selectOwnDraftForum")
     public String selectOwnDraftForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
         Integer userId = (Integer) session.getAttribute("userId");
         if(userId != null) {
             List<ForumText> draftForum = selectForumService.selectDraftForum(userId);
             List<ForumText> draftWilhTimeLimit = selectForumService.selectDraftWilhTimeLimitForum(userId);
-            List<ForumText> list = selectForumService.selectOwnWillPutForum(userId);
-            model.addAttribute("ownWillForum",list);
             model.addAttribute("draftForum",draftForum);
             model.addAttribute("draftWilhTimeLimit",draftWilhTimeLimit);
             model.addAttribute("isSuccess","true");
@@ -671,6 +669,23 @@ public class UserContorller {
         }
         response.setStatus(200);
         return "draftBox";
+    }
+
+    @ApiOperation("查询登录用户的待审核和审核不通过的贴子")
+    @GetMapping("/select/selectOwnWillPutForum")
+    public String selectOwnWillPutForum(@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model,@ApiIgnore("response")HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        if(userId != null) {
+            List<ForumText> ownWillForum = selectForumService.selectOwnWillPutForum(userId);
+            List<ForumText> ownNotPassForum = selectForumService.selectNotPassForum(userId);
+            model.addAttribute("ownWillForum",ownWillForum);
+            model.addAttribute("ownNotPassForum",ownNotPassForum);
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+        response.setStatus(200);
+        return "verifyCenter";
     }
 
     @ApiOperation("增加贴子的点赞量")
