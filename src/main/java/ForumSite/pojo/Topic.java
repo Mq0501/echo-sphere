@@ -18,6 +18,7 @@ public class Topic {
     private String tempIntroduce;  // 暂时的话题简介，将要修改的话题简介
     private int userId;  // 创建话题的人的id
     private String isCheckTopic;  // 0表示待审核的话题，1表示审核同通过的话题
+    private User user; //用户信息
 
     public Topic() {
     }
@@ -140,6 +141,14 @@ public class Topic {
 
     public void setIsCheckTopic(String isCheckTopic) {
         this.isCheckTopic = isCheckTopic;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     @Override

@@ -986,7 +986,7 @@ public class UserContorller {
     @ApiOperation("查找所有话题 --- 其一")
     @GetMapping("/UserTopic/selectAllTopicOne")
     public String selectAllTopicOne(Integer pageNumber,@ApiIgnore("model") Model model){
-        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);;
+        PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
         List<Topic> topicForumImg = topicService.selectForumImgWithThreeForumImg(topics.getList().get(0).getId(),topics.getList().get(topics.getSize()-1).getId());
         String[] str = new String[3];
         int i = 0;
