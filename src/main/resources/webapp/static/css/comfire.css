@@ -17,7 +17,7 @@
     transition: all 0.5s ease;
     font-size: 25px;
     opacity: 0;
-    height: 200px;
+    height: 170px;
     width: 400px;
     display: flex;
     flex-direction: column;
@@ -49,11 +49,11 @@
 
 .pickOut .pickCen .pickSure {
     border: none;
-    background-color: #334154;
+    background-color: #79b333;
 }
 
 .pickOut .pickCen .pickSure:hover {
-    background-color: #f7bbbb;
+    background-color: #9de744;
 }
 
 .pickOut .pickCen .pickSure:active {

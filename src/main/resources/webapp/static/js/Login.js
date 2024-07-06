@@ -670,6 +670,26 @@ function setnewpassword() {
 
 
 
-//修改密码确定按钮
+//显示密码
+function  BlockPass(event){
+    let BlockWord = event.previousElementSibling
+    let none = event.nextElementSibling
+    BlockWord.setAttribute('type','text');
+    none.classList.remove('none')
+    event.classList.add('none')
+
+
+
+
+}
+//隐藏密码
+function  NonePass(event){
+    let none = event.previousElementSibling
+    let nonePass = event.previousElementSibling.previousElementSibling
+    nonePass.setAttribute('type','password');
+    none.classList.remove('none')
+    event.classList.add('none')
+}
+
 
 

@@ -629,8 +629,7 @@ i {
       width:140px;
       height:35px;
   }
-.NewUserrightpassword,
-.passwordcorerightemail{
+.NewUserrightpassword{
     font-size: 0.9em;
     color: #ff6c93;
     text-align: center;
@@ -713,13 +712,10 @@ display: block;
     height: 10%;
     margin-left: 4px;
 /*// background-color: pink;*/
-    color: red;
+    color: gray;
     font-size: 0.8em;
 }
 
-.none {
-    display: none;
-}
 
 .SuccessfulPicture {
     position: relative;
@@ -774,4 +770,30 @@ display: block;
     /*display: block;*/
     color: #000000;
 
+}
+
+/*添加的样式
+*/
+.PassIcon{
+    cursor: pointer;
+    display: inline-block;
+    position: absolute;
+    color: gray;
+    left: 290px;
+    top:90px;
+
+
+}
+.PassIconf{
+    cursor: pointer;
+    display: inline-block;
+    position: absolute;
+    color: gray;
+    left: 290px;
+    top:20px;
+
+
+}
+.none {
+    display: none;
 }
