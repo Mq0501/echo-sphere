@@ -152,3 +152,14 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 });
+
+
+window.addEventListener('scroll', function () {
+    let returnbtn = this.document.getElementsByClassName("return")[0];
+    let h = window.pageYOffset
+    if (h > 800) {
+        returnbtn.style.opacity = "1"
+    } else {
+        returnbtn.style.opacity = "0"
+    }
+})

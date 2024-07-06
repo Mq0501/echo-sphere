@@ -54,3 +54,13 @@ function noTopic(){
         box.innerHTML = '<span class="Letter" style="display: block; font-size: 30px; color: grey; font-weight: bold; text-align: center;margin-top:50px; margin-bottom: 70px;" >还没有参与过话题</span>';
     }
 }noTopic()
+
+window.addEventListener('scroll', function () {
+    let returnbtn = this.document.getElementsByClassName("return")[0];
+    let h = window.pageYOffset
+    if (h > 800) {
+        returnbtn.style.opacity = "1"
+    } else {
+        returnbtn.style.opacity = "0"
+    }
+})
