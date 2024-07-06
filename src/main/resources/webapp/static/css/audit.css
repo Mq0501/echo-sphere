@@ -236,7 +236,6 @@ body {
 }
 
 .cxtext {
-    display: inline-block;
     float: left;
     display: flex;
     justify-content: space-around;

@@ -33,7 +33,7 @@ body {
 .center .centerTitle {
     font-size: 18px;
     color: #2c84fb;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .center .centerTitle i {
@@ -57,7 +57,7 @@ body {
     border-bottom: 2px solid green;
 }
 .topicChartOut {
-    margin-top: 20px;
+    margin-top: 15px;
     height: 400px;
     background-color: white;
 }
@@ -121,7 +121,8 @@ body {
 
 .topicHead{
     display: flex;
-    flex-direction: row-reverse;
+    flex-direction: row;
+    margin-top: 15px;
 }
 
 .searchform{
@@ -185,12 +186,11 @@ body {
 
 /*分页*/
 .cxbox {
-    margin: 0 auto;
     position: relative;
     width: 320px;
     height: 50px;
     font-size: 18px;
-    margin-top: 36px;
+    margin: 30px auto 0;
 }
 
 .specialstyle {
@@ -204,7 +204,6 @@ body {
 }
 
 .cxtext {
-    display: inline-block;
     float: left;
     display: flex;
     justify-content: space-around;
