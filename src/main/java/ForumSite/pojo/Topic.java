@@ -14,6 +14,11 @@ public class Topic {
     private String createTime;  //话题的创建时间
     private String[] imgs;  //话题图片
     private Integer i;
+    private String isCreate; // 0 表示新创建的话题，1 表示已经创建过的话题
+    private String tempIntroduce;  // 暂时的话题简介，将要修改的话题简介
+    private int userId;  // 创建话题的人的id
+    private String isCheckTopic;  // 0表示待审核的话题，1表示审核同通过的话题
+    private User user; //用户信息
 
     public Topic() {
     }
@@ -104,6 +109,46 @@ public class Topic {
 
     public void setI(Integer i) {
         this.i = i;
+    }
+
+    public String getIsCreate() {
+        return isCreate;
+    }
+
+    public void setIsCreate(String isCreate) {
+        this.isCreate = isCreate;
+    }
+
+    public String getTempIntroduce() {
+        return tempIntroduce;
+    }
+
+    public void setTempIntroduce(String tempIntroduce) {
+        this.tempIntroduce = tempIntroduce;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public String getIsCheckTopic() {
+        return isCheckTopic;
+    }
+
+    public void setIsCheckTopic(String isCheckTopic) {
+        this.isCheckTopic = isCheckTopic;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 
     @Override

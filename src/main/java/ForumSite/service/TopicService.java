@@ -17,7 +17,7 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     //创建话题
-    int createTopic(@Param("title") String title, String introduce);
+    int createTopic(String title, String introduce,Integer uid);
 
     /**
      * 用户参与话题
@@ -26,7 +26,7 @@ public interface TopicService {
      * @return 影响数据据库的行数
      */
     //用户参与话题
-    int participateTopic(@Param("topicId") Integer topicId,@Param("userId")Integer userId);
+    int participateTopic(Integer topicId,Integer userId);
 
     /**
      * 改变话题的浏览量 或 参与量
@@ -44,7 +44,7 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     //用户退出话题 --- 删除该用户在该话题下发布的贴子id 并 删除 forumText 里的 真正的 贴子
-    int removeUserOfThisTopic(@Param("userId")Integer userId,@Param("topicId")Integer topicId);
+    int removeUserOfThisTopic(Integer userId,Integer topicId);
 
     /**
      * 用户将贴子发布为该话题
@@ -53,7 +53,7 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     //用户发布贴子到指定的话题能在首页展示
-    int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId,Integer userId);
+    int addForumToTopic(Integer topicId,Integer forumId,Integer userId);
 
     /**
      * 将指定的贴子移除该话题
@@ -61,7 +61,7 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     //用户将指定的贴子移除该话题删除 forumText里的 真正的 贴子
-    int reomveForumFromTopic(@Param("forumId")Integer forumId);
+    int reomveForumFromTopic(Integer forumId);
 
     /**
      * 删除话题
@@ -69,7 +69,7 @@ public interface TopicService {
      * @return 影响数据库的行数
      */
     //删除话题 --- 删除对应 连表的用户 和 连表贴子删除 forumText里的 真正的 贴子
-    int deleteTopic(@Param("topicId") Integer[] topicId);
+    int deleteTopic(Integer[] topicId);
 
     /**
      * 查询所有话题的信息
@@ -84,7 +84,7 @@ public interface TopicService {
      * @return 该话题下所有贴子的集合
      */
     //查询该话题下的所有贴子信息 最新一条参与该话题的贴子的发布时间
-    List<ForumText> selectThisTopic(@Param("topicId")Integer topicId);
+    List<ForumText> selectThisTopic(Integer topicId);
 
     /**
      * 按 参与度和浏览量 降序排列话题
@@ -118,7 +118,7 @@ public interface TopicService {
      * @param topicId 贴子id
      * @return 参与该贴子的所有用户
      */
-    List<User> selectAllUserOfThisTopic(@Param("topicId") Integer topicId);
+    List<User> selectAllUserOfThisTopic(Integer topicId);
 
     /**
      * 查询所有的热门话题的六条图片
@@ -131,14 +131,14 @@ public interface TopicService {
      * @param topicId 话题的id
      * @return 话题的实体
      */
-    Topic selectOneTopicById(@Param("topicId") Integer topicId);
+    Topic selectOneTopicById(Integer topicId);
 
     /**
      * 根据用户id查找该用户参与的所有话题
      * @param userId 用户id
      * @return 所有话题
      */
-    List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);
+    List<Topic> selectAllUserParticateTopic(Integer userId);
 
     /**
      * 判断该用户是否参与过这个话题
@@ -151,5 +151,37 @@ public interface TopicService {
      * @param id 用户id
      * @return 话题图片
      */
-    List<Topic> selectMyParticipateTopicImg(@Param("ID") Integer id);
+    List<Topic> selectMyParticipateTopicImg(Integer id);
+
+    /**
+     * 真正的修改话题的简介
+     * @param topicId 话题id
+     * @param newIntroduce 新的简介
+     * @return 影响数据库的行数
+     */
+    int realUpdateTopicIntroduce(Integer topicId,String newIntroduce);
+
+    /**
+     * 审核不通过
+     * @param topicId 话题id
+     */
+    void notAllownTopicIntorduce(Integer topicId);
+
+    /**
+     * 审核通过
+     * @param topicId 话题id
+     */
+    void allownTopicIntorduce(Integer topicId);
+
+    /**
+     * 更改话题的是否审核状态
+     * @return 影响数据库的行数
+     */
+    int checkTopic(Integer topicId,String zt);
+
+    /**
+     * 查找所有待审核的话题
+     * @return 待审核话题的集合
+     */
+    PageInfo<Topic> selectAllCheckTopic(Integer pageNumber);
 }

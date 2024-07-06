@@ -16,22 +16,20 @@
 
 </style>
 
- <body>
+<body>
 <!-- 提示框alert -->
 <div class="waring">
     <div class="alert" role="alert"></div>
 </div>
-
 <!-- 提示框 -->
 <img class="BackGroundPicture" src="http://123.57.144.143/WEB_IMG/BeautifulChange/1.png">
 <!--点击切换图片-->
 <table></table>
-    <i class="iconfont Change" onclick="ChangePicture();" >&#xe677;切换壁纸</i>
+<i class="iconfont Change" onclick="ChangePicture();" >&#xe677;切换壁纸</i>
+<div class="center">
     <div class="tilite">
         <div class="future">Future</div>
         <div class="des">看见每一种兴趣</div>
-
-
     </div>
     <div class="userbox">
         <!--  top-->
@@ -39,8 +37,6 @@
             <div class="newregsiter hiddenbox" >
                 <i class="iconfont min" onclick="ReturnLogin()">&#xe705;</i>
                 <div class="NewRegisterText">新用户注册</div>
-
-
             </div>
             <div class="biglogin " >
                 <div  onclick="corelogin();" class="coreloginRegister" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'}? 'garyNone' : ''" >验证码登录
@@ -56,7 +52,7 @@
         <!-- 中间 -->
         <div class="centerbox" >
             <table></table>
-<!--            验证码登录-->
+            <!--            验证码登录-->
             <div class="coreloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' }? 'none' : ''">
                 <form th:action="@{/Login/loginAndRegister}" class="core" method="post">
                     <input name='email' th:value="${email}"   type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
@@ -72,7 +68,7 @@
                     </div>
                 </form>
             </div>
-<!--            邮箱密码登录-->
+            <!--            邮箱密码登录-->
             <div class="passwordloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' } ? 'absolute' : ''">
                 <form th:action="@{/Login/loginByEmailAndPassword}" class="password" method="post">
                     <input name='email'   type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
@@ -83,7 +79,6 @@
                            onfocus="passwordcoreonfocus()">
                     <div class='iconfont PassIcon ' onclick="BlockPass(this)">&#xe901;</div>
                     <div class='iconfont PassIcon none' onclick="NonePass(this)">&#xe67b;</div>
-
 
                     <botton class="passwordloginbotton" onclick="PasswordLoginUser()">登录</botton>
 
@@ -114,15 +109,8 @@
             </div>
 
         </div>
-
-
-
-
-
-
     </div>
-</img>
-
+</div>
 
 <script th:src="@{/js/Login.js}"></script>
 </body>

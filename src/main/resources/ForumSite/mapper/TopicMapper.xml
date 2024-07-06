@@ -7,7 +7,7 @@
 <mapper namespace="ForumSite.mapper.TopicMapper">
     <!--int createTopic(@Param("topic") Topic topic);-->
     <insert id="createTopic">
-        insert into topic values (null,#{topic.title},0,0,#{topic.introduce},#{topic.createTime})
+        insert into topic values (null,#{topic.title},0,0,#{topic.introduce},#{topic.createTime},'0',null,#{topic.userId},#{topic.isCheckTopic})
     </insert>
 
     <!--int participateTopic(@Param("topicId") Integer topicId,@Param("userId")Integer userId);-->
@@ -84,8 +84,24 @@
     </delete>
 
     <!--List<Topic> selectAllTopic();-->
-    <select id="selectAllTopic" resultType="Topic">
+    <resultMap id="selectAllTopicMap" type="Topic">
+        <result property="id" column="id"></result>
+        <result property="title" column="title"></result>
+        <result property="introduce" column="introduce"></result>
+        <result property="participate" column="participate"></result>
+        <result property="viewVolume" column="viewVolume"></result>
+        <result property="createTime" column="createTime"></result>
+        <result property="userId" column="userId"></result>
+        <association property="user" javaType="User">
+            <result column="nickname" property="nickname"></result>
+            <!--<result column="vatar" property="vatar"></result> 需要发贴用户的头像时再打开-->
+        </association>
+    </resultMap>
+    <select id="selectAllTopic" resultMap="selectAllTopicMap">
         select * from topic
+        left join user
+        on
+        user.id = topic.userId
     </select>
 
     <!--List<ForumText> selectThisTopic(@Param("topicId")Integer topicId);-->
@@ -98,8 +114,23 @@
     </select>
 
     <!--List<Topic> selectHighPartAndView();-->
-    <select id="selectHighPartAndView" resultType="Topic">
+    <resultMap id="selectHighPartAndViewMap" type="Topic">
+        <result property="id" column="id"></result>
+        <result property="title" column="title"></result>
+        <result property="introduce" column="introduce"></result>
+        <result property="participate" column="participate"></result>
+        <result property="viewVolume" column="viewVolume"></result>
+        <result property="createTime" column="createTime"></result>
+        <result property="userId" column="userId"></result>
+        <association property="user" javaType="User">
+            <result column="nickname" property="nickname"></result>
+            <!--<result column="vatar" property="vatar"></result> 需要发贴用户的头像时再打开-->
+        </association>
+    </resultMap>
+    <select id="selectHighPartAndView" resultMap="selectHighPartAndViewMap">
         select * from topic
+        left join
+        user on user.id = topic.userId
         left join (
         select m.id, m.forumId, m.forumImg,m.i from (
         select f.id,f.forumImg,f.forumId,ROW_NUMBER() over() i from (
@@ -116,7 +147,7 @@
         ) m) n
         on n.id = topic.id
         group by topic.id
-        order by topic.participate desc,topic.id asc
+        order by topic.participate desc,topic.id desc
     </select>
 
     <!--List<Topic> selectHighViewAndParticipateForumImg(@Param("beginId") long beginId, @Param("endId")long endId);-->
@@ -163,13 +194,28 @@
 
     <!--Topic selectOneTopicById(@Param("topicId") Integer topicId);-->
     <select id="selectOneTopicById" resultType="Topic">
-        select topic.id, topic.title, topic.participate, topic.viewVolume, topic.introduce
-        from topic where id = #{topicId}
+        select * from topic where id = #{topicId}
     </select>
 
     <!--List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);-->
-    <select id="selectAllUserParticateTopic" resultType="Topic">
-        select * from topic where id in (select topicId from topic_user where userId = #{userId});
+    <resultMap id="selectAllUserParticateTopicMap" type="Topic">
+        <result property="id" column="id"></result>
+        <result property="title" column="title"></result>
+        <result property="introduce" column="introduce"></result>
+        <result property="participate" column="participate"></result>
+        <result property="viewVolume" column="viewVolume"></result>
+        <result property="createTime" column="createTime"></result>
+        <result property="userId" column="userId"></result>
+        <association property="user" javaType="User">
+            <result column="nickname" property="nickname"></result>
+            <!--<result column="vatar" property="vatar"></result> 需要发贴用户的头像时再打开-->
+        </association>
+    </resultMap>
+    <select id="selectAllUserParticateTopic" resultMap="selectAllUserParticateTopicMap">
+        select * from topic
+        left join
+        user on user.id = topic.userId
+        where topic.id in (select topicId from topic_user where userId = #{userId})
     </select>
 
     <!--Map<String,String> selectUserIsParticipateThisTopic(@Param("topicId")Integer topicId,@Param("userId") Integer userId);-->
@@ -191,6 +237,25 @@
 
     <!--int updateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);-->
     <update id="updateTopicIntroduce">
+        update topic set tempIntroduce = #{newIntroduce} where id = #{topicId}
+    </update>
+
+    <!--int realUpdateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);-->
+    <update id="realUpdateTopicIntroduce">
         update topic set introduce = #{newIntroduce} where id = #{topicId}
     </update>
+
+    <!--int modifyIsCreate(@Param("topicId") Integer topicId);-->
+    <update id="modifyIsCreate">
+        update topic set isCreate = '1' where id = #{topicId}
+    </update>
+
+    <!--int checkTopic(@Param("topicId") Integer topicId,@Param("zt") String zt);-->
+    <update id="checkTopic">
+        update topic set isCheckTopic = #{zt} where id = #{topicId}
+    </update>
+    <!--List<Topic> selectAllCheckTopic();-->
+    <select id="selectAllCheckTopic" resultType="Topic">
+        select * from topic where isCheckTopic = '0'
+    </select>
 </mapper>

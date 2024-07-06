@@ -15,7 +15,7 @@ searchVal.onclick= function(){
     setTimeout(function(){
         searchResult.style.width = "900px"
     },1)
-    let all = document.getElementsByTagName('body')[0]
+    let all = document.getElementsByTagName('html')[0]
     all.onclick = function (e) {
         const searchBox = document.getElementsByClassName("searchBox")[0]
         let elem = e.target

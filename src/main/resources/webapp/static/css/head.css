@@ -317,6 +317,8 @@
 .kindOftext{
     position: absolute;
     bottom: 16px;
+    color: #999;
+    font-size: 14px;
 }
 
 .resultText{

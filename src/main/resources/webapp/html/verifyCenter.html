@@ -46,6 +46,7 @@
                             <input th:value="${draft.kindOfForumText}" style="display: none" id="abc">
                         </div>
                         <div class="postWaring"><a><i class="iconfont">&#xe89c;</i>该文章未通过审核，请修改后重新发布</a></div>
+                        <div class="haveQues">有疑问？<a class="appeal">点击申诉</a></div>
                         <input th:value="${draft.isIllegal}" style="display: none">
                         <div class="draftBtn draftFun">
                             <a class="draftEdit" th:href="@{/update/toEditable(forumId=${draft.id})}">编辑</a>

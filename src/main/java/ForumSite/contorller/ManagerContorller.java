@@ -279,55 +279,36 @@ public class ManagerContorller {
         return forumList;
     }
 
-    @ApiOperation("创建话题")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "话题标题",name = "title"),
-            @ApiImplicitParam(value = "话题简介",name = "introduce"),
-    })
-    @ResponseBody
-    @PostMapping("/topic/addTopic")
-    public void addTopic(String title,String introduce,@ApiIgnore("model") Model model){
-        int topicId = topicService.createTopic(title, introduce);
-        if(topicId != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
-    }
-
-    @ApiOperation("删除话题")
-    @ApiImplicitParam(value = "话题id",name = "topicId")
-    @ResponseBody
-    @PostMapping("/topic/deleteTopic")
-    public void deleteTopic(@RequestBody String topicId,@ApiIgnore("model") Model model){
-        Integer[] integetArrays = managerService.getIntegetArrays(topicId);
-        if(topicService.deleteTopic(integetArrays) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
-    }
-
-    @ApiOperation("更改话题的简介")
-    @ApiImplicitParams(value = {
-            @ApiImplicitParam(value = "话题id",name = "topicId"),
-            @ApiImplicitParam(value = "话题的新简介",name = "newIntroduce"),
-    })
-    @ResponseBody
-    @PostMapping("/topic/updateTopic")
-    public void updateTopic(Integer topicId,String newIntroduce,@ApiIgnore("model") Model model){
-        if(topicService.updateTopic(topicId,newIntroduce) != 0){
-            model.addAttribute("isSuccess","true");
-        } else {
-            model.addAttribute("isSuccess","false");
-        }
-    }
-
     @ApiOperation("查找所有话题")
     @GetMapping("/topic/selectAllTopic")
     public String selectAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
         PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);
         model.addAttribute("allTopic",topics);
+        return "topicCenter";
+    }
+
+    @ApiOperation("分页查找待审核的话题")
+    @GetMapping("/topic/selectWillAllTopic")
+    public String selectWillAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
+        PageInfo<Topic> topics = topicService.selectAllCheckTopic(pageNumber);
+        model.addAttribute("allTopic",topics);
+        return null;
+    }
+
+
+    @ApiOperation("话题审核不通过")
+    @GetMapping("/topic/notAllownTopicIntorduce")
+    public String notAllownTopicIntorduce(Integer topicId){
+        Integer[] integers = {topicId};
+        topicService.notAllownTopicIntorduce(integers[0]);
+        return "topicCenter";
+    }
+
+    @ApiOperation("话题审核通过")
+    @GetMapping("/topic/allownTopicIntorduce")
+    public String allownTopicIntorduce(Integer topicId){
+        Integer[] integers = {topicId};
+        topicService.allownTopicIntorduce(integers[0]);
         return "topicCenter";
     }
 

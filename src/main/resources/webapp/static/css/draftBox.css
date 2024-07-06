@@ -76,6 +76,19 @@ body {
     margin-bottom: 20px;
 }
 
+.haveQues{
+    position: absolute;
+    font-size: 14px;
+    top: 13px;
+    right: 26px;
+}
+
+.haveQues a{
+    text-decoration: underline;
+    color: orange;
+
+}
+
 .textBody{
     width: 571px;
     height: 100%;
