@@ -13,16 +13,16 @@
 }
 
 /*//提示框*/
-  .waring {
-      display: none;
-      position: absolute;
-      top: 0;
-      z-index: 99;
-      display: flex;
-      width: 100%;
-      transition: all 0.5s ease;
-      opacity: 0;
-  }
+.waring {
+    display: none;
+    position: absolute;
+    top: 0;
+    z-index: 99;
+    display: flex;
+    width: 100%;
+    transition: all 0.5s ease;
+    opacity: 0;
+}
 
 .alert {
     text-align: center;
@@ -35,15 +35,15 @@
 }
 
 /*//提示框*/
-  .flex{
-      display: flex;
-      justify-content: center;
-  }
+.flex{
+    display: flex;
+    justify-content: center;
+}
 .NewRegisterText{
     position: relative;
     top:10px;
-/*// background-color: #00e47e;*/
-/*// height: 40%;*/
+    /*// background-color: #00e47e;*/
+    /*// height: 40%;*/
     font-weight: bold;
 
 
@@ -52,8 +52,8 @@
     cursor: pointer;
     position: relative;
     top:10px;
-/*// width:30px;*/
-/*// height: 30px;*/
+    /*// width:30px;*/
+    /*// height: 30px;*/
     color: black;
 }
 .BackGroundPicture {
@@ -68,7 +68,7 @@
 
 .FindBackGroundPicture {
     display: block;
-     z-index: -1;
+    z-index: -1;
     position: absolute;
     width: 100%;
     height: 100%;
@@ -94,7 +94,7 @@
     margin: 0 auto;
     width: 45%;
     text-align: center;
-/*// background-color: antiquewhite;*/
+    /*// background-color: antiquewhite;*/
     font-family: 'Courier New', Courier, monospace;
     font-size: 4em;
     color: white;
@@ -106,7 +106,7 @@
     margin: 0 auto;
     width: 45%;
     text-align: center;
-/*// background-color: palegoldenrod;*/
+    /*// background-color: palegoldenrod;*/
     font-family: 'Courier New', Courier, monospace;
     font-size: 1em;
     color: white;
@@ -135,24 +135,24 @@
 .toplogin {
     position: relative;
     border-bottom: solid 1px gainsboro;
-/*// position: relative;*/
-/*// top:20px;*/
+    /*// position: relative;*/
+    /*// top:20px;*/
     margin-top: 20px;
 
 
     width: 100%;
     height: 17%;
-/*// background-color:palevioletred ;*/
+    /*// background-color:palevioletred ;*/
 }
 
 
 .biglogin {
-/*// opacity: 0;*/
+    /*// opacity: 0;*/
     position: absolute;
     top:-10px;
-/*// background-color: #00e47e;*/
+    /*// background-color: #00e47e;*/
     display: flex;
-/*// align-self:center;*/
+    /*// align-self:center;*/
     justify-content: space-evenly;
     align-items: center;
     width: 80%;
@@ -164,12 +164,12 @@
 }
 .newregsiter{
     left:10px;
-/*// background-color: #00e47e;*/
-/*// opacity: 1;*/
-/*// top:0;*/
+    /*// background-color: #00e47e;*/
+    /*// opacity: 1;*/
+    /*// top:0;*/
     position:absolute;
     display: flex;
-/*// align-self:center;*/
+    /*// align-self:center;*/
     justify-content: space-evenly;
     align-items: center;
     width: 40%;
@@ -242,12 +242,12 @@
 }
 .centerbox,
 .restcenterbox {
-/*// background-color: #00e47e;*/
+    /*// background-color: #00e47e;*/
     transition: all ease .2s;
     position: relative;
     width: 100%;
     height: 60%;
-/*// background-color: blue;*/
+    /*// background-color: blue;*/
 }
 
 
@@ -258,14 +258,14 @@
 
     transition: all ease 0.3s;
 
-/*// z-index: -1;*/
+    /*// z-index: -1;*/
     display: none;
     position: absolute;
-/*// background-color: palegoldenrod;*/
-/*// border-bottom: solid 1px gainsboro;*/
+    /*// background-color: palegoldenrod;*/
+    /*// border-bottom: solid 1px gainsboro;*/
     width: 100%;
     height: 100%;
-/*// background-color: purple;*/
+    /*// background-color: purple;*/
 
 }
 ..restpasswordbox{
@@ -329,8 +329,8 @@
 .Newuser {
     position: relative;
     margin: 0 auto;
-/*// display:inline-block;s*/
-/*// background-color: olive;*/
+    /*// display:inline-block;s*/
+    /*// background-color: olive;*/
     margin-top: 25px;
     width: 85%;
     height: 135%;
@@ -355,7 +355,7 @@
     width: 100%;
     height: 50px;
     transition: all ease 0.5s;
-/*// background-color:palevioletred;*/
+    /*// background-color:palevioletred;*/
 }
 .emailcoreRed,.passwordnumberRed{
     outline: none;
@@ -458,45 +458,45 @@ input:hover {
 }
 
 /*//改变多选框样式*/
-  .labelbox {
-  /*// background-color: #00e47e;*/
-      border-bottom: 1px solid gainsboro;
-      padding-bottom: 20px;
-      color: gray;
-      font-size: 0.9em;
-      align-items: center;
-      justify-content: space-between;
-      display: flex;
-      width: 100%;
-      height: 40px;
-  /*// background-color: antiquewhite;*/
-  }
+.labelbox {
+    /*// background-color: #00e47e;*/
+    border-bottom: 1px solid gainsboro;
+    padding-bottom: 20px;
+    color: gray;
+    font-size: 0.9em;
+    align-items: center;
+    justify-content: space-between;
+    display: flex;
+    width: 100%;
+    height: 40px;
+    /*// background-color: antiquewhite;*/
+}
 
 /*//隐藏原生复选框*/
-  .coreargee,
-  .passwordargee {
-      position: absolute;
-      opacity: 0;
-  }
+.coreargee,
+.passwordargee {
+    position: absolute;
+    opacity: 0;
+}
 
 /*//自定义复选框外观*/
-  .coreargee-label,
-  .passwordargee-label {
-  /*// background-color: palegoldenrod;*/
-      border-radius: 5px;
-      position: relative;
-      display: inline-block;
-      width: 15px;
-      height: 15px;
-      border: 2px solid #14c4bc;
-      cursor: pointer;
+.coreargee-label,
+.passwordargee-label {
+    /*// background-color: palegoldenrod;*/
+    border-radius: 5px;
+    position: relative;
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border: 2px solid #14c4bc;
+    cursor: pointer;
 
-  }
+}
 
 /*//当复选框选中时，改变背景颜色*/
-  .coreargee:checked+.coreargee-label {
-      background-color: #16dad1;
-  }
+.coreargee:checked+.coreargee-label {
+    background-color: #16dad1;
+}
 
 .passwordargee:checked+.passwordargee-label {
     background-color: #16dad1;
@@ -504,21 +504,21 @@ input:hover {
 }
 
 /*//创建复选框内的勾号图标*/
-  .coreargee:checked+.coreargee-label::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 10px;
-      height: 6px;
-      transform: rotate(-45deg);
-  /*// background-color: palevioletred;*/
-      border-left: 3px solid white;
-      border-bottom: 3px solid white;
+.coreargee:checked+.coreargee-label::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 6px;
+    transform: rotate(-45deg);
+    /*// background-color: palevioletred;*/
+    border-left: 3px solid white;
+    border-bottom: 3px solid white;
 
 
 
-  }
+}
 
 .passwordargee:checked+.passwordargee-label::before {
     content: '';
@@ -528,7 +528,7 @@ input:hover {
     width: 10px;
     height: 6px;
     transform: rotate(-45deg);
-/*// background-color: palevioletred;*/
+    /*// background-color: palevioletred;*/
     border-left: 3px solid white;
     border-bottom: 3px solid white;
 }
@@ -541,14 +541,14 @@ a {
 }
 
 /*//图标*/
-  .loginway {
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      width: 85%;
-      height: 10%;
-      padding-top: 10px;
-  }
+.loginway {
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    width: 85%;
+    height: 10%;
+    padding-top: 10px;
+}
 
 .wbobox,
 .qqbox,
@@ -561,7 +561,7 @@ a {
 
     width: 18%;
     height: 80%;
-/*// background-color: pink;*/
+    /*// background-color: pink;*/
 
 }
 
@@ -573,7 +573,7 @@ a {
 
 
     line-height: 40px;
-/*// background-color: #14c4bc;*/
+    /*// background-color: #14c4bc;*/
     width: 50%;
     height: 100%;
 }
@@ -610,25 +610,25 @@ i {
 }
 
 /*//js动画*/
-  .corerightemail,
-  .passwordrightemail,
-  .restrightemail,
-  .Newuserrightemail ,
-  .NewUserrightpassword,
-  .NewUserrightemail
-  {
-  /*// background-color: #00e47e;*/
-      font-size: 0.9em;
-      color: #ff6c93;
-      text-align: center;
-      line-height: 35px;
-      border-radius: 50px;
-      position: absolute;
-      top: 7px;
-      left: 200px;
-      width:140px;
-      height:35px;
-  }
+.corerightemail,
+.passwordrightemail,
+.restrightemail,
+.Newuserrightemail ,
+.NewUserrightpassword,
+.NewUserrightemail
+{
+    /*// background-color: #00e47e;*/
+    font-size: 0.9em;
+    color: #ff6c93;
+    text-align: center;
+    line-height: 35px;
+    border-radius: 50px;
+    position: absolute;
+    top: 7px;
+    left: 200px;
+    width:140px;
+    height:35px;
+}
 .NewUserrightpassword,
 .passwordcorerightemail{
     font-size: 0.9em;
@@ -666,21 +666,21 @@ i {
 }
 
 /*//其他页*/
-  .toprest
-  {
-      border-bottom: solid 1px gainsboro;
-  /*// position: relative;*/
-  /*// top:20px;*/
-      margin-bottom: 20px;
-display: block;
-      width: 100%;
-      height: 15%;
-      position: relative;
-      top: 20px;
-      font-weight: bold;
-      text-align: center;
-      line-height: 40px;
-  }
+.toprest
+{
+    border-bottom: solid 1px gainsboro;
+    /*// position: relative;*/
+    /*// top:20px;*/
+    margin-bottom: 20px;
+    display: block;
+    width: 100%;
+    height: 15%;
+    position: relative;
+    top: 20px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 40px;
+}
 .topset{
     border-bottom: solid 1px gainsboro;
     /*// position: relative;*/
@@ -699,8 +699,8 @@ display: block;
 .restbox {
     position: relative;
     border-radius: 20px;
-/*// display: flex;*/
-/*// align-self:center;*/
+    /*// display: flex;*/
+    /*// align-self:center;*/
     margin: 0 auto;
     width: 400px;
     height: 320px;
@@ -712,7 +712,7 @@ display: block;
     width: 100%;
     height: 10%;
     margin-left: 4px;
-/*// background-color: pink;*/
+    /*// background-color: pink;*/
     color: red;
     font-size: 0.8em;
 }
@@ -752,7 +752,7 @@ display: block;
     text-align: center;
     width: 30%;
     height: 15%;
-/*// background-color: #14c4bc;*/
+    /*// background-color: #14c4bc;*/
     margin: 0 auto;
 }
 .Change{
@@ -774,4 +774,27 @@ display: block;
     /*display: block;*/
     color: #000000;
 
+}
+.PassIcon{
+    cursor: pointer;
+    display: inline-block;
+    position: absolute;
+    color: gray;
+    left: 290px;
+    top:90px;
+
+
+}
+.PassIconf{
+    cursor: pointer;
+    display: inline-block;
+    position: absolute;
+    color: gray;
+    left: 290px;
+    top:20px;
+
+
+}
+.none {
+    display: none;
 }
