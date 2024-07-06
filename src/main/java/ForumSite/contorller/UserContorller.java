@@ -1107,4 +1107,49 @@ public class UserContorller {
         model.addAttribute("myParticipateTopic",myParticipateTopic);
         return "joined";
     }
+
+    @ApiOperation("创建话题")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题标题",name = "title"),
+            @ApiImplicitParam(value = "话题简介",name = "introduce"),
+    })
+    @ResponseBody
+    @PostMapping("/topic/addTopic")
+    public void addTopic(String title,String introduce,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
+        int topicId = topicService.createTopic(title, introduce,userId);
+        if(topicId != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("删除话题")
+    @ApiImplicitParam(value = "话题id",name = "topicId")
+    @ResponseBody
+    @PostMapping("/topic/deleteTopic")
+    public void deleteTopic(@RequestBody String topicId,@ApiIgnore("model") Model model){
+        Integer[] integetArrays = managerService.getIntegetArrays(topicId);
+        if(topicService.deleteTopic(integetArrays) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
+
+    @ApiOperation("更改话题的简介")
+    @ApiImplicitParams(value = {
+            @ApiImplicitParam(value = "话题id",name = "topicId"),
+            @ApiImplicitParam(value = "话题的新简介",name = "newIntroduce"),
+    })
+    @ResponseBody
+    @PostMapping("/topic/updateTopic")
+    public void updateTopic(Integer topicId,String newIntroduce,@ApiIgnore("model") Model model){
+        if(topicService.updateTopic(topicId,newIntroduce) != 0){
+            model.addAttribute("isSuccess","true");
+        } else {
+            model.addAttribute("isSuccess","false");
+        }
+    }
 }

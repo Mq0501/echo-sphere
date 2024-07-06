@@ -7,7 +7,7 @@
 <mapper namespace="ForumSite.mapper.TopicMapper">
     <!--int createTopic(@Param("topic") Topic topic);-->
     <insert id="createTopic">
-        insert into topic values (null,#{topic.title},0,0,#{topic.introduce},#{topic.createTime})
+        insert into topic values (null,#{topic.title},0,0,#{topic.introduce},#{topic.createTime},'0',null,#{topic.userId},#{topic.isCheckTopic})
     </insert>
 
     <!--int participateTopic(@Param("topicId") Integer topicId,@Param("userId")Integer userId);-->
@@ -163,8 +163,7 @@
 
     <!--Topic selectOneTopicById(@Param("topicId") Integer topicId);-->
     <select id="selectOneTopicById" resultType="Topic">
-        select topic.id, topic.title, topic.participate, topic.viewVolume, topic.introduce
-        from topic where id = #{topicId}
+        select * from topic where id = #{topicId}
     </select>
 
     <!--List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);-->
@@ -191,6 +190,25 @@
 
     <!--int updateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);-->
     <update id="updateTopicIntroduce">
+        update topic set tempIntroduce = #{newIntroduce} where id = #{topicId}
+    </update>
+
+    <!--int realUpdateTopicIntroduce(@Param("topicId") Integer topicId, @Param("newIntroduce") String newIntroduce);-->
+    <update id="realUpdateTopicIntroduce">
         update topic set introduce = #{newIntroduce} where id = #{topicId}
     </update>
+
+    <!--int modifyIsCreate(@Param("topicId") Integer topicId);-->
+    <update id="modifyIsCreate">
+        update topic set isCreate = '1' where id = #{topicId}
+    </update>
+
+    <!--int checkTopic(@Param("topicId") Integer topicId,@Param("zt") String zt);-->
+    <update id="checkTopic">
+        update topic set isCheckTopic = #{zt} where id = #{topicId}
+    </update>
+    <!--List<Topic> selectAllCheckTopic();-->
+    <select id="selectAllCheckTopic" resultType="Topic">
+        select * from topic where isCheckTopic = '0'
+    </select>
 </mapper>
