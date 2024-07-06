@@ -492,7 +492,6 @@ function MoreRemark(event) {
     Remarksize=5;
     //渲染评论
     addsize=2;
-    console.log(hhhh)
     addsize++
 
     let InvitationId=event.closest('.RemarkBox').previousElementSibling.id
