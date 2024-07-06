@@ -161,10 +161,26 @@ li:hover {
     float: left;
     box-shadow: #1f2d3d;
     margin: 0 auto;
-    width: 1100px;
+    width: 900px;
     height: 40px;
     display: flex;
     justify-content: space-between;
+}
+.UserSeach{
+    padding: 15px;
+    /*float: left;*/
+    box-shadow: #1f2d3d;
+    /*margin: 0 auto;*/
+    width: 170px;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+}
+.UseachIconf{
+    width:70px;
+    height:70px;
+    font-size: 1.2em;
+    color: #2982ff;
 }
 
 .searchtext {
@@ -172,7 +188,7 @@ li:hover {
     width: 100px;
     font-size: 1.2em;
     font-weight: bold;
-    color: #606266;
+    color: #2982ff;
     text-align: center;
 }
 
@@ -183,7 +199,7 @@ li:hover {
 #restbutton,
 .searchbuttonupdate ,
 .restbuttona{
-    border-radius: 10px;
+    /*border-radius: 10px;*/
     font-size: 0.9em;
     width: 100px;
     height: 40px;
@@ -205,7 +221,7 @@ li:hover {
 #searchbutton,
 .searchbuttonupdate ,
 .restbuttona{
-    background-color: #409eff;
+    background-color: #5bbf65;
     color: whitesmoke;
 }
 
@@ -217,7 +233,7 @@ li:hover {
 .searchbox,
 .seach {
     border: 1px solid #d8d7d7;
-    border-radius: 10px;
+    /*border-radius: 10px;*/
     height: 40px;
     font-size: 0.9em;
     outline: none;
@@ -243,7 +259,8 @@ tr {
 
 .thead {
     border-bottom: 1px solid gray;
-    font-weight: bold;
+    /*font-weight: bold;*/
+    font-size: 18px;
     color: #5e6679;
 }
 
@@ -251,20 +268,37 @@ tr {
     margin: 0 auto;
     display: flex;
     justify-content: center;
-    width: 150px;
+    width: 200px;
     height: 50px;
 }
 
-.amend,
-.delect {
+.amend
+ {
+    display: flex;
+    justify-content: center;
     cursor: pointer;
-    line-height: 30px;
+    line-height: 25px;
     margin: 10px;
-    width: 70px;
-    height: 20px;
+    width: 80px;
+    height: 25px;
     font-size: 0.6em;
-    color: #409eff;
+    color: white;
+    background-color: #5bbf65;
 }
+.delect{
+    display: flex;
+    justify-content:center;
+    cursor: pointer;
+    line-height: 25px;
+    margin: 10px;
+    width: 80px;
+    height: 25px;
+    font-size: 0.6em;
+    color: white;
+    background-color:#eb635c ;
+
+}
+
 
 tr:hover {
     transition: all 0.2s ease;
@@ -589,9 +623,9 @@ tr:hover {
     height: 40px;
     outline: none;
     border: 1px solid #d8d7d7;
-    border-radius: 10px;
-    color: #ff9f9f;
-    background-color: rgba(245, 92, 114, 0.3);
+    /*border-radius: 10px;*/
+    color: white;
+    background-color: rgba(235, 99, 92);
     transition: all 0.1s ease-in;
 }
 
@@ -607,3 +641,21 @@ tr:hover {
     font-size: 3em;
     line-height: 400px;
 }
+/*修改的样式*/
+.BigBox{
+   height: 600px;
+    margin: 10px;
+    background-color: white;
+    border-radius: 3px;
+    padding: 10px;
+}
+.Icon{
+    width:20px;
+    height: 20px;
+    font-size: 0.6em;
+    display: inline-block;
+}
+.FunText{
+
+}
+
