@@ -77,17 +77,20 @@
 }
 
 .tilite {
-    margin-top: 100px;
-    margin-left: auto;
-    margin-right: auto;
-/*// background-color: aqua;*/
     width: 800px;
     height: 120px;
 
 }
 
-.future {
+.center{
+    height: 97vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 
+.future {
     margin: 0 auto;
     width: 45%;
     text-align: center;
@@ -101,7 +104,6 @@
 
 .des {
     margin: 0 auto;
-
     width: 45%;
     text-align: center;
 /*// background-color: palegoldenrod;*/
@@ -115,11 +117,9 @@
 
 .userbox {
     border-radius: 20px;
-/*// display: flex;*/
-/*// align-self:center;*/
-    margin: 0 auto;
+    /* margin: 0 auto; */
     width: 400px;
-    height: 410px;
+    height: 430px;
     background-color: #ffffff;
 }
 .userbox2{
