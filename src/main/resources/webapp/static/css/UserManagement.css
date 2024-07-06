@@ -171,15 +171,15 @@ li:hover {
     /*float: left;*/
     box-shadow: #1f2d3d;
     /*margin: 0 auto;*/
-    width: 170px;
+    width: 120px;
     height: 40px;
     display: flex;
     justify-content: space-between;
 }
 .UseachIconf{
-    width:70px;
-    height:70px;
-    font-size: 1.2em;
+    width:40px;
+    height:40px;
+    font-size: 2em;
     color: #2982ff;
 }
 
@@ -207,9 +207,9 @@ li:hover {
     border: 1px solid #d8d7d7;
 }
 
-.searchbutton:hover {
-    background-color: #46a6ff;
-}
+/*.searchbutton:hover {*/
+/*    background-color: #46a6ff;*/
+/*}*/
 
 .restbutton:hover {
     background-color: #e8f4ff;
@@ -247,9 +247,9 @@ li:hover {
     color: #409eff;
 }
 
-.addbutton:hover {
-    background-color: rgba(64, 158, 255, 0.1);
-}
+/*.addbutton:hover {*/
+/*    background-color: rgba(64, 158, 255, 0.1);*/
+/*}*/
 
 tr {
     border-bottom: solid 1px gray;
@@ -408,22 +408,22 @@ tr:hover {
     float: right;
 }
 
-#searchbutton:hover {
-    background-color: #46a6ff;
-}
+/*#searchbutton:hover {*/
+/*    background-color: #46a6ff;*/
+/*}*/
 
-.searchbuttonupdate:hover {
-    background-color: #46a6ff;
-}
-.restbuttona:hover {
-    background-color: #46a6ff;
-}
+/*.searchbuttonupdate:hover {*/
+/*    background-color: #46a6ff;*/
+/*}*/
+/*.restbuttona:hover {*/
+/*    background-color: #46a6ff;*/
+/*}*/
 
-#restbutton:hover {
-    background-color: #e8f4ff;
-    color: #409eff;
-    transition: all 0.5s ease;
-}
+/*#restbutton:hover {*/
+/*    background-color: #e8f4ff;*/
+/*    color: #409eff;*/
+/*    transition: all 0.5s ease;*/
+/*}*/
 
 .tianjia,
 .xiugai,
@@ -629,9 +629,9 @@ tr:hover {
     transition: all 0.1s ease-in;
 }
 
-#s:hover {
-    background-color: rgba(245, 92, 114, 0.1);
-}
+/*#s:hover {*/
+/*    background-color: rgba(245, 92, 114, 0.1);*/
+/*}*/
 .InvNone{
     display: inline-block;
     color: gray;

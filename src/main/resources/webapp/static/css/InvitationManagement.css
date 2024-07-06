@@ -622,15 +622,15 @@ tr:hover {
     /*float: left;*/
     box-shadow: #1f2d3d;
     /*margin: 0 auto;*/
-    width: 170px;
+    width: 120px;
     height: 40px;
     display: flex;
     justify-content: space-between;
 }
 .InvIconf{
-    width:70px;
-    height:70px;
-    font-size: 1.2em;
+    width:40px;
+    height:40px;
+    font-size: 2em;
     color: #2982ff;
 
 }
