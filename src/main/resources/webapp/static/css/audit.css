@@ -76,6 +76,11 @@ body {
     word-break: break-all;
 }
 
+.operate .iconfont{
+    margin-right: 2px;
+    font-size: 14px;
+}
+
 .auditChartOut #audit_Head {
     height: 50px;
     font-size: 18px;
@@ -224,6 +229,12 @@ body {
     height: 20px;
 }
 
+.reportType{
+    display: grid;
+    grid-template-rows: repeat(3, 30px);
+    grid-template-columns: repeat(4, 25%);
+}
+
 .cxtext {
     display: inline-block;
     float: left;
@@ -360,6 +371,7 @@ body {
 
 .modalBox .modalHandle .toReport .toReporter {
     font-size: 25px;
+    margin-bottom: 20px;
 }
 
 /*弹窗帖子*/
@@ -442,7 +454,6 @@ body {
     position: relative;
 }
 .words{
-    margin-top: 20px;
     position: absolute;
     right: 20px;
     font-size: 12px;
@@ -453,7 +464,7 @@ body {
 }
 
 #feedbackNotice{
-    margin-top: 40px;
+    margin-top: 23px;
     height: 70px;
     padding: 10px 20px;
     border: solid 1px #a4a4a4;
