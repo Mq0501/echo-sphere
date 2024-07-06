@@ -18,7 +18,7 @@ body {
 
 .draftText{
     background-color: white;
-    padding: 30px 40px 45px 40px;
+    padding: 30px 40px 50px 40px;
     margin-bottom: 20px;
     position: relative;
     bottom: 50px;
@@ -102,6 +102,8 @@ body {
 
 .tagOut{
     display: flex;
+    position: absolute;
+    bottom: 17px;
 }
 
 .draftTag{
@@ -135,7 +137,9 @@ body {
 
 .draftTime{
     display: flex;
-    left: 410px;
+    right: 13px;
+    position: absolute;
+    bottom: 20px;
 }
 
 .chooseTime{
@@ -173,7 +177,8 @@ body {
 .postWaring{
     position: absolute;
     font-size: 12px;
-    bottom: 20px;
+    top: 10px;
+    left: 10px;
 }
 
 .postWaring i{

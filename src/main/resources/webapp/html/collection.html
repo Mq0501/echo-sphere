@@ -36,7 +36,7 @@
                     </video>
                    <div class="tagOut">
                        <p class="collectTag" th:if="${collect.kindOfForumText} ne '' and ${collect.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${collect.kindOfForumText}"></span></p>
-                       <div class="collectTag collectTopic" th:if="${collect.topicTitle} ne '' and ${collect.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:text="${collect.topicTitle}"></a></div>
+                       <div class="collectTag collectTopic" th:if="${collect.topicTitle} ne '' and ${collect.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:href="@{/topic/findOneTopic(topicId=${collect.topicId})}" th:text="${collect.topicTitle}"></a></div>
                    </div>
                     <div class="collectBtn">
                         <a class="collectDetail" th:href="@{/select/getForumById(forumId=${collect.id})}">查看原文</a>

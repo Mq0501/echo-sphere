@@ -199,4 +199,9 @@ function time(){
     },2000)
 }
 
+// 返回
+const returnBtn = document.getElementsByClassName("returnBtn")
+returnBtn[0].onclick = function (){
+    window.history.back()
+}
 

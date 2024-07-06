@@ -8,6 +8,7 @@ window.addEventListener('scroll', function () {
         returnbtn.style.opacity = "1"
     } else {
         cenPer.style.position = ""
+
         returnbtn.style.opacity = "0"
     }
 })
