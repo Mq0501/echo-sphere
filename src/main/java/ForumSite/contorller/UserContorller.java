@@ -39,7 +39,7 @@ public class UserContorller {
     @Autowired
     TopicService topicService;
     private static Map<Integer, TimerTask> managerMap = new HashMap();
-    private static String[] changeImg = {
+    private static final String[] changeImg = {
             "http://123.57.144.143/WEB_IMG/BeautifulChange/1.png",
             "http://123.57.144.143/WEB_IMG/BeautifulChange/2.jpg",
             "http://123.57.144.143/WEB_IMG/BeautifulChange/3.png",
@@ -48,6 +48,7 @@ public class UserContorller {
             "http://123.57.144.143/WEB_IMG/BeautifulChange/6.jpg",
             "http://123.57.144.143/WEB_IMG/BeautifulChange/7.jpg"
             };
+    private static final String[] types = {"涉黄信息","有害信息","人身攻击","违法行为","不实信息","不良价值导向","诈骗信息","涉未成年人","侵权","其他"};
     private int i = 1;
 
     @ApiOperation("登录面板")
@@ -199,18 +200,6 @@ public class UserContorller {
     public String FindPasswordHTML(){
         return "FindPassword";
     }
-
-    @ApiOperation("内部跳转到首页")
-    @GetMapping("/Login/HomePage")
-    public String HomePage(){
-        return "homePage";
-    }
-
-    @ApiOperation("内部跳转到首页")
-    @GetMapping("/topic/gotoManagerTopic")
-    public String gotoManagerTopic(){
-        return "redirect:/topic/selectAllTopic?pageNumber=1";
-    }
     @ApiOperation("登录用户发私信")
     @ApiImplicitParams(value = {
             @ApiImplicitParam(value = "接收者的id",name = "receiveId",required = true),
@@ -276,14 +265,14 @@ public class UserContorller {
     })
     @ResponseBody
     @PostMapping("/message/reportForum")
-    public void reportForum(String type,Integer receiveId,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public void reportForum(Integer typeOfViolation,Integer receiveId,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(message.length() <= 200){
             Integer sendId = (Integer)session.getAttribute("userId");
             User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
             MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
-                    receiveUser.getNickname(),null,"2",type);
+                    receiveUser.getNickname(),null,"2",types[typeOfViolation]);
             report.setForumId(forumId);
             if(messageService.sendMessage(report) !=0 ){
                 //TODO 成功

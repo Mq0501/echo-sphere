@@ -1,6 +1,7 @@
 package ForumSite.contorller;
 
 import ForumSite.mapper.FollowAndLikeMapper;
+import ForumSite.mapper.MessageAndCommentMapper;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
 import ForumSite.service.MessageService;
@@ -32,10 +33,25 @@ public class ForumContorller {
     SelectForumService selectForumService;
     @Autowired
     FollowAndLikeMapper followAndLikeMapper;
+    @Autowired
+    MessageAndCommentMapper messageAndCommentMapper;
 
     @ApiOperation("无限滚动 ---- 前章")
     @GetMapping("/select/selectAllAllowForumsFirst")
     public String selectAllAllowForumsFirst(@ApiIgnore("session") HttpSession session, @ApiIgnore("model") Model model, @ApiIgnore("response") HttpServletResponse response){
+        Integer userId = (Integer) session.getAttribute("userId");
+        List<MessageAndComment> list1 = messageAndCommentMapper.selectMessageByReceiveIdNotReSendId(userId,"0");
+        List<MessageAndComment> list2 = messageAndCommentMapper.selectMessageByReceiveId(userId, "2");
+        for(MessageAndComment m1 : list1){
+            if(m1.getCounts() != 0){
+                model.addAttribute("isNotReadPrivateMessage","true");  //私信
+            }
+        }
+        for(MessageAndComment m1 : list2){
+            if(m1.getCounts() != 0){
+                model.addAttribute("isNotReadReportMessage","true");  //举报信
+            }
+        }
         session.removeAttribute("topicId");
         //实现无限滚动 ---- 前章
         String isPut = (String) session.getAttribute("isPut");
