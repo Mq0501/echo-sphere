@@ -5,8 +5,8 @@
 <mapper namespace="ForumSite.mapper.MessageAndCommentMapper">
     <!--int sendMessage(MessageAndComment messageAndComment);-->
     <insert id="sendMessage">
-        insert into messageAndComment(sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, time, flag,forumId,forumImg)
-        values(#{sendId},#{sendVatar},#{sendNickname},#{context},#{receiveId},#{receiveVatar},#{receiveNickname},#{time},#{flag},#{forumId},#{forumImg})
+        insert into messageAndComment(sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, time, flag,forumId,forumImg,typeOfViolation)
+        values(#{sendId},#{sendVatar},#{sendNickname},#{context},#{receiveId},#{receiveVatar},#{receiveNickname},#{time},#{flag},#{forumId},#{forumImg},#{typeOfViolation})
     </insert>
 
     <!--List<MessageAndComment> selectMessageBySendId(@Param("userId") Integer userId, @Param("flag") String flag);-->
@@ -30,6 +30,7 @@
         <result column="forumId" property="forumId"></result>
         <result column="time" property="time"></result>
         <result column="flag" property="flag"></result>
+        <result column="typeOfViolation" property="typeOfViolation"></result>
         <association property="forumText" javaType="ForumText">
             <id column="id" property="id"></id>
             <result column="userId" property="userId"></result>

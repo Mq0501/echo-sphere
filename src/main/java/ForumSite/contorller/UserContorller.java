@@ -272,17 +272,18 @@ public class UserContorller {
             @ApiImplicitParam(value = "被举报人id",name = "receiveId",required = true),
             @ApiImplicitParam(value = "被举报贴子",name = "forumId",required = true),
             @ApiImplicitParam(value = "举报信息",name = "message",required = true),
+            @ApiImplicitParam(value = "违规类型",name = "type",required = true)
     })
     @ResponseBody
     @PostMapping("/message/reportForum")
-    public void reportForum(Integer receiveId,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
+    public void reportForum(String type,Integer receiveId,Integer forumId,String message,@ApiIgnore("session") HttpSession session,@ApiIgnore("model") Model model, @ApiIgnore("response")HttpServletResponse response){
         if(message.length() <= 200){
             Integer sendId = (Integer)session.getAttribute("userId");
             User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
             MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
-                    receiveUser.getNickname(),null,"2");
+                    receiveUser.getNickname(),null,"2",type);
             report.setForumId(forumId);
             if(messageService.sendMessage(report) !=0 ){
                 //TODO 成功

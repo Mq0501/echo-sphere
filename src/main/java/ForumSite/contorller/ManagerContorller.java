@@ -195,7 +195,7 @@ public class ManagerContorller {
             Integer Mid = (Integer)session.getAttribute("userId");
             User MidUser = managerService.selectUserById(Mid);
             User idUser = managerService.selectUserById(id);
-            MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0");
+            MessageAndComment feedback = new MessageAndComment(null,Mid,MidUser.getVatar(),MidUser.getNickname(),content,id,idUser.getVatar(),idUser.getNickname(),null,"0",null);
             messageService.sendMessage(feedback);  // 发送反馈信息
             managerService.updateStauts(messageId,"3");  //将贴子归为审核未通过
             forumTextMapper.updataIsDraft(messageId,"1");
@@ -235,9 +235,9 @@ public class ManagerContorller {
             User User2 = managerService.selectUserById(REDid);
             MessageAndComment feedbackR = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
                     RC,Rid,User1.getVatar(),User1.getNickname(),
-                    null,"0");
+                    null,"0",null);
             MessageAndComment feedbackRED = new MessageAndComment(null,id,User.getVatar(),User.getNickname(),
-                    REDC,REDid,User2.getVatar(),User2.getNickname(),null,"0");
+                    REDC,REDid,User2.getVatar(),User2.getNickname(),null,"0",null);
             messageService.sendMessage(feedbackR);
             messageService.sendMessage(feedbackRED);
             response.setStatus(200);

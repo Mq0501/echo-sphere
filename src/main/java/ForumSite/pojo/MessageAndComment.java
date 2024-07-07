@@ -36,22 +36,28 @@ public class MessageAndComment {
     @ApiModelProperty(value ="某个私信未读的条数",name = "counts")
     private Integer counts;
     @ApiModelProperty(value ="私信的查看时间",name = "checkTime")
-    protected String checkTime;
+    private String checkTime;
+    @ApiModelProperty(value ="违规类型",name = "typeOfViolation")
+    private String typeOfViolation;
 
     public MessageAndComment() {
     }
 
-    public MessageAndComment(Integer id, Integer sendId, String sendVatar, String sendNickname, String context, Integer receiveId, String receiveVatar, String receiveNickname, String time, String flag) {
+    public MessageAndComment(Integer id, Integer sendId, String sendVatar,
+                             String sendNickname, String context, Integer receiveId,
+                             String receiveVatar, String receiveNickname, String time,
+                             String flag,String typeOfViolation) {
         this.id = id;
         this.sendId = sendId;
         this.sendVatar = sendVatar;
         this.sendNickname = sendNickname;
         this.context = context;
-         this.receiveId = receiveId;
+        this.receiveId = receiveId;
         this.receiveVatar = receiveVatar;
         this.receiveNickname = receiveNickname;
         this.time = time;
         this.flag = flag;
+        this.typeOfViolation = typeOfViolation;
     }
 
     public Integer getId() {
@@ -172,6 +178,14 @@ public class MessageAndComment {
 
     public void setForumImg(String forumImg) {
         this.forumImg = forumImg;
+    }
+
+    public String getTypeOfViolation() {
+        return typeOfViolation;
+    }
+
+    public void setTypeOfViolation(String typeOfViolation) {
+        this.typeOfViolation = typeOfViolation;
     }
 
     @Override

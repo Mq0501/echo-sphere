@@ -16,15 +16,15 @@ public class ForumSiteApplicationc implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(chickLoginnterceptor)
-                .addPathPatterns("/**")  //拦截所有请求路径
-                .excludePathPatterns("/")
-                .excludePathPatterns("/css/**")
-                .excludePathPatterns("/js/**")
-                .excludePathPatterns("/iconfont/**")
-                .excludePathPatterns("/img/**")
-                .excludePathPatterns("/Login")
-                .excludePathPatterns("/Login/**");
+//        registry.addInterceptor(chickLoginnterceptor)
+//                .addPathPatterns("/**")  //拦截所有请求路径
+//                .excludePathPatterns("/")
+//                .excludePathPatterns("/css/**")
+//                .excludePathPatterns("/js/**")
+//                .excludePathPatterns("/iconfont/**")
+//                .excludePathPatterns("/img/**")
+//                .excludePathPatterns("/Login")
+//                .excludePathPatterns("/Login/**");
     }
 
     public static void main(String[] args) {

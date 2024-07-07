@@ -138,7 +138,7 @@ public class MessageServiceImpl implements MessageService {
             User sendUser = managerService.selectUserById(sendId);
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),content,receiveId,receiveUser.getVatar(),receiveUser.getNickname(),
-                    null,"0");
+                    null,"0",null);
             if(fotumId != null && forum != null){
                 messageAndComment.setForumImg(forum.getTextImgPath());
                 messageAndComment.setForumId(fotumId);
@@ -167,7 +167,7 @@ public class MessageServiceImpl implements MessageService {
             User sendUser = managerService.selectUserById(sendId);
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),content,receiveId,null,null,
-                    null,"1");
+                    null,"1",null);
             ForumText forum = selectForumService.selectForumById(receiveId,-1);
             if(!messageAndComment.getContext().isEmpty()){
                 if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true,null) != 0){
@@ -192,7 +192,7 @@ public class MessageServiceImpl implements MessageService {
             User sendUser = managerService.selectUserById(sendId);
             MessageAndComment messageAndComment = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),content,receiveId,null,null,
-                    null,"1");
+                    null,"1",null);
             ForumText forum = selectForumService.selectForumById(receiveId,-1);
             if(!messageAndComment.getContext().isEmpty()){
                 if(messageService.sendMessage(messageAndComment)!=0 && sendForum.updateForumText(forum,1,true,null) != 0){
