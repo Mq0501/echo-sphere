@@ -254,8 +254,16 @@ restbuttona.onclick = function (){
 function ReportOnclick(){
     let forumId = forumIdbtn.value
     let ReportMassage = document.getElementById("amendcoursename").value
-    console.log(ReportMassage)
     let receiveId = document.getElementsByClassName("restbuttona")[0].value
+    let typeOf = document.getElementsByClassName('typeOf')
+    let typeChange;
+    console.log(typeOf)
+    for (i = 0; i < typeOf.length; i++) {
+        if (typeOf[i].checked) {
+            typeChange = typeOf[i].value
+            console.log(typeChange)
+        }
+    }
     $.ajax({
         url:"http://localhost:8080//message/reportForum",
         type:"post",
@@ -263,6 +271,7 @@ function ReportOnclick(){
             forumId:forumId,
             message:ReportMassage,
             receiveId:receiveId,
+            typeOfViolation:typeChange,
         },
         success:function (data){
             divrest.onclick()
