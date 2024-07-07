@@ -22,23 +22,6 @@ function postFun(){
     for(let i = 0; i < likeForumId.length; i++){
         let isLike = likeForumId[i].value
         clickLike(likeBtn[i],isLike,likeNum[i])
-        // concern[i].onclick = function (){
-        //     let followedUserId = concern[i].value
-        //     $.ajax({
-        //         url: `http://localhost:8080/follow/addFollow`,
-        //         type: "GET",
-        //         data: {
-        //             followedUserId: followedUserId,
-        //         },
-        //         success: function (result) {
-        //             prompt("添加关注成功！！", "#507a49", "#cfdcc3", "#e2efda");
-        //
-        //         },
-        //         error: function (error) {
-        //             console.log(error);
-        //         },
-        //     })
-        // }
     }
 
     //点赞
@@ -109,16 +92,15 @@ function fWaterFall(){
     let num = Math.floor(clientWidth/itemWidth)
     // 设置center的宽
     center.style.width = num * itemWidth + 'px'
-
+    console.log(num)
     // 承载盒子高度的数组
     let hrr = []
-
     for(let i = 0; i < allItem.length; i++){
         if(i < num){
             //第一排
             hrr.push(allItem[i].offsetHeight)
         }else{
-            //第一排之后
+            // 第一排之后
             // 得到高度最小值
             let minHeigth = Math.min(...hrr)
             // 得到最小值的索引

@@ -42,7 +42,7 @@ html {
     width: 662px;
     height: 100%;
     float: left;
-    overflow: hidden;
+    /*overflow: hidden;*/
 }
 
 .publishOut {

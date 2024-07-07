@@ -211,6 +211,13 @@ a {
     padding: 30px;
 }
 
+.reportType{
+    display: grid;
+    grid-template-rows: repeat(3, 30px);
+    grid-template-columns: repeat(4, 25%);
+    margin-bottom: 15px;
+}
+
 .commentsOut{
     margin-top: 61px;
 }
@@ -286,7 +293,7 @@ a {
     outline: none;
     width: 330px;
     height: 100px;
-    margin-bottom: 20px;
+    margin-bottom: 21px;
 }
 
 .addbuttonbox{
