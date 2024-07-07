@@ -4,7 +4,15 @@ let comments = document.getElementById("comments");
 comments.onclick = function () {
     comments.style.height = "150px"
 }
-
+//过滤标签，空格
+function setText(val) {
+    if (val != null && val != "") {
+        var re1 = new RegExp("<.+?>|&.+?;", "g"); //匹配html标签的正则表达式，"g"是搜索匹配多个符合的内容
+        var msg = val.replace(re1, ""); //执行替换成空字符
+        msg = msg.replace(/[\r\n]/g, ""); //去掉所有的换行符
+        return msg //获文本文字内容的前100个字符
+    }
+}
 // 发布评论
 function PostUp(){
     const receiveId =  commentsPush.value
@@ -253,34 +261,37 @@ restbuttona.onclick = function (){
 // 举报信息提交
 function ReportOnclick(){
     let forumId = forumIdbtn.value
-    let ReportMassage = document.getElementById("amendcoursename").value
+    let ReportMassage = setText(document.getElementById("amendcoursename").value)
     let receiveId = document.getElementsByClassName("restbuttona")[0].value
     let typeOf = document.getElementsByClassName('typeOf')
     let typeChange;
-    console.log(typeOf)
     for (i = 0; i < typeOf.length; i++) {
         if (typeOf[i].checked) {
             typeChange = typeOf[i].value
-            console.log(typeChange)
         }
     }
-    $.ajax({
-        url:"http://localhost:8080//message/reportForum",
-        type:"post",
-        data:{
-            forumId:forumId,
-            message:ReportMassage,
-            receiveId:receiveId,
-            typeOfViolation:typeChange,
-        },
-        success:function (data){
-            divrest.onclick()
-            prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
-        },
-        error:function(data){
-            console.log(data)
-        }
-    })
+    if(ReportMassage == "" || ReportMassage == undefined){
+        prompt("请输入举报原因！！", "#a94442", "#ebccd1", "#f2dede");
+    }else{
+        $.ajax({
+            url:"http://localhost:8080//message/reportForum",
+            type:"post",
+            data:{
+                forumId:forumId,
+                message:ReportMassage,
+                receiveId:receiveId,
+                typeOfViolation:typeChange,
+            },
+            success:function (data){
+                divrest.onclick()
+                prompt('举报帖子成功！',"#507a49", "#cfdcc3", "#e2efda");
+            },
+            error:function(data){
+                console.log(data)
+            }
+        })
+    }
+
 }
 let forumIdbtn = document.getElementsByClassName("searchbuttonupdate")[0]
 
