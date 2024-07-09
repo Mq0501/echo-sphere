@@ -1135,8 +1135,13 @@ public class UserContorller {
     })
     @ResponseBody
     @PostMapping("/topic/updateTopic")
-    public void updateTopic(Integer topicId,String newIntroduce,@ApiIgnore("model") Model model){
+    public void updateTopic(Integer topicId,String newIntroduce,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
         if(topicService.updateTopic(topicId,newIntroduce) != 0){
+            if(userId == 2) {
+                Integer[] integers = {topicId};
+                topicService.allownTopicIntorduce(integers[0]);
+            }
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");
