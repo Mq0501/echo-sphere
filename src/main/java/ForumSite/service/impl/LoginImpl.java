@@ -1,7 +1,7 @@
 package ForumSite.service.impl;
 
-import ForumSite.Util.Encryption;
-import ForumSite.Util.ResponUtil;
+import ForumSite.util.Encryption;
+import ForumSite.util.ResponUtil;
 import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.UserMapper;
 import ForumSite.pojo.User;
@@ -16,9 +16,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
-import java.time.temporal.Temporal;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.Objects;
 import java.util.Random;
 

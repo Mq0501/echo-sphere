@@ -1,4 +1,4 @@
-package ForumSite.Util;
+package ForumSite.util;
 
 import javax.crypto.Cipher;
 import javax.crypto.spec.SecretKeySpec;

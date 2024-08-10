@@ -1,6 +1,6 @@
 package ForumSite.service.impl;
 
-import ForumSite.Util.SFTP_SSHUtil;
+import ForumSite.util.SFTP_SSHUtil;
 import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.mapper.MessageAndCommentMapper;

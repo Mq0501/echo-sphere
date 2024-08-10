@@ -1,7 +1,7 @@
 package ForumSite.contorller;
 
-import ForumSite.Util.Encryption;
-import ForumSite.Util.ResponUtil;
+import ForumSite.util.Encryption;
+import ForumSite.util.ResponUtil;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.Topic;

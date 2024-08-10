@@ -1,4 +1,4 @@
-package ForumSite.Util;
+package ForumSite.util;
 
 import com.jcraft.jsch.*;
 import org.springframework.stereotype.Component;
@@ -23,6 +23,7 @@ public class SFTP_SSHUtil /*implements DisposableBean*/ {
     private static final String DATABASE_BASE_PATH = "http://123.57.144.143";
     private static final String USER_NAME = "root";
     private static final String HOST = "123.57.144.143";
+//    private static final String HOST = "localhost";
     private static final Integer PORT = 22;
     private static final String PASSWORD = "Oy+ZL/qIUaiwC4RZM7o2rQ==";
     private static ChannelSftp sftp = null;
