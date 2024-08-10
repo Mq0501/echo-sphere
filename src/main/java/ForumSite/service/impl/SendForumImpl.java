@@ -1,6 +1,6 @@
 package ForumSite.service.impl;
 
-import ForumSite.Util.FtpUtil;
+import ForumSite.Util.SFTP_SSHUtil;
 import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.pojo.ForumText;
@@ -12,11 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.ui.Model;
 import org.springframework.web.multipart.MultipartFile;
-
-import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-import java.io.File;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -43,29 +40,6 @@ public class SendForumImpl implements SendForumService {
     public boolean putForumPhoto(ForumText forumText,MultipartFile photo, HttpSession session) {
         boolean flag = true;
         if(!photo.isEmpty() && photo.getSize() <= 20971520){//获取照片的名字  <= 20MB
-            String photoName = photo.getOriginalFilename();
-            //获取后缀
-            String houzuiName = photoName.substring(photoName.lastIndexOf("."));
-            String uuid = UUID.randomUUID().toString();
-            photoName = uuid + houzuiName;
-
-            /**获取服务器的上下文路径
-             //获取ServletContext对象
-             ServletContext servletContext = session.getServletContext();
-             //获取当前工程下photo目录的真实路径
-             String photoPath = servletContext.getRealPath("photo");
-             //如果文件夹不存在，则创建对应的文件夹
-             File file = new File(photoPath);
-             if (!file.exists()) {
-             file.mkdir();
-             }
-             //拼接文件的最终路径
-             String finalPath = photoPath + File.separator + photoName;
-             */
-
-            String finalPath = IP + "/img/" + photoName;
-            //将图片的路径添加到图片信息中
-            forumText.setTextImgPath(finalPath);
             //将用户头像放入图片信息中
             User user = managerService.selectUserById(forumText.getUserId());
             forumText.setSendUserVatar(user.getVatar());
@@ -95,18 +69,22 @@ public class SendForumImpl implements SendForumService {
 
             //实现文件上传
             try {
-                if (forumTextMapper.sendForumPhoto(forumText) == 0) {
+                String finalPath = SFTP_SSHUtil.uploadFile("/img", photo);
+                if (finalPath == null) {
                     flag = false;  //上传失败
                 } else {
-                    if(!FtpUtil.uploadFile("/img",photoName,photo.getInputStream()))
+                    //将图片的路径添加到图片信息中
+                    forumText.setTextImgPath(finalPath);
+                    if(forumTextMapper.sendForumPhoto(forumText) == 0) {
                         flag = false;
-                    /**photo.transferTo(new File(finalPath));*/
+                    }
                 }
             } catch (IOException e) {
                 flag = false;  //上传失败
             }
-        } else
+        } else {
             flag = false;
+        }
         return flag;
     }
 
@@ -114,29 +92,6 @@ public class SendForumImpl implements SendForumService {
     public boolean putForumVideo(ForumText forumText, MultipartFile video, HttpSession session) {
         boolean flag = true;
         if(!video.isEmpty() && video.getSize() <= 20971520){
-            //获取视频的名字
-            String videoName = video.getOriginalFilename();
-            //获取后缀
-            String houzuiName = videoName.substring(videoName.lastIndexOf("."));
-            String uuid = UUID.randomUUID().toString();
-            videoName = uuid + houzuiName;
-
-            /**
-            //获取ServletContext对象
-            ServletContext servletContext = session.getServletContext();
-            //获取当前工程下video目录的真实路径
-            String videoPath = servletContext.getRealPath("video");
-            //如果文件夹不存在，则创建对应的文件夹
-            File file = new File(videoPath);
-            if(!file.exists()){
-                file.mkdir();
-            }
-            //拼接文件的最终路径
-            String finalPath = videoPath + File.separator + videoName;*/
-
-            String finalPath = IP + "/video/" + videoName;
-            //将图片的路径添加到视频信息中
-            forumText.setTextVideoPath(finalPath);
             //将用户头像放入图片信息中
             User user = managerService.selectUserById(forumText.getUserId());
             forumText.setSendUserVatar(user.getVatar());
@@ -165,19 +120,22 @@ public class SendForumImpl implements SendForumService {
             //实现文件上传
             try {
 
-                if(forumTextMapper.sendForumVideo(forumText) == 0){
+                String finalPath = SFTP_SSHUtil.uploadFile("/video", video);
+                if(finalPath == null){
                     flag = false;  //上传失败
                 } else {
-                    if(!FtpUtil.uploadFile("/video",videoName,video.getInputStream()))
+                    //将图片的路径添加到视频信息中
+                    forumText.setTextVideoPath(finalPath);
+                    if(forumTextMapper.sendForumVideo(forumText) == 0) {
                         flag = false;
-                    /**video.transferTo(new File(finalPath));*/
+                    }
                 }
             } catch (IOException e) {
                 flag = false;  //上传失败
-                throw new RuntimeException(e);
             }
-        } else
+        } else {
             flag = false;
+        }
 
         return flag;
     }
@@ -223,29 +181,6 @@ public class SendForumImpl implements SendForumService {
         if(forumText.getTextTitle().length() <= 10 && forumText.getText().length() <= 1000 && forumText.getKindOfForumText().length() <= 5){
             boolean flag = true;
             if(!photo.isEmpty() && photo.getSize() <= 20971520){
-                //获取照片的名字
-                String photoName = photo.getOriginalFilename();
-                //获取后缀
-                String houzuiName = photoName.substring(photoName.lastIndexOf("."));
-                String uuid = UUID.randomUUID().toString();
-                photoName = uuid + houzuiName;
-
-                /**
-                 //获取ServletContext对象
-                 ServletContext servletContext = session.getServletContext();
-                 //获取当前工程下photo目录的真实路径
-                 String photoPath = servletContext.getRealPath("photo");
-                 //如果文件夹不存在，则创建对应的文件夹
-                 File file = new File(photoPath);
-                 if(!file.exists()){
-                 file.mkdir();
-                 }
-                 //拼接文件的最终路径
-                 String finalPath = photoPath + File.separator + photoName;*/
-
-                String finalPath = IP + "/img/" + photoName;
-                //将图片的路径添加到图片信息中
-                forumText.setTextImgPath(finalPath);
                 //将用户头像放入图片信息中
                 User user = managerService.selectUserById(forumText.getUserId());
                 forumText.setSendUserVatar(user.getVatar());
@@ -274,12 +209,15 @@ public class SendForumImpl implements SendForumService {
                 //实现文件上传
                 try {
 
-                    if(forumTextMapper.sendForumTextAndPhoto(forumText) == 0){
+                    String finalPath = SFTP_SSHUtil.uploadFile("/img", photo);
+                    if(finalPath == null){
                         flag = false;  //上传失败
                     } else {
-                        if(!FtpUtil.uploadFile("/img",photoName,photo.getInputStream()))
+                        //将图片的路径添加到图片信息中
+                        forumText.setTextImgPath(finalPath);
+                        if(forumTextMapper.sendForumTextAndPhoto(forumText) == 0) {
                             flag = false;
-                        /**photo.transferTo(new File(finalPath));*/
+                        }
                     }
                 } catch (IOException e) {
                     flag = false;  //上传失败
@@ -299,29 +237,6 @@ public class SendForumImpl implements SendForumService {
         if(forumText.getTextTitle().length() <= 10 && forumText.getText().length() <= 1000 && forumText.getKindOfForumText().length() <= 5){
             boolean flag = true;
             if(!video.isEmpty() && video.getSize() <= 20971520){
-                //获取照片的名字
-                String videoName = video.getOriginalFilename();
-                //获取后缀
-                String houzuiName = videoName.substring(videoName.lastIndexOf("."));
-                String uuid = UUID.randomUUID().toString();
-                videoName = uuid + houzuiName;
-
-                /**
-                 //获取ServletContext对象
-                 ServletContext servletContext = session.getServletContext();
-                 //获取当前工程下photo目录的真实路径
-                 String photoPath = servletContext.getRealPath("photo");
-                 //如果文件夹不存在，则创建对应的文件夹
-                 File file = new File(photoPath);
-                 if(!file.exists()){
-                 file.mkdir();
-                 }
-                 //拼接文件的最终路径
-                 String finalPath = photoPath + File.separator + photoName;*/
-
-                String finalPath = IP + "/video/" + videoName;
-                //将图片的路径添加到图片信息中
-                forumText.setTextVideoPath(finalPath);
                 //将用户头像放入图片信息中
                 User user = managerService.selectUserById(forumText.getUserId());
                 forumText.setSendUserVatar(user.getVatar());
@@ -350,16 +265,18 @@ public class SendForumImpl implements SendForumService {
                 //实现文件上传
                 try {
 
-                    if(forumTextMapper.sendForumTextAndVideo(forumText) == 0){
+                    String finalPath = SFTP_SSHUtil.uploadFile("/video", video);
+                    if(finalPath == null){
                         flag = false;  //上传失败
                     } else {
-                        if(!FtpUtil.uploadFile("/video",videoName,video.getInputStream()))
+                        //将图片的路径添加到图片信息中
+                        forumText.setTextVideoPath(finalPath);
+                        if(forumTextMapper.sendForumTextAndVideo(forumText) == 0) {
                             flag = false;
-                        /**photo.transferTo(new File(finalPath));*/
+                        }
                     }
                 } catch (IOException e) {
                     flag = false;  //上传失败
-                    throw new RuntimeException(e);
                 }
             } else {
                 flag = false;
@@ -475,34 +392,32 @@ public class SendForumImpl implements SendForumService {
             if(Objects.equals(file.getOriginalFilename(), "")){
                 //删除以前的图片
                 if(oldForum.getTextImgPath() != null)
-                    FtpUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
+                    SFTP_SSHUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
                 if(oldForum.getTextVideoPath() != null)
-                    FtpUtil.deleteFile("/video",oldForum.getTextVideoPath().substring(oldForum.getTextVideoPath().lastIndexOf("/") + 1));
+                    SFTP_SSHUtil.deleteFile("/video",oldForum.getTextVideoPath().substring(oldForum.getTextVideoPath().lastIndexOf("/") + 1));
                 oldForum.setTextImgPath(null);
                 oldForum.setTextVideoPath(null);
             } else {
                 String houzui = file.getOriginalFilename().substring(file.getOriginalFilename().lastIndexOf(".")).toLowerCase();
-                if(houzui.equals(".jpg") || houzui.equals(".png")){
+                if(".jpg".equals(houzui) || ".png".equals(houzui)){
                     //更新图片  --- 删除以前的 并 将图片发到网上
                     if(oldForum.getTextImgPath() != null && !Objects.equals(oldForum.getTextImgPath(), ""))
-                        FtpUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
+                        SFTP_SSHUtil.deleteFile("/img",oldForum.getTextImgPath().substring(oldForum.getTextImgPath().lastIndexOf("/") + 1));
                     //增加照片向网络中
-                    String fileName = UUID.randomUUID() + houzui;
-                    String finalPath = IP + "/img/" + fileName;
+                    String finalPath = null;
                     try {
-                        FtpUtil.uploadFile("/img",fileName,file.getInputStream());
+                        finalPath = SFTP_SSHUtil.uploadFile("/img",file);
                     } catch (IOException e) {
                     }
                     oldForum.setTextImgPath(finalPath);
                 } else if(houzui.equals(".mp4")) {
                     //更新视频  --- 删除以前的 并 将视频发到网上
                     if(oldForum.getTextVideoPath() != null && !Objects.equals(oldForum.getTextVideoPath(), ""))
-                        FtpUtil.deleteFile("/video",oldForum.getTextVideoPath().substring(oldForum.getTextVideoPath().lastIndexOf("/") + 1));
+                        SFTP_SSHUtil.deleteFile("/video",oldForum.getTextVideoPath().substring(oldForum.getTextVideoPath().lastIndexOf("/") + 1));
                     //增加照片向网络中
-                    String fileName = UUID.randomUUID().toString() + houzui;
-                    String finalPath = IP + "/video/" + fileName;
+                    String finalPath = null;
                     try {
-                        FtpUtil.uploadFile("/video",fileName,file.getInputStream());
+                        finalPath = SFTP_SSHUtil.uploadFile("/video", file);
                     } catch (IOException e) {
                     }
                     oldForum.setTextVideoPath(finalPath);

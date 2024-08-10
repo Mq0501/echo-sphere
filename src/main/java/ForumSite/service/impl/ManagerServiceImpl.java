@@ -1,6 +1,6 @@
 package ForumSite.service.impl;
 
-import ForumSite.Util.FtpUtil;
+import ForumSite.Util.SFTP_SSHUtil;
 import ForumSite.mapper.FollowAndLikeMapper;
 import ForumSite.mapper.ForumTextMapper;
 import ForumSite.mapper.MessageAndCommentMapper;
@@ -15,18 +15,10 @@ import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
-import javax.servlet.ServletContext;
 import javax.servlet.http.HttpSession;
-import java.io.File;
-import java.io.FilePermission;
 import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
-import java.util.UUID;
 
 @Service
 public class ManagerServiceImpl implements ManagerService {
@@ -59,13 +51,13 @@ public class ManagerServiceImpl implements ManagerService {
             List<ForumText> u_f = forumTextMapper.selectAllForumByUserId(u);
             for (ForumText f : u_f){
                 if(f.getTextImgPath() != null && !Objects.equals(f.getTextImgPath(),"")){
-                    FtpUtil.deleteFile("/img",f.getTextImgPath().substring(f.getTextImgPath().lastIndexOf("/") + 1));
+                    SFTP_SSHUtil.deleteFile("/img",f.getTextImgPath().substring(f.getTextImgPath().lastIndexOf("/") + 1));
                 }
                 if(f.getTextVideoPath() != null && !Objects.equals(f.getTextVideoPath(),"")){
-                    FtpUtil.deleteFile("/video",f.getTextVideoPath().substring(f.getTextVideoPath().lastIndexOf("/") + 1));
+                    SFTP_SSHUtil.deleteFile("/video",f.getTextVideoPath().substring(f.getTextVideoPath().lastIndexOf("/") + 1));
                 }
                 if(f.getSendUserVatar() != null && !Objects.equals(f.getSendUserVatar(),"") && !f.getSendUserVatar().substring(f.getSendUserVatar().lastIndexOf("/") + 1).equals("defaultUserVatar.png")){
-                    FtpUtil.deleteFile("/vatar",f.getSendUserVatar().substring(f.getSendUserVatar().lastIndexOf("/") + 1));
+                    SFTP_SSHUtil.deleteFile("/vatar",f.getSendUserVatar().substring(f.getSendUserVatar().lastIndexOf("/") + 1));
                 }
             }
         }
@@ -153,9 +145,9 @@ public class ManagerServiceImpl implements ManagerService {
                 String textImgPath = forum.getTextImgPath();
                 String videoPath = forum.getTextVideoPath();
                 if(textImgPath != null && !textImgPath.isEmpty())
-                    FtpUtil.deleteFile("/img",textImgPath.substring(textImgPath.lastIndexOf("/") + 1));
+                    SFTP_SSHUtil.deleteFile("/img",textImgPath.substring(textImgPath.lastIndexOf("/") + 1));
                 if(videoPath != null && !videoPath.isEmpty())
-                    FtpUtil.deleteFile("/video",videoPath.substring(videoPath.lastIndexOf("/") + 1));
+                    SFTP_SSHUtil.deleteFile("/video",videoPath.substring(videoPath.lastIndexOf("/") + 1));
                 collectionAndFollowService.deleteLikeLine(forum.getId());
             }
         }
@@ -180,36 +172,18 @@ public class ManagerServiceImpl implements ManagerService {
     @Override
     public String updataUserVatar(MultipartFile photo,HttpSession session,String oldPath,Integer userId,String nickname) {
         if(!photo.isEmpty() && photo.getSize() <= 1048576 * 5) { //获取照片的名字 大小小于 5Mb
-            String photoName = photo.getOriginalFilename();
-            //获取后缀
-            String houzuiName = photoName.substring(photoName.lastIndexOf("."));
-            String uuid = UUID.randomUUID().toString();
-            photoName = uuid + houzuiName;
-
-            /**
-            //获取ServletContext对象
-            ServletContext servletContext = session.getServletContext();
-            //获取当前工程下photo目录的真实路径
-            String photoPath = servletContext.getRealPath("UserVatar");
-            //如果文件夹不存在，则创建对应的文件夹
-            File file = new File(photoPath);
-            if (!file.exists()) {
-                file.mkdir();
-            }
-            //拼接文件的最终路径
-            String finalPath = photoPath + File.separator + photoName;
-            */
-
-            String finalPath = IP + "/vatar/" + photoName;
-
             try {
                 /**photo.transferTo(new File(finalPath));*/
                 //上传保存头像图片，并删除以前的头像
-                if(FtpUtil.uploadFile("/vatar",photoName,photo.getInputStream())){
+                String finalPath = SFTP_SSHUtil.uploadFile("/vatar", photo);
+                if(finalPath != null){
                     String fileName = oldPath.substring(oldPath.lastIndexOf("/") + 1);
-                    if(!fileName.equals("defaultUserVatar.png"))  //保留默认头像
-                        FtpUtil.deleteFile("/vatar",fileName);
+                    if(!"defaultUserVatar.png".equals(fileName)){
+                        SFTP_SSHUtil.deleteFile("/vatar", fileName);
+                    }
                     session.setAttribute("userVatar",finalPath);
+                } else {
+                    return "";
                 }
                 return finalPath;
             } catch (IOException e) {

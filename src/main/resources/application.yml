@@ -26,9 +26,14 @@ spring:
             enable: true
           socketFactoryClass: javax.net.ssl.SSLSocketFactory
 
+  # SpringBoot 内置服务器的配置
+  servlet:
+    multipart:
+      max-file-size: 1500MB
+      max-request-size: 1500MB
+
 mybatis:
   mapper-locations: classpath:ForumSite\*.xml
   type-aliases-package: ForumSite/pojo
   config-location: classpath:mybatis-config.xml
-
 
