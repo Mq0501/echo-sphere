@@ -270,6 +270,9 @@ public class UserContorller {
             Integer sendId = (Integer)session.getAttribute("userId");
             User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
+            if(typeOfViolation == null){
+                typeOfViolation = 9;
+            }
             MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
                     receiveUser.getNickname(),null,"2",types[typeOfViolation]);
