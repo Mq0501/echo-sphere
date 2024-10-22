@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>论坛后台管理</title>
-<link rel="shortcut icon" href="http://123.57.144.143/vatar/defaultUserVatar.png" type="image/x-icon" />
+<link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
 </head>
 <link rel="stylesheet" type="text/css" href="../static/css/backStage.css" th:href="@{/css/backStage.css}"/>
 <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/css/backStageHead.css}">
@@ -57,7 +57,7 @@
 <div class="navRight">
     <div class="navTop" th:fragment="stageTop">
         <div class="flex"><i class="iconfont">&#xe664;</i></div>
-        <div class="logo"><img src="../static/img/logo.jpg" th:src="@{/img/logo.jpg}"/><div class="Title">Future论坛后台管理</div></div>
+        <div class="logo"><img src="../static/img/logo.jpg" th:src="@{/img/logo.jpg}"/><div class="Title">EchoSphere论坛后台管理</div></div>
         <div class="autor"><img src="../static/img/img5.jpg" th:src="${session.userVatar}"/><span th:text="${session.nickname}">admin</span></div>
         <!--        <div class="notice" title="通知"><i class="iconfont">&#xe638;</i></div>-->
         <div class="jump" title="跳转至前台">
@@ -74,13 +74,13 @@
             <div class="introduce">
                 <div class="briefTitle"><i class="iconfont">&#xe64f;</i>论坛简介<span>看见是一种兴趣，致力于创造未来</span></div>
                 <div class="introContent">
-                    <div class="letter">Future论坛是一个充满活力和创意的平台，致力于汇聚各领域的杰出人才，共同探讨和分享对未来世界的洞察和想法。在这里，参与者可以跨界交流，激发创新思维，共同探索人类社会发展的未来方向。这是一个激发创意、启发思考的温床。无论你是对未来充满好奇，还是渴望改变世界，Future论坛都为你提供了一个展示自己、学习他人、共同探索的平台。在这个论坛上，你可以参与各种讨论、分享你的见解、提出你的问题，与世界各地的志同道合者交流思想，共同探索未来的蓝图。无论是在线讨论、专家讲座、科技展示还是创意比赛，Future论坛都为你提供了丰富多彩的活动和资源，让你的未来之路更加清晰和充实。</div>
+                    <div class="letter">EchoSphere论坛是一个充满活力和创意的平台，致力于汇聚各领域的杰出人才，共同探讨和分享对未来世界的洞察和想法。在这里，参与者可以跨界交流，激发创新思维，共同探索人类社会发展的未来方向。这是一个激发创意、启发思考的温床。无论你是对未来充满好奇，还是渴望改变世界，EchoSphere论坛都为你提供了一个展示自己、学习他人、共同探索的平台。在这个论坛上，你可以参与各种讨论、分享你的见解、提出你的问题，与世界各地的志同道合者交流思想，共同探索未来的蓝图。无论是在线讨论、专家讲座、科技展示还是创意比赛，EchoSphere论坛都为你提供了丰富多彩的活动和资源，让你的未来之路更加清晰和充实。</div>
                     <div class="picture"><img src="/img/home.png"/></div>
                     <div class="pictureNext"><img src="/img/topic.png"/></div>
 
                 </div>
                 <div class="more">
-                    <div class="moreTitle"><i class="iconfont">&#xe650;</i>发现更多<span>Future,每一处都充满许多惊喜</span></div>
+                    <div class="moreTitle"><i class="iconfont">&#xe650;</i>发现更多<span>EchoSphere,每一处都充满许多惊喜</span></div>
                     <div class="moreContent">
                         <div class="morePic">
                             <div class="moreTop">
@@ -94,7 +94,7 @@
                                 <div class="item"><img src="/img/talent.png"/></div>
                             </div>
                         </div>
-                        <div class="moreLetter">在“Future”论坛中，用户可以自由地在各种话题下发布帖子，评论并与其他用户互动。论坛吸引了许多行业专家和领域达人，他们不仅分享自己的专业知识，还定期在论坛上发布深入的分析文章和最新行业动态。这些达人通常拥有丰富的实战经验和前沿的生活洞察，成为了社区中的意见领袖。为了帮助用户更高效地浏览和搜索内容，论坛提供了一个强大的标签系统。用户可以通过标签快速找到与特定主题相关的帖子和讨论。</div>
+                        <div class="moreLetter">在“EchoSphere”论坛中，用户可以自由地在各种话题下发布帖子，评论并与其他用户互动。论坛吸引了许多行业专家和领域达人，他们不仅分享自己的专业知识，还定期在论坛上发布深入的分析文章和最新行业动态。这些达人通常拥有丰富的实战经验和前沿的生活洞察，成为了社区中的意见领袖。为了帮助用户更高效地浏览和搜索内容，论坛提供了一个强大的标签系统。用户可以通过标签快速找到与特定主题相关的帖子和讨论。</div>
                     </div>
                 </div>
             </div>
