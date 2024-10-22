@@ -1,7 +1,7 @@
 package ForumSite.contorller;
 
-import ForumSite.Util.Encryption;
-import ForumSite.Util.ResponUtil;
+import ForumSite.util.Encryption;
+import ForumSite.util.ResponUtil;
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.MessageAndComment;
 import ForumSite.pojo.Topic;
@@ -270,6 +270,9 @@ public class UserContorller {
             Integer sendId = (Integer)session.getAttribute("userId");
             User sendUser = managerService.selectUserById(sendId);
             User receiveUser = managerService.selectUserById(receiveId);
+            if(typeOfViolation == null){
+                typeOfViolation = 9;
+            }
             MessageAndComment report = new MessageAndComment(null,sendId,sendUser.getVatar(),
                     sendUser.getNickname(),message,receiveId,receiveUser.getVatar(),
                     receiveUser.getNickname(),null,"2",types[typeOfViolation]);
@@ -1135,8 +1138,13 @@ public class UserContorller {
     })
     @ResponseBody
     @PostMapping("/topic/updateTopic")
-    public void updateTopic(Integer topicId,String newIntroduce,@ApiIgnore("model") Model model){
+    public void updateTopic(Integer topicId,String newIntroduce,@ApiIgnore("model") Model model,@ApiIgnore("session") HttpSession session){
+        Integer userId = (Integer) session.getAttribute("userId");
         if(topicService.updateTopic(topicId,newIntroduce) != 0){
+            if(userId == 2) {
+                Integer[] integers = {topicId};
+                topicService.allownTopicIntorduce(integers[0]);
+            }
             model.addAttribute("isSuccess","true");
         } else {
             model.addAttribute("isSuccess","false");

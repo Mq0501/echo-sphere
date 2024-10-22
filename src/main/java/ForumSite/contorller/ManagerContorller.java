@@ -279,7 +279,8 @@ public class ManagerContorller {
         return forumList;
     }
 
-    @ApiOperation("查找所有话题")
+    @ApiOperation("分页查找所有话题")
+    @ApiImplicitParam(value = "要访问的页码(首页页码为1)",name = "pageNumber")
     @GetMapping("/topic/selectAllTopic")
     public String selectAllTopic(Integer pageNumber,@ApiIgnore("model") Model model){
         PageInfo<Topic> topics = topicService.selectAllTopic(pageNumber);

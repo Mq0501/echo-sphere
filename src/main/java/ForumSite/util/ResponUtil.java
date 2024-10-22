@@ -1,4 +1,4 @@
-package ForumSite.Util;
+package ForumSite.util;
 public class ResponUtil {
 //    public static void main(String[] args) {
 //        String s = "http://123.57.144.143/img/8519a473-e679-4020-a6c2-8e1e333006ee.jpg";
