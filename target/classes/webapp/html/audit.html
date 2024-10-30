@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>审核分类</title>
+    <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/css/backStageHead.css}">
+    <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" type="text/css" href="../static/css/audit.css" th:href="@{/css/audit.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+    <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
+</head>
+<script type="text/javascript" th:inline="javascript">
+    let id = [[${session.userId}]]
+    if(id == null){
+        window.location.replace("/Login/LoginOut");
+    }
+</script>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<div class="leftBar" th:replace="backStage :: stageHead">
+</div>
+<div class="rightBox">
+  <div class="rightHead" th:replace="backStage :: stageTop"></div>
+    <div class="center">
+        <p class="centerTitle"><i class="iconfont">&#xe65d;</i>审核分类</p>
+        <p class="count">您共有<span class="countNum" th:text="${WillPutForum.total}">n</span>个未处理事件</p>
+        <span class="notProcessed">未处理</span>
+        <div class="auditChartOut">
+            <table class="auditTab" id="auditChart">
+                <thead>
+                <tr id="audit_Head">
+                    <td class="name">用户名</td>
+                    <td class="time">发布时间</td>
+                    <td class="content">发布内容</td>
+                    <td class="operate">操作</td>
+                </tr>
+                </thead>
+                <tbody class="chartList">
+                  <tr class="audit_Head" th:each="post,status :${WillPutForum.list}">
+                    <td class="courseName" th:text="${post.userNickname}">用户名</td>
+                    <td class="postTime" th:text="${post.putTime}">2024年4月18日&nbsp;&nbsp;&nbsp;&nbsp;23:06</td>
+                    <td class="postContent">
+                        <span class="kind" th:if="${post.textVideoPath}" th:unless="${post.text}">视频</span>
+                        <span class="kind" th:if="${post.text}" th:unless="${post.textImgPath} or ${post.textVideoPath}">文字</span>
+                        <span class="kind" th:if="${post.textImgPath}"  th:unless="${post.text}">图片</span>
+                        <span class="kind" th:if="${post.text} and ${post.textImgPath}">长文</span>
+                        <span class="kind" th:if="${post.text} and ${post.textVideoPath}">长文</span>
+                        <button class="original" th:value="${post.id}"><i class="iconfont">&#xe65c;</i>查看</button>
+                    </td>
+                    <td class="operate">
+                        <button type="button" class="revise" th:value="${post.id}"><i class="iconfont">&#xe666;</i>通过</button>
+                        <button type="button" class="delete" th:value="${post.userId}"><i class="iconfont">&#xe681;</i>不通过</button>
+                        <button type="button" class="postId" th:value="${post.id}" style="display:none"></button>
+                    </td>
+                      <div class="detail modalBox">
+                          <div class="modalHandle">
+                              <span class="closeHandle">&times;</span>
+                              <div class="toReport">
+                                  <p class="toReporter">详情：</p>
+                                  <div class="post">
+                                      <p class="postTitle" th:text="${post.textTitle}">标题</p>
+                                      <div class="postText" th:if="${post.text}" th:text="${post.text}">正文内容</div>
+                                      <div class="postImg" th:if="${post.textImgPath}"><img th:src="${post.textImgPath}"></div>
+                                      <div class="postVideo" th:if="${post.textVideoPath}">
+                                          <video id="showVideo" th:src="${post.textVideoPath}" controls>
+                                              <source type="video/mp4">
+                                          </video>
+                                      </div>
+                                      <div class="tagOut">
+                                          <div class="postTag" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${post.kindOfForumText}"></span></div>
+                                          <div class="postTag postTopic" th:if="${post.topicTitle} ne '' and ${post.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:href="@{/topic/findOneTopic(topicId=${post.topicId})}" th:text="${post.topicTitle}"></a></div>
+                                      </div>
+                                      <a class="postDetail" th:href="@{/select/getForumById(forumId=${post.id})}">查看原文</a>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                      <!--反馈弹窗-->
+                      <div class="feedbackOut modalBox">
+                          <div class="modalHandle">
+                              <span class="cancel">&times;</span>
+                              <div class="toReport">
+                                  <p class="toReporter">反馈：</p>
+                                  <div class="reportType">
+                                      <label><input type="radio" name="feedback" value="0">涉黄信息</label>
+                                      <label><input type="radio" name="feedback" value="1">有害信息</label>
+                                      <label><input type="radio" name="feedback" value="2">人身攻击</label>
+                                      <label><input type="radio" name="feedback" value="3">违法行为</label>
+                                      <label><input type="radio" name="feedback" value="4">不实信息</label>
+                                      <label><input type="radio" name="feedback" value="5">不良价值导向</label>
+                                      <label><input type="radio" name="feedback" value="6">诈骗信息</label>
+                                      <label><input type="radio" name="feedback" value="7">涉未成年人</label>
+                                      <label><input type="radio" name="feedback" value="8">侵权</label>
+                                  </div>
+                                  <p class="words">还可输入<span id="wordsNum" class="wordsNum">100</span>字</p>
+                                  <div class="feedback">
+                                      <textarea name="" id="feedbackNotice" class="feedbackNotice" cols="" rows=""></textarea>
+                                      <button id="feedbackTrue" class="feedbackTrue" th:value="${post.userId}">反馈</button>
+                                      <button type="button" id="feedbackId" class="feedbackId" style="display:none" th:value="${post.id}"></button>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </tr>
+                </tbody>
+            </table>
+            <div class="cxbox">
+                <a class="cxtext">共<div id="cxtextcontent" th:text="${WillPutForum.list.pages}"></div>页</a>
+                <a class="FristPage" th:if="${WillPutForum.hasPreviousPage}" th:href="@{/forumManager/queryWillPutForum?pageNumber=1}">首页</a>
+                <!-- 向前翻页 -->
+                <a id="leftcx" th:if="${WillPutForum.hasPreviousPage}" th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${WillPutForum.prePage}}">
+                    <svg t="1709815002856" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6005" width="200" height="200">
+                        <path
+                                d="M125.09866701 512l202.75199998 0L898.901333 0 696.149333 0 125.09866701 512zM898.901333 1024L696.149333 1024 125.09866701 512l202.75199998 0 571.05066601 512z"
+                                fill="#8a8a8a" p-id="6006"></path>
+                    </svg>
+                </a>
+                <div class="pagesbox" >
+                    <div  th:each="num : ${WillPutForum.navigatepageNums}" style="display: inline-block">
+                        <a class="specialstyle" th:if="${WillPutForum.pageNum == num }"  th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                        <a class="style" th:if="${WillPutForum.pageNum != num }"  th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                    </div>
+                </div>
+                <!-- 向后翻页 -->
+                <a id="rightcx" th:if="${WillPutForum.hasNextPage}" th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${WillPutForum.nextPage}}">
+                    <svg t="1709815042278" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6203" width="200" height="200">
+                        <path
+                                d="M898.90133299 512l-202.75199998 0L125.098667 1024 327.850667 1024 898.90133299 512zM125.098667 0L327.850667 0 898.90133299 512l-202.75199998 0-571.05066601-512z"
+                                fill="#8a8a8a" p-id="6204"></path>
+                    </svg>
+                </a>
+                <a class="LastPage" th:if="${WillPutForum.hasNextPage}" th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${WillPutForum.list.pages}}">末页</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+<script type="text/javascript" th:inline="javascript">
+</script>
+<script type="text/javascript" src="../static/js/limitNumber.js" th:src="@{/js/limitNumber.js}" ></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script src="../static/js/backStageHead.js" th:src="@{/js/backStageHead.js}"></script>
+<script src="../static/js/audit.js" th:src="@{/js/audit.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+</html>

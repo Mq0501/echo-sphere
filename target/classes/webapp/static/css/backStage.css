@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    background-color: #d9dee4;
+}
+
+.navRight {
+    width: 100%;
+    height: 100vh;
+    background-color: #d9dee4;
+}
+
+.content {
+    width: 100%;
+    height: 1000px;
+    display: flex;
+    justify-content: center;
+}
+
+.content .firstPage {
+    width: 99%;
+    height: 98%;
+    margin-top: 8px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.content .firstPage .topTitle {
+    width: 100%;
+    height: 40px;
+    margin: 10px 0 0 10px;
+}
+
+.content .firstPage .topTitle i {
+    font-size: 25px;
+    color: #2982ff;
+    margin-right: 3px;
+}
+
+.content .firstPage .topTitle span {
+    font-size: 20px;
+    color: #2982ff;
+    font-weight: bold;
+}
+
+.content .firstPage .introduce {
+    width: 100%;
+    height: 295px;
+}
+
+.content .firstPage .introduce .briefTitle, .content .firstPage .introduce .more .moreTitle {
+    width: 100%;
+    height: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+.content .firstPage .introduce .briefTitle i, .content .firstPage .introduce .more .moreTitle i {
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+.content .firstPage .introduce .briefTitle span, .content .firstPage .introduce .more .moreTitle span {
+    font-size: 13px;
+    margin-left: 25px;
+    color: gray;
+}
+
+.content .firstPage .introduce .introContent {
+    width: 100%;
+    height: 270px;
+    display: flex;
+    flex-wrap: nowrap;
+    margin-top: 10px;
+}
+
+.content .firstPage .introduce .introContent .picture, .content .firstPage .introduce .introContent .pictureNext {
+    width: 25%;
+    height: 250px;
+    overflow: hidden;
+    margin-left: 30px;
+    border-radius: 10px;
+}
+
+.content .firstPage .introduce .introContent .picture img, .content .firstPage .introduce .introContent .pictureNext img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.content .firstPage .introduce .introContent .picture img:hover, .content .firstPage .introduce .introContent .pictureNext img:hover {
+    transform: scale(1.2);
+    transition: all 0.4s ease;
+}
+
+.content .firstPage .introduce .introContent .letter {
+    width: 41%;
+    height: 250px;
+    margin-left: 25px;
+    text-indent: 2em;
+    font-size: 16px;
+    color: #333232;
+    line-height: 1.7em;
+}
+
+.content .firstPage .introduce .more {
+    width: 100%;
+    height: 400px;
+}
+
+.content .firstPage .introduce .more .moreTitle i {
+    font-size: 23px;
+}
+
+.content .firstPage .introduce .more .moreContent {
+    width: 100%;
+    height: 390px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.content .firstPage .introduce .more .morePic {
+    width: 78%;
+    height: 390px;
+}
+
+.content .firstPage .introduce .more .morePic .moreTop, .content .firstPage .introduce .more .morePic .moreBottom {
+    width: 100%;
+    height: 190px;
+    display: flex;
+    flex-wrap: nowrap;
+    position: relative;
+}
+
+.content .firstPage .introduce .more .morePic .moreTop .item, .content .firstPage .introduce .more .morePic .moreBottom .item {
+    width: 30%;
+    height: 160px;
+    margin-left: 15px;
+    border-color: white;
+    border-width: 15px;
+    border-style: solid;
+    border-radius: 4px;
+    box-shadow: 2px 2px 4px #888888, inset 2px 2px 4px #888888;
+    cursor: pointer;
+}
+
+.content .firstPage .introduce .more .morePic .moreTop .item img, .content .firstPage .introduce .more .morePic .moreBottom .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.content .firstPage .introduce .more .morePic .moreTop .item:hover, .content .firstPage .introduce .more .morePic .moreBottom .item:hover {
+    transform: translate(-2px, -2px);
+}
+
+.content .firstPage .introduce .more .morePic .moreBottom {
+    margin-top: 10px;
+}
+
+.content .firstPage .introduce .more .moreLetter {
+    width: 19%;
+    height: 390px;
+    text-indent: 2em;
+    font-size: 16px;
+    margin-left: 10px;
+    color: #333232;
+    line-height: 1.5em;
+}

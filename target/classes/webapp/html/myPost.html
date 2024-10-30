@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MyPost</title>
+    <link rel="stylesheet" href="../static/css/homePage.css" th:href="@{/css/homePage.css}">
+    <link rel="stylesheet" href="../static/css/myPost.css" th:href="@{/css/myPost.css}">
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
+    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+    <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
+    <script type="text/javascript" th:inline="javascript">
+        let id = [[${session.userId}]]
+        if(id == null){
+            window.location.replace("/Login/LoginOut");
+        }
+    </script>
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<!-- 首页导航栏 -->
+<div class="head" th:replace="~{homePage :: header}">
+</div>
+<div class="centerOut">
+    <!-- 草稿箱 -->
+    <div class="center">
+        <div class="cenCenter">
+            <div class="publish" th:replace="~{homePage :: publish}"></div>
+            <div class="draftPost">
+                <p class="noPost">暂无已发布文章</p>
+                <div class="draftText" th:if="${OwnForumList}" th:each="post,status :${OwnForumList}">
+                    <p class="draftTitle" th:text="${post.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${post.textImgPath}" th:src="${post.textImgPath}">
+                        <span class="text" th:if="${post.text}" th:text="${post.text}"></span>
+                    </div>
+                    <video id="draftTimeVideo" class="video" th:if="${post.textVideoPath}" th:src="${post.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <div class="tagOut">
+                        <p class="draftTag" th:if="${post.kindOfForumText} ne '' and ${post.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${post.kindOfForumText}"></span></p>
+                        <div class="draftTag draftTopic" th:if="${post.topicTitle} ne '' and ${post.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:href="@{/topic/findOneTopic(topicId=${post.topicId})}" th:text="${post.topicTitle}"></a></div>
+                    </div>                    <div class="draftBtn draftTime">
+                        <a class="draftEdit" th:href="@{/update/toEditable(forumId=${post.id})}">编辑</a>
+                        <button class="draftDelete" th:value="${post.id}">删除</button>
+                        <a class="draftPublish" th:href="@{/select/getForumById(forumId=${post.id})}">查看原文</a>
+                    </div>
+                </div>
+                <div class="draftText" th:if="${onyMe}" th:each="onlyMe,status :${onyMe}">
+                    <p class="onlyMeTit">(仅自己可见)</p>
+                    <p class="draftTitle" th:text="${onlyMe.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${onlyMe.textImgPath}" th:src="${onlyMe.textImgPath}">
+                        <span class="text" th:if="${onlyMe.text}" th:text="${onlyMe.text}"></span>
+                    </div>
+                    <video id="draftVideo" class="video" th:if="${onlyMe.textVideoPath}" th:src="${onlyMe.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                    <div class="tagOut">
+                        <p class="draftTag" th:if="${onlyMe.kindOfForumText} ne '' and ${onlyMe.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${onlyMe.kindOfForumText}"></span></p>
+                        <div class="draftTag draftTopic" th:if="${onlyMe.kindOfForumText} ne '' and ${onlyMe.kindOfForumText}"><i class="iconfont">&#xeb47;</i><a th:href="@{/topic/findOneTopic(topicId=${onlyMe.topicId})}" th:text="${onlyMe.kindOfForumText}"></a></div>
+                    </div>
+                    <input th:value="${onlyMe.isIllegal}" style="display: none">
+                    <div class="draftBtn draftFun">
+                        <a class="draftEdit" th:href="@{/update/toEditable(forumId=${onlyMe.id})}">编辑</a>
+                        <button class="draftDelete" th:value="${onlyMe.id}">删除</button>
+                        <a class="draftPublish" th:href="@{/select/getForumById(forumId=${onlyMe.id})}">查看原文</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sidebar" th:replace="~{homePage :: sidebar}">
+        </div>
+        <div class="return" th:include="~{homePage :: return}"></div>
+    </div>
+
+</div>
+<!-- 遮罩层 -->
+<div class="mask">&nbsp;</div>
+</body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/limitNumber.js" th:src="@{/js/limitNumber.js}" ></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}"></script>
+<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>
+<script type="text/javascript" src="../static/js/homePage.js" th:src="@{/js/homePage.js}" ></script>
+<script type="text/javascript" src="../static/js/myPost.js" th:src="@{/js/myPost.js}"></script>
+<script type="text/javascript" src="../static/js/publishFeatures.js" th:src="@{/js/publishFeatures.js}" ></script>
+</html>

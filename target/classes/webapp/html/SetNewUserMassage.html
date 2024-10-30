@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetNewUserMassage</title>
+    <link rel="stylesheet" th:href="@{/css/SetNewUserMassage.css}"
+          href="../static/css/SetNewUserMassage.css">
+    <link rel="stylesheet" th:href="@{/static/iconfont/iconfont.css}">
+    <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
+
+    <script th:inline="javascript">
+        function prompt() {
+            let timer;
+            let time = 50;
+            timer = setInterval(function () {
+                time--;
+                let waring = document.getElementsByClassName("waring")[0];
+                let alert = document.getElementsByClassName("alert")[0];
+                alert.innerHTML = '设置用户信息失败';
+                alert.style.color = 'white';
+                alert.style.borderColor = 'red';
+                alert.style.backgroundColor = 'red';
+                waring.style.opacity = "1";
+                waring.style.top = "5%";
+                if (time == 0) {
+                    clearInterval(timer);
+                    waring.style.opacity = "0";
+                    waring.style.top = "0";
+                }
+            }, 20)
+        }
+
+
+    </script>
+</head>
+
+<body>
+[[${R} ? 'prompt():' :'']]
+<!-- 提示框alert -->
+<div class="waring" >
+    <div class="alert" role="alert"></div>
+</div>
+<!-- 提示框 -->
+<div class="TopText">EchoSphere</div>
+<div class="Center">
+    <table></table>
+    <div class="C-toptext">
+
+        <div class="SmailText">欢迎开通EchoSphere</div>
+    </div>
+    <form th:action="@{/Login/setUserNicknameAndSex}" class="C-centerbox" id="Ccenterbox">
+        <div class="UserName">
+            <div class="UserNameText">昵称</div>
+            <input name="nickname"  type='text' class="UserNameSet" placeholder="请输入昵称" onfocus="UserNameSetfocus()" onblur="UserNameSetblur()"></input>
+        </div>
+        <div class="EmptyNameWaring" ></div>
+
+        <div class="UserGender">
+            <div class="UserGenderText">性别</div>
+            <div class="GengerBox" onclick="ClearText()">
+                <input type='radio' name="sex" class="UserGenderSet" id='Grils' value="女" />
+                <label for="Grils" class="GrilsSet">女 </label>
+                <input type='radio' name="sex" class="UserGenderSet" id="Boy" value="男"/>
+
+                <label for="Boy" class="BoySet"> 男</label>
+
+            </div>
+
+        </div>
+        <div class="EmptyGangerWaring"></div>
+        <botton class="Next" onclick="SetUser()">下一步</botton>
+
+
+    </form>
+</div>
+<script src="../static/js/SetNewUserMassage.js" th:src="@{/js/SetNewUserMassage.js}"></script>
+</body>
+
+</html>

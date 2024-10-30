@@ -1,0 +1,630 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    background-color: #d9dee4;
+}
+
+.right {
+    width: 100%;
+    height: 100vh;
+    background-color: #d9dee4;
+}
+
+.center {
+    height: 1000px;
+    display: flex;
+    justify-content: center;
+}
+
+.center .reportBox {
+    width: 99%;
+    height: 98%;
+    margin-top: 8px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.center .reportBox .reportTitle {
+    height: 40px;
+    margin: 10px 0 0 10px;
+}
+
+.center .reportBox .reportTitle i {
+    font-size: 22px;
+    color: #2982ff;
+    margin-right: 5px;
+}
+
+.center .reportBox .reportTitle span {
+    font-size: 20px;
+    color: #2982ff;
+    font-weight: bold;
+}
+
+.center .reportBox .process {
+    width: 98%;
+    height: 900px;
+    margin-left: 15px;
+}
+
+.center .reportBox .process .case {
+    width: 380px;
+    height: 30px;
+}
+
+.center .reportBox .process .case span {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.center .reportBox .process .case .message {
+    width: 450px;
+    height: 30px;
+    font-size: 15px;
+}
+
+.center .reportBox .process .case .message span {
+    color: #cb2626;
+    font-size: 19px;
+}
+
+.center .reportBox .process .pageQuery {
+    height: 100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.center .reportBox .process .pageQuery .pre {
+    width: 50px;
+    height: 50px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.center .reportBox .process .pageQuery .pre i {
+    font-size: 40px;
+    color: gray;
+}
+
+.center .reportBox .process .pageQuery .pre i:hover {
+    color: black;
+}
+
+.center .reportBox .process .pageQuery .next {
+    width: 50px;
+    height: 50px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.center .reportBox .process .pageQuery .next i {
+    font-size: 40px;
+    color: gray;
+}
+
+.center .reportBox .process .pageQuery .next i:hover {
+    color: black;
+}
+
+.center .reportBox .process .pageQuery .showPage {
+    width: 60PX;
+    height: 26px;
+    padding-top: 4px;
+    margin-right: 10px;
+    margin-top: 5px;
+    border: 1px solid #dadce0;
+}
+
+.center .reportBox .process .pageQuery .showPage span {
+    width: 15px;
+    height: 10px;
+}
+
+.center .reportBox .process .pageQuery .showPage .current {
+    margin-left: 18px;
+}
+
+.center .reportBox .process .messageBox {
+    width: 100%;
+    height: 450px;
+    margin-top: 10px;
+}
+
+.center .reportBox .process .messageBox ul {
+    width: 100%;
+    height: 520px;
+}
+
+.center .reportBox .process .messageBox ul li:hover {
+    background-color: #f5f7fa;
+}
+
+.center .reportBox .process .messageBox ul li {
+    width: 100%;
+    height: 50px;
+    list-style: none;
+    display: flex;
+    flex-wrap: nowrap;
+    border-top: 2px solid #e9edf1;
+}
+
+.center .reportBox .process .messageBox ul li .userImg {
+    width: 8%;
+    height: 45px;
+    margin: 2px 30px 0 50px;
+    border-radius: 50%;
+}
+
+.center .reportBox .process .messageBox ul li .userImg img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.center .reportBox .process .messageBox ul li .number {
+    width: 5%;
+    height: 20px;
+    font-size: 16px;
+    margin: 13px 0px 0 60px;
+}
+
+.center .reportBox .process .messageBox ul li .userId {
+    width: 26%;
+    height: 20px;
+    color: gray;
+    font-size: 16px;
+    margin-top: 13px;
+}
+
+.center .reportBox .process .messageBox ul li .time {
+    width: 26%;
+    height: 20px;
+    font-size: 13px;
+    margin-top: 16px;
+    margin-right: 100px;
+}
+
+.center .reportBox .process .messageBox ul li b {
+    width: 60px;
+    height: 25px;
+    border: 0;
+    outline: none;
+    color: #faf5f5;
+    margin-top: 11px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.center .reportBox .process .messageBox ul li button i {
+    margin-right: 2px;
+}
+
+.center .reportBox .process .messageBox ul li .look {
+    background-color: #5abe64;
+    width: 60px;
+    height: 25px;
+    border: 0;
+    outline: none;
+    color: #faf5f5;
+    margin-top: 11px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.center .reportBox .process .messageBox ul li .reject {
+    background-color: #ef5959;
+    width: 60px;
+    height: 25px;
+    border: 0;
+    outline: none;
+    color: #faf5f5;
+    margin-top: 11px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.center .reportBox .process .messageBox ul li .handOut {
+    background-color: #2982ff;
+    width: 60px;
+    height: 25px;
+    border: 0;
+    outline: none;
+    color: #faf5f5;
+    margin-top: 11px;
+    margin-right: 5px;
+    cursor: pointer;
+}
+
+.center .reportBox .process .handle {
+    width: 150px;
+    height: 30px;
+    margin-top: 30px;
+}
+
+.center .reportBox .process .handle span {
+    width: 70px;
+    height: 30px;
+    margin-right: 10px;
+    padding-bottom: 7px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.center .reportBox .process .handle .noHandle {
+    font-size: 15px;
+    color: black;
+    border-bottom: 2px solid #5abe64;
+}
+
+.center .reportBox .process .handle .noHandle:hover {
+    color: black;
+}
+
+.modal {
+    position: fixed;
+    /* 固定定位，覆盖整个视口 */
+    z-index: 1;
+    /* 确保弹窗位于其他内容之上 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* 半透明黑色背景 */
+}
+
+.modal .modalLook {
+    background-color: #fefefe;
+    /* 白色背景 */
+    margin: 10% auto;
+    /* 将弹窗内容框置于视口中央 */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 30%;
+    /* 弹窗内容框宽度 */
+}
+
+.modal .modalLook .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.modal .modalLook .close:hover {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal .modalLook .reported {
+    width: 90%;
+    height: 100px;
+}
+
+.modal .modalLook .reported .reporteder {
+    width: 100px;
+    height: 20px;
+    font-weight: bold;
+}
+
+.modal .modalLook .reported .imged {
+    width: 220px;
+    height: 60px;
+    display: flex;
+    flex-wrap: nowrap;
+    margin-top: 10px;
+}
+
+.modal .modalLook .reported .imged img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.modal .modalLook .reported .imged .named {
+    margin: 15px 0 0px 10px;
+    width: 130px;
+    height: 20px;
+}
+
+.modal .modalLook .reasonBox {
+    width: 100%;
+}
+
+.modal .modalLook .reasonBox span {
+    width: 100px;
+    height: 20px;
+    font-weight: bold;
+}
+
+.modal .modalLook .reasonBox .cause {
+    border: 1px solid gainsboro;
+    margin-top: 10px;
+    word-wrap: break-word;
+    padding: 10px;
+}
+
+.modal .modalLook .rePeople {
+    width: 90%;
+    height: 100px;
+}
+
+.modal .modalLook .rePeople .reporter {
+    width: 100px;
+    height: 20px;
+    font-weight: bold;
+}
+
+.modal .modalLook .rePeople .reImg {
+    width: 220px;
+    height: 60px;
+    display: flex;
+    flex-wrap: nowrap;
+    margin-top: 10px;
+}
+
+.modal .modalLook .rePeople .reImg img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.modal .modalLook .rePeople .reImg .rename {
+    margin: 15px 0 0px 10px;
+    width: 130px;
+    height: 20px;
+}
+
+.modalBox {
+    position: fixed;
+    /* 固定定位，覆盖整个视口 */
+    z-index: 1;
+    /* 确保弹窗位于其他内容之上 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* 允许滚动 */
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modalBox .modalHandle {
+    background-color: #fefefe;
+    /* 白色背景 */
+    margin: 8% auto;
+    /* 将弹窗内容框置于视口中央 */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 40%;
+    /* 弹窗内容框宽度 */
+}
+
+.modalBox .modalHandle .closeHandle {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.modalBox .modalHandle .closeHandle:hover {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modalBox .modalHandle .toReport {
+    width: 100%;
+    height: 250px;
+}
+
+.modalBox .modalHandle .toReport .toReporter {
+    width: 90%;
+    height: 70px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.modalBox .modalHandle .toReport .toReporter .toReportImg {
+    width: 50px;
+    height: 50px;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+.modalBox .modalHandle .toReport .toReporter .toReportImg img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.modalBox .modalHandle .toReport .toReporter .reportPe {
+    width: 150px;
+    height: 25px;
+    margin: 25px 0 0 10px;
+}
+
+.modalBox .modalHandle .toReport .back {
+    width: 90%;
+    height: 20px;
+    color: gray;
+    font-size: 14px;
+}
+
+.modalBox .modalHandle .toReport .backLetter {
+    border: 1px solid gainsboro;
+    margin-top: 10px;
+    width: 100%;
+    height: 100px;
+    outline: none;
+    resize: none;
+    word-wrap: break-word;
+}
+
+.modalBox .modalHandle .toReport .butn {
+    width: 100%;
+    height: 35px;
+    display: flex;
+    justify-content: right;
+    margin: 8px 0 0 0px;
+}
+
+.modalBox .modalHandle .toReport .butn .backBtn {
+    width: 50px;
+    height: 25px;
+    color: white;
+    outline: none;
+    border: 0;
+    margin-right: 5px;
+    background-color: #5abe64;
+}
+
+.modalBox .modalHandle .toReport .butn .backCancle {
+    width: 70px;
+    height: 25px;
+    color: white;
+    outline: none;
+    border: 0;
+    background-color: #fc5531;
+}
+
+.modalBox .modalHandle .end {
+    width: 70px;
+    height: 30px;
+    color: white;
+    outline: none;
+    border: 0;
+    margin-right: 5px;
+    background-color: #ffb900;
+}
+
+.modalBox .modalHandle .toReported {
+    width: 100%;
+    height: 240px;
+}
+
+.modalBox .modalHandle .toReported .feedback {
+    width: 90%;
+    height: 20px;
+    color: gray;
+    font-size: 14px;
+}
+
+.modalBox .modalHandle .toReported .feedbackLetter {
+    border: 1px solid gainsboro;
+    margin-top: 10px;
+    width: 100%;
+    height: 100px;
+    outline: none;
+    resize: none;
+    word-wrap: break-word;
+}
+
+.modalBox .modalHandle .toReported .butn {
+    width: 100%;
+    height: 35px;
+    display: flex;
+    justify-content: right;
+    margin: 8px 0 0 0px;
+}
+
+.modalBox .modalHandle .toReported .butn .feedbackBtn {
+    width: 50px;
+    height: 25px;
+    color: white;
+    outline: none;
+    border: 0;
+    margin-right: 5px;
+    background-color: #5abe64;
+}
+
+.modalBox .modalHandle .toReported .butn .feedbackCancle {
+    width: 70px;
+    height: 25px;
+    color: white;
+    outline: none;
+    border: 0;
+    background-color: #fc5531;
+}
+
+.modalBox .modalHandle .toReported .toReportered {
+    width: 90%;
+    height: 70px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+
+.modalBox .modalHandle .toReported .toReportered .toReportedImg {
+    width: 50px;
+    height: 50px;
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+.modalBox .modalHandle .toReported .toReportered .toReportedImg img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.modalBox .modalHandle .toReported .reportedPe {
+    width: 150px;
+    height: 25px;
+    margin: 25px 0 0 10px;
+}
+.reportedPost{
+    margin-top: 15px;
+}
+.postDetails{
+    width: 100%;
+    margin-top: 15px;
+}
+.video{
+    width:100%;
+    margin-bottom: 15px;
+}
+video{
+    width:100%;
+    height: auto;
+}
+.letter{
+    width: 100%;
+    margin-bottom: 15px;
+}
+.tag p{
+    margin-bottom: 10px;
+}
+.tag{
+    width: 100%;
+    font-size: 14px;
+    font-weight: bold;
+}
+.postTitle{
+    margin: 10px 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+a{
+    text-decoration: none;
+}
+.lookDetails{
+    width: 100px;
+    height: 30px;
+    text-align: center;
+    border: 0;
+    outline: none;
+    margin-top: 10px;
+    color: white;
+    background-color: #1b9c35;
+}

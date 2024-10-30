@@ -1,0 +1,170 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+.diaContent{
+    width: 900px;
+    height: 100%;
+    margin: 0 auto;
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+}
+.onePriMessage {
+    position: absolute;
+    width: 662px;
+    background-color: white;
+    border: #d3d3d5 solid 1px;
+}
+
+.onePriMessage .onemessageHead {
+    height: 40px;
+    padding: 20px;
+    border-bottom: solid 1px #eeeeee;
+    position: relative;
+    font-size: 30px;
+}
+
+.onePriMessage .returnPriMess {
+    position: absolute;
+    right: 20px;
+    top: 40px;
+    font-size: 13px;
+    color: #7799cc;
+}
+
+.onePriMessage .returnPriMess:hover {
+    color: #7285a1;
+}
+
+.onePriMessage .talks {
+    padding: 30px 30px;
+}
+
+.onePriMessage .talks .aTalks {
+    display: flex;
+    margin-bottom: 30px;
+}
+
+.onePriMessage .talks .aTalks img {
+    height: 70px;
+    width: 70px;
+    border-radius: 35px;
+}
+
+.onePriMessage .talks .aTalks .talksPart {
+    position: relative;
+    top: 30px;
+    display: flex;
+    border: solid 1px #a4a4a4;
+    flex-wrap: nowrap;
+    width: 400px;
+    padding: 13px 10px;
+    font-size: 14px;
+}
+
+.onePriMessage .talks .aTalks .talksPart .TalksTime {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #a4a4a4;
+}
+
+.onePriMessage .sendTalksOut {
+    position: relative;
+    left: 115px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks {
+    position: relative;
+    top: 10px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    margin-right: 20px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .limit {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks #dialogBox {
+    width: 400px;
+    height: 60px;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+    border: solid 1px #a4a4a4;
+    font-size: 14px;
+    resize: none;
+    vertical-align: top;
+    outline: none;
+    border-radius: 10px 0 10px 10px;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush {
+    border: none;
+    width: 90px;
+    height: 30px;
+    cursor: pointer;
+    background-color: #a0bceb;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush:hover {
+    background-color: #83aae6;
+}
+
+.onePriMessage .sendTalksOut .sendTalks .talksPush:active {
+    background-color: #7fa3da;
+}
+
+.onePriMessage .myTalks {
+    justify-content: end;
+}
+
+.onePriMessage .myTalks .mytalksPart {
+    margin-right: 20px;
+    border-radius: 10px 0 10px 10px;
+}
+
+.onePriMessage .hisTalks .histalksPart {
+    margin-left: 20px;
+    border-radius: 0 10px 10px 10px;
+}
+a{
+    text-decoration: none;
+}
+.more,.packUp{
+    width: 100px;
+    height: 20px;
+    color: gray;
+    text-align: center;
+    font-size: 13px;
+    padding-top: 25px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+.talkRight{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+.talkRight button{
+    width: 50px;
+    height: 25px;
+    outline: none;
+    border: 0;
+    cursor: pointer;
+    margin-left:65px ;
+    border-radius: 5px;
+}
+.talkLeft{
+    width: 250px;
+    margin-right: 20px;
+}
+.TalksText{
+    width: 250px;
+    word-wrap: break-word;
+}
