@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>话题中心</title>
+    <link rel="stylesheet" type="text/css" href="../static/css/backStageHead.css" th:href="@{/css/backStageHead.css}">
+    <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+    <link rel="stylesheet" href="../static/css/topicCenter.css" th:href="@{/css/topicCenter.css}">
+    <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
+</head>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" th:inline="javascript">
+    let allTopic = [[${allTopic}]]
+    console.log(allTopic)
+</script>
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<div class="leftBar" th:replace="backStage :: stageHead">
+</div>
+<div class="rightBox">
+    <div class="rightHead" th:replace="backStage :: stageTop"></div>
+    <div class="center">
+        <p class="centerTitle"><i class="iconfont">&#xe66c;</i>话题中心</p>
+        <p class="count">共有<span class="countNum" th:text="${allTopic.total}">n</span>个话题</p>
+        <span class="notProcessed">处理话题</span>
+        <div class="topicHead">
+            <button class="button" id="erase">删除</button>
+            <button class="button" id="add">填加</button>
+            <div class="searchform">
+                <i class="iconfont">&#xe61a;</i>
+                <input type="text" placeholder="请输入要查询的话题标题" class="search" id="search" autofocus autocomplete="off">
+            </div>
+        </div>
+        <div class="topicChartOut">
+            <table class="topicTab" id="topicChart">
+                <thead>
+                <tr id="topic_Head">
+                    <td class="pick">
+                        <input type="checkbox" name="" id="pickbtn">
+                    </td>
+                    <td class="name">话题标题</td>
+                    <td class="content">话题简介</td>
+                    <td class="participation">参与量</td>
+                    <td class="browse">浏览量</td>
+                    <td class="operate">操作</td>
+                </tr>
+                </thead>
+                <tbody class="topic_Head">
+                    <tr class="audit_Head" th:each="topic,status :${allTopic.list}">
+                        <td class="choose">
+                            <input type="checkbox" name="dx">
+                            <inPut th:value="${topic.id}" class="delChoose" style="display: none">
+                        </td>
+                        <td class="courseName" th:text="${topic.title}">马达加斯加的企鹅</td>
+                        <td class="content">
+                            <p th:text="${topic.introduce}"></p>
+                            <div class="topicPopOut">
+                                <div class="popHead">
+                                    <span class="popImg"><i class="iconfont">&#xe8b1;</i></span>
+                                    <div class="topicCen">
+                                        <div class="topicTit" th:text="${topic.title}"></div>
+                                        <div class="topicHot">
+                                            <div class="topicParticipate">参与量<span th:text="${topic.participate}"></span></div>
+                                            <div class="viewVolume">浏览量<span th:text="${topic.viewVolume}"></span></div>
+                                        </div>
+                                    </div>
+                                    <a class="lookTopic" th:href="@{/topic/findOneTopic(topicId=${topic.id})}">点击查看</a>
+                                </div>
+                                <div class="popCen" th:text="${topic.introduce}"></div>
+                            </div>
+                        </td>
+                        <td class="userParticipation" th:text="${topic.participate}">11110</td>
+                        <td class="userBrowse" th:text="${topic.viewVolume}">123</td>
+                        <td class="operate">
+                            <button type="button" th:value="${topic.id}" class="revise"><i class="iconfont">&#xe60b;</i></button>
+                            <div class="reviseBox modalBox">
+                                <div class="modalHandle">
+                                    <span class="reviseCancel">&times;</span>
+                                    <div class="toReport">
+                                        <p class="toReporter">修改话题：</p>
+                                        <div class="addBox">
+                                            <p class="addTitleHead" th:text="${topic.title}">话题标题</p>
+                                        </div>
+                                        <div class="addContent">
+                                            <div class="addBox">
+                                                <p class="addBrieflyTit">话题简介</p>
+                                                <p class="words">还可输入<span class="wordsNumber">100</span>字</p>
+                                                <textarea name="newIntroduce" class="reviseBriefly" cols="" rows="" th:text="${topic.introduce}"></textarea>
+                                            </div>
+                                            <input class="reviseCancelBtn addBtn" type="button" value="取消">
+                                            <button th:value="${topic.id}" class="reviseTrue addBtn">修改</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" th:value="${topic.id}" class="delete"><i class="iconfont">&#xe659;</i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <!--添加弹窗-->
+            <div class="addCenterOut modalBox">
+                <div class="modalHandle">
+                    <span class="cancel">&times;</span>
+                    <div class="toReport">
+                        <p class="toReporter">添加话题：</p>
+                        <div class="addBox">
+                            <p class="addTitleHead">话题标题</p>
+                            <p class="words titleWords">还可输入<span id="titleNum">100</span>字</p>
+                            <input type="text" class="addTitle" id="addTitle">
+                        </div>
+                        <div class="addContent">
+                            <div class="addBox">
+                                <p class="addBrieflyTit">话题简介</p>
+                                <p class="words">还可输入<span id="wordsNum">100</span>字</p>
+                                <textarea name="" id="addBriefly" class="addBriefly" cols="" rows=""></textarea>
+                            </div>
+                            <button id="cancel" class="addCancel addBtn">取消</button>
+                            <button id="addTrue" class="addTrue addBtn">添加</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="cxbox">
+                <a class="cxtext">共<div id="cxtextcontent" th:text="${allTopic.list.pages}"></div>页</a>
+                <a class="FristPage" th:if="${allTopic.hasPreviousPage}" th:href="@{/topic/selectAllTopic?pageNumber=1}">首页</a>
+                <!-- 向前翻页 -->
+                <a id="leftcx" th:if="${allTopic.hasPreviousPage}" th:href="@{'/topic/selectAllTopic?pageNumber=' + ${allTopic.prePage}}">
+                    <svg t="1709815002856" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6005" width="200" height="200">
+                        <path
+                                d="M125.09866701 512l202.75199998 0L898.901333 0 696.149333 0 125.09866701 512zM898.901333 1024L696.149333 1024 125.09866701 512l202.75199998 0 571.05066601 512z"
+                                fill="#8a8a8a" p-id="6006"></path>
+                    </svg>
+                </a>
+                <div class="pagesbox" >
+                    <div  th:each="num : ${allTopic.navigatepageNums}" style="display: inline-block">
+                        <a class="specialstyle" th:if="${allTopic.pageNum == num }"  th:href="@{'/topic/selectAllTopic?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                        <a class="style" th:if="${allTopic.pageNum != num }"  th:href="@{'/topic/selectAllTopic?pageNumber=' + ${num}}" th:text ="${num}"></a>
+                    </div>
+                </div>
+                <!-- 向后翻页 -->
+                <a id="rightcx" th:if="${allTopic.hasNextPage}" th:href="@{'/topic/selectAllTopic?pageNumber=' + ${allTopic.nextPage}}">
+                    <svg t="1709815042278" class="tavpicture" viewBox="0 0 1024 1024" version="1.1"
+                         xmlns="http://www.w3.org/2000/svg" p-id="6203" width="200" height="200">
+                        <path
+                                d="M898.90133299 512l-202.75199998 0L125.098667 1024 327.850667 1024 898.90133299 512zM125.098667 0L327.850667 0 898.90133299 512l-202.75199998 0-571.05066601-512z"
+                                fill="#8a8a8a" p-id="6204"></path>
+                    </svg>
+                </a>
+                <a class="LastPage" th:if="${allTopic.hasNextPage}" th:href="@{'/forumManager/queryWillPutForum?pageNumber=' + ${allTopic.list.pages}}">末页</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+<script type="text/javascript" th:inline="javascript">
+</script>
+<script type="text/javascript" src="../static/js/limitNumber.js" th:src="@{/js/limitNumber.js}" ></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+<script src="../static/js/backStageHead.js" th:src="@{/js/backStageHead.js}"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/topicCenter.js" th:src="@{/js/topicCenter.js}"></script>
+</html>

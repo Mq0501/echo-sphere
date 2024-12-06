@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>收藏</title>
+    <link rel="stylesheet" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
+    <link rel="stylesheet" href="../static/css/rightbar.css" th:href="@{/css/rightbar.css}">
+    <link rel="stylesheet" href="../static/css/collection.css" th:href="@{/css/collection.css}">
+    <link rel="stylesheet" href="../static/css/alert.css" th:href="@{/css/alert.css}">
+    <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
+    <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
+</head>
+<body>
+<div class="waring" th:replace="~{alert :: waring}"></div>
+<div class="confirm" th:replace="~{confilm :: confilm}"></div>
+<div class="head" th:replace="~{homePage :: header}">
+</div>
+<!-- 通知 -->
+<div class="center">
+    <div class="collectOut">
+        <div class="collect">
+            <div class="collectHead">
+                <div class="headleft">收藏</div>
+            </div>
+            <div class="collectPost">
+                <p th:if="${collectionForumList}">暂无收藏内容</p>
+                <div class="collectText" th:if="${collectionForumList}" th:each="collect,status :${collectionForumList}">
+                    <p class="collectTitle" th:text="${collect.textTitle}"></p>
+                    <div class="textBody">
+                        <img class="textImg" th:if="${collect.textImgPath}" th:src="${collect.textImgPath}">
+                        <span class="text" th:if="${collect.text}" th:text="${collect.text}"></span>
+                    </div>
+                    <video id="collectVideo" class="video" th:if="${collect.textVideoPath}" th:src="${collect.textVideoPath}" controls>
+                        <source type="video/mp4">
+                    </video>
+                   <div class="tagOut">
+                       <p class="collectTag" th:if="${collect.kindOfForumText} ne '' and ${collect.kindOfForumText}"><i class="iconfont">&#xeb47;</i><span th:text="${collect.kindOfForumText}"></span></p>
+                       <div class="collectTag collectTopic" th:if="${collect.topicTitle} ne '' and ${collect.topicTitle}"><i class="iconfont">&#xeb47;</i><a th:href="@{/topic/findOneTopic(topicId=${collect.topicId})}" th:text="${collect.topicTitle}"></a></div>
+                   </div>
+                    <div class="collectBtn">
+                        <a class="collectDetail" th:href="@{/select/getForumById(forumId=${collect.id})}">查看原文</a>
+                        <button class="collectDelete" th:value="${collect.id}">取消收藏</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar" th:replace="~{homePage :: sidebar}">
+    </div>
+    <div class="return" th:include="~{homePage :: return}"></div>
+</div>
+</body>
+<script src="http://code.jquery.com/jquery-latest.js"></script>
+<script type="text/javascript" src="../static/js/alert.js" th:src="@{/js/alert.js}"></script>
+<script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}"></script>
+<script type="text/javascript" src="../static/js/rightbar.js" th:src="@{/js/rightbar.js}"></script>
+<script type="text/javascript" src="../static/js/collection.js" th:src="@{/js/collection.js}"></script>
+<script type="text/javascript" src="../static/js/confilm.js" th:src="@{/js/confilm.js}"></script>
+</html>

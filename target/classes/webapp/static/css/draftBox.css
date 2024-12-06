@@ -1,0 +1,201 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ededef;
+}
+
+.center {
+    width: 900px;
+    height: 100%;
+    margin: 0 auto;
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+}
+
+.draftText{
+    background-color: white;
+    padding: 30px 40px 50px 40px;
+    margin-bottom: 20px;
+    position: relative;
+    bottom: 50px;
+}
+
+
+.draft .draftHead {
+    display: flex;
+    height: 32px;
+    width: 651px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: white;
+    color: #999;
+    margin-bottom: 30px;
+}
+
+.draft .draftHead .headleft {
+    text-align: center;
+    width: 325px;
+    margin-top: 5px;
+    border-right: solid 1px #999;
+    color: yellowgreen;
+}
+
+.draft .draftHead .headright {
+    text-align: center;
+    width: 325px;
+    margin-top: 5px;
+}
+
+.draft .draftPost {
+    width: 651px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #999;
+}
+
+.auditCenter{
+    width: 651px;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #999;
+}
+.draftTitle{
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.haveQues{
+    position: absolute;
+    font-size: 14px;
+    top: 13px;
+    right: 26px;
+}
+
+.haveQues a{
+    text-decoration: underline;
+    color: orange;
+
+}
+
+.textBody{
+    width: 571px;
+    height: 100%;
+}
+
+.textBody .textImg{
+    width: 250px;
+    height: auto;
+    margin-right: 21px;
+    float: left;
+}
+
+.textBody .text{
+    width: 300px;
+    font-size: 16px;
+    text-indent: 2em;
+    color: #595959;
+}
+
+.video{
+    width: 300px;
+    height: auto;
+}
+
+.tagOut{
+    display: flex;
+    position: absolute;
+    bottom: 17px;
+}
+
+.draftTag{
+    margin-top: 20px;
+    font-size: 15px;
+    margin-right: 10px;
+}
+
+.draftTag i{
+    font-weight: 800;
+}
+
+.draftTopic a{
+    text-decoration: none;
+    color: white;
+    background-color: #9fd03b;
+    padding: 0 7px;
+    border-radius: 2px;
+}
+
+.draftBtn{
+    position: relative;
+}
+
+.draftFun {
+    display: flex;
+    position: absolute;
+    right: 24px;
+    bottom: 21px;
+}
+
+.draftTime{
+    display: flex;
+    right: 13px;
+    position: absolute;
+    bottom: 20px;
+}
+
+.chooseTime{
+    outline: none;
+    height: 24px;
+    position: absolute;
+    top: -30px;
+    left: 0;
+    display: none;
+}
+
+
+.draftEdit{
+    margin-right: 15px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #999;
+    display: flex;
+    align-items: center;
+}
+
+.draftBtn button{
+    display: block;
+    border: none;
+    background: none;
+    margin-right: 20px;
+    font-size: 12px;
+    color: #999;
+}
+
+.draftBtn button:hover{
+    color: #565454;
+}
+.postWaring{
+    position: absolute;
+    font-size: 12px;
+    top: 10px;
+    left: 10px;
+}
+
+.postWaring i{
+    font-size: 13px;
+    color: red;
+    margin-right: 5px;
+}

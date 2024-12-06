@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>标签</title>
+        <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
+	</head>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/tag.css}"/>
+    <link rel="stylesheet" href="../static/css/head.css" th:href="@{/css/head.css}">
+    <link rel="stylesheet" type="text/css" href="../static/iconfont/iconfont/iconfont.css" th:href="@{/iconfont/iconfont/iconfont.css}">
+	<body>
+        <div class="navTop" th:replace="homePage::header"></div>
+		<div class="box"></div>
+        <div class="navHeader">
+			<ul>
+				<li onclick="clickShow(this)">话题</li>
+				<li onclick="clickShow(this)">标签</li>
+				<li onclick="clickShow(this)">达人</li>
+			</ul>
+		</div>
+        <div class="tagBox">
+            <div class="tagContent">
+                <div class="tagBlock">
+                <div class="tag1 tag">
+                    <img alt="" src="../static/img/ig1.jpg"/>
+                    <span class="movie">电影</span>
+                </div>
+                <div class="tag2 tag">
+                    <img alt="" src="../static/img/ig2.jpg"/>
+                    <span class="three">长安三万里</span>
+                </div>
+                <div class="tag3 tag">
+                    <img alt=""  src="../static/img/ig3.jpg"/>
+                </div>
+                <div class="tag4 tag">
+                    <img alt=""  src="../static/img/ig5.jpg"/>
+                </div>
+                <div class="tag5 tag">
+                    <img alt=""  src="../static/img/ig4.jpg"/>
+                </div>
+                <div class="tag6 tag">
+                    <img alt=""  src="../static/img/ig6.jpg"/>
+                </div>
+                <div class="tag7 tag">
+                    <img alt=""  src="../static/img/img6.jpg"/>
+                </div>
+                <div class="tag8 tag">
+                    <img alt=""  src="../static/img/img1.jpg"/>
+                </div>
+                <div class="tag9 tag">
+                    <img alt=""  src="../static/img/img2.jpg"/>
+                </div>
+                <div class="tag10 tag">
+                    <img alt=""  src="../static/img/img3.jpg"/>
+                </div>
+                <div class="tag11 tag">
+                    <img alt=""  src="../static/img/img4.jpg"/>
+                </div>
+                <div class="tag12 tag">
+                    <img alt=""  src="../static/img/img5.jpg"/>
+                </div>
+                <div class="tag13 tag">
+                    <img alt=""  src="../static/img/pic1.jpg"/>
+                </div>
+                <div class="tag14 tag">
+                    <img alt=""  src="../static/img/pic2.jpg"/>
+                </div>
+                <div class="tag15 tag">
+                    <img alt=""  src="../static/img/pic3.jpg"/>
+                </div>
+                </div>
+                <div class="letter">
+                    <span class="leftLetter">推荐标签</span>
+                    <span>活跃度</span>
+                    <span>最近更新</span>
+                    <span>资深用户</span>
+                </div>
+            </div>
+        </div>
+        <script src="../static/js/tag.js" th:src="../static/js/tag.js"></script>
+        <script type="text/javascript" src="../static/js/head.js" th:src="@{/js/head.js}" ></script>
+	</body>
+</html>

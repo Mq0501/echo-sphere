@@ -1,0 +1,172 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ededef;
+}
+
+.center {
+    width: 900px;
+    height: 100%;
+    margin: 0 auto;
+    margin-top: 100px;
+    position: relative;
+    display: flex;
+}
+
+.priMessage {
+    width: 662px;
+    background-color: white;
+    border: #d3d3d5 solid 1px;
+}
+
+.priMessage .messageHead {
+    height: 40px;
+    padding: 20px;
+    border-bottom: solid 1px #eeeeee;
+    position: relative;
+    font-size: 30px;
+}
+
+.priMessage .userNav {
+    position: relative;
+    padding: 15px 25px;
+    border-bottom: solid 1px #eeeeee;
+    display: flex;
+}
+
+.priMessage .userNav:hover {
+    background-color: #f3f3f3;
+}
+
+.priMessage .userNav .messDelete {
+    position: absolute;
+    right: 20px;
+    color: #999;
+}
+
+.priMessage .userNav .headShot {
+    height: 52px;
+    width: 60px;
+    margin-right: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.total{
+    cursor: pointer;
+    color: gray;
+    text-decoration: none;
+}
+
+.priMessage .userNav .headShot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.priMessage .userNav .messCen {
+    width: 100%;
+}
+
+.priMessage .userNav .messCen .messFrom {
+    margin-bottom: 10px;
+}
+
+.priMessage .userNav .messCen .messFrom span {
+    font-size: 13px;
+    color: #999;
+}
+
+.priMessage .userNav .messCen .messFrom .user_Id {
+    cursor: pointer;
+}
+
+.priMessage .userNav .messCen .messFrom .user_Id:hover {
+    color: #699f69;
+}
+
+.priMessage .userNav .messCen .messText {
+    width: 400px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 25px;
+    margin-bottom: 10px;
+}
+
+.priMessage .userNav .messCen .messEnd {
+    width: 100%;
+    font-size: 13px;
+    color: #999;
+    display: flex;
+    justify-content: space-between;
+}
+.pageQuery {
+    width: 200px;
+    height: 100px;
+    margin: 30px 0 0 265px;
+    display: flex;
+    flex-wrap: nowrap;
+}
+.pageQuery i{
+    font-size: 40px;
+    color: gray;
+}
+.pageQuery i:hover{
+    color: black;
+}
+.pre,.next {
+    width: 50px;
+    height: 50px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.pageQuery .showPage {
+    width: 60PX;
+    height: 26px;
+    padding-top: 4px;
+    margin-right: 10px;
+    margin-top: 5px;
+    border: 1px solid #dadce0;
+}
+.pageQuery .showPage span {
+    width: 15px;
+    height: 10px;
+}
+.pageQuery .showPage .current {
+    margin-left: 18px;
+}
+a{
+    text-decoration: none;
+}
+.box{
+    width: 662px;
+}
+.box .Letter{
+    margin: 20px auto;
+}
+.messDelete{
+    border: 0;
+    outline: none;
+    background-color: white;
+}
+.newNum{
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background-color: #d53939;
+    color: white;
+    display: block;
+    text-align: center;
+    font-weight: bold;
+}
+.total{
+    display: flex;
+}
+.newMess{
+    display: flex;
+    flex-wrap: nowrap;
+}

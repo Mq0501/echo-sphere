@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>EchoSphere</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EchoSphere</title>
+    <link rel="stylesheet" th:href="@{/css/Login.min.css}">
+    <link rel="stylesheet" th:href="@{/iconfont/iconfont.css}">
+    <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
+
+</head>
+<style>
+
+</style>
+
+<body>
+<!-- 提示框alert -->
+<div class="waring">
+    <div class="alert" role="alert"></div>
+</div>
+<!-- 提示框 -->
+<img class="BackGroundPicture" src="http://123.57.144.143/WEB_IMG/BeautifulChange/1.png">
+<!--点击切换图片-->
+<table></table>
+<i class="iconfont Change" onclick="ChangePicture();" >&#xe677;切换壁纸</i>
+<div class="center">
+    <div class="tilite">
+        <div class="future">EchoSphere</div>
+        <div class="des">看见每一种兴趣</div>
+    </div>
+    <div class="userbox">
+        <!--  top-->
+        <div class="toplogin">
+            <div class="newregsiter hiddenbox" >
+                <i class="iconfont min" onclick="ReturnLogin()">&#xe705;</i>
+                <div class="NewRegisterText">新用户注册</div>
+            </div>
+            <div class="biglogin " >
+                <div  onclick="corelogin();" class="coreloginRegister" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'}? 'garyNone' : ''" >验证码登录
+                    <div class="coreradiusbox" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' }? 'none' : ''"></div>
+                </div>
+                <div  onclick="passwordlogin();" class="passwordloginRegister" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' }? 'garyDis' : ''">密码登录
+                    <div class="passwordradiusbox" th:classappend="
+                    ${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'block' : ''"></div>
+
+                </div>
+            </div>
+        </div>
+        <!-- 中间 -->
+        <div class="centerbox" >
+            <table></table>
+            <!--            验证码登录-->
+            <div class="coreloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' }? 'none' : ''">
+                <form th:action="@{/Login/loginAndRegister}" class="core" method="post">
+                    <input name='email' th:value="${email}"   type="text" class="emailnumber" placeholder="请输入邮箱" onblur="emailnumberonblur()"
+                           onfocus="emailnumberonfocus()">
+                    <div class='corerightemail'></div>
+                    <input  name='readUserConfirmCode' type='text'  placeholder="请输入验证码" onfocus="emailcoreonfocus()" class="emailcore" th:classappend="${isCodeSuccess == 'false'} ? 'red':''"  th:value="${CodeSuccessText}">
+                    <botton class="sendcore" onclick="sendcode()">获取验证码</botton>
+                    <botton class="coreloginbotton" onclick="Corelogin()" >注册/登录</botton>
+                    <div class="labelbox">
+                        <input type="checkbox" id="myCheckbox" class="coreargee">
+                        <label for="myCheckbox" class="coreargee-label"></label>
+                        我同意<a href="">服务协议</a>、<a href="">隐私政策</a>和<a href="">儿童保护协议</a>
+                    </div>
+                </form>
+            </div>
+            <!--            邮箱密码登录-->
+            <div class="passwordloginbox " th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' } ? 'absolute' : ''">
+                <form th:action="@{/Login/loginByEmailAndPassword}" class="password" method="post">
+                    <input name='email'   type="text" class="passwordnumber" placeholder="请输入邮箱" onblur="passwordnumberonblur()"
+                           onfocus="passwordnumberonfocus()" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false'} ? 'red':''"  >
+                    <div class='passwordrightemail'  th:text="${errorText}"></div>
+
+                    <input name="password" th:value="${password}" type="password" class="passwordcore" placeholder="请输入密码" onblur="passwordcoreonblur()"
+                           onfocus="passwordcoreonfocus()">
+                    <div class='iconfont PassIcon ' onclick="BlockPass(this)">&#xe901;</div>
+                    <div class='iconfont PassIcon none' onclick="NonePass(this)">&#xe67b;</div>
+
+                    <botton class="passwordloginbotton" onclick="PasswordLoginUser()">登录</botton>
+
+                    <div class="labelbox">
+
+                        <input type="checkbox" id="mypasswordbox" class="passwordargee">
+                        <label for="mypasswordbox" class="passwordargee-label"></label>
+                        我同意<a href="">服务协议</a>、<a href="">隐私政策</a>和<a href="">儿童保护协议</a>
+
+                    </div>
+                    <a class="findpassword" th:classappend="${isEmailCorrect=='false' || isPasswordCorrect=='false' ||isEmailAndPasswordNotEmpty=='false' } ? 'absolute' : ''" onclick="corebotton()"  th:href="@{/Login/FindPasswordHTML}">忘记密码</a>
+
+                </form>
+
+
+            </div>
+            <div class="emaillogin">
+                <form action="">
+
+                </form>
+
+            </div>
+            <div class="idlogin">
+                <form action="">
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script th:src="@{/js/Login.js}"></script>
+</body>
+
+</html>

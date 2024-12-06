@@ -13,7 +13,7 @@
     <link rel="stylesheet"  th:href="@{/css/InvitationReport.css}">
     <link rel="stylesheet" th:href="@{/css/Invitation.css}" href="../static/css/Invitation.css">
     <link rel="stylesheet" href="../static/css/confilm.css" th:href="@{/css/confilm.css}">
-    <link rel="shortcut icon" href="http://123.57.144.143/vatar/defaultUserVatar.png" type="image/x-icon" />
+    <link rel="shortcut icon" th:href="@{/img/logo02.png}" type="image/x-icon" />
 </head>
 <script type="text/javascript" th:inline="javascript">
     let userId = [[${session.userId}]]
@@ -31,8 +31,7 @@
         <div class="headCen">
             <div class="headLogo">
                 <a th:href="@{/select/selectAllAllowForumsFirst}">
-                    <img src="../static/img/logo.jpg" th:src="@{/img/logo.jpg}" alt="">
-                    <span class="headh1">FUTURE</span>
+                    <img src="../static/img/logo01.png" th:src="@{/img/logo01.png}" alt="">
                 </a>
             </div>
             <div class="firPage headNav"><a th:href="@{/select/selectAllAllowForumsFirst}">首页</a></div>

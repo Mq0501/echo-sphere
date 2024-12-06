@@ -1,0 +1,175 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #ededef;
+}
+
+.center{
+    position: relative;
+    margin: 0 auto;
+}
+/*清除浮动*/
+.center:after{
+    content: '';
+    display: block;
+    clear: both;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+.navHeader {
+    width: 100%;
+    height: 85px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    box-shadow: 2px 1px 2px #b6b2b2;
+    margin-top: 57px;
+}
+
+.navHeader ul {
+    height: 60px;
+}
+
+.navHeader ul li:first-child {
+    border-bottom: 3px solid #1b9c35;
+}
+
+.navHeader ul li {
+    text-decoration: none;
+    color: black;
+    width: 180px;
+    height: 60px;
+    text-align: center;
+    font-size: 24px;
+    margin-top: 13px;
+    margin-left: 10px;
+    list-style: none;
+    float: left;
+    cursor: pointer;
+}
+
+.itemOut{
+    float: left;
+    padding: 15px 0 0 15px;
+}
+
+.item{
+    width: 268px;
+    height: auto;
+    background-color: white;
+    padding: 10px;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 5px #ccc;
+    border-radius: 5px;
+}
+
+.itemHead{
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.itemHead img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.itemImg{
+    margin-bottom: 10px;
+}
+
+.textTitle{
+    margin-bottom: 5px;
+}
+
+.textCenter{
+    height: 42px;
+    margin-bottom: 30px;
+    font-size: 15px;
+    color: #545454;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-all;
+    text-indent: 2em;
+}
+
+.itemImg img{
+    width: 100%;
+    height: auto;
+}
+
+.userImg{
+    display: flex;
+    height: 50px;
+    width: 50px;
+    overflow: hidden;
+    margin-right: 10px;
+}
+
+.itemVideo{
+    position: relative;;
+    margin-bottom: 10px;
+}
+
+#itemVideo{
+    width: 100%;
+    height: auto;
+}
+
+.play{
+    position: absolute;
+    bottom: 6px;
+}
+
+.play i{
+    font-size: 40px;
+    background: none;
+    color: white;
+}
+
+.userName{
+    font-size: 18px;
+}
+
+.itemHead .concern{
+    position: absolute;
+    right: 5px;
+    border: 1px solid yellowgreen;
+    background-color: white;
+    color: yellowgreen;
+    padding: 5px 13px;
+    font-size: 13px;
+}
+
+.like{
+    height: 41px;
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    border-top: 1px solid #e1e1e1;
+    font-size: 16px;
+    padding: 5px 10px;
+    color: #999;
+}
+
+.like i{
+    margin-right: 10px;
+}
+
+.likeBtn{
+    border: none;
+    background: none;
+}
+
