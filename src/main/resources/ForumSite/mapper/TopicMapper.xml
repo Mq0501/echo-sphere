@@ -146,7 +146,6 @@
         ) f where (f.groupId between 0 and 7)
         ) m) n
         on n.id = topic.id
-        group by topic.id
         order by topic.id desc
     </select>
 
