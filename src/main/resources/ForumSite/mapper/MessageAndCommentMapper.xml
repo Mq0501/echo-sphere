@@ -5,20 +5,20 @@
 <mapper namespace="ForumSite.mapper.MessageAndCommentMapper">
     <!--int sendMessage(MessageAndComment messageAndComment);-->
     <insert id="sendMessage">
-        insert into messageAndComment(sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, time, flag,forumId,forumImg,typeOfViolation)
+        insert into messageandcomment(sendId, sendVatar, sendNickname, context, receiveId, receiveVatar, receiveNickname, time, flag,forumId,forumImg,typeOfViolation)
         values(#{sendId},#{sendVatar},#{sendNickname},#{context},#{receiveId},#{receiveVatar},#{receiveNickname},#{time},#{flag},#{forumId},#{forumImg},#{typeOfViolation})
     </insert>
 
     <!--List<MessageAndComment> selectMessageBySendId(@Param("userId") Integer userId, @Param("flag") String flag);-->
-    <select id="selectMessage" resultType="MessageAndComment">
-        select * from messageAndComment where sendId = #{userId} and flag = #{flag}
+    <select id="selectMessage" resultType="ForumSite.pojo.MessageAndComment">
+        select * from messageandcomment where sendId = #{userId} and flag = #{flag}
     </select>
 
     <!-- List<MessageAndComment> selectMessageByReceiveId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
-    <select id="selectMessageByReceiveId" resultType="MessageAndComment">
-        select * from messageAndComment where receiveId = #{reciveId} and flag = #{flag} order by time desc
+    <select id="selectMessageByReceiveId" resultType="ForumSite.pojo.MessageAndComment">
+        select * from messageandcomment where receiveId = #{reciveId} and flag = #{flag} order by time desc
     </select>
-    <resultMap id="selectReportMessageMap" type="MessageAndComment">
+    <resultMap id="selectReportMessageMap" type="ForumSite.pojo.MessageAndComment">
         <id column="id" property="id"></id>
         <result column="sendId" property="sendId"></result>
         <result column="sendVatar" property="sendVatar"></result>
@@ -31,7 +31,7 @@
         <result column="time" property="time"></result>
         <result column="flag" property="flag"></result>
         <result column="typeOfViolation" property="typeOfViolation"></result>
-        <association property="forumText" javaType="ForumText">
+        <association property="forumText" javaType="ForumSite.pojo.ForumText">
             <id column="id" property="id"></id>
             <result column="userId" property="userId"></result>
             <result column="userNickname" property="userNickname"></result>
@@ -54,22 +54,22 @@
     </resultMap>
     <!--List<MessageAndComment> selectReportMessage();-->
     <select id="selectReportMessage" resultMap="selectReportMessageMap">
-        select messageAndComment.*,forumText.* from messageAndComment
-        join forumText on messageAndComment.forumId = forumText.id where flag = '2'
+        select messageandcomment.*,forumText.* from messageandcomment
+        join forumText on messageandcomment.forumId = forumText.id where flag = '2'
     </select>
 
     <!--int deleteMessageByID(@Param("id")Integer id);-->
     <delete id="deleteMessageByID">
-        delete from messageAndComment where id = #{id}
+        delete from messageandcomment where id = #{id}
     </delete>
 
     <!--int deleteMessageByUserID(@Param("sendId")Integer sendId,@Param("receiveId")Integer receiveId,@Param("flag")String flag);-->
     <delete id="deleteMessageByUserID">
-        delete from messageAndComment where sendId = #{sendId} and receiveId = #{receiveId} and flag = #{flag}
+        delete from messageandcomment where sendId = #{sendId} and receiveId = #{receiveId} and flag = #{flag}
     </delete>
 
     <!--List<MessageAndComment> selectMessageByReceiveIdNotReSendId(@Param("reciveId") Integer reciveId,@Param("flag") String flag);-->
-    <resultMap id="selectMessageByReceiveIdNotReSendIdMap" type="MessageAndComment">
+    <resultMap id="selectMessageByReceiveIdNotReSendIdMap" type="ForumSite.pojo.MessageAndComment">
         <id column="id" property="id"></id>
         <result column="sendId" property="sendId"></result>
         <result column="sendVatar" property="sendVatar"></result>
@@ -84,12 +84,12 @@
     <select id="selectMessageByReceiveIdNotReSendId" resultMap="selectMessageByReceiveIdNotReSendIdMap">
         select m.*,
         (select count(*)
-        from messageAndComment
+        from messageandcomment
         where time > checkTime and flag = #{flag} and sendId = sub.sendId and receiveId = sub.receiveId) as counts
-        from messageAndComment m
+        from messageandcomment m
         join (
         select sendId,receiveId,MAX(time) as maxTime
-        from messageAndComment
+        from messageandcomment
         where receiveId = #{reciveId} and flag = #{flag}
         group by sendId
         ) sub on m.sendId = sub.sendId and m.time = sub.maxTime
@@ -98,7 +98,7 @@
     </select>
 
     <!--List<MessageAndComment> selectMessageByReceiveIdAndSendId(@Param("reciveId") Integer reciveId,@Param("sendId") Integer sendId,@Param("flag") String flag);-->
-    <select id="selectMessageByReceiveIdAndSendId" resultType="MessageAndComment">
+    <select id="selectMessageByReceiveIdAndSendId" resultType="ForumSite.pojo.MessageAndComment">
         select * from messageandcomment where (receiveId = #{reciveId} and sendId = #{sendId})
         or
         (receiveId = #{sendId} and sendId = #{reciveId}) and flag = '0'
@@ -106,18 +106,18 @@
     </select>
 
     <!--MessageAndComment selectMessageById(@Param("id") Integer id);-->
-    <select id="selectMessageById" resultType="MessageAndComment">
-        select * from messageAndComment where id = #{id}
+    <select id="selectMessageById" resultType="ForumSite.pojo.MessageAndComment">
+        select * from messageandcomment where id = #{id}
     </select>
 
     <!--int updataSnedVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);-->
     <update id="updataSnedVatar">
-        update messageAndComment set sendVatar = #{vatar},sendNickname = #{nickname} where sendId = #{userId}
+        update messageandcomment set sendVatar = #{vatar},sendNickname = #{nickname} where sendId = #{userId}
     </update>
 
     <!--int updataReceiveVatar(@Param("userId") Integer userId,@Param("vatar") String vatar,@Param("nickname")String nickname);-->
     <update id="updataReceiveVatar">
-        update messageAndComment set receiveVatar = #{vatar},receiveNickname = #{nickname} where receiveId = #{userId} and sendId != 1
+        update messageandcomment set receiveVatar = #{vatar},receiveNickname = #{nickname} where receiveId = #{userId} and sendId != 1
     </update>
 
     <!--int deleteMessageByUserId(@Param("userId")Integer[] userId);-->

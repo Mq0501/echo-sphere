@@ -22,7 +22,7 @@
     </delete>
 
     <!--List<ForumText> selectLike(@Param("userId") Integer userId);-->
-    <select id="selectLike" resultType="ForumText">
+    <select id="selectLike" resultType="ForumSite.pojo.ForumText">
         select forumtext.* from likeTable
         join
         forumtext
@@ -31,7 +31,7 @@
     </select>
 
     <!--ForumText selectOneLike(@Param("userId") Integer userId,@Param("forumId") Integer forumId);-->
-    <select id="selectOneLike" resultType="ForumText">
+    <select id="selectOneLike" resultType="ForumSite.pojo.ForumText">
         select * from likeTable where forumId = #{forumId} and userId = #{userId}
     </select>
 
@@ -52,7 +52,7 @@
         </foreach>
     </delete>
     <!--List<User> selectFollow(@Param("userId")Integer userId);-->
-    <resultMap id="selectFollowMap" type="User">
+    <resultMap id="selectFollowMap" type="ForumSite.pojo.User">
         <result column="id" property="id"></result>
         <result column="nickname" property="nickname"></result>
         <result column="email" property="email"></result>
@@ -71,7 +71,7 @@
     </select>
 
     <!--List<User> selectFollowMe(@Param("userId")Integer userId);-->
-    <resultMap id="selectFollowMeMapper" type="User">
+    <resultMap id="selectFollowMeMapper" type="ForumSite.pojo.User">
         <result column="id" property="id"></result>
         <result column="nickname" property="nickname"></result>
         <result column="email" property="email"></result>
@@ -90,7 +90,7 @@
     </select>
 
     <!--User selectFollowOne(@Param("userId")Integer userId,@Param("followedUserId")Integer followedUserId);-->
-    <select id="selectFollowOne" resultType="User">
+    <select id="selectFollowOne" resultType="ForumSite.pojo.User">
         select * from follow where userId = #{userId} and followedUserId = #{followedUserId}
     </select>
 
@@ -111,7 +111,7 @@
 
 
     <!--List<User> fuzzyQueryFollow(@Param("userId") Integer userId,@Param("count") String content);-->
-    <resultMap id="fuzzyQueryFollowMap" type="User">
+    <resultMap id="fuzzyQueryFollowMap" type="ForumSite.pojo.User">
         <result column="id" property="id"></result>
         <result column="nickname" property="nickname"></result>
         <result column="email" property="email"></result>
@@ -130,7 +130,7 @@
     </select>
 
     <!--List<User> fuzzyQueryFollowMe(@Param("userId") Integer userId,@Param("count") String content);-->
-    <resultMap id="fuzzyQueryFollowMeMap" type="User">
+    <resultMap id="fuzzyQueryFollowMeMap" type="ForumSite.pojo.User">
         <result column="id" property="id"></result>
         <result column="nickname" property="nickname"></result>
         <result column="email" property="email"></result>

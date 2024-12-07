@@ -40,7 +40,7 @@
     int removeUserOfThisTopicThree(@Param("userId")Integer userId);
     -->
     <delete id="removeUserOfThisTopicTwo">
-        delete from topic_forumText where userId = #{userId} and topicId = #{topicId}
+        delete from topic_forumtext where userId = #{userId} and topicId = #{topicId}
     </delete>
     <delete id="removeUserOfThisTopicThree">
         delete from topic_user where userId = #{userId}
@@ -49,13 +49,13 @@
 
     <!--int addForumToTopic(@Param("topicId")Integer topicId,@Param("forumId")Integer forumId @Param("userId")Integer userId);-->
     <insert id="addForumToTopic">
-        insert into topic_forumText values (null,#{topicId},#{forumId},#{userId})
+        insert into topic_forumtext values (null,#{topicId},#{forumId},#{userId})
     </insert>
 
     <!--int reomveForumFromTopicOne(@Param("forumId")Integer forumId);-->
     <!--int reomveForumFromTopicTwo(@Param("forumId")Integer forumId);-->
     <delete id="reomveForumFromTopicOne">
-        delete from topic_forumText where forumId = #{forumId}
+        delete from topic_forumtext where forumId = #{forumId}
     </delete>
     <delete id="reomveForumFromTopicTwo">
         delete from forumtext where id = #{forumId}
@@ -71,7 +71,7 @@
         </foreach>
     </delete>
     <delete id="deleteTopic3">
-        delete from topic_forumText where topicId in
+        delete from topic_forumtext where topicId in
         <foreach collection="topicId" item="id" open="(" close=")" separator=",">
             #{id}
         </foreach>
@@ -84,7 +84,7 @@
     </delete>
 
     <!--List<Topic> selectAllTopic();-->
-    <resultMap id="selectAllTopicMap" type="Topic">
+    <resultMap id="selectAllTopicMap" type="ForumSite.pojo.Topic">
         <result property="id" column="id"></result>
         <result property="title" column="title"></result>
         <result property="introduce" column="introduce"></result>
@@ -92,7 +92,7 @@
         <result property="viewVolume" column="viewVolume"></result>
         <result property="createTime" column="createTime"></result>
         <result property="userId" column="userId"></result>
-        <association property="user" javaType="User">
+        <association property="user" javaType="ForumSite.pojo.User">
             <result column="nickname" property="nickname"></result>
             <!--<result column="vatar" property="vatar"></result> 需要发贴用户的头像时再打开-->
         </association>
@@ -105,16 +105,16 @@
     </select>
 
     <!--List<ForumText> selectThisTopic(@Param("topicId")Integer topicId);-->
-    <select id="selectThisTopic" resultType="ForumText">
+    <select id="selectThisTopic" resultType="ForumSite.pojo.ForumText">
         select *,(select max(putTime) from forumtext where id in
-        (select forumId from topic_forumText t where topicId = #{topicId})) maxTime
+        (select forumId from topic_forumtext t where topicId = #{topicId})) maxTime
         from forumtext
         where id in
-        (select forumId from topic_forumText t where topicId = #{topicId}) and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by putTime desc
+        (select forumId from topic_forumtext t where topicId = #{topicId}) and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by putTime desc
     </select>
 
     <!--List<Topic> selectHighPartAndView();-->
-    <resultMap id="selectHighPartAndViewMap" type="Topic">
+    <resultMap id="selectHighPartAndViewMap" type="ForumSite.pojo.Topic">
         <result property="id" column="id"></result>
         <result property="title" column="title"></result>
         <result property="introduce" column="introduce"></result>
@@ -122,7 +122,7 @@
         <result property="viewVolume" column="viewVolume"></result>
         <result property="createTime" column="createTime"></result>
         <result property="userId" column="userId"></result>
-        <association property="user" javaType="User">
+        <association property="user" javaType="ForumSite.pojo.User">
             <result column="nickname" property="nickname"></result>
             <!--<result column="vatar" property="vatar"></result> 需要发贴用户的头像时再打开-->
         </association>
@@ -135,35 +135,35 @@
         select m.id, m.forumId, m.forumImg,m.i from (
         select f.id,f.forumImg,f.forumId,ROW_NUMBER() over() i from (
         select t.id as id,
-        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId) as forumImg,
-        topic_forumText.forumId as forumId,
+        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumtext.forumId) as forumImg,
+        topic_forumtext.forumId as forumId,
         t.participate as participate,
         row_number() over (partition by t.id) groupId
         from (select topic.id,topic.participate from topic) t
         left join
-        topic_forumText
-        on t.id = topic_forumText.topicId order by participate desc,t.id asc
+        topic_forumtext
+        on t.id = topic_forumtext.topicId order by participate desc,t.id asc
         ) f where (f.groupId between 0 and 7)
         ) m) n
         on n.id = topic.id
         group by topic.id
-        order by topic.participate desc,topic.id desc
+        order by topic.id desc
     </select>
 
     <!--List<Topic> selectHighViewAndParticipateForumImg(@Param("beginId") long beginId, @Param("endId")long endId);-->
-    <select id="selectHighViewAndParticipateForumImg" resultType="Topic">
+    <select id="selectHighViewAndParticipateForumImg" resultType="ForumSite.pojo.Topic">
         select f.id,f.forumImg,f.forumId from (
         select t.id as id,
         (select forumtext.textImgPath from forumtext
-        where forumtext.id = topic_forumText.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0'
+        where forumtext.id = topic_forumtext.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0'
         ) as forumImg,
-        topic_forumText.forumId as forumId,
+        topic_forumtext.forumId as forumId,
         t.participate as participate,
         row_number() over (partition by t.id) groupId
         from (select topic.id,topic.participate from topic) t
         left join
-        topic_forumText
-        on t.id = topic_forumText.topicId order by participate desc,t.id asc
+        topic_forumtext
+        on t.id = topic_forumtext.topicId order by participate desc,t.id asc
         ) f where (f.groupId between 0 and 6) and f.forumImg is not null
     </select>
 
@@ -173,32 +173,32 @@
     </update>
 
     <!--List<Topic> fuzzyqurty(@Param("content") String content);-->
-    <select id="fuzzyqurty" resultType="Topic">
+    <select id="fuzzyqurty" resultType="ForumSite.pojo.Topic">
         select * from topic where title like "%"#{content}"%"
     </select>
 
     <!--List<Topic> selectForumImgWithThreeForumImg(@Param("beginId") Integer beginId, @Param("endId") Integer endId);-->
-    <select id="selectForumImgWithThreeForumImg" resultType="Topic">
+    <select id="selectForumImgWithThreeForumImg" resultType="ForumSite.pojo.Topic">
         select f.id,f.forumImg,f.forumId from (select topic.id,
-        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by forumtext.likeCount) forumImg,
-        topic_forumText.forumId,row_number() over (partition by topic.id) groupId
+        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumtext.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by forumtext.likeCount) forumImg,
+        topic_forumtext.forumId,row_number() over (partition by topic.id) groupId
         from topic
         left join
-        topic_forumText on topic_forumText.topicId = topic.id) f where (f.groupId between 0 and 3) and f.forumImg is not null and (f.id between #{beginId} and #{endId})
+        topic_forumtext on topic_forumtext.topicId = topic.id) f where (f.groupId between 0 and 3) and f.forumImg is not null and (f.id between #{beginId} and #{endId})
     </select>
 
     <!--List<User> selectAllUserOfThisTopic(@Param("topicId") Integer topicId);-->
-    <select id="selectAllUserOfThisTopic" resultType="User">
+    <select id="selectAllUserOfThisTopic" resultType="ForumSite.pojo.User">
         select * from user where id in (select topic_user.userId from topic_user where topicId = #{topicId})
     </select>
 
     <!--Topic selectOneTopicById(@Param("topicId") Integer topicId);-->
-    <select id="selectOneTopicById" resultType="Topic">
+    <select id="selectOneTopicById" resultType="ForumSite.pojo.Topic">
         select * from topic where id = #{topicId}
     </select>
 
     <!--List<Topic> selectAllUserParticateTopic(@Param("userId") Integer userId);-->
-    <resultMap id="selectAllUserParticateTopicMap" type="Topic">
+    <resultMap id="selectAllUserParticateTopicMap" type="ForumSite.pojo.Topic">
         <result property="id" column="id"></result>
         <result property="title" column="title"></result>
         <result property="introduce" column="introduce"></result>
@@ -206,7 +206,7 @@
         <result property="viewVolume" column="viewVolume"></result>
         <result property="createTime" column="createTime"></result>
         <result property="userId" column="userId"></result>
-        <association property="user" javaType="User">
+        <association property="user" javaType="ForumSite.pojo.User">
             <result column="nickname" property="nickname"></result>
             <!--<result column="vatar" property="vatar"></result> 需要发贴用户的头像时再打开-->
         </association>
@@ -224,14 +224,14 @@
     </select>
 
     <!--List<Topic> selectMyParticipateTopicImg(@Param("ID") Integer id);-->
-    <select id="selectMyParticipateTopicImg" resultType="Topic">
+    <select id="selectMyParticipateTopicImg" resultType="ForumSite.pojo.Topic">
 
         select f.id,f.forumImg,f.forumId from (select topic.id,
-        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumText.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by forumtext.likeCount) forumImg,
-        topic_forumText.forumId,row_number() over (partition by topic.id) groupId
+        (select forumtext.textImgPath from forumtext where forumtext.id = topic_forumtext.forumId and forumtext.isDraft ='0' and forumtext.isOnlyMe = '0' and forumtext.isIllegal != '2' and forumtext.isIllegal != '3' and forumtext.time = '0' order by forumtext.likeCount) forumImg,
+        topic_forumtext.forumId,row_number() over (partition by topic.id) groupId
         from topic
         left join
-        topic_forumText on topic_forumText.topicId = topic.id) f where (f.groupId between 0 and 3) and f.id in
+        topic_forumtext on topic_forumtext.topicId = topic.id) f where (f.groupId between 0 and 3) and f.id in
         (select id from topic where id in (select topicId from topic_user where userId = #{ID}))
     </select>
 
@@ -255,7 +255,7 @@
         update topic set isCheckTopic = #{zt} where id = #{topicId}
     </update>
     <!--List<Topic> selectAllCheckTopic();-->
-    <select id="selectAllCheckTopic" resultType="Topic">
+    <select id="selectAllCheckTopic" resultType="ForumSite.pojo.Topic">
         select * from topic where isCheckTopic = '0'
     </select>
 </mapper>

@@ -3,6 +3,7 @@ package ForumSite.mapper;
 
 import ForumSite.pojo.ForumText;
 import ForumSite.pojo.User;
+import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.web.servlet.handler.UserRoleAuthorizationInterceptor;
@@ -125,6 +126,7 @@ public interface FollowAndLikeMapper {
      * @param followedUserId 被关注的人
      * @return Map集合
      */
+    @MapKey("")
     Map<String,Object> selectFollowByUserIdAndFollowedUserId(@Param("userId") Integer userId,@Param("followedUserId")Integer followedUserId);
 
     /**

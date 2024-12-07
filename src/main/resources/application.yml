@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:mysql://123.57.144.143:3306/123_57_144_143?serverTimezone=UTC
+    url: jdbc:mysql://123.57.144.143:3306/forum_site?serverTimezone=UTC
     username: root
     password: QAdz.cnAQ
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -34,6 +34,5 @@ spring:
 
 mybatis:
   mapper-locations: classpath:ForumSite\*.xml
-  type-aliases-package: ForumSite/pojo
   config-location: classpath:mybatis-config.xml
 

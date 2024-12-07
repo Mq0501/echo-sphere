@@ -5,12 +5,12 @@
 
 <mapper namespace="ForumSite.mapper.UserMapper">
     <!-- User getUserByEmail(String email); -->
-    <select id="getUserByEmail" resultType="User">
+    <select id="getUserByEmail" resultType="ForumSite.pojo.User">
         select * from user where email = #{email}
     </select>
 
     <!--ser getUserById(@Param("id") Integer id);-->
-    <select id="getUserById" resultType="User">
+    <select id="getUserById" resultType="ForumSite.pojo.User">
         select * from user where id = #{id}
     </select>
 
@@ -30,12 +30,12 @@
     </update>
 
     <!-- User selectUserByEmailAndPassword(@Param("email") String email,@Param("password") String password);-->
-    <select id="selectUserByEmailAndPassword" resultType="User">
+    <select id="selectUserByEmailAndPassword" resultType="ForumSite.pojo.User">
         select * from user where email=#{email} and password=#{password}
     </select>
 
     <!--List<User> selectAlluser();-->
-    <select id="selectAlluser" resultType="User">
+    <select id="selectAlluser" resultType="ForumSite.pojo.User">
         select * from user where id not in (1,2)
     </select>
 
@@ -53,7 +53,7 @@
     </update>
 
     <!--List<User> fuzzySelect(@Param("nickName") String nickName);-->
-    <select id="fuzzySelect" resultType="User">
+    <select id="fuzzySelect" resultType="ForumSite.pojo.User">
         select * from user where nickname like "%"#{nickName}"%"
     </select>
 

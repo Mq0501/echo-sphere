@@ -6,51 +6,51 @@
 
     <!--int sendForumPhoto(ForumText forumText);-->
     <insert id="sendForumPhoto" useGeneratedKeys="true" keyProperty="id">
-        insert into forumText(id,userId,textTitle,textImgPath,kindOfForumText,
+        insert into forumtext(id,userId,textTitle,textImgPath,kindOfForumText,
         isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{textImgPath},
         #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},'2',#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int sendForumVideo(ForumText forumText);-->
     <insert id="sendForumVideo" useGeneratedKeys="true" keyProperty="id">
-        insert into forumText(id,userId,textTitle,textVideoPath,kindOfForumText,
+        insert into forumtext(id,userId,textTitle,textVideoPath,kindOfForumText,
         isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{textVideoPath},
         #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int sendForumText(ForumText forumText);-->
     <insert id="sendForumText" useGeneratedKeys="true" keyProperty="id">
-        insert into forumText(id,userId,textTitle,text,kindOfForumText,
+        insert into forumtext(id,userId,textTitle,text,kindOfForumText,
         isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{text},
         #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int sendForumTextAndPhoto(ForumText forumText);-->
     <insert id="sendForumTextAndPhoto" useGeneratedKeys="true" keyProperty="id">
-        insert into forumText(id,userId,textTitle,text,textImgPath,kindOfForumText,
+        insert into forumtext(id,userId,textTitle,text,textImgPath,kindOfForumText,
         isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{text},#{textImgPath},
         #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int sendForumTextAndVideo(ForumText forumText);-->
     <insert id="sendForumTextAndVideo" useGeneratedKeys="true" keyProperty="id">
-        insert into forumText(id,userId,textTitle,text,textVideoPath,kindOfForumText,
+        insert into forumtext(id,userId,textTitle,text,textVideoPath,kindOfForumText,
         isDraft,time,putTime,isOnlyMe,isIllegal,sendUserVatar,userNickname) values (null,#{userId},#{textTitle},#{text},#{textVideoPath},
         #{kindOfForumText},#{isDraft},#{time},#{putTime},#{isOnlyMe},#{isIllegal},#{sendUserVatar},#{userNickname})
     </insert>
 
     <!--int updataTimeAndisDraft(@Param("id") Integer id,@Param("time") String time,@Param("isDraft") String isDraft);-->
     <update id="updataTimeAndisDraft">
-        update forumText set time = #{time},isDraft = #{isDraft},isIllegal = '2' where id = #{id}
+        update forumtext set time = #{time},isDraft = #{isDraft},isIllegal = '2' where id = #{id}
     </update>
 
     <!--int setForumTimeToZero(@Param("id") Integer id);-->
     <update id="setForumTimeToZero">
-        update forumText set time = '0' where id = #{id}
+        update forumtext set time = '0' where id = #{id}
     </update>
 
     <!--List<ForumText> selectAllAllowForum(@Param("userId") Integer userId);-->
-    <resultMap id="selectAllAllowForumMap" type="ForumText">
+    <resultMap id="selectAllAllowForumMap" type="ForumSite.pojo.ForumText">
         <id column="id" property="id"></id>
         <result column="userId" property="userId"></result>
         <result column="userNickname" property="userNickname"></result>
@@ -74,14 +74,14 @@
         <result column="topicTitle" property="topicTitle"></result>
         <result column="topicId" property="topicId"></result>
     </resultMap>
-    <select id="selectAllAllowForum" resultType="ForumText">
+    <select id="selectAllAllowForum" resultType="ForumSite.pojo.ForumText">
         select forumtext.*,
         a.collectionForum,
         l.likeForumId,
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where t.t_fid = forumText.id) topicTitle,
+        on t.t_id = topic.id where t.t_fid = forumtext.id) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
         from forumtext
         left join
@@ -91,25 +91,25 @@
         on c.collectionForum = forumtext.id) a
         on a.id = forumtext.id
         left join
-        (select likeTable.forumId likeForumId from likeTable where userId = #{userId}) l
+        (select liketable.forumId likeForumId from liketable where userId = #{userId}) l
         on forumtext.id = l.likeForumId
         where forumtext.isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3'
         order by likeCount desc
     </select>
 
     <!--List<ForumText> selectOwnForum(@Param("userId") Integer userId);-->
-    <select id="selectOwnForum" resultType="ForumText">  <!--查的是自己的已发布的贴子 ==== 即所有人可见的贴子-->
+    <select id="selectOwnForum" resultType="ForumSite.pojo.ForumText">  <!--查的是自己的已发布的贴子 ==== 即所有人可见的贴子-->
         select id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
-        on t.t_id = topic.id where t.t_fid = forumText.id) topicTitle,
+        on t.t_id = topic.id where t.t_fid = forumtext.id) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText where isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3' and userId = #{userId} order by putTime desc
+        from forumtext where isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3' and userId = #{userId} order by putTime desc
     </select>
 
     <!--List<ForumText> selectOwnDraftForum(@Param("userId") Integer userId);-->
-    <select id="selectOwnDraftForum" resultType="ForumText">  <!--自己的草稿-->
+    <select id="selectOwnDraftForum" resultType="ForumSite.pojo.ForumText">  <!--自己的草稿-->
         select
         id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
@@ -117,11 +117,11 @@
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText where isDraft = '1' and time = '0' and isIllegal = '2' and userId = #{userId} order by isIllegal desc
+        from forumtext where isDraft = '1' and time = '0' and isIllegal = '2' and userId = #{userId} order by isIllegal desc
     </select>
 
     <!--List<ForumText> selectNotPassForum(@Param("userId") Integer userId);-->
-    <select id="selectNotPassForum" resultType="ForumText">  <!--自己的草稿-->
+    <select id="selectNotPassForum" resultType="ForumSite.pojo.ForumText">  <!--自己的草稿-->
         select
         id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
@@ -129,11 +129,11 @@
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText where isDraft = '1' and time = '0' and isIllegal = '3' and userId = #{userId} order by isIllegal desc
+        from forumtext where isDraft = '1' and time = '0' and isIllegal = '3' and userId = #{userId} order by isIllegal desc
     </select>
 
     <!--List<ForumText> selectOwnDraftWithTimeLimitForum(@Param("userId") Integer userId);-->
-    <select id="selectOwnDraftWithTimeLimitForum" resultType="ForumText">
+    <select id="selectOwnDraftWithTimeLimitForum" resultType="ForumSite.pojo.ForumText">
 
         select id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
@@ -141,24 +141,24 @@
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText where isDraft = '1' and time != '0' and isIllegal = '2' and userId = #{userId}
+        from forumtext where isDraft = '1' and time != '0' and isIllegal = '2' and userId = #{userId}
     </select>
 
     <!--List<ForumText> selectForumManager(@Param("type")String type);-->
-    <select id="selectForumManager" resultType="ForumText">
+    <select id="selectForumManager" resultType="ForumSite.pojo.ForumText">
         select id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
         left join
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText
+        from forumtext
         where isIllegal = #{type} and isDraft = '0' and time = '0' and isOnlyMe = '0' order by putTime desc
     </select>
 
     <!--int deleteForumManager(@Param("ids") Integer[] ids);-->
     <delete id="deleteForumManager">
-        delete from forumText where id in
+        delete from forumtext where id in
         <foreach collection="ids" item="id" separator="," open="(" close=")">
             #{id}
         </foreach>
@@ -166,11 +166,11 @@
 
     <!--int updateForumIllegalStatus(@Param("id") Integer id,@Param("status")String status);-->
     <update id="updateForumIllegalStatus">
-        update forumText set isIllegal = #{status} where id = #{id}
+        update forumtext set isIllegal = #{status} where id = #{id}
     </update>
 
     <!--ForumText selectForumById(@Param("id") Integer id,@Param("userId") Integer userId);-->
-    <select id="selectForumById" resultType="ForumText">
+    <select id="selectForumById" resultType="ForumSite.pojo.ForumText">
         select id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,collectionForum,likeForumId,
         (select topic.title from topic
         left join
@@ -180,19 +180,19 @@
         from forumtext
         left join (select collection.forumId collectionForum from collection where forumId = #{id} and userId = #{userId}) c
         on c.collectionForum = forumtext.id
-        left join (select likeTable.forumId likeForumId from likeTable where forumId = #{id} and userId = #{userId}) l
+        left join (select liketable.forumId likeForumId from liketable where forumId = #{id} and userId = #{userId}) l
         on l.likeForumId = forumtext.id
         where forumtext.id = #{id}
     </select>
 
     <!--int updateForumText(ForumText forumText);-->
     <update id="updateForumText">
-        update forumText set likeCount = #{likeCount},viewCount = #{viewCount},collectionCount = #{collectionCount},commentCount = #{commentCount} where id = #{id}
+        update forumtext set likeCount = #{likeCount},viewCount = #{viewCount},collectionCount = #{collectionCount},commentCount = #{commentCount} where id = #{id}
     </update>
 
     <!--int updataForumTextUserVatar(@Param("userId") Integer userId,@Param("newUserVatar") String newUserVatar,@Param("userNickname") String userNickname);-->
     <update id="updataForumTextUserVatar">
-        update forumText set sendUserVatar = #{newUserVatar},userNickname=#{userNickname} where userId = #{userId}
+        update forumtext set sendUserVatar = #{newUserVatar},userNickname=#{userNickname} where userId = #{userId}
     </update>
 
     <!--int addCollection(@Param("collectedUserId") Integer collectedUserId,@Param("collectedForumId") Integer collectedForumId);-->
@@ -206,7 +206,7 @@
     </delete>
 
     <!--List<ForumText> selectOwnCollection(@Param("userId") Integer userId);-->
-    <resultMap id="specialForumSite" type="ForumText">
+    <resultMap id="specialForumSite" type="ForumSite.pojo.ForumText">
         <id column="id" property="id"></id>
         <result column="userId" property="userId"></result>
         <result column="userNickname" property="userNickname"></result>
@@ -257,12 +257,12 @@
         collection.id
         collectionId,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from collection                                                                                                          join forumText on forumText.id = collection.forumId
+        from collection                                                                                                          join forumtext on forumtext.id = collection.forumId
         where collection.userId = #{userId}
     </select>
 
     <!--List<ForumText> selectOwnWillPutForum(@Param("userId") Integer userId);-->
-    <select id="selectOwnWillPutForum" resultType="ForumText">
+    <select id="selectOwnWillPutForum" resultType="ForumSite.pojo.ForumText">
         select
         id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
@@ -270,11 +270,11 @@
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText where isIllegal = '2' and isDraft = '0' and time = '0' and isOnlyMe = '0' and userId = #{userId}
+        from forumtext where isIllegal = '2' and isDraft = '0' and time = '0' and isOnlyMe = '0' and userId = #{userId}
     </select>
 
     <!--List<ForumText> fuzzyQueryForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent);-->
-    <select id="fuzzyQueryForum" resultType="ForumText">
+    <select id="fuzzyQueryForum" resultType="ForumSite.pojo.ForumText">
 
         select
         id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
@@ -283,7 +283,7 @@
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText where kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%"
+        from forumtext where kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%"
         <if test="forumContent != '??@%^%??@$??!@#%$##^$@%#'">
             and isOnlyMe = '0' and isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3'
         </if>
@@ -295,7 +295,7 @@
     </update>
 
     <!--List<ForumText> fuzzyQueryOwnForum(@Param("kindOfForum")String kindOfForum,@Param("forumContent")String forumContent,@Param("userId")Integer userId);-->
-    <select id="fuzzyQueryOwnForum" resultType="ForumText">
+    <select id="fuzzyQueryOwnForum" resultType="ForumSite.pojo.ForumText">
         select
         id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
@@ -303,7 +303,7 @@
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText
+        from forumtext
         where(kindOfForumText like "%"#{kindOfForum}"%" or text like "%"#{forumContent}"%")
         and userId = #{userId} and isOnlyMe = '0' and isDraft = '0' and time = '0' and isIllegal != '2' and isIllegal != '3'
     </select>
@@ -314,7 +314,7 @@
     </select>
 
     <!--List<ForumText> selectOnlyMeForum(@Param("id") Integer id);-->
-    <select id="selectOnlyMeForum" resultType="ForumText">
+    <select id="selectOnlyMeForum" resultType="ForumSite.pojo.ForumText">
         select
         id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
@@ -322,12 +322,12 @@
         (select topic_forumtext.topicId t_id,topic_forumtext.forumId t_fid from topic_forumtext) t
         on t.t_id = topic.id where forumtext.id = t.t_fid) topicTitle,
         (select topicId from topic_forumtext where topic_forumtext.forumId = forumtext.id) topicId
-        from forumText where userId = #{id} and isOnlyMe = '1' order by putTime desc
+        from forumtext where userId = #{id} and isOnlyMe = '1' order by putTime desc
     </select>
 
     <!--int deleteForumByUserId(@Param("userId") Integer[] userId)-->
     <delete id="deleteForumByUserId">
-        delete from forumText where userId in
+        delete from forumtext where userId in
         <foreach collection="userId" item="id" separator="," open="(" close=")">
             #{id}
         </foreach>
@@ -342,12 +342,12 @@
     </delete>
 
     <!--List<ForumText> selectAllForum();-->
-    <select id="selectAllForum" resultType="ForumText">
+    <select id="selectAllForum" resultType="ForumSite.pojo.ForumText">
         select * from forumtext
     </select>
 
     <!--List<ForumText> selectAllForumByUserId(@Param("userId")Integer userId);-->
-    <select id="selectAllForumByUserId" resultType="ForumText">
+    <select id="selectAllForumByUserId" resultType="ForumSite.pojo.ForumText">
         select * from forumtext where userId = #{userId}
     </select>
     <!--int updataIsDraft(@Param("forumId") Integer forumId,@Param("status") String status);-->
@@ -356,12 +356,12 @@
     </update>
 
     <!--int updateForumTextAllMessage(@Param("forumText") ForumText forumText);-->
-    <update id="updateForumTextAllMessage" parameterType="ForumText">
+    <update id="updateForumTextAllMessage" parameterType="ForumSite.pojo.ForumText">
         update forumtext set textTitle = #{forumText.textTitle},text = #{forumText.text},kindOfForumText = #{forumText.kindOfForumText},textImgPath = #{forumText.textImgPath},textVideoPath = #{forumText.textVideoPath},
         isDraft = #{forumText.isDraft},isIllegal = #{forumText.isIllegal} where id = #{forumText.id};
     </update>
     <!--ForumText selectForumByForumId(@Param("id") Integer forumId);-->
-    <select id="selectForumByForumId" resultType="ForumText">
+    <select id="selectForumByForumId" resultType="ForumSite.pojo.ForumText">
         select
         id,userId,textTitle,text,textImgPath,textVideoPath,kindOfForumText,isDraft,time,putTime,isOnlyMe,likeCount,viewCount,collectionCount,commentCount,isIllegal,sendUserVatar,userNickname,
         (select topic.title from topic
